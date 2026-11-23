@@ -29,7 +29,7 @@ Use an overlay when:
 | [b2b-catalog-golf](b2b-catalog-golf/README.md) | B2B Golf Catalog niche catalog (Astro v6+/Cloudflare, golf apparel) | `astro-cloudflare` |
 | [b2b-sport-catalog](b2b-sport-catalog/README.md) | B2B Sport Catalog niche catalog (Astro v6+/Cloudflare, sportswear) | `astro-cloudflare` |
 | [obj-configurator](obj-configurator/README.md) | OBJ 3D Configurator (Astro + R3F v9/Three.js r171+, WebGPU) | `astro-cloudflare` |
-| [ecommerce-microservices](ecommerce-microservices/README.md) | Ecommerce microservices platform (planned) | `go-microservices` |
+| [ecommerce-microservices](ecommerce-microservices/README.md) | E-Commerce Microservices Platform (Go 1.27.4 + Kratos v2.9.2 + Dapr + `common v1.37.0`) | `go-microservices` |
 | [livestream-web](livestream-web/README.md) | Livestream platform (web-first desktop UX) | standalone |
 
 ### Content & Domain Overlays (domain-specific, project-agnostic)
