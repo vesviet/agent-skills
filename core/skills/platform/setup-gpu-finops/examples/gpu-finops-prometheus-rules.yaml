@@ -1,0 +1,23 @@
+groups:
+  - name: gpu-finops-utilization
+    interval: 60s
+    rules:
+      - alert: IdleAllocatedGPUDetected
+        expr: |
+          avg_over_time(DCGM_FI_DEV_GPU_UTIL{namespace!="kube-system"}[30m]) < 15
+          and on(pod, namespace) (kube_pod_status_phase{phase="Running"} == 1)
+        for: 15m
+        labels:
+          severity: warning
+          finops_action: scale_down_or_migrate_mig
+        annotations:
+          summary: "GPU pod {{ $labels.namespace }}/{{ $labels.pod }} below 15% util for 30m"
+      - alert: GPUKVPoolSaturation
+        expr: |
+          vllm:gpu_cache_usage_factor > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          finops_action: enable_kv_offload_or_scale
+        annotations:
+          summary: "KV cache pool above 85% saturation on {{ $labels.pod }}"

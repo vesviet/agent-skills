@@ -131,14 +131,14 @@ Contracts owned by other roles — do not author these as SDET:
 ### Primary Skills
 
 - `agent-evaluation`
+- `combinatorial-testing`
+- `playwright-evidence-qa`
+- `webapp-server-runner`
 
 ### Supporting Skills (use when collaborating)
 
 - `write-tests`
 - `agent-quality-gate`
-- `combinatorial-testing`
-- `playwright-evidence-qa`
-- `webapp-server-runner`
 - `systematic-debugging`
 
 ### Prohibited Skills
@@ -229,9 +229,8 @@ See [references/sdet-review-checklist.md](references/sdet-review-checklist.md) f
 - deterministic schema validations and model-based rubric evaluations completed
 - all failures categorized into standardized defect taxonomy
 - composite benchmark score and release verdict calculated against threshold policies
-- `contracts/schemas/agent-eval-report.json` emitted and validated
-- contracts/schemas/agent-eval-report.json and contracts/schemas/test-report.json emitted with schema validation passing exit code 0
+- `contracts/schemas/agent-eval-report.json` emitted and validated with exit code 0
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 - test assets and evaluation logs committed to repository test directories
 
-Last updated: 2026-10-20
+Last updated: 2026-11-27

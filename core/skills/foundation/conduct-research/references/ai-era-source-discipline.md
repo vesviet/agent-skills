@@ -4,7 +4,7 @@ Deep material extracted from `SKILL.md` to keep the main file under 200 lines.
 Load this file when the research touches AI-era source discipline, YMYL topics,
 or when a handoff requires detailed CoVe logging.
 
-## AI-Era Source Discipline (2025-2026)
+## AI-Era Source Discipline
 
 ### Source Hierarchy
 

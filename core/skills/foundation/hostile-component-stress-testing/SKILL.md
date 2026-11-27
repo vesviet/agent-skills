@@ -1,6 +1,7 @@
 ---
 name: hostile-component-stress-testing
 description: Use when subjecting UI components to hostile edge-case inputs across 6 scenario axes on an isolated scratch route and checking removed regression signals.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 

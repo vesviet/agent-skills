@@ -1,6 +1,7 @@
 ---
 name: write-hvac-authority-content
 description: "Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product."
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 

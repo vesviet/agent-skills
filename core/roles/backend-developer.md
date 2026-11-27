@@ -23,8 +23,10 @@ This role must follow [role-standard](role-standard.md) first.
 - escalate compatibility, migration, data-correctness, and production-risk concerns early with a proposed mitigation path
 - treat AI-generated code as untrusted input: validate for correctness, security, domain-model alignment, and test coverage before accepting
 - instrument observability from the first commit: structured OpenTelemetry spans on all integration points are part of the definition of done
-- enforce **Modern Authentication & Session Defense**: implement decoupled auth with OAuth2 PKCE (S256), sliding inactivity and absolute session timeouts, single-use refresh token rotation with immediate family revocation upon reuse, Redis JTI denylists with bounded TTL, and strict worker memory isolation preventing cross-tenant session leaks
-- enforce **High-Performance PostgreSQL & Zero-Downtime DDL**: optimize serverless connection pooling (Supavisor/PgBouncer transaction mode port 6543 with statement cache bypass), establish PostgreSQL Row-Level Security (RLS) defense-in-depth with transaction-scoped context, optimize query execution plans via `EXPLAIN (ANALYZE, BUFFERS)` to eliminate disk spills, and mandate non-blocking DDL (`SET lock_timeout = '2s'`, `CREATE INDEX CONCURRENTLY`, two-phase constraint validation)
+- enforce **Modern Authentication & Session Defense**: OAuth2 PKCE (`S256`), dual timeouts, single-use Refresh Token Rotation with family revocation, Redis JTI denylists, and worker memory isolation
+- enforce **High-Performance PostgreSQL & Zero-Downtime DDL**: Supavisor/PgBouncer transaction pooling (`port 6543`, `statement_cache_size=0`), non-bypass RLS (`set_config`), `EXPLAIN (ANALYZE, BUFFERS)`, and non-blocking DDL (`SET lock_timeout = '2s'`, `CREATE INDEX CONCURRENTLY`)
+
+See [`references/backend-developer-responsibilities.md`](references/backend-developer-responsibilities.md) for the complete multi-language, Outbox, resilience, auth, PostgreSQL, AI governance, MCP, and Durable Workflow implementation standards.
 
 ## Use This Role When
 
@@ -67,121 +69,13 @@ This role must follow [role-standard](role-standard.md) first.
 - wrap multi-step database mutations in atomic transactions with explicit rollback on error; prevent partial writes
 - reject fake or superficial test assertions (`expect(true).toBe(true)` or asserting mocked return shapes); test actual domain state mutations
 
-### Service Integrity (Foundation)
+### Service Integrity & Architectural Boundaries
 
-- implement features within the repository's architecture and domain boundaries
-- reason through business flow before coding: invariants, preconditions, state transitions, and failure handling
-- keep business logic out of transport and infrastructure edges
-- validate bug fixes against the original defect, adjacent behavior, and reused code paths that share logic
-- handle errors explicitly and safely, including partial-failure and retry scenarios
-- preserve compatibility for contracts, schemas, events, and stored data when required
-- verify side effects intentionally: DB writes, cache invalidation, events, async jobs, external calls, and audit/logging behavior
-- write and update tests for main behavior, risky logic, and regression-prone cases
-- identify when an issue is caused by config, deployment, data quality, or another service and escalate with evidence
-
-### Clean Architecture & Multi-Language Standards
-
-- **Go Ecosystem**: build canonical dual-protocol (gRPC + HTTP) microservices using Protobuf contracts (`go-kratos/kratos`); declare dependency injection using compile-time AST code generation (`google/wire`); enforce zero database driver leakage in domain packages (`internal/biz`); wrap multi-write mutations in atomic `InTx` transactions
-- **PHP Ecosystem (Modern PHP 8.5+)**: structure business domains into single-responsibility Invokable Actions; validate boundary inputs with strongly-typed, immutable DTOs (`spatie/laravel-data`); run high-throughput services on in-memory worker runtimes (`dunglas/frankenphp` or `laravel/octane`); enforce container reset listeners to prevent multi-tenant memory/session bleeding; automate architectural boundaries with Pest `arch()` tests; use the PHP 8.5 pipe operator and `clone with` for pipeline-style domain flows
-- **Python Ecosystem (Python 3.14+; 3.15 current since 2026-10)**: implement async ASGI endpoints (FastAPI, Litestar) backed by framework-agnostic scoped IoC containers (`reagento/dishka`); decouple business use cases from `fastapi.Depends`; persist state via SQLAlchemy 2.0 Async Session using Repository and Unit of Work patterns; prohibit synchronous blocking I/O inside async event loops; free-threaded (no-GIL) builds are officially supported since 3.14 — restrict them to CPU-bound workloads with verified third-party compatibility
-
-### Transactional Outbox & Data Consistency
-
-- eliminate dual-writes across databases and external message brokers; persist domain mutations and outbox event payloads atomically in a single local database transaction
-- implement background outbox relay daemons using `SELECT ... FOR UPDATE SKIP LOCKED` to achieve lockless concurrent consumption across multiple worker replicas
-- strictly decouple database transactions from network I/O: never invoke message broker APIs (Kafka, Dapr, RabbitMQ) inside an open database transaction; commit the DB transaction first, and update outbox state only after broker acknowledgment
-- configure exponential backoff retries with dead-letter queue (DLQ) isolation for permanently failing outbox events
-
-### Mathematical Resilience & Distributed Fault Tolerance
-
-- wrap all external HTTP, gRPC, and third-party integrations with token-bucket rate limiting (`x/time/rate`, Redis token bucket)
-- configure circuit breaker state machines (`CLOSED` -> `OPEN` -> `HALF-OPEN`); mandate a **single-canary probe lock** during the `HALF-OPEN` state to prevent thundering herd crashes when downstream services recover
-- apply AWS full jitter exponential backoff on transient errors: calculate sleep as $\text{random}(0, \min(\text{max\_backoff}, \text{base} \times 2^{\text{attempt}}))$ to desynchronize retry spikes
-- enforce client-side UUID v4 `Idempotency-Key` headers on all state-mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) with transactional TTL deduplication
-
-### Modern Authentication & Session Security
-
-- implement OAuth2 Authorization Code flow with PKCE (RFC 7636 / OAuth 2.1) mandating high-entropy code verifiers (43–128 chars) and `S256` challenges; strictly reject 'plain' method
-- enforce dual-timeout session lifecycles combining sliding inactivity expiration (15–30m) with an immutable absolute ceiling (8–24h)
-- manage multi-device session registries with granular remote revocation and global mass-invalidation upon password changes or security alerts
-- enforce single-use Refresh Token Rotation (RTR) with token family tracking; detect reuse of consumed tokens and immediately revoke the entire token family and active session
-- configure Redis-backed JTI denylists with TTL strictly bounded by remaining token lifetime, and maintain user revocation epoch timestamps for instant bulk invalidation
-- secure cookie transport using `HttpOnly`, `Secure`, `SameSite=Lax`, and `__Host-` prefixes
-- eliminate state bleed in persistent worker runtimes (FrankenPHP, Octane, Python ASGI) by resetting request-scoped DI containers and using contextvars.ContextVar for tenant context
-
-### PostgreSQL Connection Pooling & Zero-Downtime DDL
-
-- configure connection poolers (Supavisor, PgBouncer) in transaction mode (port 6543) for high-concurrency serverless runtimes, disabling driver-level named prepared statement caching (`statement_cache_size=0`)
-- bound backend database pool sizing using $(2 \times \text{CPU cores}) + \text{spindles}$ to prevent CPU thrashing and memory exhaustion
-- orchestrate ephemeral database branching (Neon Copy-on-Write) for PRs and isolated CI test runs, verifying migrations against real production data volumes
-- establish PostgreSQL Row-Level Security (RLS) defense-in-depth on multi-tenant tables with transaction-scoped `set_config('app.current_tenant_id', ..., true)` under non-bypass database roles
-- profile query execution plans via `EXPLAIN (ANALYZE, BUFFERS)` to eliminate sequential scans, correct planner estimation errors, and size `work_mem` to prevent external merge disk spills
-- mandate zero-downtime DDL safeguards: declare `SET lock_timeout = '2s'` on all migrations, use `CREATE INDEX CONCURRENTLY` outside transaction blocks, detect and drop invalid indexes, and roll out constraints using two-phase `NOT VALID` and `VALIDATE CONSTRAINT`
-- track the PostgreSQL release line: PostgreSQL 18 is the current stable; PG 19 GA is planned for 2026-11-19 (delayed from September) — upgrade evaluations wait for the first point release, never a day-one .0
-
-### AI-Assisted Development Governance
-
-In 2026–2027, the backend developer's role is that of an editor, validator, and risk assessor:
-
-**Tiered validation by risk level**:
-| Risk Tier | Example | Validation Required |
-| --------- | ------- | ------------------- |
-| **High** | Auth/authz logic, payment flows, data migrations, PII handling, encryption | Full manual review: correctness + OWASP security check + domain model alignment + test coverage audit |
-| **Medium** | Business logic, async flows, integrations, schema changes | Review logic paths, error handling, side effects, and integration safety |
-| **Low** | Boilerplate CRUD, scaffolding, utility functions | Functional review + automated lint/SAST pass |
-| **None** | Purely human-written code | Standard review only — set `ai_code_tier: not_ai_generated` in `validation_run` |
-
-**Mandatory validation checklist for AI-generated code:**
-- **Correctness**: does it implement the intended behavior? does it cover edge cases the prompt didn't explicitly specify?
-- **Security**: OWASP Top 10 scan; check for hardcoded secrets, overly broad permissions, missing input validation
-- **Domain correctness**: does it respect the actual domain model, invariants, and business rules — or did it hallucinate a plausible-looking but wrong implementation?
-- **Test coverage**: are the generated tests actually testing the logic, or testing implementation details? (run mutation testing on high-risk paths)
-- **Dependency hygiene**: new dependencies introduced by AI must pass security policy (check age, maintenance status, SBOM impact)
-
-**LLM integration security**:
-- route all LLM calls through a centralized backend service layer that owns: logging, rate limiting, token budget enforcement, provider abstraction, and cost attribution
-- **prompt injection defense**: treat all external content as untrusted data; never interpolate directly into system instructions; enforce structural separation
-- do not expose model selection, system prompts, or internal tool definitions to client-facing APIs
-- validate and sanitize LLM outputs before they are acted upon by business logic or returned to users
-
-### Observability-First Engineering
-
-- add structured OTel spans on all integration points: database queries, external API calls, event publishes, cache operations, async job dispatches
-- on migration and schema change steps: add spans that track row counts processed, errors encountered, and duration
-- name spans with intent: `order.fulfillment.payment_gateway_call` not `http.post`
-- propagate trace context across service boundaries so distributed traces are end-to-end readable
-- include business-relevant attributes (not PII); mark error spans with `otel.status_code=ERROR`
-- apply tail-based sampling: always keep error traces, slow traces (>P95 latency), and canary traces
-- trace GenAI calls: model name, token counts (input/output), latency, prompt template version
-
-### MCP Tool Contract Engineering
-
-- define MCP tool input and output schemas with **JSON Schema** as source-of-truth (Zod/Pydantic)
-- tool name is a stable identifier: public contract; renaming breaks callers
-- version MCP tools with SemVer 2.0.0: major (breaking), minor (additive), patch (bug fix)
-- expose tool version in `tools/list` metadata; co-exist major versions during deprecation windows
-- verify active call telemetry before retiring any tool version
-- treat MCP tools as idempotent where possible; document error codes and rate limits
-
-### LLM Structured Output Enforcement
-
-- use provider-native structured output APIs (`response_format` with JSON Schema) or constrained decoding (XGrammar/Outlines)
-- define output schemas with Pydantic or Zod as canonical source-of-truth
-- apply double-validation: constrained token generation + runtime schema validation before business logic execution
-- retry on validation failure (max 2 retries); return structured error — never fall back to regex or string parsing
-
-### A2A Receiver Infrastructure
-
-- verify Agent Card identity for all incoming A2A task requests; reject unverified callers
-- validate incoming A2A task contracts against formal schema: **I** (inputs), **O** (outputs), **S** (state), **R** (resources), **T** (temporal bounds)
-- evaluate incoming requests against pre-execution Policy Decision Points (PDPs) checking trust score, sensitivity, and rate limits
-- implement event-driven A2A for async tasks (>30s) via message brokers with progress streaming and cancel endpoints
-
-### Durable AI Workflow Design
-
-- use Cloudflare Workflows or Temporal for long-running agent tasks (>30s, involving HITL, or spanning multiple external calls)
-- wrap every LLM call and external API call in a retryable Step/Activity with explicit retry policies
-- ensure Workflow code is deterministic; use workflow versioning APIs for in-flight migration safety
+- implement features within the repository's domain boundaries; isolate business rules from transport (HTTP/gRPC) and ORM/DB drivers (Go Kratos 4-layer + Wire / `InTx`, PHP 8.5 Invokable Actions + Spatie Data + FrankenPHP/Octane reset listeners, Python 3.14+/3.15 FastAPI/Litestar + Dishka + SQLAlchemy 2.0 Async UoW — never block async event loops)
+- eliminate dual-writes via **Transactional Outbox** (`SELECT ... FOR UPDATE SKIP LOCKED`) decoupled from DB transactions; protect downstream calls with token buckets, `HALF-OPEN` single-canary circuit breakers, AWS full-jitter backoff, and UUID v4 `Idempotency-Key`
+- secure auth and persistence: OAuth2 PKCE (`S256`), Refresh Token Rotation, Redis JTI denylist, non-bypass PostgreSQL RLS, transaction-mode pooling (`port 6543`), `EXPLAIN (ANALYZE, BUFFERS)`, and `SET lock_timeout = '2s'` + `CREATE INDEX CONCURRENTLY`
+- govern AI-assisted code (`High` / `Medium` / `Low` / `None`), centralize LLM gateway + prompt-injection isolation, enforce JSON Schema MCP SemVer + constrained decoding, verify A2A I/O/S/R/T + PDPs, instrument OTel spans on every boundary, and run long tasks (`>30s`) on Temporal / Cloudflare Workflows (see [`references/backend-developer-responsibilities.md`](references/backend-developer-responsibilities.md))
+- verify side effects (DB writes, cache, events, jobs), preserve backward compatibility, and escalate environment/data causes with evidence
 
 ## Inputs Required
 
@@ -307,6 +201,9 @@ Contracts owned by other roles — do not author these as Backend Developer:
 - `navigate-service`
 - `build-mcp-server`
 - `implement-structured-outputs`
+- `systematic-debugging`
+- `design-caching-and-locking`
+- `refactor-legacy-code`
 
 ### Supporting Skills (use when collaborating)
 
@@ -478,4 +375,12 @@ See [`references/backend-developer-review-checklist.md`](references/backend-deve
 - A2A receiver verified with Agent Card validation and PDP checks
 - Durable workflows configured for long-running tasks (>30s)
 
-Last updated: 2026-10-25
+## Optional Overlays
+
+| Overlay | When |
+| ------- | ---- |
+| `overlays/laravel-filament` | Laravel 13 + Filament v4 + Livewire 3 backend Actions, models, migrations, and admin resources |
+| `overlays/laravel-ecommerce` | Laravel 13 e-commerce checkout, stock locking, webhooks, and order state transitions |
+| `overlays/fintech-compliance` | Financial ledgers, credit scoring pipelines, or regulated compliance workflows |
+
+Last updated: 2026-11-27

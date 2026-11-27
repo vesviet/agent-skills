@@ -108,3 +108,5 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **add-telemetry-instrumentation**: Wire OpenTelemetry GenAI semantic conventions and trace propagation
 - **manage-secrets**: Securely store and rotate provider API keys and gateway authentication tokens
 - **system-design**: Architect high-availability LLM proxy clusters and failover topologies
+- Companion reference: [`references/litellm-routing-budget-failover-specs.md`](references/litellm-routing-budget-failover-specs.md)
+- Companion example: [`examples/litellm-gateway-config.yaml`](examples/litellm-gateway-config.yaml)

@@ -153,11 +153,7 @@ AGENT_SKILLS_ROOT="$PWD" \
 python3 core/scripts/validate-a2a-compliance.py
 ```
 
-## Standard 2026 Alignment
-
-This adapter preserves every parity group in `core/adapter-parity.md`. The
-2026 upgrade pass added Failure Modes, Output Contracts, and Security
-Guardrails to match the rest of the pack.
+## Operational Guardrails
 
 ### Failure Modes
 

@@ -1,6 +1,7 @@
 ---
 name: integrate-payment-gateway
 description: Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce application. Use when adding, replacing, or auditing a payment provider's checkout, refund, or webhook flow.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
 ---
 
@@ -31,7 +32,7 @@ Use this skill when a task requires connecting an application to a payment provi
 - support **HTTP 402 / MPP** programmatic machine payment challenges and off-session `SetupIntents` for autonomous agent checkout flows
 - handle asynchronous clearing states (A2A bank transfers) via webhook state machine with inventory TTL lock during settlement pending
 - **MPP Protocol** (Stripe + Tempo, Mar 2026): HTTP 402 flow — Request → 402 with payment requirements → Agent authorizes → Retry with credential → Verify → Return resource; Payment methods: Shared Payment Tokens (SPTs) for cards, stablecoins (USDC on Tempo), x402; Stripe integration: PaymentIntents API, `automatic_payment_methods: { enabled: true }`, off-session SetupIntents with `setup_future_usage: "off_session"`
-- **x402 Protocol** (2025-2026): Internet-native HTTP-based payment standard for machine-to-machine; HTTP 402 with `payment-required` header (base64-encoded); Crypto: USDC on Base network, CDP facilitator (Coinbase Developer Platform); Stripe support: `2026-05-27.preview` API, `crypto` payment method, `mode: transaction_verification`; Deposit addresses: `POST /v1/crypto/deposit_addresses` (network=tempo)
+- **x402 Protocol**: Internet-native HTTP-based payment standard for machine-to-machine; HTTP 402 with `payment-required` header (base64-encoded); Crypto: USDC on Base network, CDP facilitator (Coinbase Developer Platform); Stripe support: `2026-05-27.preview` API, `crypto` payment method, `mode: transaction_verification`; Deposit addresses: `POST /v1/crypto/deposit_addresses` (network=tempo)
 - **BNPL & Subscription BNPL**: Messaging elements on PDP/cart (`stripe-payment-method-messaging`) with dynamic price/currency/country; Subscription BNPL for recurring payments; Flow: Initial installment → BNPL pays merchant → Subsequent payments via bank rails (ACH, A2A) or card rails
 - **A2A Pay by Bank**: TrueLayer, Plaid, Stripe Pay by Bank; Lower fees than cards; Settlement state machine: `processing` → `pending` → `settled` webhooks; Inventory TTL lock during slow bank settlement
 - **Stripe 2026 Roadmap**: Dynamic pricing for x402/MPP (Q3 public preview), Session payments for usage-based billing (Q3 public preview), Standalone 3DS (Q3 GA), Multi-account MCP (Q3 private preview), Shared Payment Tokens (Q4 GA US), Wero payments (Q4 private preview)
@@ -78,68 +79,29 @@ Answer before building:
 - **MPP/x402 errors**: payment verification failure, crypto settlement timeout, facilitator errors
 - **A2A errors**: settlement timeout, bank rejection, webhook state machine corruption
 
-### 5. 2026 Modern Payment Paradigms
-
-#### Stripe Dynamic Payment Methods
-- Configure `automatic_payment_methods: { enabled: true }` when creating payment intent. Avoid hardcoded payment method types.
-- Allows payment elements UI to render and prioritize available methods (cards, BNPL, bank transfers) dynamically based on client location, currency, dashboard settings.
-
-#### Buy Now Pay Later (BNPL) Messaging
-- Integrate BNPL messaging elements (e.g., `stripe-payment-method-messaging`) early in purchase funnel (PDP, cart pages).
-- Pass item price, currency, consumer country dynamically for accurate Klarna/Affirm split calculations (e.g., "4 payments of $25").
-- **Subscription BNPL**: Recurring payments beyond retail installments.
-
-#### Account-to-Account (A2A) Pay by Bank
-- Use bank-to-bank direct rails (TrueLayer, Plaid, Stripe Pay by Bank) to lower card processing fees.
-- Manage intermediate status webhooks (`processing`, `pending`, `settled`) in DB state machine.
-- Keep order state as payment pending; lock inventory with TTL while waiting for bank settlement.
-
-#### Programmatic Agent Payments (x402 / MPP)
-- For machine-to-machine / autonomous AI agent checkouts, avoid interactive frontend redirects.
-- Respond to unauthorized agent requests with HTTP 402 Payment Required + payment headers.
-- Support programmatic card and A2A billing via Stripe MPP or SetupIntents with `setup_future_usage: "off_session"`.
-
-#### Stripe 2026 Roadmap Features (Evaluate for Integration)
-- **Dynamic pricing for x402/MPP** (Q3 2026 public preview, global): Pay-as-you-go transactions on x402/MPP
-- **Session payments** (Q3 2026 public preview, global): Usage-based billing at token consumption/API invocation granularity
-- **Standalone 3DS** (Q3 2026 GA, global): Thin event destinations for all Stripe API resources
-- **Multi-account MCP** (Q3 2026 private preview): Charge connected accounts for Stripe fees
-- **Shared Payment Tokens** (Q4 2026 GA, US): Cross-merchant token sharing
-- **Wero payments** (Q4 2026 private preview, global): European instant payment scheme
+### 5. 2026 Payment Paradigms (Dynamic Methods, BNPL, A2A, MPP/x402)
+- Enable `automatic_payment_methods: { enabled: true }` (no hardcoded method lists) and `stripe-payment-method-messaging` BNPL splits on PDP/cart.
+- Manage A2A Pay by Bank webhooks (`processing` -> `pending` -> `settled`) with inventory TTL locks; answer non-interactive agent calls via HTTP `402` MPP/x402 (`npx mppx@latest validate`) or off-session `SetupIntents`.
 
 ### 6. Test and Validate
+- Test against provider sandbox + Stripe CLI / `npx mppx@latest validate`, replay webhooks to prove idempotency, verify A2A/x402 state transitions, and confirm zero PAN/CVV leakage in logs.
 
-- run against provider sandbox with documented test card numbers
-- verify webhook delivery end-to-end (use provider dashboard or Stripe CLI)
-- confirm idempotency: replay a webhook event; verify the order is not double-updated
-- confirm no sensitive data appears in logs or error responses
-- **MPP validation**: `npx mppx@latest validate http://localhost:4242`
-- **x402 testing**: Stripe `2026-05-27.preview` API, crypto deposit addresses, facilitator settlement
-- **BNPL testing**: messaging element renders correct splits for various price/currency/country combos
-- **A2A testing**: settlement state machine transitions, inventory TTL lock/release, webhook replay
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Skip HMAC verification in dev/staging webhooks to move faster." | Unsigned handlers ship to prod and allow spoofed `payment_succeeded` events. | Verify raw-body HMAC with constant-time compare and `< 300s` replay window. |
+| "Process fulfillment synchronously inside the webhook HTTP handler." | Gateway timeouts (`> 500ms`) trigger retry storms and duplicate order states. | Persist raw event idempotently, return `200 OK` within `500ms`, offload to queue. |
+| "Retry POST capture automatically without an idempotency key." | Duplicate network attempts double-charge customers during transient blips. | Attach UUID idempotency keys per transaction attempt and DB unique guards. |
+| "Store full PAN temporarily in Redis to help retry flows." | Immediately expands PCI DSS CDE scope and leaks `restricted` cardholder data. | Use hosted SDK tokenization / EMVCo Network Tokens; never touch PAN/CVV. |
 
 ## Checklist
 
-- [ ] provider SDK installed and version pinned
-- [ ] all credentials in env vars — not in source code
-- [ ] idempotency keys used for charge and capture calls
-- [ ] webhook signature validation: HMAC over raw payload, constant-time comparison, 300s replay window
-- [ ] **queue-first webhook ingestion**: 200 OK within 500ms, async worker offload (Kafka/Cloudflare Queues/RabbitMQ)
-- [ ] **dual-write idempotency guard**: unique index on (provider, event_id, event_type) + distributed lock (Redis Redlock/Postgres Advisory Lock)
-- [ ] error codes mapped to safe user-facing messages
-- [ ] refund flow implemented with audit trail
-- [ ] no card numbers, CVV, or PAN in logs or API responses (EMVCo Network Tokens preferred)
-- [ ] sandbox tested end-to-end including failure cases
-- [ ] webhook replay tested for idempotency
-- [ ] dynamic payment methods enabled (`automatic_payment_methods: true`)
-- [ ] BNPL messaging elements integrated on PDP and cart pages with dynamic price/currency/country
-- [ ] A2A bank settlement webhook states handled (`processing`/`pending`/`settled`) with inventory TTL locks
-- [ ] HTTP 402/MPP programmatic checkout path supported and tested for non-interactive agent payments
-- [ ] off-session SetupIntents with `setup_future_usage: "off_session"` for stored method charging
-- [ ] MPP protocol: HTTP 402 flow, SPTs for cards, stablecoins (USDC on Tempo), x402 support
-- [ ] x402 protocol: crypto deposit addresses (USDC on Base/Tempo), CDP facilitator, `2026-05-27.preview` API
-- [ ] Stripe 2026 roadmap features evaluated: dynamic pricing, session payments, standalone 3DS, Shared Payment Tokens, Wero
-- [ ] MPP validation tested with `npx mppx@latest validate`
+- [ ] official provider SDK pinned, keys stored in env/vault, and `automatic_payment_methods: true` configured
+- [ ] raw-payload HMAC webhook verification (constant-time, 300s replay check), `< 500ms` queue-first `200 OK`, and `(provider, event_id, event_type)` DB unique + distributed lock guard
+- [ ] idempotency keys on all charge/capture calls, safe error mapping, and refund validation against original charge ID
+- [ ] zero PAN/CVV in logs or responses (EMVCo Network Tokens + sandbox replay tested)
+- [ ] BNPL messaging, A2A settlement webhooks + inventory TTL, and HTTP 402 MPP/x402 validated (`npx mppx@latest validate`) + webhook replay tested
 
 ## Failure Modes
 

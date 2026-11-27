@@ -103,3 +103,18 @@ This reference checklist provides detailed engineering, validation, and security
 - **Ephemeral Database Branching**: Migrations and test suites verified against isolated copy-on-write database branches (Neon) before merging; branches torn down upon CI completion.
 - **Buffer-Verified Execution Plans**: Queries profiled with `EXPLAIN (ANALYZE, BUFFERS)`; sequential scans, estimation errors, and `work_mem` disk spills (`external merge Disk`) eliminated.
 - **Two-Phase Constraint Rollouts**: Foreign keys and check constraints on large tables added as `NOT VALID` and validated asynchronously via `VALIDATE CONSTRAINT`.
+
+
+### Quantitative Resilience & Capacity Verification
+- **Token-Bucket & Circuit Breaker Math**: Verify AWS full-jitter backoff formula $Sleep = \text{random}(0, \min(M, B \times 2^{\text{attempt}}))$ prevents retry storms and verify single-canary probe locking during `CLOSED -> OPEN -> HALF-OPEN` transitions.
+- **Database Pool & Query Buffers**: Verify transaction-mode pool size respects $N_{\text{pool}} \le (2 \times N_{\text{cores}}) + N_{\text{spindles}}$ and assert `EXPLAIN (ANALYZE, BUFFERS)` shows zero `external merge Disk` spills and zero unintended `Seq Scan` on tables $> 10\text{k}$ rows.
+- **PromQL SLA & Outbox Lag Oracles**:
+```promql
+# Error rate & outbox backlog saturation check
+sum(rate(http_requests_total{status=~"5.."}[5m])) / (sum(rate(http_requests_total[5m])) > 0)
+max(outbox_unprocessed_events_age_seconds)
+histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+```
+- **Contract & Sandbox Verification**: Validate emitted `implementation-result.json`, `api-contract-spec.json`, and `schema-migration.json` against Draft 2020-12 schemas and confirm tests pass inside network-isolated sandboxes (`--network=none`).
+
+Last updated: 2026-11-27

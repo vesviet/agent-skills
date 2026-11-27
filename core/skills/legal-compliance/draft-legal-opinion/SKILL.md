@@ -1,6 +1,7 @@
 ---
 name: draft-legal-opinion
 description: Use when drafting a structured formal legal opinion on a Vietnamese legal matter — covering question framing, statutory authority research, legal analysis, executive conclusion, reliance conditions, action plan, and HITL approval gate before external issuance.
+version: "1.0.0"
 allowed-tools:
   - read_file
   - write_file

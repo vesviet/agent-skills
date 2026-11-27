@@ -97,11 +97,7 @@ When a task exceeds the single-role toolbox boundary, Codex leverages A2A delega
 
 ---
 
-## Standard 2026 Alignment
-
-This file is part of the agent-skills engineering pack. The 2026 upgrade
-pass added this footer so every prose file in the pack carries a
-consistent Standard 2026 pointer.
+## Operational Guardrails
 
 ### Failure Modes
 

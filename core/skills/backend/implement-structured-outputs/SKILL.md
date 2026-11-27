@@ -93,3 +93,5 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **add-api-endpoint**: Integrate validated LLM output payloads into service endpoints and domain flows
 - **write-tests**: Create test suites covering schema validation, constraint failures, and retry logic
 - **review-code**: Verify schema strictness, error boundaries, and absence of regex parsing
+- Companion reference: [`references/constrained-decoding-and-double-validation.md`](references/constrained-decoding-and-double-validation.md)
+- Companion example: [`examples/python-pydantic-structured-output.py`](examples/python-pydantic-structured-output.py)

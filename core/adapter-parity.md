@@ -105,11 +105,7 @@ Adapters (and the source rules) must not contain:
 - Adapters may rephrase wording when the target platform needs different phrasing.
 - Adapters must not weaken any parity group even if the wording changes.
 
-## Standard 2026 Alignment
-
-This parity document governs every adapter. The 2026 upgrade pass added the
-following invariants; adapters that mirror these groups must also mirror
-the new failure-mode coverage below.
+## Operational Guardrails
 
 ### Failure Modes
 

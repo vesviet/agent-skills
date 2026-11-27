@@ -91,6 +91,15 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **ASI05 RCE Guard**: never interpolate user inputs directly into SQL queries, commands, or system evaluations; enforce parameterized interfaces.
 - **ASI07 Inter-Agent Communication**: emit structured `api-contract-spec.json` so downstream frontend and client agents share the identical interface contract.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "I'll write the handler first and update OpenAPI/Zod later." | Spec and runtime drift immediately across clients and generated SDKs. | Author and validate `api-contract-spec.json` / OpenAPI first. |
+| "Internal routes sit behind the gateway, so authz middleware is optional." | Broken Object Level Authorization (BOLA) turns internal routes into lateral movement. | Wire default-deny auth/authz middleware on every non-public route. |
+| "Returning `err.message` speeds up debugging in staging." | Stack traces and SQL errors leak schema topology to attackers. | Always return sanitized RFC 9457 Problem Details with `trace_id`. |
+| "POST/PATCH retries can wait until a client complains." | Network retries execute duplicate charges or state mutations. | Require `Idempotency-Key` and deduplicate mutating operations atomically. |
+
 ## Related Skills
 
 - **navigate-service**: Find the right endpoint pattern before changing code

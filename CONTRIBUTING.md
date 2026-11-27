@@ -2,7 +2,7 @@
 
 This guide defines the contribution standards and verification protocols for the `agent-skills` engineering pack.
 
-The pack operates at SOTA 2026–2027 standards with **39 Roles**, **183 Skills** (169 portable core + 14 overlays across 22 categories), **25 Workflows**, **63 JSON Contract Schemas**, **39 Dedicated Review Checklists** (in `core/roles/references/`), **17 Packs**, **21 Overlays**, and **21 Core Pack Validators**. It is engineered for autonomous multi-agent swarms, native A2A 1.0 (JSON-RPC 2.0 / SSE) orchestration, and runtime adapters including Google Antigravity (AGY).
+The pack operates at SOTA 2026–2027 standards with **39 Roles**, **187 Skills** (173 portable core + 14 overlays across 22 categories), **25 Workflows**, **63 JSON Contract Schemas**, **39 Dedicated Review Checklists** (in `core/roles/references/`), **17 Packs**, **21 Overlays**, and **21 Core Pack Validators**. It is engineered for autonomous multi-agent swarms, native A2A 1.0 (JSON-RPC 2.0 / SSE) orchestration, and runtime adapters including Google Antigravity (AGY).
 
 Every component has a strict structural standard, non-negotiable architectural guardrail locks, and automated validators. **Changes are not complete until all 21 core validators pass and dual indexes are synchronized with zero drift.**
 

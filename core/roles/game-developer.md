@@ -150,6 +150,7 @@ Contracts owned by other roles — do not author these as Game Developer:
 - `optimize-3d-assets`
 - `performance-profiling`
 - `systematic-debugging`
+- `commit-code`
 - `write-tests`
 - `review-code`
 - `security-audit`
@@ -238,4 +239,4 @@ Refer to the complete, authoritative operational checklist in [references/game-d
 - implementation result is documented and emitted via `contracts/schemas/implementation-result.json` with schema validation passing exit code 0
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 
-Last updated: 2026-11-04
+Last updated: 2026-11-27

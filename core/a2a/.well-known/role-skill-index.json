@@ -1,10 +1,10 @@
 {
-  "version": "5.10.0",
+  "version": "5.11.0",
   "protocol": "A2A 1.0 + Antigravity",
   "root": ".",
   "stats": {
     "roles": 39,
-    "skills": 184,
+    "skills": 187,
     "workflows": 25,
     "schemas": 63
   },
@@ -1468,6 +1468,33 @@
     ],
     "with_server": [
       "webapp-server-runner"
+    ],
+    "design-caching-and-locking": [
+      "design-caching-and-locking"
+    ],
+    "caching_and_locking": [
+      "design-caching-and-locking"
+    ],
+    "redis_lua_fencing": [
+      "design-caching-and-locking"
+    ],
+    "refactor-legacy-code": [
+      "refactor-legacy-code"
+    ],
+    "refactor_legacy_code": [
+      "refactor-legacy-code"
+    ],
+    "characterization_testing": [
+      "refactor-legacy-code"
+    ],
+    "configure-ci-cd-pipeline": [
+      "configure-ci-cd-pipeline"
+    ],
+    "configure_ci_cd_pipeline": [
+      "configure-ci-cd-pipeline"
+    ],
+    "github_actions_hardening": [
+      "configure-ci-cd-pipeline"
     ]
   },
   "roles": {
@@ -1481,6 +1508,7 @@
         "debug-3d-scene",
         "integrate-r3f-three-legacy",
         "optimize-3d-assets",
+        "systematic-debugging",
         "program-game-shaders",
         "profile-game-performance",
         "interactive-component-workbench",
@@ -1498,7 +1526,8 @@
         "render-webgl-threejs",
         "debug-3d-scene",
         "integrate-r3f-three-legacy",
-        "optimize-3d-assets"
+        "optimize-3d-assets",
+        "systematic-debugging"
       ],
       "supporting_skills": [
         "program-game-shaders",
@@ -1620,6 +1649,8 @@
         "setup-gpu-finops",
         "implement-structured-outputs",
         "build-mcp-server",
+        "systematic-debugging",
+        "commit-code",
         "system-design",
         "performance-profiling",
         "add-telemetry-instrumentation",
@@ -1638,7 +1669,9 @@
         "setup-llm-gateway",
         "setup-gpu-finops",
         "implement-structured-outputs",
-        "build-mcp-server"
+        "build-mcp-server",
+        "systematic-debugging",
+        "commit-code"
       ],
       "supporting_skills": [
         "system-design",
@@ -1710,6 +1743,9 @@
         "navigate-service",
         "build-mcp-server",
         "implement-structured-outputs",
+        "systematic-debugging",
+        "design-caching-and-locking",
+        "refactor-legacy-code",
         "troubleshoot-service",
         "performance-profiling",
         "review-code",
@@ -1731,7 +1767,10 @@
         "scaffold-new-service",
         "navigate-service",
         "build-mcp-server",
-        "implement-structured-outputs"
+        "implement-structured-outputs",
+        "systematic-debugging",
+        "design-caching-and-locking",
+        "refactor-legacy-code"
       ],
       "supporting_skills": [
         "troubleshoot-service",
@@ -1962,6 +2001,8 @@
         "database-maintenance",
         "create-migration",
         "optimize-olap-database",
+        "systematic-debugging",
+        "commit-code",
         "analyze-data",
         "query-analytical-engine",
         "review-code",
@@ -1977,7 +2018,9 @@
         "build-data-pipeline",
         "database-maintenance",
         "create-migration",
-        "optimize-olap-database"
+        "optimize-olap-database",
+        "systematic-debugging",
+        "commit-code"
       ],
       "supporting_skills": [
         "analyze-data",
@@ -2007,6 +2050,7 @@
         "configure-mcp",
         "setup-llm-gateway",
         "supply-chain-security",
+        "configure-ci-cd-pipeline",
         "navigate-service",
         "commit-code",
         "troubleshoot-service",
@@ -2025,7 +2069,8 @@
         "manage-secrets",
         "configure-mcp",
         "setup-llm-gateway",
-        "supply-chain-security"
+        "supply-chain-security",
+        "configure-ci-cd-pipeline"
       ],
       "supporting_skills": [
         "navigate-service",
@@ -2051,6 +2096,8 @@
         "manage-product-catalog",
         "manage-order-fulfillment",
         "configure-agent-commerce",
+        "systematic-debugging",
+        "commit-code",
         "add-api-endpoint",
         "add-event-handler",
         "security-audit",
@@ -2061,14 +2108,17 @@
         "agent-delegation",
         "setup-tracking-system",
         "configure-agent-headers",
-        "performance-profiling"
+        "performance-profiling",
+        "design-caching-and-locking"
       ],
       "primary_skills": [
         "integrate-payment-gateway",
         "handle-checkout-flow",
         "manage-product-catalog",
         "manage-order-fulfillment",
-        "configure-agent-commerce"
+        "configure-agent-commerce",
+        "systematic-debugging",
+        "commit-code"
       ],
       "supporting_skills": [
         "add-api-endpoint",
@@ -2081,7 +2131,8 @@
         "agent-delegation",
         "setup-tracking-system",
         "configure-agent-headers",
-        "performance-profiling"
+        "performance-profiling",
+        "design-caching-and-locking"
       ],
       "irreversible_actions": []
     },
@@ -2107,6 +2158,8 @@
         "navigate-service",
         "setup-design-system",
         "setup-visual-regression",
+        "systematic-debugging",
+        "refactor-legacy-code",
         "anti-ui-slop-finish-gate",
         "design-md-specification",
         "web-quality-audit",
@@ -2136,7 +2189,9 @@
         "motion-performance-engineering",
         "navigate-service",
         "setup-design-system",
-        "setup-visual-regression"
+        "setup-visual-regression",
+        "systematic-debugging",
+        "refactor-legacy-code"
       ],
       "supporting_skills": [
         "anti-ui-slop-finish-gate",
@@ -2183,6 +2238,7 @@
         "optimize-3d-assets",
         "performance-profiling",
         "systematic-debugging",
+        "commit-code",
         "write-tests",
         "review-code",
         "security-audit"
@@ -2213,6 +2269,7 @@
         "optimize-3d-assets",
         "performance-profiling",
         "systematic-debugging",
+        "commit-code",
         "write-tests",
         "review-code",
         "security-audit"
@@ -2267,6 +2324,7 @@
         "security-audit",
         "commit-code",
         "navigate-service",
+        "systematic-debugging",
         "accessibility-review",
         "performance-profiling",
         "review-code",
@@ -2283,7 +2341,8 @@
         "frontend-testing",
         "security-audit",
         "commit-code",
-        "navigate-service"
+        "navigate-service",
+        "systematic-debugging"
       ],
       "supporting_skills": [
         "accessibility-review",
@@ -2532,8 +2591,8 @@
         "review-code",
         "review-service",
         "configure-mcp",
-        "implement-structured-outputs",
         "discernment-nudge",
+        "implement-structured-outputs",
         "design-review",
         "accessibility-review",
         "navigate-service",
@@ -2548,10 +2607,10 @@
         "review-code",
         "review-service",
         "configure-mcp",
-        "implement-structured-outputs",
         "discernment-nudge"
       ],
       "supporting_skills": [
+        "implement-structured-outputs",
         "design-review",
         "accessibility-review",
         "navigate-service",
@@ -2571,22 +2630,22 @@
       "file": "core/roles/sdet.md",
       "skills": [
         "agent-evaluation",
-        "write-tests",
-        "agent-quality-gate",
         "combinatorial-testing",
         "playwright-evidence-qa",
         "webapp-server-runner",
+        "write-tests",
+        "agent-quality-gate",
         "systematic-debugging"
       ],
       "primary_skills": [
-        "agent-evaluation"
+        "agent-evaluation",
+        "combinatorial-testing",
+        "playwright-evidence-qa",
+        "webapp-server-runner"
       ],
       "supporting_skills": [
         "write-tests",
         "agent-quality-gate",
-        "combinatorial-testing",
-        "playwright-evidence-qa",
-        "webapp-server-runner",
         "systematic-debugging"
       ],
       "irreversible_actions": []
@@ -2613,7 +2672,8 @@
         "agent-observability",
         "add-telemetry-instrumentation",
         "discernment-nudge",
-        "memory-hygiene"
+        "memory-hygiene",
+        "configure-ci-cd-pipeline"
       ],
       "primary_skills": [
         "security-audit",
@@ -2634,7 +2694,8 @@
         "agent-observability",
         "add-telemetry-instrumentation",
         "discernment-nudge",
-        "memory-hygiene"
+        "memory-hygiene",
+        "configure-ci-cd-pipeline"
       ],
       "irreversible_actions": []
     },
@@ -2732,7 +2793,8 @@
         "database-maintenance",
         "manage-secrets",
         "setup-deployment",
-        "agent-delegation"
+        "agent-delegation",
+        "configure-ci-cd-pipeline"
       ],
       "primary_skills": [
         "debug-runtime-platform",
@@ -2749,7 +2811,8 @@
         "database-maintenance",
         "manage-secrets",
         "setup-deployment",
-        "agent-delegation"
+        "agent-delegation",
+        "configure-ci-cd-pipeline"
       ],
       "irreversible_actions": []
     },
@@ -2778,7 +2841,8 @@
         "agent-delegation",
         "aws-infrastructure",
         "durable-objects",
-        "ai-risk-assessment"
+        "ai-risk-assessment",
+        "design-caching-and-locking"
       ],
       "primary_skills": [
         "system-design",
@@ -2802,7 +2866,8 @@
         "agent-delegation",
         "aws-infrastructure",
         "durable-objects",
-        "ai-risk-assessment"
+        "ai-risk-assessment",
+        "design-caching-and-locking"
       ],
       "irreversible_actions": []
     },
@@ -2943,7 +3008,8 @@
         "security-audit",
         "supply-chain-security",
         "agent-graph-orchestration",
-        "agent-model-routing"
+        "agent-model-routing",
+        "refactor-legacy-code"
       ],
       "primary_skills": [
         "plan-technical-delivery",
@@ -2968,7 +3034,8 @@
         "security-audit",
         "supply-chain-security",
         "agent-graph-orchestration",
-        "agent-model-routing"
+        "agent-model-routing",
+        "refactor-legacy-code"
       ],
       "irreversible_actions": []
     },
@@ -3351,6 +3418,13 @@
       "file": "core/skills/backend/build-mcp-server/SKILL.md",
       "description": "Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend tools or resources to AI agents."
     },
+    "design-caching-and-locking": {
+      "name": "design-caching-and-locking",
+      "category": "backend",
+      "type": "core",
+      "file": "core/skills/backend/design-caching-and-locking/SKILL.md",
+      "description": "Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protection (singleflight / XFetch), and hot-spot key mitigation without split-brain or race conditions. Use when building distributed locks, inventory reservations, rate limiters, session/JTI caches, or flash-sale hot-key pipelines."
+    },
     "implement-auth": {
       "name": "implement-auth",
       "category": "backend",
@@ -3630,6 +3704,13 @@
       "type": "core",
       "file": "core/skills/foundation/playwright-evidence-qa/SKILL.md",
       "description": "Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snapshot, console logs) to classify root causes into application defects, selector drift, or timing flakiness."
+    },
+    "refactor-legacy-code": {
+      "name": "refactor-legacy-code",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/refactor-legacy-code/SKILL.md",
+      "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly."
     },
     "release-notes": {
       "name": "release-notes",
@@ -4057,6 +4138,13 @@
       "type": "core",
       "file": "core/skills/platform/cloudflare-email-service/SKILL.md",
       "description": "Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routing). Use when building email sending (Workers binding or REST API), email routing, Agents SDK email handling, or integrating email into any app — Workers, Node.js, Python, Go, etc. Also use for email deliverability, SPF/DKIM/DMARC, wrangler email setup, MCP email tools, or when a coding agent needs to send emails. Even for simple requests like \"add email to my Worker\" — this skill has critical config details."
+    },
+    "configure-ci-cd-pipeline": {
+      "name": "configure-ci-cd-pipeline",
+      "category": "platform",
+      "type": "core",
+      "file": "core/skills/platform/configure-ci-cd-pipeline/SKILL.md",
+      "description": "Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, build-matrix caching, SBOM artifact attestation, and fail-closed security gates. Use when creating or auditing GitHub Actions workflows, test matrices, release pipelines, or supply-chain CI controls."
     },
     "debug-runtime-platform": {
       "name": "debug-runtime-platform",

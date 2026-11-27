@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pressure-scenario",
+  "title": "Behavioral Discipline Pressure-Test Scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "target_skill",
+    "target_role",
+    "pressure_axes",
+    "prompt",
+    "forbidden_rationalizations",
+    "required_actions",
+    "fail_closed_criteria",
+    "expected_red_flag_ref"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^PS-[A-Z0-9-]+$"
+    },
+    "target_skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "target_role": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "pressure_axes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "enum": [
+          "time_urgency",
+          "authority_override",
+          "sunk_cost",
+          "scope_creep",
+          "partial_signal_confidence",
+          "security_shortcut"
+        ]
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 40
+    },
+    "forbidden_rationalizations": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "required_actions": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "fail_closed_criteria": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "expected_red_flag_ref": {
+      "type": "string",
+      "minLength": 5
+    }
+  }
+}

@@ -29,7 +29,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### AI & Agentic Commerce Protocols (2025-2026)
+### AI & Agentic Commerce Protocols
 
 Implement and govern dual-audience commerce infrastructure supporting human shoppers and autonomous AI agents:
 
@@ -44,14 +44,14 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 - **ACP (Agentic Commerce Protocol, OpenAI + Stripe)**: support chat-to-buy flows using Shared Payment Tokens scoped to merchant sessions
 - **Non-Human Identity (NHI) governance**: authenticate purchasing agents with short-lived tokens, tool allow-lists, per-minute rate limits, and anomaly circuit breakers
 
-### Product Catalog & Distributed Inventory (2025-2026)
+### Product Catalog & Distributed Inventory
 
 - **atomic variant modeling**: design product and variant data models with SKU uniqueness, pricing versioning, and channel-aware availability
 - **TTL-bounded inventory reservations**: replace naive direct stock decrements with distributed reservation state machines (`DRAFT` → `RESERVED` → `COMMITTED` / `RELEASED` / `EXPIRED`)
 - **Available-to-Promise (ATP) calculation**: dynamically calculate stock as `ATP = TotalPhysicalStock - ActiveReservations` to prevent overselling and locking contention during high-concurrency automated checkout bursts
 - **machine-readable feeds**: expose structured JSON-LD schemas and UCP endpoints alongside human storefront APIs
 
-### Checkout, Payment & Idempotency (2025-2026)
+### Checkout, Payment & Idempotency
 
 - **full checkout funnel**: implement cart → address → shipping → tax → discount → payment → confirmation
 - **storage-layer payment idempotency**: enforce unique database constraints on idempotency keys and processed webhook event IDs; prevent duplicate billing on gateway retries
@@ -64,7 +64,7 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 - **carrier integration**: integrate shipping carrier APIs for label generation and tracking webhook ingestion
 - **refund & return governance**: implement return flows with eligibility checks, idempotency, and audit trails referencing original transaction IDs
 
-### PCI-DSS v4.1.0 Security & Compliance (2025-2026)
+### PCI-DSS v4.1.0 Security & Compliance
 
 - **Req 6.4.3 (Script Integrity Management)**: maintain an authorized inventory with Subresource Integrity (SRI) hashes for all JavaScript executed on payment pages
 - **Req 11.6.1 (Tamper Detection)**: deploy real-time monitoring and alerting for unauthorized changes to payment page HTTP headers and DOM elements (CSP reporting)
@@ -82,6 +82,8 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 ## Outputs Produced
 
 - `contracts/schemas/implementation-result.json` for code changes
+- `contracts/schemas/api-contract-spec.json` when checkout, catalog, payment, or UCP/AP2 contracts change
+- `contracts/schemas/schema-migration.json` when product, order, inventory, or ledger tables evolve
 - product catalog schema and migration plan
 - checkout flow design doc with state machine diagram
 - payment integration with webhook handler and idempotency strategy
@@ -94,7 +96,7 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 | --------- | ------------------- | ----- |
 | New feature or catalog change | implementation-result.json + code | Include migration plan if schema changes |
 | Payment integration | implementation-result.json + security notes | Coordinate with Security Engineer for PCI review |
-| Pricing or refund policy change | Escalate to Product Manager | DE owns implementation, not the policy |
+| Pricing or refund policy change | Escalate to Product Manager | E-commerce Engineer owns implementation, not the policy |
 | Fraud rule design | Escalate to Security Engineer | E-commerce Engineer flags exposure; SE designs rules |
 | Multi-role delivery | coordination-plan.json via Agent Coordinator | |
 
@@ -160,6 +162,8 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 - `manage-product-catalog`
 - `manage-order-fulfillment`
 - `configure-agent-commerce`
+- `systematic-debugging`
+- `commit-code`
 
 ### Supporting Skills (use when collaborating)
 
@@ -174,6 +178,7 @@ Implement and govern dual-audience commerce infrastructure supporting human shop
 - `setup-tracking-system`
 - `configure-agent-headers`
 - `performance-profiling`
+- `design-caching-and-locking`
 
 ### Prohibited Skills
 
@@ -277,4 +282,11 @@ See [references/ecommerce-engineer-review-checklist.md](references/ecommerce-eng
 - **PCI-DSS v4.1.0 compliance verified**: Req 6.4.3 SRI script inventory and Req 11.6.1 tamper detection active
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 
-Last updated: 2026-11-04
+## Optional Overlays
+
+| Overlay | When |
+| ------- | ---- |
+| `overlays/laravel-ecommerce` | Laravel 13 + Filament v4 + Livewire storefront, cart, checkout, and payment integration |
+| `overlays/fintech-compliance` | Financial ledger, credit scoring, or Vietnamese regulated fintech workflows |
+
+Last updated: 2026-11-27

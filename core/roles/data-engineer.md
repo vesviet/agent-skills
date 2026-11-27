@@ -280,6 +280,8 @@ Contracts owned by other roles — do not author these as Data Engineer:
 - `database-maintenance`
 - `create-migration`
 - `optimize-olap-database`
+- `systematic-debugging`
+- `commit-code`
 
 ### Supporting Skills (use when collaborating)
 - `analyze-data`
@@ -452,4 +454,4 @@ See [`references/data-engineer-review-checklist.md`](references/data-engineer-re
 - consumers (Data Analysts, AI Agents) can discover datasets, schema lineage, and freshness SLAs without ambiguity
 - **OLAP columnar optimization verified**: ClickHouse/DuckDB table schemas adhere to 8192 granule sizing, partition cardinality < 1000, streaming micro-batch ingestion buffer active (zero tiny-part errors), and dictionary joins verified
 
-Last updated: 2026-10-25
+Last updated: 2026-11-27

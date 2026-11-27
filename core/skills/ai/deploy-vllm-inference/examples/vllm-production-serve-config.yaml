@@ -1,0 +1,22 @@
+# Production vLLM v1 serve + K8s DRA & KEDA reference bundle
+vllm_engine:
+  use_v1: true
+  model: deepseek-ai/DeepSeek-V4
+  tensor_parallel_size: 8
+  kv_cache_dtype: fp8
+  block_size: 32
+  enable_chunked_prefill: true
+  max_num_batched_tokens: 2048
+  enable_prefix_caching: true
+  gpu_memory_utilization: 0.90
+  guided_decoding_backend: xgrammar
+kubernetes_resources:
+  dra_api_version: resource.k8s.io/v1
+  cel_selector: "device.attributes['gpu.nvidia.com'].memory >= 80.GiB"
+  dev_shm_tmpfs_gib: 64
+  hugepages_gib: 32
+autoscaling:
+  controller: keda
+  metric: vllm:num_requests_waiting
+  target_waiting_per_pod: 5
+  kv_cache_high_watermark: 0.80

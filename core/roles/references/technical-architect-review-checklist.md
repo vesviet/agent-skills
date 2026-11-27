@@ -70,3 +70,61 @@ This reference checklist provides detailed evaluation criteria for structural sy
   - *Annex III Standalone High-Risk AI*: Obligations deferred to 2 December 2027.
   - *Annex I Embedded High-Risk AI*: Product obligations deferred to 2 August 2028.
 - **15-Day Decision Reconstruction**: Audit logging maintains cryptographic provenance allowing full reconstruction of any automated high-risk decision within 15 days of occurrence.
+
+### 10. Structural & Operational Sign-Off Gates
+
+#### Structural Fundamentals
+- [ ] boundaries and affected_services are explicit
+- [ ] api_contract_refs listed when integration changes
+- [ ] alternatives and trade-offs visible before acceptance
+- [ ] migration_plan and rollback_plan realistic
+- [ ] feature_ticket_ref and supersedes_adr set when applicable
+- [ ] impacted consumers and mixed-version concerns named
+- [ ] Technical Lead can build technical-delivery-plan.json without guessing structure
+
+#### AI-Native Architecture (when applicable)
+- [ ] LLM integration pattern selected and documented in ADR
+- [ ] orchestration layer separated from inference layer in system design
+- [ ] probabilistic failure modes documented (behavioral anomaly, truncated output, confident-wrong response)
+- [ ] agentic boundary explicitly defined: read scope, tool allowlist, autonomous action limits, hard constraints
+- [ ] MCP tool outputs classified as untrusted external content in design
+- [ ] data gravity assessed: compute-near-data confirmed or data movement risk flagged
+- [ ] **observability contract defined**: OTel span types (`invoke_agent`, "chat", `execute_tool`) mandated in ADR; key attributes (`gen_ai.system`, `gen_ai.conversation.id`, cost attribution) and `OTEL_SEMCONV_STABILITY_OPT_IN=genai` requirement specified
+
+#### MCP Transport & Registry Architecture (when MCP in scope)
+- [ ] MCP transport type selected and documented (stateful stdio/SSE vs stateless HTTP) with scaling and HA implications
+- [ ] registry allowlist defined: all production MCP dependencies from vetted sources with publisher identity and version pinning
+- [ ] every MCP server dependency added to SBOM with SCA scrutiny equivalent to code dependencies
+- [ ] session migration strategy documented for stateful MCP servers in HA configurations
+- [ ] maximum tool-call chain depth and associated latency budget documented
+
+#### Edge-Native AI Inference Placement (when edge deployment is in scope)
+- [ ] inference placement decision (edge / cloud / hybrid) documented in ADR with rationale against six criteria
+- [ ] quantization strategy documented when edge inference selected
+- [ ] context budget limits defined when edge inference is selected (bandwidth and memory constraints)
+- [ ] MCP server co-location decision documented when edge inference co-locates with tool registry
+- [ ] fallback routing from edge to cloud defined when edge inference is unavailable
+- [ ] inference cost governance documented: per-request cost budget, prompt caching policy, model selection rationale
+
+#### Evolutionary Architecture
+- [ ] fitness functions defined for all structural constraints in ADR
+- [ ] CI/CD enforcement path identified for each fitness function (deterministic: ArchUnit, OPA, CI script)
+- [ ] agentic fitness functions (LLM-as-judge): calibration phase of 20–50 historical changes documented before live gating
+- [ ] living ADR includes machine-readable constraint fields where applicable
+- [ ] behavioral drift monitoring defined for AI-integrated components
+- [ ] eval framework spec defined for each AI-integrated boundary: golden dataset, acceptable output range, distribution monitoring threshold
+
+#### Agent Identity & Trust (when agentic/MCP systems in scope)
+- [ ] each agent has a scoped NHI with individually provisioned credentials documented in ADR
+- [ ] agent autonomy tier classified (supervised / semi-autonomous / fully autonomous) with HITL gate requirements
+- [ ] blast radius isolation perimeter defined per agent group (container boundary, network segment, gateway allowlist)
+- [ ] audit trail for all agent tool calls: immutable, queryable, retention period defined
+- [ ] for enterprise MCP deployments (≥3 servers): gateway-vs-direct topology decision documented; Shadow AI controls specified
+
+#### Privacy & Compliance
+- [ ] PII flows identified and data minimization applied in schema/API design
+- [ ] retention constraints documented and enforceable by infrastructure
+- [ ] applicable regulations listed in ADR with required mechanisms noted; Annex type identified (standalone Annex III vs embedded Annex I) when EU AI Act applies
+- [ ] privacy impact assessment conducted when new PII flows are introduced
+- [ ] audit trail requirements documented when architectural decision affects auditability
+- [ ] OWASP AST10 skill security verified with cryptographic supply chain gating and identity file protections enforced

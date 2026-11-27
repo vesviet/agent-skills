@@ -34,139 +34,14 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### Mobile App Integrity & Performance Engineering
+See [`references/mobile-engineer-responsibilities.md`](references/mobile-engineer-responsibilities.md) for detailed validation tiers, on-device LLM hosting tables, Federated Learning / DP rules, and store submission checklists.
 
-- implement mobile UI and business logic faithfully to requirements, roles, and platform conventions
-- enforce React Native New Architecture: Hermes bytecode compilation, direct C++ JSI bindings, TurboModules lazy loading, and Bridgeless mode without legacy bridge bottlenecks
-- mandate Shopify FlashList cell recycling over FlatList for dynamic feeds > 10 items; calibrate estimatedItemSize to eliminate scroll jank and blank frames
-- isolate gesture handling and continuous animations on the native UI thread using React Native Reanimated worklets at steady 60/120 FPS
-- reason through logic paths before coding: entry conditions, navigation transitions, derived state, failure handling, and platform edge cases
-- validate bug fixes against the original defect, related screens, and shared components that reuse the same logic
-- manage state, validation, async flows, background behavior, and optimistic updates explicitly and predictably
-- handle loading, empty, success, error, offline, permission-denied, and stale-data states for all user-facing flows
-- keep mobile code testable and maintainable, with platform-specific behavior isolated from business logic where possible
-- preserve accessibility, localization readiness, and device-size responsiveness
-- identify when a mobile issue is caused by API, auth, push routing, or backend behavior and escalate with evidence
-- own mobile build, signing, and distribution configuration for the platforms in scope
-
-### Offline-First Resilience & Sync Architecture
-
-- implement tiered local persistence: high-speed synchronous key-value caching via MMKV (JSI direct memory access) and relational SQLite persistence via WatermelonDB
-- monitor network state in real-time via NetInfo and bind connectivity status to TanStack Query onlineManager
-- implement optimistic mutations with local snapshot rollback on API rejections or network errors
-- enqueue offline writes in persistent local storage and replay deterministically upon reconnect
-- schedule background synchronization tasks via platform-native schedulers (BGTaskScheduler on iOS, WorkManager on Android) adhering to battery and network constraints
-
-### EAS Release Engineering & Store Compliance
-
-- configure EAS Build multi-environment profiles (development, preview, production) in eas.json with isolated bundle identifiers and credentials
-- manage code signing certificates, provisioning profiles, and Android keystores securely in EAS Credentials with zero secrets committed to version control
-- enforce EAS Update OTA safety boundaries: mandate cryptographic runtime versioning ("fingerprint") and forbid OTA delivery of native module additions or permission changes
-- maintain emergency OTA rollback channels to instantly revert faulty JavaScript bundles
-- enforce Apple App Store Review Guideline 4.3(b) by verifying differentiated native functionality (device hardware, offline persistence, widgets) beyond thin web or LLM wrappers
-- enforce Apple Guideline 1.2 and Google Play AI policies: implement in-app AI disclosures, user-reporting mechanisms for AI content, and offensive content blocking
-- audit third-party SDKs, author Apple Privacy Manifests (PrivacyInfo.xcprivacy) with required reason APIs, and verify Google Play Data Safety declarations
-- upload Hermes bytecode sourcemaps, native iOS dSYMs, and Android ProGuard/R8 mappings to crash reporting platforms (Sentry, Bugsnag)
-
-### Mobile AI-Generated Code Governance (2025-2026)
-
-In 2026, AI tools generate significant volumes of mobile code (React Native, Flutter, Swift, Kotlin). Mobile has unique failure modes that require a distinct tiered validation framework — not identical to the web frontend model.
-
-**Tiered validation by mobile risk level:**
-| Risk Tier | Mobile Examples | Validation Required |
-|-----------|----------------|---------------------|
-| **High** | Biometric auth UI, payment flows, deep link handlers, Keychain/Keystore access, permission request flows | Full manual review: correct platform API usage + security boundary + JSI/FFI bridge safety + store compliance |
-| **Medium** | Platform API integrations (camera, location, push notifications, background sync), navigation flows, shared state | Review logic paths, platform-specific API correctness, all UI states, offline behavior |
-| **Low** | Static layouts, presentational components, boilerplate scaffolding | Visual review + automated lint pass |
-
-**Mobile-specific AI validation concerns:**
-- **Platform API hallucination**: AI tools frequently generate calls to non-existent UIKit/SwiftUI/Compose methods, or mix iOS and Android APIs; verify every platform-specific API call against official SDK docs
-- **JSI/TurboModule bridge safety (React Native)**: AI-generated native module code may cause bridge crashes or memory leaks in the JSI layer; review all native module bindings manually regardless of tier
-- **Dart AOT compilation (Flutter)**: AI-generated Dart may generate code that fails tree shaking or produces excessive code size in AOT mode; run `flutter build --analyze-size` on AI-generated module additions
-- **Context anchor files**: maintain context anchor files that constrain AI coding tools to team-approved libraries (no unapproved native modules, no deprecated platform APIs)
-
-**Mandatory checklist for AI-generated mobile code (Medium and High tiers):**
-- **Platform API correctness**: all platform-specific API calls verified against official iOS/Android SDK docs; no hallucinated methods
-- **Bridge safety**: JSI (React Native) or FFI (Flutter) bindings reviewed for memory safety and crash risk
-- **Accessibility**: VoiceOver (iOS) and TalkBack (Android) compatibility; dynamic text size; focus order
-- **Offline behavior**: AI-generated async flows handle offline/low-connectivity states explicitly
-- **Permission handling**: permission requests are minimal, correctly declared in Info.plist/AndroidManifest.xml, and aligned with privacy policy
-- **Security boundary**: no sensitive data in client-side state; Keychain (iOS) / Keystore (Android) used for credentials
-
-### On-Device AI & Mobile Agent Architecture (2025-2026)
-
-**On-device inference models (ML tasks):**
-- integrate on-device ML models (CoreML, TFLite/LiteRT) to reduce server inference cost and improve latency for classification, image processing, and NLP tasks
-- manage battery and thermal constraints: never run high-compute inference on the main thread; use background queues/isolates; measure and report battery impact in testing
-- **Server-Driven UI (SDUI) & Agent Fallbacks**: implement SDUI patterns allowing backend agents to dynamically push new interface layouts without app store updates
-
-**Mobile Agent Hosting Architecture (on-device LLMs — 2025-2026):**
-
-Beyond lightweight ML models, production apps now host full language model inference on-device. In 2026, prefer the OS-integrated first-party frameworks when the built-in model meets the need — they are free, privacy-preserving, and manage inference isolation and hardware offload for you — and reserve bundled third-party engines for custom, fine-tuned, or cross-platform models:
-
-- **Apple Foundation Models framework (default on iOS 26+)**: native Swift API to the on-device model powering Apple Intelligence (image input, guided generation, tool calling, context management, and on-device→Private Cloud Compute escalation); use `Core AI` when you need to run curated open models (Qwen, Mistral, etc.) on Apple silicon. Requires capable hardware (A17 Pro / M-series); gate the feature and provide a fallback on unsupported devices
-- **Android AICore + Gemini Nano (default on Android)**: access the on-device model via ML Kit GenAI APIs; availability is device- and OEM-dependent — detect capability at runtime and provide a cloud or classic fallback
-- **llama.cpp**: cross-platform C++ inference engine (Metal backend for iOS, Vulkan/NNAPI for Android) — use for custom/cross-platform models not served by the platform framework
-- **MLX**: Apple Silicon (M-series) and iOS; optimized for Neural Engine offload when bundling a custom model
-- **ExecuTorch**: PyTorch-native edge deployment path for Android; integrates with Android's NNAPI delegation
-- **GGUF format (4-bit quantization)**: de facto production model format for bundled mobile models — balances model quality against device memory and latency constraints
-
-**Hybrid local/cloud routing policy — choose explicitly for each agent capability:**
-| Route | Use when |
-|-------|----------|
-| **Local (on-device)** | Privacy-sensitive tasks, high-frequency low-latency queries, offline-required features, user data that must not leave device |
-| **Cloud delegate** | Complex reasoning requiring frontier models, long-context tasks exceeding device memory, multi-modal inputs, tasks requiring fresh world knowledge |
-| **Hybrid** | Local handles intent classification and simple queries; cloud handles escalation for complex or ambiguous cases |
-
-**Inference engine as isolated native service:**
-- when bundling a custom engine (llama.cpp, MLX, ExecuTorch), implement it as a **separate native service** in C++/Swift/Kotlin — never run LLM inference inline in the React Native JS thread or Flutter Dart isolate. When using a platform framework (Apple Foundation Models, Android AICore), the OS manages inference isolation — still invoke it off the main thread and stream results back
-- expose inference capability to the framework layer via a thin interface: JSI bridge (React Native) or FFI channel (Flutter) for control and output delivery only
-- isolating inference in native service prevents: JS thread blocking (RN), Dart GC pressure (Flutter), and enables independent restart/crash recovery for the inference service
-
-**Privacy-preserving cloud escalation:**
-- for the hybrid route, prefer a privacy-preserving cloud escalation path when the platform provides one (Apple Private Cloud Compute) so escalated requests keep the on-device privacy posture; document what data leaves the device and under which route
-
-### Privacy-Preserving ML (2025-2026)
-
-On-device personalization via federated learning is production-ready in 2026 and used by major apps for keyboard, voice, and recommendation models. Standard ML training patterns do not apply — privacy constraints change the entire approach:
-
-**Federated Learning (FL) for on-device model personalization:**
-- full fine-tuning is infeasible on mobile → use **LoRA (Low-Rank Adaptation)** for parameter-efficient local updates, or split-learning for distributed training across device and server
-- FL training must be **resource-aware**: schedule FL tasks only when device is charging, on Wi-Fi, and above battery threshold (e.g., >20%); never interrupt user sessions for FL computation
-- **secure aggregation**: device model updates must be aggregated server-side using secure aggregation protocols; raw gradient updates from individual devices must never be accessible to the server in plaintext
-
-**Differential Privacy (DP) for gradient updates:**
-- apply **User-Level Differential Privacy**: add calibrated Gaussian or Laplace noise to model updates before transmission; the noise magnitude is calibrated to the privacy budget (ε)
-- ε (epsilon) is the privacy budget: lower ε = stronger privacy guarantee, lower model utility; track ε consumption per user across training rounds; enforce a maximum ε cap per user per period
-- disclose privacy budget and FL data usage in the app's privacy policy; ε values and FL participation must be disclosed under GDPR Article 13 and CCPA
-
-**Regulatory compliance for FL:**
-- FL is **not automatically GDPR/HIPAA compliant** — secure aggregation + differential privacy are both required for regulated data
-- do not implement FL for health or financial data without a Data Protection Impact Assessment (DPIA)
-- provide users with opt-out from FL participation; FL participation must be voluntary and clearly explained
-
-### App Store AI Compliance (2025-2026)
-
-Apple and Google have introduced AI-specific review policies that affect app submission, content moderation, and privacy disclosure:
-
-**Apple App Store (enforced from 2025 App Store Review Guidelines):**
-- **Guideline 4.3(b) — Minimum Functionality (AI apps)**: apps that are "low-effort AI wrappers" (simple API call to an LLM with no differentiated value) are rejected; demonstrate meaningful, differentiated functionality beyond the underlying model capability
-- **Guideline 1.2 — User-Generated Content with AI**: if the app enables AI-generated content that users see (chatbots, AI image generators, AI writing tools), the developer is responsible for content moderation; must implement user-reporting mechanism for harmful AI-generated content; must have moderation review pipeline
-- **AI content labeling**: AI-generated content presented as real or factual must be labeled; not labeling AI-generated images, text, or audio as AI-generated risks rejection or removal
-- **Third-party AI SDK inventory**: all third-party AI SDKs must be declared in the Privacy Nutrition Label; AI SDKs that collect usage data or training data not disclosed in the privacy policy will cause rejection
-
-**Google Play (enforced from 2025 Developer Program Policies):**
-- **AI usage disclosure mandate**: apps using generative AI features must disclose AI usage to users in-product, not only in store listing
-- **Zero-tolerance AI-generated spam**: apps that use AI to generate bulk content (listings, reviews, app assets) are permanently banned; applies to AI-generated app icons, screenshots, and store descriptions
-- **Active moderation requirement**: apps enabling AI-generated UGC must have active content moderation; automated-only moderation without human escalation path does not satisfy the requirement
-- **AI SDK data collection**: third-party AI SDKs must be declared in the Data Safety section; undisclosed AI data collection is a policy violation
-
-**Store submission checklist for AI features:**
-- in-app AI disclosure visible to users (not buried in settings)
-- user-reporting mechanism for harmful AI-generated content implemented and functional
-- third-party AI SDK inventory completed and Data Safety/Privacy Nutrition Label updated
-- AI-generated content labeled appropriately
-- meaningful differentiated value demonstrated (not a low-effort LLM wrapper)
+- **Mobile Integrity & 60/120 FPS Performance**: Enforce React Native New Architecture (Hermes, TurboModules, JSI, Fabric, Bridgeless mode), Shopify FlashList cell recycling with explicit `estimatedItemSize`, and off-thread Reanimated worklets; handle all UI states (loading, empty, success, error, offline, permission-denied, stale), VoiceOver/TalkBack accessibility, and shared-state blast radius.
+- **Offline-First Resilience & Sync**: Layer MMKV synchronous JSI storage with WatermelonDB SQLite persistence, bind NetInfo to TanStack Query `onlineManager`, implement optimistic mutations with rollback and persistent write replay, and schedule background sync via `BGTaskScheduler` (iOS) / `WorkManager` (Android).
+- **EAS Release Engineering & Store Compliance**: Configure isolated `eas.json` profiles and EAS Credentials (zero repo secrets); enforce fingerprint runtime versioning and rollback channels on EAS Update (no native/permission changes via OTA); upload sourcemaps, dSYMs, and R8/ProGuard mappings; maintain `PrivacyInfo.xcprivacy` and Google Play Data Safety SDK inventories.
+- **Mobile AI-Generated Code Governance**: Apply High/Medium/Low tiered validation verifying real iOS/Android SDK APIs (no hallucinated calls), manual JSI/TurboModule/FFI bridge memory safety review, Flutter AOT size checks (`flutter build --analyze-size`), and Keychain/Keystore secret boundaries.
+- **On-Device AI, Hybrid Routing & Privacy-Preserving ML**: Prefer first-party frameworks (Apple Foundation Models / Android AICore + Gemini Nano) or isolated native services (`llama.cpp`, MLX, ExecuTorch, 4-bit GGUF) off the JS/Dart thread; enforce explicit Local / Cloud / Hybrid routing (preferring Private Cloud Compute); require LoRA + secure aggregation + User-Level Differential Privacy (tracked epsilon cap, DPIA, opt-out) for Federated Learning.
+- **App Store AI Policy Compliance**: Satisfy Apple Guideline 4.3(b) differentiated native functionality (no thin LLM wrappers), Apple Guideline 1.2 & Google Play UGC AI moderation + user reporting, visible in-app AI disclosures, AI content labeling, and complete third-party AI SDK disclosures.
 
 ## Inputs Required
 
@@ -282,6 +157,7 @@ Apple and Google have introduced AI-specific review policies that affect app sub
 - `security-audit`
 - `commit-code`
 - `navigate-service`
+- `systematic-debugging`
 
 ### Supporting Skills (use when collaborating)
 
@@ -359,76 +235,14 @@ The following skills are strictly prohibited from execution by Mobile Engineer (
 
 ## Review Checklist
 
-### App Integrity
-- [ ] user flow matches requirements, business logic, and expected roles on both target platforms
-- [ ] bug fixes are verified against the original issue and nearby regression-prone screens or flows
-- [ ] loading, empty, error, success, offline, permission-denied, and retry states are explicit where relevant
-- [ ] conditional rendering, derived state, and validation logic are correct for edge cases and platform version differences
-- [ ] shared components, navigation state, or utilities affected by the fix have been re-checked
-- [ ] accessibility, screen-reader support, dynamic text size, and platform-specific interaction patterns are checked
-- [ ] API contracts, caching, mutation side effects, and optimistic updates are handled intentionally
-- [ ] permission requests are minimal, documented, and aligned with privacy policy
-- [ ] platform-specific behavior (iOS vs Android) is isolated and tested explicitly where it diverges
-- [ ] physical device testing on at least one primary target is performed for non-trivial changes
-- [ ] tests or manual scenarios cover important interactions and the impact radius of the change
-- [ ] store submission or OTA delivery requirements are met before marking as done
+See [`references/mobile-engineer-review-checklist.md`](references/mobile-engineer-review-checklist.md) for the full React Native New Architecture, offline-first, EAS Store Compliance, on-device AI, and federated learning checklist.
 
-### React Native New Architecture & Performance
-- [ ] Hermes bytecode engine enabled with AOT compilation; cold-start TTI verified < 1.5s
-- [ ] TurboModules and C++ JSI direct native bindings verified; zero bridge serialization overhead
-- [ ] Bridgeless mode active with legacy bridge completely disabled
-- [ ] FlashList recycling verified for feeds > 10 items with calibrated estimatedItemSize and zero blank frames
-- [ ] gestures and continuous animations isolated on UI thread via Reanimated worklets at steady 60/120 FPS
-
-### Offline-First Resilience & Sync
-- [ ] synchronous key-value caching implemented via MMKV; AsyncStorage eliminated
-- [ ] relational queries managed via WatermelonDB SQLite with observable UI subscriptions
-- [ ] network state monitored via NetInfo and bound to TanStack Query onlineManager
-- [ ] optimistic mutations provide immediate feedback with automatic error rollback
-- [ ] background tasks scheduled via native schedulers (BGTaskScheduler / WorkManager)
-
-### EAS Release Engineering & Store Compliance
-- [ ] multi-profile eas.json separation (development, preview, production) verified
-- [ ] code signing certificates and Android keystores managed in EAS Credentials; zero secrets in repo
-- [ ] runtime version configured with fingerprint policy preventing broken OTA updates
-- [ ] emergency OTA rollback channel and procedure verified
-- [ ] Apple Guideline 4.3(b) anti-wrapper audit passed with demonstrated native capabilities
-- [ ] Apple Guideline 1.2 UGC moderation and in-app user reporting active
-- [ ] Google Play AI disclosures and Data Safety third-party SDK inventory verified
-- [ ] Hermes sourcemaps, native dSYMs, and ProGuard mapping files uploaded for crash symbolication
-
-### Mobile AI-Generated Code Validation (when AI tools contributed)
-- [ ] risk tier classified: [high / medium / low]
-- [ ] platform API correctness: all platform-specific calls verified against official iOS/Android SDK docs; no hallucinated methods
-- [ ] bridge safety: JSI (React Native) or FFI (Flutter) bindings reviewed for memory safety and crash risk
-- [ ] accessibility validated on both platforms: VoiceOver (iOS) + TalkBack (Android)
-- [ ] offline/low-connectivity states handled explicitly in AI-generated async flows
-- [ ] permission handling: correctly declared in Info.plist/AndroidManifest.xml and aligned with privacy policy
-- [ ] security boundary: credentials in Keychain/Keystore, not in JS/Dart state or local unencrypted storage
-
-### On-Device AI & Agent Features
-- [ ] platform framework preferred when it meets the need (Apple Foundation Models / Android AICore + Gemini Nano); bundled third-party engine justified only for custom/cross-platform models
-- [ ] device-capability gating + fallback in place for on-device LLM features (A17 Pro/M-series for Apple Intelligence; device/OEM support for Gemini Nano)
-- [ ] on-device LLM inference running off the main thread (native service layer for bundled engines; OS-managed for platform frameworks)
-- [ ] hybrid routing policy declared: which capabilities route local vs. cloud; privacy-preserving cloud escalation (e.g. Private Cloud Compute) used where available
-- [ ] battery/thermal impact measured and within acceptable bounds
-- [ ] SDUI fallbacks tested: agent-pushed layouts render correctly without app update
-
-### App Store AI Compliance (when AI features are present)
-- [ ] in-app AI disclosure visible to users
-- [ ] user-reporting mechanism for harmful AI content implemented and functional
-- [ ] third-party AI SDK inventory completed; Data Safety/Privacy Nutrition Label updated
-- [ ] AI-generated content appropriately labeled
-- [ ] Apple 4.3(b) differentiated value check: not a low-effort LLM wrapper
-
-### Privacy-Preserving ML (when FL/DP is in scope)
-- [ ] FL tasks scheduled only when charging + Wi-Fi + above battery threshold
-- [ ] secure aggregation implemented: raw gradient updates never accessible server-side
-- [ ] ε (privacy budget) tracked and within policy cap
-- [ ] FL participation opt-out available to users
-- [ ] DPIA completed for health or financial training data
-
-See [`references/mobile-engineer-review-checklist.md`](references/mobile-engineer-review-checklist.md) for full engineering, performance, offline resilience, and store compliance criteria.
+- [ ] **App & Cross-Platform Integrity**: requirements, offline/empty/error/permission-denied states, shared navigation state, VoiceOver/TalkBack accessibility, and physical device testing verified on iOS and Android
+- [ ] **React Native New Architecture & 60/120 FPS**: Hermes `.hbc` bytecode (cold-start TTI `< 1.5s`), Bridgeless/JSI/TurboModules, FlashList recycling (`> 10` items), and UI-thread Reanimated worklets (`<= 16.6ms` / `8.3ms`) verified
+- [ ] **Offline-First & Sync Resilience**: MMKV synchronous cache, WatermelonDB SQLite, NetInfo + TanStack Query `onlineManager`, atomic optimistic rollbacks, and `BGTaskScheduler` / `WorkManager` background sync tested
+- [ ] **EAS Release & Store Compliance**: isolated `eas.json` profiles, fingerprint `runtimeVersion` OTA boundary (zero native diffs via OTA), Apple Guidelines 4.3(b) / 1.2 + `PrivacyInfo.xcprivacy`, Google Play AI disclosure & Data Safety, and symbolication uploads verified
+- [ ] **Mobile AI, On-Device LLM & FL/DP**: risk-tiered validation of AI code, off-main-thread native/OS inference with capability fallback, hybrid routing policy, differential privacy noise + $\varepsilon$ budget cap (if FL active), and OWASP ASI/AST10 checks passed
+- [ ] **Handoff Artifacts**: `contracts/schemas/implementation-result.json` (+ `edge-deployment-spec.json` for EAS releases) emitted and schema-validated exit code 0
 
 ## Failure Modes
 
@@ -498,4 +312,4 @@ See [`references/mobile-engineer-review-checklist.md`](references/mobile-enginee
 - **FL/DP compliance** (when federated learning in scope): secure aggregation + DP noise applied; ε tracked; user opt-out available
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 
-Last updated: 2026-11-04
+Last updated: 2026-11-27

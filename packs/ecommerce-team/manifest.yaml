@@ -1,7 +1,7 @@
 schema_version: "2"
 
 name: ecommerce-team
-description: Global engineering core plus Go 1.25/Kratos v3 microservices conventions and Ecommerce Microservices overlay. Includes Dapr 1.15, ConnectRPC, OTel compile-time instrumentation.
+description: Global engineering core plus Go 1.26+/Kratos v3 microservices conventions and Ecommerce Microservices overlay. Includes Dapr 1.15, ConnectRPC, OTel compile-time instrumentation.
 version: 4.0.0
 
 tags:

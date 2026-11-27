@@ -99,3 +99,5 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **add-telemetry-instrumentation**: Wire OpenTelemetry spans and metrics for MCP tool executions
 - **security-audit**: Review authentication, authorization boundaries, and input sanitization
 - **write-tests**: Author automated test suites verifying MCP tool invocations and error scenarios
+- Companion reference: [`references/mcp-2026-stateless-contract-specs.md`](references/mcp-2026-stateless-contract-specs.md)
+- Companion example: [`examples/ts-stateless-mcp-server-zod.ts`](examples/ts-stateless-mcp-server-zod.ts)

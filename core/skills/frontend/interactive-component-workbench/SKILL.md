@@ -1,6 +1,7 @@
 ---
 name: interactive-component-workbench
 description: Use when building scratch-route component workbenches with search-param state switchers and multi-variant pickers for isolated multi-state UI testing.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 

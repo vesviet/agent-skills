@@ -1,6 +1,7 @@
 ---
 name: reverse-engineer-binary
 description: Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandboxes to recover logic, discover vulnerabilities, and produce verifiable REA evidence ledgers. Use when analyzing untrusted binaries, auditing closed-source dependencies, inspecting firmware, or reverse engineering protocols.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, create_file, search_code, execute_command, run_tests, run_linter]
 ---
 

@@ -2,7 +2,7 @@
 
 Use this adapter when running **Claude Code** (`claude` CLI or Claude Code IDE extension) with the agent-skills engineering pack.
 
-Pack version: **5.10.0** | A2A: **1.0** | OWASP ASI: **2026**
+Pack version: **5.11.0** | A2A: **1.0** | OWASP ASI: **2026**
 
 ---
 
@@ -38,7 +38,7 @@ No additional files need to be copied for basic usage. Claude Code reads `CLAUDE
 
 **Required sections** (Anthropic 2026 guidance):
 1. **Project Overview** — 1–2 sentences: what it does and why
-2. **Tech Stack** — with pinned versions (e.g. `Go 1.25 + Kratos v3 + Dapr 1.15`)
+2. **Tech Stack** — with pinned versions (e.g. `Go 1.26+ + Kratos v3 + Dapr 1.15`)
 3. **Architecture Map** — directory tree with purpose annotations
 4. **Coding Rules** — specific prohibitions with positive alternatives
 5. **Commands** — build, test, lint, wire, migrate commands
@@ -237,11 +237,7 @@ See agent-skills pack at `/path/to/agent-skills/CLAUDE.md` for base rules.
 - User guide: `USER_GUIDE_v2.md`
 - Official A2A spec: https://a2a-protocol.org/latest/specification/
 
-## Standard 2026 Alignment
-
-This adapter preserves every parity group in `core/adapter-parity.md`. The
-2026 upgrade pass added Failure Modes, Output Contracts, and Security
-Guardrails to match the rest of the pack.
+## Operational Guardrails
 
 ### Failure Modes
 

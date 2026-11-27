@@ -1,6 +1,7 @@
 ---
 name: audit-technical-article
 description: Audit a technical article or series part on authority-blog/learn against the 7 Technical Content Gates 2027 (answer-first, production-grade code, quantitative depth, Mermaid, production failure, trade-off framing, verifiable claims) and emit an seo-audit-report. Use when reviewing or upgrading technical posts and series parts before publish.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 

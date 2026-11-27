@@ -185,6 +185,7 @@ This role must follow [role-standard](role-standard.md) first.
 - `manage-secrets`
 - `setup-deployment`
 - `agent-delegation`
+- `configure-ci-cd-pipeline`
 
 ### Prohibited Skills
 

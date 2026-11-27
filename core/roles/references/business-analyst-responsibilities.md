@@ -4,7 +4,7 @@ These sections were extracted from `## Core Responsibilities` in the role file t
 
 ---
 
-### AI Feature Requirements Specification (2025-2026)
+### AI Feature Requirements Specification
 
 
 When AI/LLM features are in scope, standard binary requirement formats fail. BA owns the translation from business intent to testable AI behavior:
@@ -50,7 +50,7 @@ When AI/LLM features are in scope, standard binary requirement formats fail. BA 
 
 ---
 
-### Assumption Mapping & Continuous Discovery (2025-2026)
+### Assumption Mapping & Continuous Discovery
 
 
 In 2026, the biggest source of wasted build cycles is not bad code — it is requirements built on unverified assumptions. BA owns the assumption register:

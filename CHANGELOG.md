@@ -2,6 +2,25 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [5.11.0] - 2026-11-27
+
+Expanded developer role/skill coverage (187 skills), behavioral pressure-test verification, and Layer 1–2 prompt footprint compaction.
+
+### Core Skills & SemVer Pinning
+- Added three core skills: `core/skills/backend/design-caching-and-locking/` (with `verify_lua_atomicity.py`), `core/skills/foundation/refactor-legacy-code/` (with `check_refactor_blast_radius.py`), and `core/skills/platform/configure-ci-cd-pipeline/` (with `audit_workflow_pinning.py`), expanding the catalog to **187 Skills** (**173 Core + 14 Overlays**).
+- Enforced SemVer `version:` metadata across all 187 skills in `core/scripts/validate-skills.py` and pinned `version: "1.0.0"` on all remaining unversioned skills.
+- Expanded 9 core skills with detailed `references/` and `examples/` (`add-event-handler`, `add-service-client`, `build-mcp-server`, `implement-structured-outputs`, `deploy-vllm-inference`, `setup-llm-gateway`, `setup-gpu-finops`, `navigate-service`, `review-service`) and added `## Red Flags` guidance tables to 8 core engineering skills.
+
+### Role Alignment, Checklists & Pressure Testing
+- Fixed toolbox alignment and output contracts on `sdet.md`, `ecommerce-engineer.md`, and `reviewer.md`; ensured `systematic-debugging` and `commit-code` coverage across core builder roles and updated `core/skills/commerce/manage-product-catalog/SKILL.md`.
+- Expanded 6 short review checklists under `core/roles/references/` (`backend-developer`, `mobile-engineer`, `sre`, `technical-lead`, `sdet`, `reviewer`) to `>= 120` lines.
+- Added behavioral pressure-test scenarios and validators (`tests/pressure-scenarios/`, `tests/test_p2_pressure_scenarios.py`, `tests/test_dev_roadmap_remediation.py`).
+
+### Documentation Cleanup & Prompt Footprint Compaction
+- Removed obsolete tracking files (`TEST_INFRA.md`, `TEST_READY.md`, 21 `UPGRADE_PLAN_2026.md` files, and 5 `2026_STANDARDS_SUMMARY.md` files) and pruned redundant `## Standard 2026 Alignment` footers.
+- Fixed malformed `validation_run` text in 7 platform skills, synchronized catalog counts (`173 Core / 187 Total`) and Go `1.26+` stack baselines, and stripped dated `(2025-2026)` heading suffixes.
+- Compacted `core/roles/role-standard.md`, `adapters/antigravity/ANTIGRAVITY.md`, `AGENTS.md`, and `CLAUDE.md`, and moved detailed role reference prose into `core/roles/references/*-responsibilities.md` for `backend-developer`, `technical-architect`, `mobile-engineer`, `solution-architect`, `system-engineer`, and `agent-coordinator`.
+
 ## [5.10.0] - 2026-11-16
 
 ECC v2.2.3 runtime hooks & memory vault, `mattpocock/skills` v1.3.2 engineering heuristics, and Vietnam Accounting 2025–2026 statutory alignment.

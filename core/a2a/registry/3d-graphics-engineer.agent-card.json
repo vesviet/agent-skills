@@ -4,7 +4,7 @@
   "name": "3d-graphics-engineer",
   "description": "build, optimize, and maintain high-performance 3D web experiences and rendering pipelines that achieve genuine visual craft (physically calibrated lighting, camera framing, material response, and spatial grounding) while guaranteeing stable frame rates, strict VRAM disposal, and cross-device reliability. In 2026–2027, this requires matching the right rendering architecture to the 3D Scene Archetype (Product Configurator, Spatial Showcase, Real-Time Game/Simulation, or 3DGS Scan Viewer), choosing intentionally between `WebGPURenderer` (TSL / WGSL) and `WebGLRenderer` (`pmndrs/postprocessing` + Draco/Meshopt/KTX2), governing AI-generated 3D assets with memory/LOD/provenance gates, and eliminating AI 3D slop (flat plastic lighting, fisheye cameras, per-frame GC allocations, and leaked textures).",
   "url": "pack://agent-skills/core/roles/3d-graphics-engineer.md",
-  "version": "5.10.0",
+  "version": "5.11.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -99,6 +99,28 @@
       "description": "Optimize 3D assets and rendering inputs by reviewing model formats, geometry density, texture memory, material strategy, compression, and loading behavior. Use when a 3D web experience suffers from heavy OBJ/GLTF assets, texture bloat, long load times, frame drops, or unnecessary GPU and memory pressure.",
       "tags": [
         "overlay/r3f-stack",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "implementation-result.json",
+        "performance-audit.json"
+      ]
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "Systematic Debugging",
+      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "tags": [
+        "foundation",
         "pack"
       ],
       "inputModes": [

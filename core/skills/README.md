@@ -2,7 +2,7 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 170 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **184 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 173 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **187 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
@@ -55,7 +55,7 @@ Context engineering, token optimization, prompt injection defense, and empirical
 - `agent-evaluation`
 - `memory-hygiene`
 
-### Foundation (18)
+### Foundation (19)
 
 Cross-cutting portable skills:
 
@@ -72,6 +72,7 @@ Cross-cutting portable skills:
 - `performance-profiling`
 - `plan-technical-delivery`
 - `playwright-evidence-qa`
+- `refactor-legacy-code`
 - `release-notes`
 - `systematic-debugging`
 - `webapp-server-runner`
@@ -129,12 +130,13 @@ MMO/growth-ops skills with compliance notices; each maps to `REVIEW-SYSTEM LOCK`
 - `manage-mmo-assets`
 - `setup-tracking-system`
 
-### Backend (8)
+### Backend (9)
 
 - `add-api-endpoint`
 - `add-event-handler`
 - `add-service-client`
 - `build-mcp-server`
+- `design-caching-and-locking`
 - `implement-auth`
 - `implement-structured-outputs`
 - `optimize-postgres`
@@ -196,12 +198,13 @@ React Native, Expo, mobile performance, and store delivery:
 - `deploy-mobile-app`
 - `develop-mobile-app`
 
-### Platform (19)
+### Platform (20)
 
 Delivery, runtime, Cloudflare-specific, cloud, and system infrastructure skills:
 
 - `agents-sdk`
 - `aws-infrastructure`
+- `configure-ci-cd-pipeline`
 - `deploy-aws-eks-workloads`
 - `setup-deployment`
 - `setup-gpu-finops`
@@ -335,6 +338,9 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 | Machine-readable DESIGN.md frontmatter tokens, concentric radii, tabular-nums | `design-md-specification` | UI/UX Designer role |
 | 60fps/120fps hardware acceleration, composite-only transforms, spring physics | `motion-performance-engineering` | Frontend Developer role |
 | Core Web Vitals thresholds (LCP, INP, CLS), LoAF profiling, Lighthouse CI | `web-quality-audit` | QA Engineer role |
+| Redis Lua fencing tokens, cache-stampede protection, hot-key sharding | `design-caching-and-locking` | Backend Developer role |
+| Safe monolith extraction, Strangler Fig seams, characterization tests | `refactor-legacy-code` | Backend / Frontend Developer |
+| SHA-pinned GitHub Actions, OIDC auth, SLSA CI/CD hardening | `configure-ci-cd-pipeline` | DevOps Engineer role |
 
 ## Backlog (not yet skills)
 
@@ -419,25 +425,5 @@ The validator checks:
 - role and workflow skill references resolve
 
 Skill changes are not done until this check passes.
-
-## Standard 2026 Alignment
-
-This file is part of the agent-skills engineering pack. The 2026 upgrade
-pass added this footer so every prose file in the pack carries a
-consistent Standard 2026 pointer.
-
-- **OWASP ASI**: applied as described in `core/roles/role-standard.md`
-  (ASI01-ASI10) and the per-skill `## Security Guardrails (OWASP ASI)` sections.
-- **Failure Modes**: the rule in this file can be violated by drift, missing
-  context, or untracked exceptions. Concrete failure scenarios belong in the
-  related skill or workflow's `### Failure Modes` section.
-- **Output Contracts**: structured artifacts produced under this file must
-  conform to schemas in `core/contracts/schemas/`.
-- **Skill Toolbox Lock**: this file's rules are enforced by the role that
-  owns the affected action; the runtime gate is
-  `core/scripts/hooks/check-policy.py`.
-- **Commit / publish gate**: changes that affect user-visible behavior
-  follow the META-RULE in `core/rules/code.md` — no commit, no push, no
-  publish without explicit user confirmation.
 
 Last updated: 2026-09-02

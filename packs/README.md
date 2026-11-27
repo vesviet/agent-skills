@@ -15,7 +15,7 @@ Packs describe how to assemble the portable core with zero or more overlays for 
 | `obj-team` | [manifest.yaml](obj-team/manifest.yaml) | `core` + `overlays/astro-cloudflare` + `overlays/obj-configurator` | Astro, R3F v9, WebGPU |
 | `b2b-golf-team` | [manifest.yaml](b2b-golf-team/manifest.yaml) | `core` + `overlays/astro-cloudflare` + `overlays/b2b-catalog-golf` | Astro v6+, Cloudflare, SEO |
 | `b2b-sport-team` | [manifest.yaml](b2b-sport-team/manifest.yaml) | `core` + `overlays/astro-cloudflare` + `overlays/b2b-sport-catalog` | Astro v6+, Cloudflare, SEO |
-| `ecommerce-team` | [manifest.yaml](ecommerce-team/manifest.yaml) | `core` + `overlays/go-microservices` + `overlays/ecommerce-microservices` | Go 1.25, Kratos v3, ConnectRPC |
+| `ecommerce-team` | [manifest.yaml](ecommerce-team/manifest.yaml) | `core` + `overlays/go-microservices` + `overlays/ecommerce-microservices` | Go 1.26+, Kratos v3, ConnectRPC |
 | `data-analyst-team` | [manifest.yaml](data-analyst-team/manifest.yaml) | `core` + `overlays/data-analyst-stack` | DuckDB, dbt 1.9, Iceberg, Metabase |
 | `content-sprint-team` | [manifest.yaml](content-sprint-team/manifest.yaml) | `core` + `overlays/seo-publishing` | GEO/AEO, AI Overviews, publishing cadence |
 | `livestream-team` | [manifest.yaml](livestream-team/manifest.yaml) | `core` + `overlays/livestream-web` | Frontend, UX, livestream, PWA |
@@ -23,7 +23,6 @@ Packs describe how to assemble the portable core with zero or more overlays for 
 | `mmo-growth-team` | [manifest.yaml](mmo-growth-team/manifest.yaml) | `core` only | v5.0.0 · Full-spectrum MMO growth engineering (AI Affiliate, multi-channel S2S tracking, stealth CDP automation, 5-phase campaign lifecycle, LTV & Blended ROAS economics) |
 | `landing-pages-team` | [manifest.yaml](landing-pages-team/manifest.yaml) | `core` + `overlays/go-microservices` + `overlays/ui-design-system` + `overlays/seo-publishing` | v5.0.0 · High-converting single-product landing page engine & SaaS, Cloudflare Workers Edge SSR (< 25ms TTFB), Go Kratos v2 Clean Architecture, 5 CRO templates, 2D Footwear & Apparel Matrix, VietQR Napas 247, Zalo/Messenger widgets |
 | `affiliate-cashback-team` | [manifest.yaml](affiliate-cashback-team/manifest.yaml) | `core` + `overlays/seo-publishing` + `overlays/ui-design-system` | v5.0.0 · Tri-Engine Affiliate & Cashback Growth Engineering Pack for CashbackHub ecosystem (`deal-bot-dispatcher`, `cashback-api-gateway`, `cashback-pwa-web`, `pseo-nextjs-engine`), 5 VAS Financial Invariants (1010–5010), T+1 Reconciliation, curl_cffi Chrome 124+ Anti-WAF, 1-1 Chatbot PWA, Next.js 15 ISR |
-
 
 ### Pack Spotlight: hugo-authority-team (v5.0.0)
 
@@ -72,7 +71,7 @@ The `mmo-growth-team` pack orchestrates full-spectrum growth engineering, progra
 The `landing-pages-team` pack governs the end-to-end engineering, conversion rate optimization (CRO), and distributed infrastructure for high-converting single-product landing pages (**Carrd for Ads** — `landing-builder.example.com`):
 
 - **Edge Serverless SSR (< 25ms TTFB)**: 100% Cloudflare Workers edge delivery with `SITES_KV` caching, 0ms cold starts, and dual host routing serving the SaaS Marketing Storefront (`landing-builder.example.com`, `www.landing-builder.example.com`), merchant subdomains (`*.landing-builder.example.com`), and Merchant Dashboard (`app.landing-builder.example.com`).
-- **Clean Architecture CA-1..CA-9**: Go 1.25 + Kratos v2 backend enforcing strict architectural invariants (zero ORM leak in `biz`, Wire dependency injection, opaque-box E2E tests, zero secrets, zero linter warnings).
+- **Clean Architecture CA-1..CA-9**: Go 1.26+ + Kratos v2 backend enforcing strict architectural invariants (zero ORM leak in `biz`, Wire dependency injection, opaque-box E2E tests, zero secrets, zero linter warnings).
 - **Zero-Trust Price Engine (ADR-07)**: Strict server-side recalculation of order totals against database variant models, eliminating client-side price tampering.
 - **Aho-Corasick Ad Policy Scanner (ADR-09)**: High-performance linear-time scanner detecting prohibited ad phrases (TikTok/Facebook Ads compliance) before page publication.
 - **2D Footwear & Apparel Variant Matrix**: Color $\times$ Size 35-44+ selection with smart availability state machine, native `<dialog id="size-guide-modal">`, 1-click Editor preset, and Telesale Telegram bot alerts (`Màu: ... | Size: ...`).
@@ -187,12 +186,7 @@ Packs are discovered by AI agents via:
 
 MCP tool discovery is dynamic (JSON-RPC `tools/list`) and does not use static manifests.
 
-## Standard 2026 Alignment
-
-All 17 pack manifests follow `schema_version: "2"` and embed the
-`governance` block (EU AI Act tier, audit logging, secret handling,
-human oversight). The 2026 upgrade pass added Failure Modes, Output
-Contracts, and Security Guardrails to the pack-level guidance.
+## Operational Guardrails
 
 ### Failure Modes
 

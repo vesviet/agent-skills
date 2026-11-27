@@ -1,6 +1,7 @@
 ---
 name: implement-schema-markup
 description: Architect, generate, and validate connected Schema.org @graph JSON-LD structured data linking WebSite, Organization, Person E-E-A-T credentials, TechArticle with Wikidata QIDs, BreadcrumbList, and FAQPage rich snippets. Use when implementing structured data, resolving disconnected schema islands, grounding technical content in Knowledge Graph entities, validating rich results eligibility, or eliminating schema drift across site templates.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch]
 ---
 

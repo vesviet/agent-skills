@@ -4,7 +4,7 @@
   "name": "ai-systems-engineer",
   "description": "architect, deploy, evaluate, and optimize production-grade AI and LLM systems — bridging machine learning models with resilient backend serving infrastructure, intelligent LLM gateways, structured output enforcement, and empirical evaluation frameworks while enforcing GPU FinOps, hardware-partitioned accelerator orchestration, knowledge distillation from frontier models to Small Language Models (SLMs), defense-in-depth against prompt injection and model drift, and context engineering (compaction, just-in-time retrieval, durable agent memory) for long-running agents.",
   "url": "pack://agent-skills/core/roles/ai-systems-engineer.md",
-  "version": "5.10.0",
+  "version": "5.11.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -148,6 +148,52 @@
       "description": "Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend tools or resources to AI agents.",
       "tags": [
         "backend",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "performance-audit.json",
+        "system-design-spec.json",
+        "test-report.json"
+      ]
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "Systematic Debugging",
+      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "performance-audit.json",
+        "system-design-spec.json",
+        "test-report.json"
+      ]
+    },
+    {
+      "id": "commit-code",
+      "name": "Commit Code",
+      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "tags": [
+        "devops",
         "pack"
       ],
       "inputModes": [

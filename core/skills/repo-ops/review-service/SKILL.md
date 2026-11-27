@@ -1,6 +1,7 @@
 ---
 name: review-service
 description: Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 
@@ -183,4 +184,6 @@ Skip emission for informal service walkthroughs that do not gate a release.
 - **security-audit**: Deepen security and trust-boundary review
 - **setup-deployment**: Check deployment source-of-truth changes
 - **commit-code**: Prepare reviewed fixes for delivery
+- Companion reference: [`references/release-readiness-audit-rubric.md`](references/release-readiness-audit-rubric.md)
+- Companion example: [`examples/service-release-audit-report.md`](examples/service-release-audit-report.md)
 

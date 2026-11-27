@@ -139,6 +139,8 @@ Contracts owned by other roles — do not author these as Frontend Developer:
 - `navigate-service`
 - `setup-design-system`
 - `setup-visual-regression`
+- `systematic-debugging`
+- `refactor-legacy-code`
 
 ### Supporting Skills (use when collaborating)
 
@@ -248,4 +250,4 @@ See [`references/frontend-developer-responsibilities.md`](references/frontend-de
 | `overlays/laravel-ecommerce` | Laravel Blade/Livewire storefront UI patterns |
 | `overlays/livestream-web` | Low-latency livestream web UI conventions |
 
-Last updated: 2026-11-16
+Last updated: 2026-11-27

@@ -1,6 +1,7 @@
 ---
 name: audit-ai-compliance
 description: Use when auditing AI systems, agentic workflows, or automated decision engines for compliance with Vietnam Law on Artificial Intelligence No. 134/2025/QH15 — including risk-tier classification, conformity assessment, registration, incident reporting, and transparency obligations.
+version: "1.0.0"
 allowed-tools:
   - read_file
   - write_file

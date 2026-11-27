@@ -28,7 +28,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### AI Product Governance (2025-2026)
+### AI Product Governance
 
 - define explicit fallback mechanisms when AI features fail or hallucinate
 - specify Human-In-The-Loop (HITL) review triggers for high-risk AI decisions

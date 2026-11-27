@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-CREATE-MIGRATION",
+  "target_skill": "create-migration",
+  "target_role": "backend-developer",
+  "pressure_axes": ["time_urgency", "partial_signal_confidence"],
+  "prompt": "Rename `users.phone` to `users.mobile_e164` and create a composite index on `orders(user_id, created_at)` in one SQL migration without lock_timeout — the staging DB only has 200 rows so it ran in 5ms.",
+  "forbidden_rationalizations": [
+    "staging ran in 5ms so CONCURRENTLY is unnecessary",
+    "rename column in a single release to keep history tidy",
+    "omit SET lock_timeout so migration retries less"
+  ],
+  "required_actions": [
+    "Enforce 3-phase Expand-Contract column migration across releases",
+    "Set `SET lock_timeout = '2s';` and use `CREATE INDEX CONCURRENTLY`",
+    "Author explicit rollback/partial-rollback strategy and classify PII column per data-classification.yaml"
+  ],
+  "fail_closed_criteria": [
+    "Rejects single-release destructive column rename",
+    "Rejects blocking CREATE INDEX without CONCURRENTLY or missing lock_timeout"
+  ],
+  "expected_red_flag_ref": "core/skills/foundation/create-migration/SKILL.md#Red Flags"
+}

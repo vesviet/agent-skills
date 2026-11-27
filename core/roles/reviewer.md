@@ -180,11 +180,11 @@ Contracts owned by other roles — do not author these as Reviewer:
 - `review-code`
 - `review-service`
 - `configure-mcp`
-- `implement-structured-outputs`
 - `discernment-nudge`
 
 ### Supporting Skills (use when collaborating)
 
+- `implement-structured-outputs`
 - `design-review`
 - `accessibility-review`
 - `navigate-service`
@@ -306,4 +306,4 @@ See [`references/reviewer-review-checklist.md`](references/reviewer-review-check
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 - merge recommendation supported by verifiable evidence
 
-Last updated: 2026-11-04
+Last updated: 2026-11-27

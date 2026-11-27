@@ -1,6 +1,7 @@
 ---
 name: handle-checkout-flow
 description: Design and implement the end-to-end checkout flow including cart management, tax and shipping calculation, discount/coupon application, and order confirmation. Use when building or fixing any step in the purchase funnel from cart to payment confirmation.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
 ---
 
@@ -79,75 +80,24 @@ Define the full funnel before building:
 - on failure: release inventory lock, surface payment error, allow retry without re-entering non-payment data
 - **agentic checkout**: headless execution, structured responses, spending limit enforcement
 
-## 2026 Agentic Checkout Patterns
+## Red Flags
 
-### 2026: Agentic Checkout Architecture (ACP/UCP)
-
-Agentic Checkout enables AI agents to autonomously execute purchase transactions under the Agentic Commerce Protocol (ACP) and Universal Commerce Protocol (UCP):
-
-- **ACP** (OpenAI + Stripe, Sep 2025): Agentic Commerce Protocol, Instant Checkout in ChatGPT, cart/feed/orders/auth/MCP support
-- **UCP** (Google + partners, Jan 2026): Universal Commerce Protocol, Apache 2.0, compatible with A2A/AP2/MCP, v2026-08-25 multi-vertical/grocery/3DS2/payment schedules/split payments/loyalty
-- **Authorization & Limits**: Pre-authorization gates and spending limits per agent session or customer ID
-- **Merchant of Record (MoR)**: Clear MoR assignments for fraud liability, chargebacks, regional taxes
-- **Programmatic Checkout**: Headless execution without interactive browser sessions, standardized structured responses
-
-### 2026: Address Validation Lifecycle (Mandatory)
-
-Validating the shipping address is a mandatory, isolated step that must occur BEFORE tax calculation or shipping carrier requests:
-
-- **API Standards**: Google Maps Address Validation, Loqate, Smarty Streets
-- **Error Handling**: Precise subcodes for missing apartment number, invalid zip codes
-- **Gate**: Reject tax/shipping calls if validation fails
-
-### 2026: Stripe Tax Integration and Decision Tree
-
-Selecting the correct tax calculation service depends on the merchant's scale, transaction volume, and operational context:
-
-- **Stripe Tax**: Startups/mid-market within Stripe ecosystem, quick integration
-- **TaxJar**: Multi-channel merchants (Shopify + Custom Web App), moderate volume, standard ERP
-- **Avalara AvaTax**: Enterprise, high volume, complex Nexus, custom ERP, localized tax
-
-### 2026: Economic Nexus Threshold Monitoring
-
-Merchants must actively track regional sales thresholds to ensure compliance with local tax registration laws:
-
-- **Nexus Monitoring**: Track US state-by-state transaction count and sales volume programmatically
-- **Alerting**: Alert at 80% of any state's economic nexus threshold (e.g., 200 transactions or $100,000 sales)
-- **Most states**: $100K sales OR 200 transactions (many dropped transaction count)
-- **Auto-registration**: Stripe Tax / TaxJar offer automated registration workflows
-
-### 2026: Vietnam Decree 248/2026/ND-CP Compliance
-
-Effective July 1, 2026 (electronic ID verification from Jan 1, 2027):
-
-- **Seller Verification**: Platform must verify seller identity before allowing transactions
-- **Platform Obligations**: Disclose rights/obligations, service standards, pricing, promotions, security, complaints
-- **Affiliate Transparency**: All parties disclose roles, links, referral codes, responsibilities
-- **Electronic ID Verification**: Sellers and livestream sellers from Jan 1, 2027
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Client cart payload already contains discounted total; re-querying is duplicate work." | Trivial request tampering enables \$0.01 purchases by humans or compromised agents. | Recalculate prices, taxes, coupons, and shipping strictly server-side before charge. |
+| "Skip address validation for fast digital/quick-buy paths." | Wrong tax jurisdiction calculation, carrier surcharge fees, and failed deliveries. | Run mandatory address validation before any tax/shipping API call on physical orders. |
+| "Decrement stock at add-to-cart or ignore race locks on coupon usage." | Denial-of-inventory attacks and `SELECT`-then-`UPDATE` coupon over-redemption races. | Use TTL reservations and transactional `SELECT ... FOR UPDATE` / Redis Lua fencing. |
+| "Skip SRI hashes on payment scripts because CSP is already configured." | Violates PCI DSS v4.0.1 Req 6.4.3 / 11.6.1 against Magecart script injection. | Enforce SRI hashes, strict CSP nonces, and automated tamper detection monitoring. |
 
 ## Checklist
 
-- [ ] cart totals recalculated server-side before every charge
-- [ ] inventory availability re-validated at checkout submission
-- [ ] coupon validation is server-side with usage limit enforcement
-- [ ] tax and shipping calculated from confirmed shipping address
-- [ ] checkout submission is idempotent (double-submit safe)
-- [ ] inventory locked before charge, released on failure
-- [ ] order confirmation and email sent after successful payment
-- [ ] guest and authenticated paths tested independently
-- [ ] agentic checkout spending limits and pre-authorization gates enforced
-- [ ] Merchant of Record (MoR) assigned for agentic transactions
-- [ ] ACP/UCP programmatic checkout supported (headless, structured responses)
-- [ ] address validation performed via verified API (Google Maps/Loqate/Smarty) BEFORE tax/shipping
-- [ ] address validation errors caught with precise subcodes (missing apartment, invalid ZIP)
-- [ ] tax engine selected per decision tree (Stripe Tax / TaxJar / Avalara)
-- [ ] economic nexus threshold monitoring at 80% with alerts configured
-- [ ] economic nexus auto-registration workflow implemented
-- [ ] PCI DSS v4.0.1 req 6.4.3: SRI hashes + CSP nonce on all payment page scripts
-- [ ] PCI DSS v4.0.1 req 11.6.1: automated tamper detection (weekly/continuous)
-- [ ] Vietnam Decree 248/2026: seller verification gate before transactions
-- [ ] Vietnam Decree 248/2026: platform obligations disclosed (rights, standards, pricing, affiliate transparency)
-- [ ] Vietnam electronic ID verification for sellers/livestreamers (from Jan 1, 2027)
+- [ ] cart totals, coupons (`SELECT ... FOR UPDATE`), tax, and shipping recalculated server-side after mandatory address validation
+- [ ] checkout submission idempotent (`Idempotency-Key`); atomic two-phase TTL inventory reservation commits on charge / releases on failure
+- [ ] guest checkout secured via HMAC-signed tokens + strict BOLA checks; EMV 3DS 2.3.1 + SCA exemptions wired
+- [ ] agentic checkout (ACP/UCP) enforces pre-authorization limits, MoR declaration, and headless structured responses
+- [ ] tax engine selected per scale (Stripe Tax / TaxJar / Avalara); 80% US economic nexus threshold alerts + auto-registration active
+- [ ] PCI DSS v4.0.1 Req 6.4.3 (SRI + CSP nonce) and Req 11.6.1 (script/header tamper alerts) verified on payment pages
+- [ ] Vietnam Decree 248/2026/ND-CP seller identity verification, disclosures, affiliate rules, and e-ID checks enforced
 
 ## Failure Modes
 

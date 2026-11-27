@@ -130,6 +130,7 @@ Contracts owned by other roles — do not author these as 3D Graphics Engineer:
 - `debug-3d-scene`
 - `integrate-r3f-three-legacy`
 - `optimize-3d-assets`
+- `systematic-debugging`
 
 ### Supporting Skills (use when collaborating)
 
@@ -250,4 +251,4 @@ Activation example:
 
 See overlay README files before finalizing scene integration.
 
-Last updated: 2026-11-16
+Last updated: 2026-11-27

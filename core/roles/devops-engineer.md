@@ -170,7 +170,7 @@ AI/ML model deployments require the same rigor as application deployments — sh
 - **MCP Hosting**: setup and host Model Context Protocol (MCP) servers securely (`configure-mcp`), establishing the authentication boundaries between Agent workflows and internal APIs; target the **MCP 2026-07-28 stateless protocol core** (no session/handshake) so servers are horizontally scalable behind a load balancer, and adopt the hardened authorization model (OAuth Resource Server + RFC 8707; Enterprise-Managed Authorization for centralized SSO across servers); maintain **registry allowlist** as architectural policy — all production MCP dependencies from vetted sources with publisher identity, behavioral analysis, and version pinning; every MCP server in SBOM with SCA scrutiny
 - **Agent Skill Indexing**: manage the infrastructure for automated API discovery (`manage-api-catalog`) so internal Agents can discover microservices autonomously
 
-### AI Incident Response Governance (2025-2026)
+### AI Incident Response Governance
 
 AI-powered incident response agents are entering production in 2026. Unlike traditional automation scripts, these agents operate with variable behavior and require explicit governance:
 
@@ -193,7 +193,7 @@ AI-powered incident response agents are entering production in 2026. Unlike trad
 - runbook agents must have a kill switch accessible to on-call engineers that immediately disables all autonomous actions
 - maintain human escalation path for any incident where AI agent has taken 3+ actions without resolving the incident
 
-### AI FinOps Enforcement (2025-2026)
+### AI FinOps Enforcement
 
 AI inference costs are a top-3 cloud cost driver for AI-enabled organizations in 2026. DevOps is responsible for enforcement infrastructure, not just monitoring:
 
@@ -213,7 +213,7 @@ AI inference costs are a top-3 cloud cost driver for AI-enabled organizations in
 - this is required for CFO-level ROI justification; token cost without business output metrics is not a FinOps report
 - publish monthly Value-Per-Token scorecards per team; declining unit economics trigger a model efficiency review
 
-### Durable Workflow Deployment (2025-2026)
+### Durable Workflow Deployment
 
 Durable execution services (Temporal workers, Cloudflare Workflow scripts) have deployment requirements that are fundamentally different from standard stateless API services. In-flight workflow executions must not break on new code deployments:
 
@@ -356,6 +356,7 @@ Durable execution services (Temporal workers, Cloudflare Workflow scripts) have 
 - `configure-mcp`
 - `setup-llm-gateway`
 - `supply-chain-security`
+- `configure-ci-cd-pipeline`
 
 ### Supporting Skills (use when collaborating)
 

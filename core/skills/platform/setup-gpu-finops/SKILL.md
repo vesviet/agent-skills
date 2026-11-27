@@ -109,3 +109,5 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **system-design**: Model GPU capacity requirements and inference compute topology
 - **setup-deployment**: Apply Kubernetes manifests, DaemonSets, and KEDA autoscalers to deployment sources
 - **performance-profiling**: Analyze GPU memory bandwidth, compute utilization, and kernel execution latency
+- Companion reference: [`references/dcgm-kubecost-gpu-attribution-specs.md`](references/dcgm-kubecost-gpu-attribution-specs.md)
+- Companion example: [`examples/gpu-finops-prometheus-rules.yaml`](examples/gpu-finops-prometheus-rules.yaml)

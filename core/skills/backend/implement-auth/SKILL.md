@@ -82,6 +82,15 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **ASI05 RCE Guard**: never interpolate user identifiers directly into raw SQL or session keys; use parameterized statements and validated types.
 - **ASI07 Inter-Agent Communication**: emit structured `api-contract-spec.json` documenting authentication scopes and error behaviors.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "`code_challenge_method=plain` or omitting PKCE simplifies client SDK setup." | Authorization code interception leaks session grants to malicious apps. | Enforce PKCE with `S256` and high-entropy `code_verifier` (`43–128` chars). |
+| "Old refresh tokens just expire naturally — family revocation is overkill." | Stolen refresh token replay goes undetected alongside legitimate sessions. | Rotate single-use refresh tokens and revoke the entire family on reuse. |
+| "Filtering `WHERE tenant_id = ?` in ORM code makes RLS unnecessary." | One missed raw query or job helper exposes cross-tenant production PII. | Enforce `FORCE ROW LEVEL SECURITY` with transactional `set_config(..., true)`. |
+| "Storing auth user context on a container singleton is fast in FrankenPHP/ASGI." | Persistent worker runtimes bleed User A's session into User B's request. | Use `contextvars` / request-scoped containers flushed on request termination. |
+
 ## Related Skills
 
 - **add-api-endpoint**: Wire authenticated handlers and boundary validators

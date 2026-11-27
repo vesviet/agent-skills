@@ -32,7 +32,7 @@ Use this skill when a task requires deep discovery before architectural, product
 - enforce quantitative **Information Density**: calculate $\text{ID} = \frac{\text{Named Entities} + \text{Quantified Metrics}}{\text{Total Words}} \ge 0.12$; strip conversational filler
 - populate `recommended_next_roles` in JSON handoffs — do not author feature-ticket.json or architecture decisions
 
-### AI-Era Source Discipline (2025-2026)
+### AI-Era Source Discipline
 For the full reference architecture, see [`references/sota-deep-research-architecture.md`](references/sota-deep-research-architecture.md) and [`references/ai-era-source-discipline.md`](references/ai-era-source-discipline.md).
 - AI-generated answers (Perplexity, ChatGPT, Google AI Overviews, Gemini) are **never** citable; use only to formulate queries (`ZERO-AI-PRIMARY-CITATION-LOCK`).
 - Treat every URL, statistic, or quote from an AI tool as unverified until the original document is read.

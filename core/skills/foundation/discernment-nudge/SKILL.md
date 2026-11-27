@@ -1,6 +1,7 @@
 ---
 name: discernment-nudge
 description: "Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context."
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 

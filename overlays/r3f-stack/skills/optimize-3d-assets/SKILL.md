@@ -1,6 +1,7 @@
 ---
 name: optimize-3d-assets
 description: Optimize 3D assets and rendering inputs by reviewing model formats, geometry density, texture memory, material strategy, compression, and loading behavior. Use when a 3D web experience suffers from heavy OBJ/GLTF assets, texture bloat, long load times, frame drops, or unnecessary GPU and memory pressure.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build, run_dev_server, run_tests]
 ---
 
@@ -23,7 +24,7 @@ Use this skill when the main problem is not scene logic alone, but the cost or q
 - make visual trade-offs explicit before lowering fidelity
 - check downstream effects on materials, decals, UVs, and interaction anchors when assets change
 
-### 2025-2026: GenAI 3D Asset Pipeline Validation
+### GenAI 3D Asset Pipeline Validation
 
 AI-generated 3D assets (Meshy AI, TripoSR, Rodin, Luma AI, Stability AI 3D) require additional validation before entering the production pipeline:
 

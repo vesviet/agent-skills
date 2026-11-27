@@ -1,6 +1,7 @@
 ---
 name: pdf
 description: "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfplumber/pypdf, discovering and filling interactive AcroForms, performing OCR, or verifying digital signatures."
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 

@@ -347,16 +347,4 @@ Automated CI/CD pipelines and repository validation workflows (e.g., `qa-validat
 3. Every test execution report adheres to [test-report.json](../contracts/schemas/test-report.json).
 4. Any attempt to bypass the sandbox boundary results in immediate CI failure.
 
----
-
-## Standard 2026 Alignment
-
-This file is part of the `agent-skills` engineering pack. The 2026 upgrade pass establishes this specification as the repository standard for containerized execution.
-
-- **OWASP ASI:** Directly enforces ASI05 (Unexpected Code Execution), mitigating prompt injection (ASI01), supply chain exploits (ASI04), and agent communication leakage (ASI07).
-- **Failure Modes:** Documented in [Sandbox SDK](../skills/platform/sandbox-sdk/SKILL.md) and [Agent Tool Orchestration](../skills/agent/agent-tool-orchestration/SKILL.md).
-- **Output Contracts:** Enforces emission of [agent-trace-span.json](../contracts/schemas/agent-trace-span.json) and [test-report.json](../contracts/schemas/test-report.json).
-- **Skill Toolbox Lock:** Runtime authorization enforced via [Action Boundaries](action-boundaries.yaml) and `check-policy.py`.
-- **Commit / publish gate:** Changes to this policy follow the META-RULE in [Code Rules](../rules/code.md) — no commit or push without explicit user confirmation.
-
 Last updated: 2026-09-05

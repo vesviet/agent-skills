@@ -37,7 +37,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ### Two-Tier JIT Skill Discovery Engine & Tier 1 Manifest Governance
 
-- maintain and regenerate `adapters/antigravity/INDEX_TIER1.json` via `core/scripts/generate-tier1-index.py` scanning all portable core and overlay skills across `core/skills/` and `overlays/` (184+ skills)
+- maintain and regenerate `adapters/antigravity/INDEX_TIER1.json` via `core/scripts/generate-tier1-index.py` scanning all portable core and overlay skills across `core/skills/` and `overlays/` (187+ skills)
 - keep active session startup prompt slices $\le 5\text{ KB}$ (~40 tokens/skill) while maintaining `INDEX_TIER1.json` as the complete compacted metadata + SHA-256 digest index without raw instruction bodies
 - compute and verify canonical SHA-256 cryptographic digests (`sha256:<64-hex-chars>`) for every skill asset to guarantee AST02 supply chain integrity
 - maintain 100% zero-drift synchronization between `INDEX_TIER1.json`, `role-skill-index.json`, `INDEX.md`, `ai-catalog.json`, and `agent-registry.json`
@@ -218,7 +218,7 @@ See [references/agent-discovery-engineer-review-checklist.md](references/agent-d
 - [ ] DNS records and response headers match RFC 8288 linksets with correct IANA rel types.
 
 ### Two-Tier JIT Discovery Manifest
-- [ ] `INDEX_TIER1.json` generated and up to date across all portable pack skills (184+ skills).
+- [ ] `INDEX_TIER1.json` generated and up to date across all portable pack skills (187+ skills).
 - [ ] Startup active prompt slice kept strictly $\le 5\text{ KB}$, and `INDEX_TIER1.json` omits full `SKILL.md` markdown bodies.
 - [ ] All indexed skills carry valid lowercase `sha256:` digests matching canonical LF-normalized disk assets.
 
@@ -275,7 +275,7 @@ See [references/agent-discovery-engineer-review-checklist.md](references/agent-d
 - OWASP ASI Top 10 (2026) and AST10 skill security boundaries verified fail-closed with zero lethal trifecta combinations
 - no secrets or placeholder domains in any metadata file
 - compliance report records previous vs current scan score
-- `INDEX_TIER1.json` is generated, omits raw instruction bodies, covers all portable pack skills (184+) with exact SHA-256 digests, and passes `validate-discovery-manifests.py` and `generate-tier1-index.py --check`.
+- `INDEX_TIER1.json` is generated, omits raw instruction bodies, covers all portable pack skills (187+) with exact SHA-256 digests, and passes `validate-discovery-manifests.py` and `generate-tier1-index.py --check`.
 
 
 Last updated: 2026-11-06

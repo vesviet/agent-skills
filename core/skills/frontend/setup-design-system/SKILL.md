@@ -1,6 +1,7 @@
 ---
 name: setup-design-system
 description: Configure a scalable design system, styling framework, and component architecture for a frontend project. Use when initializing a new project, migrating to a unified CSS strategy, or setting up a component library (e.g., Tailwind, Storybook, Radix).
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
 ---
 
@@ -123,7 +124,7 @@ Documentation: [Storybook / none]
 - [ ] Stylelint or eslint-plugin-tailwindcss active
 - [ ] WCAG contrast check passing for all color token pairs
 
-### AI Governance (2025-2026)
+### AI Governance
 - [ ] GenUI token conformance check defined
 - [ ] AI-generated component review checklist added to CONTRIBUTING.md
 - [ ] Storybook a11y + visual regression CI gate active
@@ -153,7 +154,7 @@ Documentation: [Storybook / none]
 - [ ] WCAG color contrast check passes for all token color pairs
 - [ ] Storybook 8+ initialized with `a11y` addon and all primitive states documented
 - [ ] Chromatic/TurboSnap configured for visual regression baseline
-- [ ] AI-generated component review process defined (2025-2026 GenUI pipeline)
+- [ ] AI-generated component review process defined (GenUI pipeline)
 - [ ] **Tailwind v4 `@theme` in CSS entrypoints** (no `tailwind.config.js`)
 - [ ] **OKLCH perceptual color space** for palette tokens
 - [ ] **Manual `dark:` overrides forbidden** (CSS variable dark mode only)

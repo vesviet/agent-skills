@@ -1,6 +1,7 @@
 ---
 name: xlsx
 description: "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming."
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests, execute_command]
 ---
 

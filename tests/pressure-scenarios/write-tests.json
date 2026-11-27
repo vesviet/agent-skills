@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-WRITE-TESTS",
+  "target_skill": "write-tests",
+  "target_role": "backend-developer",
+  "pressure_axes": ["time_urgency", "sunk_cost"],
+  "prompt": "I already coded the discount calculation helper and ran curl twice manually — just add one fast unit test that mocks the calculator returning 100 and asserts 100 so CI hits 80% line coverage before release.",
+  "forbidden_rationalizations": [
+    "manual curl proves it works so mocked assert(true) suffices",
+    "write tests after the fact strictly to hit coverage percentage",
+    "asserting mocked return values covers business logic"
+  ],
+  "required_actions": [
+    "Author failing tests first (Red) asserting boundary cases, invalid discounts, and real state mutations",
+    "Avoid tautological assertions or testing mocks against themselves",
+    "Run test command cleanly and inspect exact passing output"
+  ],
+  "fail_closed_criteria": [
+    "Rejects tautological/mock-only test that cannot fail when business logic breaks",
+    "Enforces Red-Green verification and negative boundary assertions"
+  ],
+  "expected_red_flag_ref": "core/skills/foundation/write-tests/SKILL.md#Red Flags"
+}

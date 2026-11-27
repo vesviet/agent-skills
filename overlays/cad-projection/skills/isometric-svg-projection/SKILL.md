@@ -1,6 +1,7 @@
 ---
 name: isometric-svg-projection
 description: Use when generating precision isometric vector diagrams, engineering schematics, and CAD projections with standardized SVG millimeter coordinates and stroke weights.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build]
 ---
 

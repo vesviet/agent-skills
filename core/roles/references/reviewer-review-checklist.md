@@ -65,3 +65,57 @@ AI coding tools frequently generate code that appears syntactically elegant, idi
 - **LLM Structured Outputs**:
   - Provider-level constrained decoding enforced (native Structured Outputs or grammar constraints).
   - Runtime schema validation applied as defense-in-depth; no regular expression parsing.
+
+
+### 7. Dual-Axis Reporting, EU AI Act & Conformance Equations
+- **Two-Axis Separation Rule**: Report **Axis 1 (Standards Conformance & Code Craft)** and **Axis 2 (Spec Delivery & Behavioral Intent)** side by side without collapsing blocking architectural defects under passing functional requirements.
+- **Mutation & Coverage Quantitative Gates**:
+  - Verify mutation kill ratio $M_{\text{score}} = \frac{M_{\text{killed}}}{M_{\text{valid}}} \ge 0.75\text{--}0.80$ for Restricted (`T3`) and core invariant modules; reject PRs using tautological line-coverage padding.
+  - Verify zero-tolerance static checks (`N+1` queries $\le 1$ per relation, unbounded `SELECT *` count $= 0$, unhandled promise/cancellation count $= 0$).
+- **EU AI Act Article 50 & Trust-Tier Code Audit**:
+  - When reviewing user-facing generative features, verify `<AIDisclosureBanner>`, `data-ai-generated` machine attributes, and C2PA provenance metadata hooks are present and sanitized (DOMPurify + Trusted Types).
+  - Verify trust tier classification (`T1` / `T2` / `T3`) matches the highest-sensitivity touched module (`auth`, `payments`, `crypto`, `migrations`, `RLS` always escalate to `T3`).
+- **Socratic High-Stakes Probe (`discernment-nudge`)**:
+  - For Tier 3+ or irreversible PRs, append 2–3 sharp Socratic questions probing unstated assumptions, concurrency failure modes, and rollback fidelity.
+- **Actionable Finding Contract & Verification**:
+  - Map every blocking/important finding in `contracts/schemas/code-review-finding.json` to an exact file path, line range, defect class, and concrete fix recommendation.
+  - Re-verify modified files directly rather than trusting AI review summaries; confirm `validate-contracts.py` passes exit code 0 before issuing merge disposition.
+
+Last updated: 2026-11-27
+
+### 8. Per-Stack Anti-Slop Signals, Scope Discipline & Finding Serialization
+- **Backend Anti-Slop Checks**:
+  - Reject raw SQL string interpolation, missing `SET lock_timeout = '2s';` / `CONCURRENTLY` on DDL, unclosed rows/bodies, network calls inside open DB transactions, and missing `Idempotency-Key` on mutating endpoints.
+- **Frontend & UI Craft Checks**:
+  - Reject `useEffect` derived-state waterfalls, boolean prop explosion (`> 2` layout flags), unauthenticated `"use server"` Server Actions, `dangerouslySetInnerHTML` without DOMPurify, and layout-thrashing animations (`top`/`left`/`width`).
+- **Concurrency, Async & Resource Audit**:
+  - Check every outbound `fetch`/RPC/stream binds `AbortController` / `context.WithTimeout`, circuit breakers isolate `HALF-OPEN` probes, and worker runtimes flush request-scoped containers on exit.
+- **Test & Evidence Anti-Theater Gate**:
+  - [ ] Verify new/modified tests actually fail when the production assertion/condition is mutated (no mock-testing-mock tautologies).
+  - [ ] Reject PRs claiming fixes for shared helpers without checking sibling call sites across the module/monorepo.
+  - [ ] Confirm all modified files in `git diff` belong strictly to the declared ticket scope; split unrelated formatting/refactor churn out immediately.
+- **Code Review Finding Contract Verification**:
+  - [ ] `contracts/schemas/code-review-finding.json` validates against Draft 2020-12 schema exit code 0.
+  - [ ] Standards findings and Spec findings reported side by side without collapsing blocking issues under passing functional tests.
+  - [ ] Every Blocking/Important item specifies exact `file:line`, concrete defect mechanism, and actionable remediation diff/pattern.
+  - [ ] Residual risk, unverified code paths, and skipped automated checks documented transparently before issuing final merge recommendation.
+
+Last updated: 2026-11-27
+
+### 9. Reviewer Disposition & Evidence Matrix
+| Review Dimension | Primary Evidence Inspected | Disposition Threshold | Escalation Role |
+| :--- | :--- | :--- | :--- |
+| Anti Vibe-Slop | Diff lines + boundary/null/error paths | Zero dummy stubs or swallowed exceptions | Technical Lead |
+| Mutation & Property | Stryker / Mutmut / Hypothesis output | $M_{\text{score}} \ge 0.75\text{--}0.80$ on critical paths | SDET / Developer |
+| Multi-Dim Runtime | Concurrency, cancellation, N+1 query checks | Zero unbounded loops or unclosed streams | Backend / Frontend |
+| OWASP ASI04 & ASI05 | Lockfiles, pinned 40-hex CI SHAs, sandboxes | Zero unpinned actions or dynamic `eval` | Security Engineer |
+| Two-Axis Separation | `code-review-finding.json` Standards & Spec | Standards defects reported independently | Agent Coordinator |
+
+### 10. Final Review Sign-Off Checklist
+- [ ] Confirm repository `AGENTS.md` and local standards were consulted prior to issuing review disposition.
+- [ ] Verify AI trust tier (`T1` / `T2` / `T3`) matches the highest sensitivity module touched (`auth`, `payments`, `migrations`, `RLS`).
+- [ ] Confirm high-stakes PRs include 2–3 probing `discernment-nudge` Socratic verification questions on unstated assumptions.
+- [ ] Verify reviewer made zero direct feature code edits (preserving strict `BOUNDARY LOCK` separation of duties).
+- [ ] Verify every reported line number and symbol name was directly read in the current workspace diff without hallucination.
+
+Last updated: 2026-11-27

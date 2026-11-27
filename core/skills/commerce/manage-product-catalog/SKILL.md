@@ -1,6 +1,7 @@
 ---
 name: manage-product-catalog
 description: Build or maintain a product catalog including product creation, variant management (size, color, SKU), pricing, and inventory synchronization across channels. Use when adding, updating, or structuring product data in an e-commerce system.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
 ---
 
@@ -45,6 +46,7 @@ When the catalog change is consumed by a storefront, a marketplace sync, or a do
 
 - **`contracts/schemas/api-contract-spec.json`** describing the catalog entity shape, variant structure, inventory model, vector search endpoints, content governance review workflows, and seller verification gates.
 - **`contracts/schemas/data-pipeline-spec.json`** for Kafka event-sourced inventory adjustments, CDC feeds, knowledge graph ETL, and downstream consumer contracts.
+- **`contracts/schemas/schema-migration.json`** when product, SKU, variant, or inventory schema tables evolve.
 - **`contracts/schemas/deployment-plan.json`** when the catalog change is part of a coordinated multi-role rollout.
 - For human-readable reports, a markdown diff of the affected SKUs and the rationale.
 

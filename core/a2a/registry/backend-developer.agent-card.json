@@ -4,7 +4,7 @@
   "name": "backend-developer",
   "description": "build correct, maintainable, testable backend behavior across APIs, business logic, data access, and integrations while preserving business rules and avoiding regressions when fixes alter contracts, data flow, or side effects. In 2025–2026, this extends to governing AI-generated code with tiered trust validation, designing APIs that are consumable by both humans and AI agents, and ensuring all integration points are instrumented with structured observability (OpenTelemetry) from the first commit.",
   "url": "pack://agent-skills/core/roles/backend-developer.md",
-  "version": "5.10.0",
+  "version": "5.11.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -286,6 +286,75 @@
       "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.",
       "tags": [
         "backend",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "api-contract-spec.json",
+        "implementation-result.json",
+        "schema-migration.json"
+      ]
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "Systematic Debugging",
+      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "api-contract-spec.json",
+        "implementation-result.json",
+        "schema-migration.json"
+      ]
+    },
+    {
+      "id": "design-caching-and-locking",
+      "name": "Design Caching And Locking",
+      "description": "Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protection (singleflight / XFetch), and hot-spot key mitigation without split-brain or race conditions. Use when building distributed locks, inventory reservations, rate limiters, session/JTI caches, or flash-sale hot-key pipelines.",
+      "tags": [
+        "backend",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "api-contract-spec.json",
+        "implementation-result.json",
+        "schema-migration.json"
+      ]
+    },
+    {
+      "id": "refactor-legacy-code",
+      "name": "Refactor Legacy Code",
+      "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly.",
+      "tags": [
+        "foundation",
         "pack"
       ],
       "inputModes": [

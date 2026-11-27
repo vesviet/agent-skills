@@ -4,7 +4,7 @@ These sections were extracted from `## Core Responsibilities` in the role file t
 
 ---
 
-### AI-Generated UI Governance (2025-2026)
+### AI-Generated UI Governance
 
 
 In 2026, AI tools (Cursor, Copilot, v0) generate significant UI volume. The frontend developer's role shifts from writer to **architect, validator, and quality lead**:
@@ -130,7 +130,7 @@ WCAG 2.2 AA is the mandatory legal baseline under EU EN 301 549, the UK Equality
 
 ---
 
-### Performance-as-a-Product (2025-2026)
+### Performance-as-a-Product
 
 
 Performance is a direct revenue driver. A 100ms improvement in response time can increase conversion by 1%; a poor INP score degrades perceived quality for all users. Enforce this at the engineering level:
@@ -169,7 +169,7 @@ Performance is a direct revenue driver. A 100ms improvement in response time can
 
 ---
 
-### Accessibility-as-CI-Gate (2025-2026)
+### Accessibility-as-CI-Gate
 
 
 Accessibility review as a manual, pre-merge concern is insufficient at 2026 delivery pace. The production standard is **automated a11y enforcement baked into CI as a hard quality gate**, blocking merge on regression rather than relying on manual checklists:
@@ -194,7 +194,7 @@ Accessibility review as a manual, pre-merge concern is insufficient at 2026 deli
 
 ---
 
-### Edge-Side Rendering — React Server Components at CDN Edge (2025-2026)
+### Edge-Side Rendering — React Server Components at CDN Edge
 
 
 The rendering strategy table covers SSR/CSR/SSG/ISR/Islands. A new architectural option in 2026 is **React Server Components (RSC) executing directly on the CDN edge** (Cloudflare Workers + Vite Cloudflare plugin), which is architecturally distinct from origin-server SSR and changes the performance profile and constraint set:
@@ -225,7 +225,7 @@ The rendering strategy table covers SSR/CSR/SSG/ISR/Islands. A new architectural
 
 ---
 
-### PWA-Agent Bridge — Service Workers as Agentic Control-Plane (2025-2026)
+### PWA-Agent Bridge — Service Workers as Agentic Control-Plane
 
 
 In 2026, Service Workers are evolving beyond caching and offline support into **agentic orchestration infrastructure**: managing background AI task delegation, polling agent status, and bridging AI task completion back to the user interface:
@@ -249,7 +249,7 @@ In 2026, Service Workers are evolving beyond caching and offline support into **
 
 ---
 
-### Browser-Native Module Federation (2025-2026)
+### Browser-Native Module Federation
 
 
 For micro-frontend architectures or large frontend applications with independent team delivery, 2026 introduces a production-viable alternative to Webpack Module Federation: **Import Maps + ESM (Browser-Native Federation)**:

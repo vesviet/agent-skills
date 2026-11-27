@@ -4,7 +4,7 @@ Language-level and architecture-level conventions for Go (Golang) microservices.
 
 ## Tech Stack (2026)
 
-- **Language:** Go 1.25+ (container-aware GOMAXPROCS, `testing/synctest`, `encoding/json/v2`)
+- **Language:** Go 1.26+ (container-aware GOMAXPROCS, `testing/synctest`, `encoding/json/v2`)
 - **Framework:** Kratos **v3** (v2 is maintenance-only; import path changed)
 - **Architecture:** Clean Architecture / Hexagonal Architecture (Ports and Adapters)
 - **Database:** `sqlc` + `pgx/v5` (preferred) or GORM v2 (CRUD MVPs)
@@ -54,25 +54,5 @@ Additional v3 changes:
 - **Error Handling:** Explicit checking; wrap with `fmt.Errorf("...: %w", err)`.
 - **API:** ConnectRPC for new services (HTTP/1.1 + browser-native), gRPC-Go for existing high-perf internal services.
 - **Observability:** OTel compile-time instrumentation (`-toolexec` flag) for zero-code coverage; manual spans for business paths.
-
-## Standard 2026 Alignment
-
-This file is part of the agent-skills engineering pack. The 2026 upgrade
-pass added this footer so every prose file in the pack carries a
-consistent Standard 2026 pointer.
-
-- **OWASP ASI**: applied as described in `core/roles/role-standard.md`
-  (ASI01-ASI10) and the per-skill `## Security Guardrails (OWASP ASI)` sections.
-- **Failure Modes**: the rule in this file can be violated by drift, missing
-  context, or untracked exceptions. Concrete failure scenarios belong in the
-  related skill or workflow's `### Failure Modes` section.
-- **Output Contracts**: structured artifacts produced under this file must
-  conform to schemas in `core/contracts/schemas/`.
-- **Skill Toolbox Lock**: this file's rules are enforced by the role that
-  owns the affected action; the runtime gate is
-  `core/scripts/hooks/check-policy.py`.
-- **Commit / publish gate**: changes that affect user-visible behavior
-  follow the META-RULE in `core/rules/code.md` — no commit, no push, no
-  publish without explicit user confirmation.
 
 Last updated: 2026-09-01

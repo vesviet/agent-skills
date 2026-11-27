@@ -1,6 +1,7 @@
 ---
 name: write-real-estate-astro-data
 description: Draft or update Astro Content Collection Markdown/MDX for the Real Estate and HVAC portals. Use when editing files under `src/data` (paths relative to the workspace root).
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 

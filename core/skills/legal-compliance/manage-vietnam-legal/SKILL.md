@@ -1,6 +1,7 @@
 ---
 name: manage-vietnam-legal
 description: Use when assessing Vietnamese statutory compliance, vetting commercial contracts, auditing Personal Data Protection Law (PDPL) No. 91/2025/QH15 & Decree 356/2025/ND-CP compliance, screening AI Law No. 134/2025/QH15 risk tiers, or drafting formal legal opinions.
+version: "1.0.0"
 allowed-tools:
   - read_file
   - write_file

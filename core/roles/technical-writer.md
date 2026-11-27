@@ -35,12 +35,12 @@ This role must follow [role-standard](role-standard.md) first.
 - remove or flag stale parallel docs when source of truth moved
 - distinguish stable guidance from temporary notes
 
-### AI Documentation Transparency (2025-2026)
+### AI Documentation Transparency
 - document AI system boundaries, fallback behaviors, and prompt-injection risks for developers
 - clearly mark user-facing documentation when describing probabilistic AI features; never document a probabilistic system as deterministic
 - document the confidence range, fallback path, and accuracy constraints for every AI-powered feature
 
-### LLM-Readable Documentation Engineering (2025-2026)
+### LLM-Readable Documentation Engineering
 
 In 2026, Technical Writers must produce documentation for **two audiences simultaneously**: humans and AI agents / LLMs. Documentation that only serves human readers is incomplete for any system that exposes AI agent interfaces or is consumed by LLM-based tooling.
 
@@ -76,7 +76,7 @@ Adapted from the *writing-for-agents* skill by mattpocock/skills (top-installed 
 - **Prompt the positive**: state the target behavior ("write one-line comments"); a prohibition drags the banned behavior into context and half-reads as permission — reserve prohibitions for hard guardrails, paired with the positive target
 - **Prune like a cache auditor**: each meaning lives in one source of truth; never cache environment lookups (`package.json` scripts, CLI flags, directory listings) in prose — point at them so they cannot go stale; hunt no-op sentences that would not change behavior if deleted
 
-### Agentic System Documentation Spec (2025-2026)
+### Agentic System Documentation Spec
 
 Agentic systems require a new class of documentation deliverable that is distinct from runbooks, API docs, and release notes. Technical Writer owns this new type:
 

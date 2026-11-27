@@ -28,7 +28,7 @@ This role must follow [role-standard](role-standard.md) first.
 - running **AI evaluation gates** (golden dataset, LLM-as-Judge calibration) in CI before edge deploy
 
 ## Core Responsibilities
-### Edge AI & Serverless Optimization (2025-2026)
+### Edge AI & Serverless Optimization
 
 - optimize Workers AI inference latency and caching
 - govern AI/LLM request routing at the edge for cost control

@@ -121,6 +121,15 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **ASI07 Inter-Agent Communication**: the event contract is consumed by producers and consumers; emit a structured spec so each role can validate.
 - **ASI08 Cascading Failures**: when an event handler fails, surface the failure explicitly to the coordinator; do not silently drop the event.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Calling `kafka.Produce()` inside the DB transaction keeps things simple." | Broker slowness exhausts DB connections; DB rollback after publish corrupts state. | Persist to `outbox_events` in `InTx` and relay via `SKIP LOCKED`. |
+| "Events rarely arrive twice, so consumer dedupe is over-engineering." | At-least-once brokers and agent retries trigger duplicate billing/inventory ops. | Key idempotency on immutable CloudEvents `id` inside atomic storage. |
+| "Malformed payloads can just log a warning and return OK." | Silent poison-pill drops create invisible ledger and inventory drift. | Route schema/handler failures to a monitored DLQ with trace context. |
+| "Agent-emitted events won't loop back to themselves." | Unbounded producer-consumer feedback floods queues and token budgets. | Declare explicit termination bounds and register schemas before publishing. |
+
 ## Related Skills
 
 - **navigate-service**: Trace existing event patterns in the repo
@@ -129,3 +138,5 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **add-telemetry-instrumentation**: Wire OTel spans for publish/consume operations
 - **troubleshoot-service**: Debug failed consumers or publish flow issues
 - **commit-code**: Prepare the event change for delivery
+- Companion reference: [`references/transactional-outbox-and-cloudevents.md`](references/transactional-outbox-and-cloudevents.md)
+- Companion example: [`examples/go-outbox-skip-locked-relay.go`](examples/go-outbox-skip-locked-relay.go)

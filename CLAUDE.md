@@ -1,190 +1,57 @@
 # Agent Skills — Global Engineering Pack (Claude Code)
 
-Pack version: **5.10.0** | Protocol: **A2A 1.0** | Adapter: `adapters/claude/`
+Pack version: **5.11.0** | Protocol: **A2A 1.0** | Adapter: `adapters/claude/`
 
-This repository contains a reusable, language-agnostic engineering skill pack for software delivery (**39 Roles** | **184 Skills** [170 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**).
-
-## Standard 2026-2027 Compliance
-
-- **OWASP ASI01-10**: Agentic security standards
-- **OWASP AST01-10**: Skill security with lethal trifecta
-- **EU AI Act Article 50**: Transparency disclosure (AIDisclosureBanner, C2PA)
-- **A2A 1.0**: Agent-to-agent (Linux Foundation, stateless)
-- **MCP 2026-07-28**: Stateless protocol, OAuth 2.1 + PKCE
-- **WCAG 2.2**: New accessibility criteria
-- **Core Web Vitals**: INP < 200ms
-
----
+Portable engineering pack (**39 Roles** | **187 Skills** [173 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50**, **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
 
 ## Mandatory Rules (Always-On)
 
-Before ANY action, read and follow `core/rules/code.md`. Key constraints:
+Read and follow `core/rules/code.md` before ANY action:
 
-- **META-RULE**: Before finalizing any response or executing a command, verify the action against `core/rules/code.md`. If any step violates a rule, halt and ask the user for permission. (In Claude Code: this includes bash commands and tool calls.)
-- Do NOT create a commit unless the user explicitly confirms that specific commit action.
-- Do NOT push commits, create tags, or publish releases unless the user explicitly confirms.
-- NEVER commit `.dev.vars`, `.env`, or other local environment files; verify `git status` and keep them in `.gitignore`.
-- Repo-local rules override these defaults when they are explicitly present.
-- Ensure all code changes pass local linters, tests, and build checks before committing.
-- Do NOT expose secrets, credentials, or sensitive values in any user-visible artifact.
-- Do NOT mention agents, AI workflow, or internal process metadata in commits, changelogs, or release notes.
-- Prefer repo-local standards, templates, and workflows when they exist.
-- Do not invent repository conventions, paths, or branching models not present in the active codebase.
-- Prefer no comment over comments that merely restate the code.
-- Keep code comments implementation-focused and within 3 lines, unless a longer comment is required for doc comments, file headers, or tooling directives.
-
-Full rules: `core/rules/code.md`
-
----
+- **META-RULE**: Before finalizing any response or executing a command (including bash/tool calls), verify the action against `core/rules/code.md`. If any step violates a rule, halt and ask the user for permission.
+- Do NOT create a commit unless the user explicitly confirms; do NOT push, create tags, or publish releases without explicit confirmation.
+- NEVER commit `.dev.vars`, `.env`, or local env files; verify `git status` and keep them in `.gitignore`.
+- Repo-local rules override these defaults when explicitly present; prefer repo-local standards, templates, and workflows; do not invent conventions.
+- Ensure all code changes pass local linters, unit tests, and build checks before committing.
+- Do NOT expose secrets, credentials, or sensitive values, and do NOT mention agents, AI workflow, or internal process metadata in commits, changelogs, or release notes.
+- Prefer no comment over comments that merely restate the code; keep code comments implementation-focused and within 3 lines unless required for doc comments, headers, or tooling directives.
 
 ## Policy-as-Code (Claude Code)
 
-Before executing any state-changing bash command or tool call:
+Before state-changing bash commands or tool calls:
+1. Identify the active role (default: `agent-coordinator`), map the action in `core/policies/mcp-tool-map.yaml`, check `core/policies/action-boundaries.yaml` (`allowed` / `requires_approval` / `denied`), and classify outputs with `core/policies/data-classification.yaml`.
+2. Configure `.claude/settings.json` from `adapters/claude/settings.template.json` for `PreToolUse` hooks, or run:
+   `AGENT_SKILLS_ROOT=$(pwd) AGENT_ACTIVE_ROLE=<role> CURSOR_TOOL_NAME=<tool> python3 core/scripts/hooks/check-policy.py`
+3. Slash commands (`adapters/claude/commands/`): `/check-policy`, `/coordinate`, `/review`.
 
-1. Identify the active role (default: `agent-coordinator` if none assigned).
-2. Map the operation to an action ID using `core/policies/mcp-tool-map.yaml`.
-3. Check the role's entry in `core/policies/action-boundaries.yaml`:
-   - `allowed` → proceed
-   - `requires_approval` → pause and confirm with user
-   - `denied` → refuse and explain
-4. Classify any output data with `core/policies/data-classification.yaml` before sharing.
+## Role System (`core/roles/README.md`)
 
-Configure `.claude/settings.json` (via `adapters/claude/settings.template.json`) to automate pre-command verification via `PreToolUse` hooks, or run manually:
-
-```bash
-AGENT_SKILLS_ROOT=$(pwd) AGENT_ACTIVE_ROLE=<role> CURSOR_TOOL_NAME=<tool> \
-  python3 core/scripts/hooks/check-policy.py
-```
-
-Available slash commands (`adapters/claude/commands/`):
-- `/check-policy` — audit active role permissions against `action-boundaries.yaml`
-- `/coordinate` — dispatch multi-role plan via `agent-coordinator`
-- `/review` — perform rigorous code review with `code-review-finding.json`
-
----
-
-## Role System
-
-When the user assigns a Role:
-
-1. Read `core/roles/role-standard.md` first.
-2. Read `core/roles/<role-name>.md` for the specific role.
-3. Follow the **SKILL TOOLBOX LOCK**: Only use Primary Skills from the role's Skill Toolbox. Supporting Skills require collaboration context. Skills outside the Toolbox require explicit user permission.
-4. Follow the **BOUNDARY LOCK**: If a task falls outside the role's core responsibilities, politely decline and recommend the appropriate role.
-
-Available roles: `core/roles/README.md`
-
----
+When assigned a Role:
+1. Read `core/roles/role-standard.md` first, then `core/roles/<role-name>.md`.
+2. Follow **SKILL TOOLBOX LOCK**: prefer Primary Skills directly; use Supporting Skills only in collaboration/delegation; outside skills require explicit user permission.
+3. Follow **BOUNDARY LOCK**: decline tasks outside the role's core responsibilities and recommend the right role.
 
 ## A2A 1.0 (Claude Code)
 
-When operating as an AI agent under this pack:
+1. Discover agents via `core/a2a/.well-known/agent-registry.json` and `core/a2a/registry/<role>.agent-card.json` (`python3 core/scripts/generate-a2a-registry.py`).
+2. Emit structured JSON contracts from `core/contracts/schemas/` and follow `agent-a2a-protocol` (`a2a-task.json` with UUID v4 `task_id` → SSE `a2a-task-progress.json` → `a2a-artifact.json` + `a2a-task-status.json`; cancel via `state: canceled` + `cancel_reason`).
+3. Delegate cross-role work via `agent-delegation` / `/agent-a2a-delegation`; obey `action-boundaries.yaml`, `data-classification.yaml`, and `mcp-tool-map.yaml`.
+4. Coordinator publishes `coordination-plan.json` and per-phase `a2a-task.json`; use `agent-prompt-lifecycle` and `agent-semantic-memory` for durable sessions (`adapters/claude/CLAUDE_ADAPTER.md`).
 
-1. **Discover agents** via `core/a2a/.well-known/agent-registry.json` and per-role `core/a2a/registry/<role>.agent-card.json`. Regenerate with:
-   ```bash
-   python3 core/scripts/generate-a2a-registry.py
-   ```
-2. **Output structured JSON contracts** from `core/contracts/schemas/` for cross-role handoffs — not prose-only.
-3. **Use full A2A lifecycle** via `agent-a2a-protocol` skill:
-   - Submit: `a2a-task.json` (`state: submitted`, UUID v4 `task_id`)
-   - Stream: `a2a-task-progress.json` SSE events while `working`
-   - Complete: `a2a-artifact.json` + `a2a-task-status.json`
-   - Cancel: set `state: canceled` with `cancel_reason`
-4. **Delegate** with `agent-delegation` / workflow `/agent-a2a-delegation` when work crosses role boundaries.
-5. **Obey Policy-as-Code**: check `action-boundaries.yaml`, `data-classification.yaml`, and `mcp-tool-map.yaml` before state-changing actions.
-6. **Coordinator pattern**: when acting as Agent Coordinator, publish `coordination-plan.json` and issue per-phase `a2a-task.json` with `assignee_agent_card` from registry.
-7. **PromptOps & memory**: use `agent-prompt-lifecycle` and `agent-semantic-memory` for long-running or multi-session work.
+## Skills, Workflows & Validation
 
-Adapter reference: `adapters/claude/CLAUDE_ADAPTER.md`
-
----
-
-## Skills
-
-Core skills (170 across 22 categories) live under `core/skills/` organized by taxonomy:
-
-- `core/skills/agent/` — A2A protocol, context management, memory, orchestration, quality gates
-- `core/skills/foundation/` — commit, review, test, navigate, troubleshoot, write
-- `core/skills/backend/` — API endpoints, events, service clients, scaffolding
-- `core/skills/frontend/` — UI components, pages, API client, testing, design system
-- `core/skills/platform/` — deployment, runtime debug, telemetry, Cloudflare, AWS
-- `core/skills/commerce/` — checkout, payment, catalog, fulfillment
-- `core/skills/security-data/` — secrets, database, security audit, pipelines
-- `core/skills/documentation/` — technical docs, llms.txt, tech radar
-- `core/skills/education/` — learning plans, exercises, grading
-
-Overlay-specific skills (14 across 21 overlays) live under `overlays/` and load only when the active repository needs them.
-
-Skills index: `core/skills/README.md`
-
----
-
-## Workflows
-
-When executing a workflow from `core/workflows/`:
-
-1. Output a markdown checklist `[ ]` for ALL steps.
-2. Process only ONE step at a time.
-3. Mark each step as `[x]` and explain the result before moving to the next.
-4. Respect the `Role:` tag on each step — that role owns the step.
-
-Available workflows: `core/workflows/README.md`
-
----
-
-## Validation
-
-Run before treating any pack change as complete:
-
-```bash
-python3 core/scripts/validate-all.py
-python3 core/scripts/generate-a2a-registry.py
-```
-
----
+- **Core skills (173 across 22 categories)** under `core/skills/` (`agent`, `foundation`, `backend`, `frontend`, `platform`, `commerce`, `security-data`, `documentation`, `education`, etc. — see `core/skills/README.md`).
+- **Overlay-specific skills (14 across 21 overlays)** under `overlays/` — load only when needed (`overlays/README.md`).
+- **Workflows (`core/workflows/README.md`)**: output a markdown checklist `[ ]` for all steps, process only ONE step at a time, mark `[x]` with results, and respect each step's `Role:` tag.
+- **Validation**: `python3 core/scripts/validate-all.py` and `python3 core/scripts/generate-a2a-registry.py`.
 
 ## Quick Reference
 
-| Need | Go to |
-|------|-------|
-| Rules (always-on) | `core/rules/code.md` |
-| Policy check script | `core/scripts/hooks/check-policy.py` |
-| Role standard | `core/roles/role-standard.md` |
-| All roles | `core/roles/README.md` |
-| All skills | `core/skills/README.md` |
-| All workflows | `core/workflows/README.md` |
-| A2A registry | `core/a2a/.well-known/agent-registry.json` |
-| Agent cards | `core/a2a/registry/<role>.agent-card.json` |
-| Antigravity adapter | `adapters/antigravity/ANTIGRAVITY.md` |
-| Cursor/Kiro hooks | `adapters/cursor/README.md` |
-| Kiro steering | `.kiro/steering/agent-skills.md` |
-| Kilo Code rules | `.kilocode/rules/agent-skills.md` |
-| Codex adapter | `core/codex/README.md` |
-| Claude adapter | `adapters/claude/CLAUDE_ADAPTER.md` |
-| Claude settings template | `adapters/claude/settings.template.json` |
-| Claude slash commands | `adapters/claude/commands/` |
-| Action boundaries | `core/policies/action-boundaries.yaml` |
-| MCP tool map | `core/policies/mcp-tool-map.yaml` |
-| Overlay index | `overlays/README.md` |
-
-## Standard 2026 Alignment
-
-This file is part of the agent-skills engineering pack. The 2026 upgrade
-pass added this footer so every prose file in the pack carries a
-consistent Standard 2026 pointer.
-
-- **OWASP ASI**: applied as described in `core/roles/role-standard.md`
-  (ASI01-ASI10) and the per-skill `## Security Guardrails (OWASP ASI)` sections.
-- **Failure Modes**: the rule in this file can be violated by drift, missing
-  context, or untracked exceptions. Concrete failure scenarios belong in the
-  related skill or workflow's `### Failure Modes` section.
-- **Output Contracts**: structured artifacts produced under this file must
-  conform to schemas in `core/contracts/schemas/`.
-- **Skill Toolbox Lock**: this file's rules are enforced by the role that
-  owns the affected action; the runtime gate is
-  `core/scripts/hooks/check-policy.py`.
-- **Commit / publish gate**: changes that affect user-visible behavior
-  follow the META-RULE in `core/rules/code.md` — no commit, no push, no
-  publish without explicit user confirmation.
+| Need | Go to | Need | Go to |
+|------|-------|------|-------|
+| Rules & policy hook | `core/rules/code.md`, `core/scripts/hooks/check-policy.py` | Antigravity / Cursor / Codex | `adapters/antigravity/ANTIGRAVITY.md`, `adapters/cursor/README.md`, `core/codex/README.md` |
+| Role standard & catalog | `core/roles/role-standard.md`, `core/roles/README.md` | Kiro / Kilo Code | `.kiro/steering/agent-skills.md`, `.kilocode/rules/agent-skills.md` |
+| Skills & workflows | `core/skills/README.md`, `core/workflows/README.md` | Claude adapter & templates | `adapters/claude/CLAUDE_ADAPTER.md`, `adapters/claude/settings.template.json`, `adapters/claude/commands/` |
+| A2A registry & cards | `core/a2a/.well-known/agent-registry.json`, `core/a2a/registry/` | Policies & overlays | `core/policies/action-boundaries.yaml`, `core/policies/mcp-tool-map.yaml`, `overlays/README.md` |
 
 Last updated: 2026-09-10

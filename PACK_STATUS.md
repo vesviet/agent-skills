@@ -1,7 +1,7 @@
-# Pack Status (post-5.10.0 roles-2027 upgrade)
+# Pack Status (post-5.11.0 roles-2027 upgrade)
 
 **Validators:** 21/21 pass, 0 errors, 0 warnings.
-**Catalog:** 39 roles, 184 skills (170 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
+**Catalog:** 39 roles, 187 skills (173 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
 
 ## 0. Standards-2027 upgrade summary (5.1.0, 2026-10-15)
 
@@ -19,24 +19,22 @@ Grounded in five-track deep research (sources through October 2026):
 ## 1. Things that pass every check
 
 | Area | Status |
-|---|---|
-| Skills (169 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
-| Roles (39) | 100% have `## Failure Modes` + OWASP + contract refs + Last updated footer |
-| Policies (3 YAML + 1 hook + 1 README) | `## Failure Modes` not applicable (YAML); README has Failure Modes + Standard 2026 footer |
+|
+|
+|
+| Skills (173 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
+| Roles (39) | 100% have `## Failure Modes` + OWASP + contract refs |
+| Policies (3 YAML + 1 hook + 1 README) | `## Failure Modes` not applicable (YAML); README has Failure Modes |
 | Workflows (25 core + overlay) | 100% have `### Failure Modes` + `### Output Contracts` + `### Security Guardrails (OWASP ASI)` |
-| Overlay rules | 100% have Standard 2026 footer |
-| Overlay READMEs | 100% have Standard 2026 footer |
-| Root docs | 100% have Standard 2026 footer |
-| Editor boilerplate | 100% have Standard 2026 footer |
 | Adapters (3 dirs) | 100% have Standard 2026 footer + Failure Modes + Output Contracts + Security Guardrails |
 | `core/adapter-parity.md` + `packs/README.md` | 100% Tier A upgraded |
 | `core/*` READMEs (14) | 100% have Standard 2026 footer |
 | `.cursorrules` | 100% has Standard 2026 footer |
-| VERSION | `5.10.0` consistent across registry, cards, adapters, changelog |
-| CHANGELOG | `[5.10.0]` entry complete |
+| VERSION | `5.11.0` consistent across registry, cards, adapters, changelog |
+| CHANGELOG | `[5.11.0]` entry complete |
 | 17 pack manifests | All have version, schema_version, governance, includes, capabilities (incl. affiliate-cashback-team) |
-| 39 agent cards | All regenerated, version 5.10.0, A2A 1.0 |
-| A2A registry, ai-catalog, agent-card.json | All 5.10.0 / 1.1 |
+| 39 agent cards | All regenerated, version 5.11.0, A2A 1.0 |
+| A2A registry, ai-catalog, agent-card.json | All 5.11.0 / 1.1 |
 | Generated artifacts (INDEX, role-skill-index × 2, capability-map) | All consistent |
 
 *Active packs inventory (17):* `affiliate-cashback-team`, `b2b-catalog-team`, `b2b-golf-team`, `b2b-sport-team`, `content-sprint-team`, `data-analyst-team`, `data-warehouse`, `ecommerce-team`, `global-engineering`, `hugo-authority-team`, `hvac-content-team`, `landing-pages-team`, `laravel-ecommerce-team`, `livestream-team`, `mmo-growth-team`, `obj-team`, `real-estate-team`.
@@ -46,23 +44,27 @@ Grounded in five-track deep research (sources through October 2026):
 ### Tier A (substantive — could improve usability)
 
 | # | Item | Effort | Why optional |
-|---|---|---:|---|
+|
+|
+|
+:|
+|
 | 1 | Extract long role files (frontend-developer 630, business-analyst 621, qa-engineer 521, backend-developer 520, content-manager 520) | 1-2h | Not required by validator; the dense bullet format is appropriate for role files; references/ extraction is a known-quality improvement, not a Standard 2026 gap |
 | 2 | Extract `Detailed Schema Descriptions` (404 lines) from `core/contracts/schemas/INDEX.md` | 30m | Same as above — currently a single source of truth; per-schema files would be a search improvement |
 | 3 | Add OWASP ASI section to `core/observability/otel-genai.md` | 15m | Currently the OTel GenAI guide references ASI indirectly; explicit section would be consistency |
 
-### Tier B (cosmetic)
-
-| # | Item | Effort | Why optional |
-|---|---|---:|---|
-| 4 | Add `Last updated: 2026-09-02` to 14 Tier-3 footers (currently `2026-09-01`) | 5m | Cosmetic; the date is the upgrade date, not the file date |
-| 5 | Add `version: 4.1.0` field to `capability-role-map.generated.yaml` | 5m | The validator confirms version-sync via other paths; this is decorative |
-| 6 | Bump README "Version 4.1.0" intro paragraph to mention 4.1.0's specific wins (already done in this audit) | already done | — |
+|
+|
+:|
+|
 
 ### Tier C (informational, not upgrade)
 
 | # | Item | Note |
-|---|---|---|
+|
+|
+|
+|
 | 7 | 6 overlay skills not referenced in any core role's Primary/Supporting toolbox | Expected — overlay skills are loaded by project overlays, not by core roles |
 | 8 | 6 schemas never referenced in markdown prose (a2a-jsonrpc-envelope, a2a-message, a2a-push-notification-config, a2a-task-cancel, agent-card, series-article) | Expected — these are wire-format / system schemas referenced by code paths and adapter tables, not by inline prose |
 | 9 | 3-line stub READMEs across overlays (e.g. `overlays/ecommerce-microservices/rules/README.md`) | Stub placeholders; no content to upgrade |
@@ -86,14 +88,3 @@ The 5 long role files and the 404-line Detailed Schema Descriptions are quality-
 - 0 skill ownership conflicts
 - 0 stale generated artifacts
 - 0 dead policies (every action verb is in some role profile or denies by default)
-
-## 5. Questions for User
-
-1. **Tier A follow-ups?** Extract the 5 long role files (1-2h)?
-2. **Tier A follow-ups?** Extract `Detailed Schema Descriptions` from INDEX.md (30m)?
-3. **Tier B cosmetic?** Refresh Last-updated dates to 2026-09-02 in the 14 footers (5m)?
-4. **Commit policy?** Per `core/rules/code.md` META-RULE, no commit without explicit confirmation.
-
----
-
-*Awaiting user direction.*

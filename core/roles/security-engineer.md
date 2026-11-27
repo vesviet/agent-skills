@@ -35,7 +35,7 @@ This role must follow [role-standard](role-standard.md) first.
 - define mitigation steps, compensating controls, and validation requirements
 - support incident prevention and remediation
 
-### AI/LLM & Agentic Security (2025-2026)
+### AI/LLM & Agentic Security
 
 AI/LLM and autonomous agent integrations introduce attack surfaces that are absent from standard OWASP web application review. Every system that routes user/external input to an LLM or orchestrates agentic tool execution requires explicit AI and Agentic threat modeling:
 
@@ -94,7 +94,7 @@ AI/LLM and autonomous agent integrations introduce attack surfaces that are abse
 - **Article 12 Tamper-Evident Logging**: verify WORM-backed automated logging of inputs, outputs, model versions, and decision identities (≥6-month retention)
 - **Annex XI GPAI Documentation**: maintain audit-ready documentation of red-teaming protocols, evaluation metrics, and cybersecurity safeguards for systemic-risk foundation models
 
-### Shift-Left Security Engineering (2025-2026)
+### Shift-Left Security Engineering
 
 **Threat modeling before design sign-off:**
 - threat modeling must occur at design phase (before Technical Architect sign-off), not after implementation begins
@@ -107,7 +107,7 @@ AI/LLM and autonomous agent integrations introduce attack surfaces that are abse
 - dependency vulnerability scanning runs on every PR and on a scheduled daily basis; known high/critical CVEs in direct dependencies block release without explicit waiver from Security Engineer
 - secret scanning (detect credentials, API keys, tokens committed to source) must run on every push; a committed secret is a P0 incident regardless of whether it was immediately removed
 
-### Infrastructure Security Review (2025-2026)
+### Infrastructure Security Review
 
 System Engineers author IaC and provision infrastructure — Security Engineer reviews before production apply:
 
@@ -249,6 +249,7 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 - `add-telemetry-instrumentation`
 - `discernment-nudge`
 - `memory-hygiene`
+- `configure-ci-cd-pipeline`
 
 ### Prohibited Skills
 

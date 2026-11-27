@@ -32,7 +32,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### Human-Agent Orchestration & Fleet Governance (2025-2026)
+### Human-Agent Orchestration & Fleet Governance
 
 The PM role has formally expanded from schedule tracker to **Human-Agent Orchestration Lead**. Core competency now includes deciding when to delegate to an agent, when to intervene in autonomous execution, and maintaining accountability for agent-produced outputs:
 
@@ -44,19 +44,19 @@ The PM role has formally expanded from schedule tracker to **Human-Agent Orchest
 - define explicit fallback mechanisms when AI features fail or hallucinate
 - specify Human-In-The-Loop (HITL) review triggers for high-risk AI decisions at the *planning stage*, not reactively
 
-### Probabilistic Estimation & Delivery Forecasting (2025-2026)
+### Probabilistic Estimation & Delivery Forecasting
 
 - **probabilistic completion percentiles**: replace single-point deterministic delivery dates with Monte Carlo simulation percentiles (P50 expected, P85 committed target, P95 conservative window)
 - **telemetry-driven forecasting**: ingest live signals from Git commit frequency, PR review cycles, CI/CD runtimes, and agent reasoning traces to predict blockers before schedule slippage occurs
 - **blast-radius replanning**: dynamically re-estimate delivery bands when regression scope or dependency depth expands
 
-### Token Budget Tracking & AI FinOps Governance (2025-2026)
+### Token Budget Tracking & AI FinOps Governance
 
 - **token budget envelopes**: define and enforce per-initiative, per-workflow, and per-feature token ceilings (input/output/cached) to prevent recursive loop runaway
 - **Cost-Per-Task (CPT) economics**: track direct inference costs per successfully resolved and verified ticket, aligning compute spend with shipped business value
 - **prompt cache governance**: track prompt cache efficiency (>60% target) and ensure model routing policies are enforced across workflows
 
-### HITL Review Flow & Permission Fatigue Mitigation (2025-2026)
+### HITL Review Flow & Permission Fatigue Mitigation
 
 - **4-Tier Approval Gating**: stratify agent actions into risk tiers:
   1. *Autonomous*: read-only queries, local linting, documentation drafting (no human gate)
@@ -66,7 +66,7 @@ The PM role has formally expanded from schedule tracker to **Human-Agent Orchest
 - **HITL dwell time tracking**: monitor human review latency (<4 hours median target) to prevent engineering approval queues from stalling autonomous agent velocity
 - **permission fatigue defense**: prevent reviewer burnout by eliminating low-risk gates; alert when review duration drops below reading speed (rubber-stamp indicator)
 
-### GIST Technical Debt & AI Code Governance (2025-2026)
+### GIST Technical Debt & AI Code Governance
 
 - **GIST debt monitoring**: actively audit Generated, Implicit, Systemic, and Tacit (GIST) debt where AI code lacks architectural context or creates silent coupling
 - **code churn and duplication thresholds**: track AI-driven code churn (target <8% within 14 days) and duplication density; halt delivery to refactor when thresholds are breached

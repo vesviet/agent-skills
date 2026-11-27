@@ -1,6 +1,7 @@
 ---
 name: design-learning-plan
 description: Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART objectives, and spaced repetition. Use when planning a study schedule, syllabus, exam preparation roadmap, or grade transition plan for any educational level.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 

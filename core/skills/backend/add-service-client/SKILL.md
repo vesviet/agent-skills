@@ -165,3 +165,5 @@ When service clients interact with external or internal Model Context Protocol (
 - **add-api-endpoint**: Expose the new client-backed behavior safely
 - **add-telemetry-instrumentation**: Wire OTel span for the outbound call
 - **commit-code**: Prepare the integration for delivery
+- Companion reference: [`references/resilient-client-circuit-breaker-specs.md`](references/resilient-client-circuit-breaker-specs.md)
+- Companion example: [`examples/ts-circuit-breaker-full-jitter-client.ts`](examples/ts-circuit-breaker-full-jitter-client.ts)

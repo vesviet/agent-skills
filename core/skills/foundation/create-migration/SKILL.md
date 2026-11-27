@@ -1,6 +1,7 @@
 ---
 name: create-migration
 description: Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
 ---
 
@@ -141,6 +142,15 @@ backfill, and the data classification of any new column.
 - **Rollback over-promised**: the rollback path is declared "safe" but the destructive change is not reversible. Mitigation: document the rollback as "partial" or "unsafe" when the data has already changed; never claim a destructive data change is fully reversible.
 - **PII column added without classification**: a new column stores customer PII but is not classified. Mitigation: classify every new column with `data-classification.yaml`; surface restricted columns in the migration report.
 - **Permanent flag without cleanup**: a feature flag is introduced to gate the migration but has no cleanup target. Mitigation: every flag must carry an ISO 8601 cleanup target.
+
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Just rename/drop the column directly in one migration — the table is small today." | Running old app pods crash during rolling deploys on missing columns. | Use 3-phase Expand-Contract across separate safe deployments. |
+| "`CREATE INDEX` without `CONCURRENTLY` is fine for a quick fix." | Acquires write-blocking locks and stalls production traffic behind DDL wait queues. | Declare `SET lock_timeout = '2s';` and build indexes `CONCURRENTLY`. |
+| "I'll backfill all rows in one `UPDATE` query." | Massive WAL bloat, replication lag, and long-held row locks crash replicas. | Batch backfills in `500–2000` keyset rows with throttling pauses. |
+| "Rollback isn't needed if forward migration looks clean." | Partial failures leave unrecoverable corrupt production schemas. | Author explicit down-scripts or document partial-rollback limits honestly. |
 
 ## Security Guardrails (OWASP ASI)
 

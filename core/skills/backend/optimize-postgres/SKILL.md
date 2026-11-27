@@ -81,6 +81,15 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **ASI05 RCE Guard**: never interpolate untrusted identifiers into DDL statements or query analyzer strings.
 - **ASI07 Inter-Agent Communication**: emit structured `schema-migration.json` detailing locking behavior and rollout safety.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Query looks fast on 100 local dev rows, so `EXPLAIN (ANALYZE, BUFFERS)` isn't needed." | Production table sizes hit seq-scan cliffs and `external merge Disk` spills. | Capture buffer-verified `EXPLAIN (ANALYZE, BUFFERS)` plans before merging. |
+| "Increase `max_connections` to 500 instead of tuning pool sizes." | Context-switching and memory exhaustion tank database throughput under load. | Use transaction-mode pooling (`6543`, `statement_cache_size=0`) bounded by cores. |
+| "Skip `lock_timeout` so the migration finishes reliably." | Queued `ACCESS EXCLUSIVE` DDL blocks every subsequent read/write on the pool. | Prepend `SET lock_timeout = '2s';` and use two-phase `NOT VALID` constraints. |
+| "Leave a failed `CREATE INDEX CONCURRENTLY` alone; we'll fix it next sprint." | `indisvalid=false` indexes consume disk and slow every `INSERT`/`UPDATE`. | Inspect `WHERE NOT indisvalid` and drop/rebuild failed indexes immediately. |
+
 ## Related Skills
 
 - **create-migration**: Author additive schema migrations and rollback scripts

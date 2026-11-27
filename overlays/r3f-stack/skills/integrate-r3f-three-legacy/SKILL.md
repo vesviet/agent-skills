@@ -1,6 +1,7 @@
 ---
 name: integrate-r3f-three-legacy
 description: Integrate or migrate between React Three Fiber and legacy imperative Three.js code by controlling scene ownership, render loops, loaders, interaction state, and cleanup boundaries. Use when a 3D web app mixes R3F with older Three.js modules, global bridge state, or imperative scene utilities and needs safe coexistence or staged migration.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build, run_dev_server, run_tests]
 ---
 
@@ -23,7 +24,7 @@ Use this skill when a 3D frontend mixes React Three Fiber with older imperative 
 - preserve current interaction behavior while reducing architectural overlap
 - verify migration or bridge changes against nearby flows, not only the target scene
 
-### 2025-2026: AI-Generated 3D Scene Code Review
+### AI-Generated 3D Scene Code Review
 
 When AI tools generate R3F components or Three.js bridge code, apply these additional checks:
 

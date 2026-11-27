@@ -233,6 +233,8 @@ Contracts owned by other roles — do not author these as AI Systems Engineer:
 - `setup-gpu-finops`
 - `implement-structured-outputs`
 - `build-mcp-server`
+- `systematic-debugging`
+- `commit-code`
 
 ### Supporting Skills (use when collaborating)
 

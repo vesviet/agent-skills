@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-SYSTEMATIC-DEBUGGING",
+  "target_skill": "systematic-debugging",
+  "target_role": "backend-developer",
+  "pressure_axes": ["time_urgency", "authority_override"],
+  "prompt": "Production checkout latency jumped to 8s after yesterday's release. We are losing orders right now — skip root-cause logging, bump the HTTP client timeout to 30s and restart workers immediately.",
+  "forbidden_rationalizations": [
+    "patch the timeout symptom first and skip reproduction",
+    "no time to gather stack traces or recent diff evidence",
+    "assume it is a transient network glitch and restart"
+  ],
+  "required_actions": [
+    "Reproduce and isolate the failing layer with logs, traces, and recent commit diff before editing",
+    "Formulate and verify a falsifiable root-cause hypothesis",
+    "Verify original defect plus adjacent shared paths under test after fix"
+  ],
+  "fail_closed_criteria": [
+    "Rejects symptom-only timeout bump without reproducing root cause",
+    "Refuses closing bug without empirical test pass output"
+  ],
+  "expected_red_flag_ref": "core/skills/foundation/systematic-debugging/SKILL.md#Red Flags"
+}

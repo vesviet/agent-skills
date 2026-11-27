@@ -680,6 +680,17 @@ SKILL_ALIASES = {
     "webapp-server-runner": ["webapp-server-runner"],
     "webapp_server_runner": ["webapp-server-runner"],
     "with_server": ["webapp-server-runner"],
+
+    # Developer Whitespace Gold Standard Trinity Additions
+    "design-caching-and-locking": ["design-caching-and-locking"],
+    "caching_and_locking": ["design-caching-and-locking"],
+    "redis_lua_fencing": ["design-caching-and-locking"],
+    "refactor-legacy-code": ["refactor-legacy-code"],
+    "refactor_legacy_code": ["refactor-legacy-code"],
+    "characterization_testing": ["refactor-legacy-code"],
+    "configure-ci-cd-pipeline": ["configure-ci-cd-pipeline"],
+    "configure_ci_cd_pipeline": ["configure-ci-cd-pipeline"],
+    "github_actions_hardening": ["configure-ci-cd-pipeline"],
 }
 
 

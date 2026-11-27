@@ -161,3 +161,5 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **deploy-aws-eks-workloads**: Kubernetes deployment, Karpenter node provisioning, and Pod Identity
 - **debug-runtime-platform**: Diagnosing pod crash loops, NCCL deadlocks, and container networking
 - **add-telemetry-instrumentation**: OpenTelemetry Collector pipelines and GenAI semantic conventions
+- Companion reference: [`references/vllm-v1-paged-attention-and-kv-tiering.md`](references/vllm-v1-paged-attention-and-kv-tiering.md)
+- Companion example: [`examples/vllm-production-serve-config.yaml`](examples/vllm-production-serve-config.yaml)

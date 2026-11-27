@@ -1,6 +1,7 @@
 ---
 name: build-credit-scorecard
 description: Use when building regulatory credit risk scorecards, performing monotonic WOE binning, evaluating IV thresholds, calibrating PDO point scales, and tracking PSI drift.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database]
 ---
 

@@ -69,6 +69,7 @@ class TestP0PostCompactionAndDiscipline(unittest.TestCase):
                 "---",
                 "name: oversized-sample",
                 "description: Sample oversized skill. Use when verifying byte cap.",
+                'version: "1.0.0"',
                 "allowed-tools: [read_file]",
                 "---",
                 "",

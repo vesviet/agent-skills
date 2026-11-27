@@ -1,6 +1,7 @@
 ---
 name: manage-order-fulfillment
 description: Implement and manage the post-purchase order lifecycle including order status management, packing, shipping label generation, carrier tracking, and refund or return processing. Use when building or maintaining fulfillment workflows after a successful payment.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
 ---
 
@@ -33,67 +34,31 @@ Use this skill when the task involves the operations and engineering required to
 ## Suggested Process
 
 ### 1. Define the Event-Sourced Order State Machine
-
-Map the full lifecycle as immutable event log before implementing:
-
+Map the lifecycle as an immutable event log:
 ```
 order_placed → payment_captured → fulfillment_started → packed → shipped → delivered → completed
                                                             ↘ return_requested → returned → refunded
-pending → cancelled (only before shipped)
 ```
-
-- enforce state transitions in code — reject invalid transitions with a clear error
-- **derive current status by projecting event stream** — NO mutable status field updates
-- emit an event or webhook on each state change for downstream systems (warehouse, email, analytics)
-- **Temporal/Step Functions Saga**: compensating branches for each failure mode, durable retries, automatic compensation registration
+- enforce state transitions in code, derive status by projecting the event stream, and emit domain events
+- orchestrate compensating branches via Temporal / AWS Step Functions (Shipping → Inventory → Payment)
 
 ### 2. Implement Order Processing
-
-- on payment confirmation: create the order record, decrement inventory, send confirmation email
-- assign the order to a fulfillment queue (warehouse team, 3PL, or automated picker)
-- allow operations team to view and manage orders through an admin interface
-- **Temporal patterns**: declarative states with guards in config, pure decider owns decisions; derived UI steps via `deriveStep()`; price integrity with `reviewedCartVersion`; reservation management with TTL
+- create confirmed order, reserve/decrement inventory, enqueue warehouse/3PL fulfillment, and validate `reviewedCartVersion` with reservation TTL
 
 ### 3. Implement Shipping Label Generation
-
-- integrate with carrier API (EasyPost, Shippo, DHL API, GHTK for Vietnam) to generate shipping labels
-- validate the shipping address before requesting a label (reduce carrier correction fees)
-- store the label URL and tracking number against the order record
-- mark order as `shipped` after label is generated and send tracking info to customer
+- validate shipping address first, request carrier label, persist label URL + tracking ID, and transition order to `shipped`
 
 ### 4. Implement Vietnamese Carrier Tracking (Webhook Callbacks)
+- integrate **GHN** (`ready_to_pick`/`delivering`/`delivered` + COD webhook), **GHTK** (G1 Open API), **GrabExpress**, **Viettel Post**, **J&T Express** via webhooks over polling
+- verify HMAC signatures + carrier IP allowlists; normalize codes to `label_created` → `picked_up` → `in_transit` → `out_for_delivery` → `exception` / `delivered`
 
-**GHN (Giao Hang Nhanh)**: `ready_to_pick`, `delivering`, `delivered` webhooks; COD callback URL for real-time COD status; automated sortation system
-**GHTK**: G1 Open API — sorting code, create/cancel/tracking/big bag order endpoints
-**GrabExpress**: on-demand same-city courier, real-time courier tracking, webhook updates over delivery lifecycle
-**Viettel Post**: government-backed, nationwide coverage
-**J&T Express**: regional Southeast Asia coverage
+### 5. Implement Refund, Returns & Restock Inspection Gate
+- validate return eligibility (`delivered`/`completed`, within window) and refund via `integrate-payment-gateway`
+- enforce `return_received` → `inspection_completed` (Grade A) → `restocked`; auto-restock on RMA creation is FORBIDDEN
 
-- **Webhook callbacks OVER polling** for all carriers
-- **Normalize carrier codes** to unified milestones: `label_created` → `picked_up` → `in_transit` → `out_for_delivery` → `exception` / `delivered`
-- verify webhook signatures (HMAC) and carrier allowlist to prevent spoofing
-
-### 5. Implement Refund and Returns
-
-- create a `ReturnRequest` with reason, items, and quantity
-- validate return eligibility: within return window, original order in `completed` or `delivered` state
-- on approval: initiate refund via `integrate-payment-gateway` using original transaction ID
-- **Restock Inspection Gate**: `return_received` → `inspection_completed` (Grade A) → `restocked`; automatic restock on RMA creation FORBIDDEN
-- emit a `refund_issued` event for accounting systems
-
-### 6. Agent-Initiated Fulfillment Authorization
-
-- verify agent JWT contains `fulfillment_authorized: true` claim
-- claim must be cryptographically verified and scoped to specific order ID
-- verify BEFORE inventory lock or allocation routines
-- reject unauthorized agent fulfillment requests
-
-### 7. Vietnam Decree 248/2026/ND-CP Compliance
-
-- **Seller Verification Gate**: verify seller identity before `fulfillment_started` event
-- **Platform Obligations**: disclose rights/obligations, service standards, pricing, promotions, security, complaints
-- **Affiliate Transparency**: roles, links, referral codes, responsibilities disclosed
-- **Electronic ID Verification**: sellers and livestream sellers from Jan 1, 2027
+### 6. Agent Authorization & Vietnam Decree 248/2026 Compliance
+- verify `fulfillment_authorized: true` JWT claim scoped to `order_id` BEFORE allocating inventory
+- enforce Decree 248/2026/ND-CP seller verification gate before `fulfillment_started`, affiliate disclosures, and electronic ID checks (from Jan 1, 2027)
 
 ## 2026 Fulfillment Architecture Patterns
 

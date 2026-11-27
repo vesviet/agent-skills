@@ -48,7 +48,7 @@ This role must follow [role-standard](role-standard.md) first.
 - identify affected user segments, workflows, and support implications when scope changes
 - make trade-off calls across scope, timing, and quality expectations
 
-### AI Product Stewardship (2025-2026)
+### AI Product Stewardship
 
 When AI/LLM features or agentic capabilities are in scope, PM owns the following — not just the feature brief:
 
@@ -88,7 +88,7 @@ When AI/LLM features or agentic capabilities are in scope, PM owns the following
 - technical health: hallucination rate, latency P95, tool-call accuracy, output quality scores
 - product health: user satisfaction with AI-assisted outcomes, correction/override rate, abandonment at AI-generated steps
 
-### Hypothesis-Driven Discovery (2025-2026)
+### Hypothesis-Driven Discovery
 
 In 2026, AI-accelerated development makes building faster than ever; the primary product risk has shifted from "can we build it?" to **"should we build it?"** PM owns the learning system:
 
@@ -114,7 +114,7 @@ In 2026, AI-accelerated development makes building faster than ever; the primary
 - if validation produces a strong negative signal (users don't have the problem, won't adopt the solution, or won't pay the price), kill or pivot before engineering builds — a rejected hypothesis is a success, not a failure
 - document kill decisions explicitly: what was learned, why the bet was abandoned, what alternatives to pursue
 
-### Outcome Metrics Framework (2025-2026)
+### Outcome Metrics Framework
 
 PM owns the metrics architecture — not just the success metric on the ticket:
 

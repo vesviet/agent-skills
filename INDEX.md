@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `5.10.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **39 Roles** | **184 Skills** (170 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Location:** `core/` & `overlays/` | **Version:** `5.11.0` (A2A 1.0 + Antigravity)
+> **Total Catalog:** **39 Roles** | **187 Skills** (173 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -36,32 +36,32 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Role Slug | Title | Common Aliases | Primary Skills | Role File |
 |:---|:---|:---|:---|:---|
-| **`@3d-graphics-engineer`** | 3D Graphics Engineer | `@3d`, `@r3f`, `@threejs` | `render-webgl-threejs`, `debug-3d-scene`, `integrate-r3f-three-legacy` *(+1 more)* | [`core/roles/3d-graphics-engineer.md`](./core/roles/3d-graphics-engineer.md) |
+| **`@3d-graphics-engineer`** | 3D Graphics Engineer | `@3d`, `@r3f`, `@threejs` | `render-webgl-threejs`, `debug-3d-scene`, `integrate-r3f-three-legacy` *(+2 more)* | [`core/roles/3d-graphics-engineer.md`](./core/roles/3d-graphics-engineer.md) |
 | **`@agent-coordinator`** | Agent Coordinator | `@coordinator`, `@swarm-coordinator` | `agent-a2a-protocol`, `agent-delegation`, `agent-graph-orchestration` *(+10 more)* | [`core/roles/agent-coordinator.md`](./core/roles/agent-coordinator.md) |
 | **`@agent-discovery-engineer`** | Agent Discovery Engineer | `@discovery`, `@agent-discovery` | `manage-auth-md`, `configure-oauth-metadata`, `debug-identity-provider` *(+5 more)* | [`core/roles/agent-discovery-engineer.md`](./core/roles/agent-discovery-engineer.md) |
-| **`@ai-systems-engineer`** | AI Systems Engineer | `@ai`, `@ml`, `@llm` | `deploy-vllm-inference`, `openrouter-task`, `setup-llm-gateway` *(+3 more)* | [`core/roles/ai-systems-engineer.md`](./core/roles/ai-systems-engineer.md) |
+| **`@ai-systems-engineer`** | AI Systems Engineer | `@ai`, `@ml`, `@llm` | `deploy-vllm-inference`, `openrouter-task`, `setup-llm-gateway` *(+5 more)* | [`core/roles/ai-systems-engineer.md`](./core/roles/ai-systems-engineer.md) |
 | **`@aws-engineer`** | AWS Engineer | `@aws`, `@cloud` | `aws-infrastructure`, `setup-deployment`, `add-telemetry-instrumentation` | [`core/roles/aws-engineer.md`](./core/roles/aws-engineer.md) |
-| **`@backend-developer`** | Backend Developer | `@backend`, `@be`, `@backend-dev` | `add-api-endpoint`, `add-event-handler`, `add-service-client` *(+9 more)* | [`core/roles/backend-developer.md`](./core/roles/backend-developer.md) |
+| **`@backend-developer`** | Backend Developer | `@backend`, `@be`, `@backend-dev` | `add-api-endpoint`, `add-event-handler`, `add-service-client` *(+12 more)* | [`core/roles/backend-developer.md`](./core/roles/backend-developer.md) |
 | **`@business-analyst`** | Business Analyst | `@ba`, `@business` | `analyze-business-requirements`, `elicit-requirements`, `write-use-cases` *(+3 more)* | [`core/roles/business-analyst.md`](./core/roles/business-analyst.md) |
 | **`@cloudflare-engineer`** | Cloudflare Engineer | `@cloudflare`, `@cf`, `@workers` | `wrangler`, `durable-objects`, `agents-sdk` *(+11 more)* | [`core/roles/cloudflare-engineer.md`](./core/roles/cloudflare-engineer.md) |
 | **`@content-manager`** | Content Manager | `@content-mgr`, `@content-lead` | `design-content-strategy`, `audit-content` | [`core/roles/content-manager.md`](./core/roles/content-manager.md) |
 | **`@content-writer`** | Content Writer | `@writer`, `@copywriter`, `@author`, `@article-writer`, `@blog-writer` | `write-article`, `write-copy`, `repurpose-content` *(+1 more)* | [`core/roles/content-writer.md`](./core/roles/content-writer.md) |
 | **`@data-analyst`** | Data Analyst | `@da`, `@data-analytics` | `analyze-data`, `query-analytical-engine`, `xlsx` | [`core/roles/data-analyst.md`](./core/roles/data-analyst.md) |
-| **`@data-engineer`** | Data Engineer | `@de`, `@data-eng` | `build-data-pipeline`, `database-maintenance`, `create-migration` *(+1 more)* | [`core/roles/data-engineer.md`](./core/roles/data-engineer.md) |
-| **`@devops-engineer`** | DevOps Engineer | `@devops`, `@infra`, `@infrastructure` | `setup-deployment`, `deploy-aws-eks-workloads`, `debug-runtime-platform` *(+5 more)* | [`core/roles/devops-engineer.md`](./core/roles/devops-engineer.md) |
-| **`@ecommerce-engineer`** | Ecommerce Engineer | `@ecommerce`, `@ecom` | `integrate-payment-gateway`, `handle-checkout-flow`, `manage-product-catalog` *(+2 more)* | [`core/roles/ecommerce-engineer.md`](./core/roles/ecommerce-engineer.md) |
-| **`@frontend-developer`** | Frontend Developer | `@frontend`, `@fe`, `@frontend-dev`, `@ui-developer` | `accessibility-review`, `add-page-route`, `add-ui-component` *(+13 more)* | [`core/roles/frontend-developer.md`](./core/roles/frontend-developer.md) |
+| **`@data-engineer`** | Data Engineer | `@de`, `@data-eng` | `build-data-pipeline`, `database-maintenance`, `create-migration` *(+3 more)* | [`core/roles/data-engineer.md`](./core/roles/data-engineer.md) |
+| **`@devops-engineer`** | DevOps Engineer | `@devops`, `@infra`, `@infrastructure` | `setup-deployment`, `deploy-aws-eks-workloads`, `debug-runtime-platform` *(+6 more)* | [`core/roles/devops-engineer.md`](./core/roles/devops-engineer.md) |
+| **`@ecommerce-engineer`** | Ecommerce Engineer | `@ecommerce`, `@ecom` | `integrate-payment-gateway`, `handle-checkout-flow`, `manage-product-catalog` *(+4 more)* | [`core/roles/ecommerce-engineer.md`](./core/roles/ecommerce-engineer.md) |
+| **`@frontend-developer`** | Frontend Developer | `@frontend`, `@fe`, `@frontend-dev`, `@ui-developer` | `accessibility-review`, `add-page-route`, `add-ui-component` *(+15 more)* | [`core/roles/frontend-developer.md`](./core/roles/frontend-developer.md) |
 | **`@game-developer`** | Game Developer | `@game-dev`, `@gamedev`, `@game`, `@game-engineer`, `@gameplay-engineer` | `integrate-game-engine`, `develop-gameplay-systems`, `architect-ecs-systems` *(+17 more)* | [`core/roles/game-developer.md`](./core/roles/game-developer.md) |
 | **`@mmo-engineer`** | MMO Engineer | `@mmo`, `@affiliate`, `@growth`, `@growth-lead`, `@growth-engineer`, `@media-buyer`, `@affiliate-marketer` | `deploy-mmo-infrastructure`, `setup-tracking-system`, `create-automation-script` *(+4 more)* | [`core/roles/mmo-engineer.md`](./core/roles/mmo-engineer.md) |
-| **`@mobile-engineer`** | Mobile Engineer | `@mobile`, `@flutter`, `@react-native` | `develop-mobile-app`, `deploy-mobile-app`, `add-ui-component` *(+6 more)* | [`core/roles/mobile-engineer.md`](./core/roles/mobile-engineer.md) |
+| **`@mobile-engineer`** | Mobile Engineer | `@mobile`, `@flutter`, `@react-native` | `develop-mobile-app`, `deploy-mobile-app`, `add-ui-component` *(+7 more)* | [`core/roles/mobile-engineer.md`](./core/roles/mobile-engineer.md) |
 | **`@product-manager`** | Product Manager | `@pm`, `@prod-mgr`, `@product-owner`, `@po` | `define-product-strategy`, `prioritize-roadmap`, `model-saas-metrics` *(+2 more)* | [`core/roles/product-manager.md`](./core/roles/product-manager.md) |
 | **`@project-manager`** | Project Manager | `@pjm`, `@proj-mgr`, `@scrum-master` | `meeting-review` | [`core/roles/project-manager.md`](./core/roles/project-manager.md) |
 | **`@prompt-engineer`** | Prompt Engineer | `@prompt`, `@promptops` | `context-optimization`, `memory-hygiene` | [`core/roles/prompt-engineer.md`](./core/roles/prompt-engineer.md) |
 | **`@qa-engineer`** | QA Engineer | `@qa`, `@tester`, `@test-engineer` | `write-tests`, `frontend-testing`, `systematic-debugging` *(+9 more)* | [`core/roles/qa-engineer.md`](./core/roles/qa-engineer.md) |
 | **`@researcher`** | Researcher | `@research`, `@deep-research` | `conduct-research` | [`core/roles/researcher.md`](./core/roles/researcher.md) |
 | **`@reverse-engineer`** | Reverse Engineer | `@reverse-engineering`, `@re`, `@rev`, `@binary-analyst`, `@malware-analyst` | `reverse-engineer-binary` | [`core/roles/reverse-engineer.md`](./core/roles/reverse-engineer.md) |
-| **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+2 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
-| **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation` | [`core/roles/sdet.md`](./core/roles/sdet.md) |
+| **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+1 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
+| **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+1 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
 | **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `manage-secrets`, `supply-chain-security` *(+4 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
 | **`@seo-analyst`** | SEO Analyst | `@seo`, `@seo-specialist`, `@seo-expert` | `optimize-seo`, `audit-technical-seo`, `implement-schema-markup` *(+2 more)* | [`core/roles/seo-analyst.md`](./core/roles/seo-analyst.md) |
 | **`@solution-architect`** | Solution Architect | `@architect`, `@solution-arch`, `@solutions-architect` | `write-tech-radar`, `meeting-review` | [`core/roles/solution-architect.md`](./core/roles/solution-architect.md) |
@@ -78,7 +78,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (184 Skills)
+## 🛠️ Skill Directory (187 Skills)
 
 ### Category: `agent` (24 skills)
 
@@ -124,7 +124,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@context-optimization`** | Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates... | [`core/skills/ai-agent/context-optimization/SKILL.md`](./core/skills/ai-agent/context-optimization/SKILL.md) |
 | **`@memory-hygiene`** | Use when auditing, triaging, compacting, and archiving agent persistent memory stores (MEMORY.md, .c... | [`core/skills/ai-agent/memory-hygiene/SKILL.md`](./core/skills/ai-agent/memory-hygiene/SKILL.md) |
 
-### Category: `backend` (8 skills)
+### Category: `backend` (9 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -132,6 +132,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@add-event-handler`** | Add or modify event publishers, consumers, or subscriber flows by following the repo's event contrac... | [`core/skills/backend/add-event-handler/SKILL.md`](./core/skills/backend/add-event-handler/SKILL.md) |
 | **`@add-service-client`** | Add or modify a service-to-service client or downstream integration by following the repo's transpor... | [`core/skills/backend/add-service-client/SKILL.md`](./core/skills/backend/add-service-client/SKILL.md) |
 | **`@build-mcp-server`** | Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend to... | [`core/skills/backend/build-mcp-server/SKILL.md`](./core/skills/backend/build-mcp-server/SKILL.md) |
+| **`@design-caching-and-locking`** | Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protecti... | [`core/skills/backend/design-caching-and-locking/SKILL.md`](./core/skills/backend/design-caching-and-locking/SKILL.md) |
 | **`@implement-auth`** | Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis revo... | [`core/skills/backend/implement-auth/SKILL.md`](./core/skills/backend/implement-auth/SKILL.md) |
 | **`@implement-structured-outputs`** | Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Sch... | [`core/skills/backend/implement-structured-outputs/SKILL.md`](./core/skills/backend/implement-structured-outputs/SKILL.md) |
 | **`@optimize-postgres`** | Optimize PostgreSQL performance, serverless connection pooling, ephemeral database branching, EXPLAI... | [`core/skills/backend/optimize-postgres/SKILL.md`](./core/skills/backend/optimize-postgres/SKILL.md) |
@@ -190,7 +191,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@design-learning-plan`** | Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART obje... | [`core/skills/education/design-learning-plan/SKILL.md`](./core/skills/education/design-learning-plan/SKILL.md) |
 | **`@grade-and-review`** | Evaluate learner work and provide constructive feedback on the designated grading scale. Use when gr... | [`core/skills/education/grade-and-review/SKILL.md`](./core/skills/education/grade-and-review/SKILL.md) |
 
-### Category: `foundation` (18 skills)
+### Category: `foundation` (19 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -207,6 +208,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@performance-profiling`** | Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, a... | [`core/skills/foundation/performance-profiling/SKILL.md`](./core/skills/foundation/performance-profiling/SKILL.md) |
 | **`@plan-technical-delivery`** | Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quali... | [`core/skills/foundation/plan-technical-delivery/SKILL.md`](./core/skills/foundation/plan-technical-delivery/SKILL.md) |
 | **`@playwright-evidence-qa`** | Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snaps... | [`core/skills/foundation/playwright-evidence-qa/SKILL.md`](./core/skills/foundation/playwright-evidence-qa/SKILL.md) |
+| **`@refactor-legacy-code`** | Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversi... | [`core/skills/foundation/refactor-legacy-code/SKILL.md`](./core/skills/foundation/refactor-legacy-code/SKILL.md) |
 | **`@release-notes`** | Draft, structure, and review release notes for a software change so that users, operators, and downs... | [`core/skills/foundation/release-notes/SKILL.md`](./core/skills/foundation/release-notes/SKILL.md) |
 | **`@systematic-debugging`** | Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-befo... | [`core/skills/foundation/systematic-debugging/SKILL.md`](./core/skills/foundation/systematic-debugging/SKILL.md) |
 | **`@webapp-server-runner`** | "Use when executing local web application test suites, managing multi-server background lifecycles v... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
@@ -364,7 +366,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 |:---|:---|:---|
 | **`@write-real-estate-astro-data`** | Draft or update Astro Content Collection Markdown/MDX for the Real Estate and HVAC portals. Use when... | [`overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md`](./overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md) |
 
-### Category: `platform` (19 skills)
+### Category: `platform` (20 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -372,6 +374,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@agents-sdk`** | Builds, deploys, and maintains stateful AI agents on Cloudflare Workers and Durable Objects using th... | [`core/skills/platform/agents-sdk/SKILL.md`](./core/skills/platform/agents-sdk/SKILL.md) |
 | **`@aws-infrastructure`** | Provision, configure, and optimize AWS cloud infrastructure via OpenTofu state KMS encryption, Cross... | [`core/skills/platform/aws-infrastructure/SKILL.md`](./core/skills/platform/aws-infrastructure/SKILL.md) |
 | **`@cloudflare-email-service`** | Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routing).... | [`core/skills/platform/cloudflare-email-service/SKILL.md`](./core/skills/platform/cloudflare-email-service/SKILL.md) |
+| **`@configure-ci-cd-pipeline`** | Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, ... | [`core/skills/platform/configure-ci-cd-pipeline/SKILL.md`](./core/skills/platform/configure-ci-cd-pipeline/SKILL.md) |
 | **`@debug-runtime-platform`** | Investigate deployment, environment, runtime, and rollout issues that are not purely application-cod... | [`core/skills/platform/debug-runtime-platform/SKILL.md`](./core/skills/platform/debug-runtime-platform/SKILL.md) |
 | **`@debug-workers-edge`** | Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy fa... | [`core/skills/platform/debug-workers-edge/SKILL.md`](./core/skills/platform/debug-workers-edge/SKILL.md) |
 | **`@deploy-aws-eks-workloads`** | Deploy, scale, and govern cloud-native application workloads on Amazon EKS using SOTA 2026-2027 AWS ... | [`core/skills/platform/deploy-aws-eks-workloads/SKILL.md`](./core/skills/platform/deploy-aws-eks-workloads/SKILL.md) |
@@ -496,6 +499,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@build_game_ui_ux`** | `build-game-ui-ux` | Active `@role` |
 | **`@build_mcp_server`** | `build-mcp-server` | Active `@role` |
 | **`@business_requirements`** | `analyze-business-requirements` | Active `@role` |
+| **`@caching_and_locking`** | `design-caching-and-locking` | Active `@role` |
 | **`@camera-systems`** | `direct-camera-systems` | Active `@role` |
 | **`@camera_systems`** | `direct-camera-systems` | Active `@role` |
 | **`@campaign_roi`** | `analyze-campaign-roi` | Active `@role` |
@@ -505,6 +509,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@chaos-engineering`** | `orchestrate-chaos-experiment` | Active `@role` |
 | **`@chaos_engineering`** | `orchestrate-chaos-experiment` | Active `@role` |
 | **`@chaos_experiment`** | `orchestrate-chaos-experiment` | Active `@role` |
+| **`@characterization_testing`** | `refactor-legacy-code` | Active `@role` |
 | **`@chdb_query`** | `query-analytical-engine` | Active `@role` |
 | **`@clean-memory`** | `memory-hygiene` | Active `@role` |
 | **`@clean_memory`** | `memory-hygiene` | Active `@role` |
@@ -521,7 +526,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@compound-components`** | `component-composition` | Active `@role` |
 | **`@compound_components`** | `component-composition` | Active `@role` |
 | **`@conduct_research`** | `conduct-research` | Active `@role` |
+| **`@configure-ci-cd-pipeline`** | `configure-ci-cd-pipeline` | Active `@role` |
 | **`@configure-physics-collision`** | `configure-physics-collision` | Active `@role` |
+| **`@configure_ci_cd_pipeline`** | `configure-ci-cd-pipeline` | Active `@role` |
 | **`@configure_physics_collision`** | `configure-physics-collision` | Active `@role` |
 | **`@connection_pooling`** | `optimize-postgres` | Active `@role` |
 | **`@content_audit`** | `audit-content` | Active `@role` |
@@ -558,6 +565,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@deploy_proxyware_fleet`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@deploy_vllm_inference`** | `deploy-vllm-inference` | Active `@role` |
 | **`@deployment`** | `setup-deployment` | Active `@role` |
+| **`@design-caching-and-locking`** | `design-caching-and-locking` | Active `@role` |
 | **`@design-content-strategy`** | `design-content-strategy` | Active `@role` |
 | **`@design-procedural-generation`** | `design-procedural-generation` | Active `@role` |
 | **`@design_content_strategy`** | `design-content-strategy` | Active `@role` |
@@ -628,6 +636,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@generate-mmo-content`** | `generate-mmo-content` | Active `@role` |
 | **`@generate_game_assets_pipeline`** | `generate-game-assets-pipeline` | Active `@role` |
 | **`@generate_mmo_content`** | `generate-mmo-content` | Active `@role` |
+| **`@github_actions_hardening`** | `configure-ci-cd-pipeline` | Active `@role` |
 | **`@google_play`** | `deploy-mobile-app` | Active `@role` |
 | **`@graph_orchestration`** | `agent-graph-orchestration` | Active `@role` |
 | **`@growth_stack`** | `setup-tracking-system`, `analyze-campaign-roi` | Active `@role` |
@@ -761,6 +770,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@rca`** | `systematic-debugging` | Active `@role` |
 | **`@react_native`** | `develop-mobile-app` | Active `@role` |
 | **`@recursive_decomposition`** | `decompose-agentic-system` | Active `@role` |
+| **`@redis_lua_fencing`** | `design-caching-and-locking` | Active `@role` |
+| **`@refactor-legacy-code`** | `refactor-legacy-code` | Active `@role` |
+| **`@refactor_legacy_code`** | `refactor-legacy-code` | Active `@role` |
 | **`@render-webgl-threejs`** | `render-webgl-threejs` | Active `@role` |
 | **`@render_webgl_threejs`** | `render-webgl-threejs` | Active `@role` |
 | **`@repurpose_content`** | `repurpose-content` | Active `@role` |
@@ -916,7 +928,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`content-sprint-team`** | Global engineering core plus SEO publishing sprint cadence overlay for generic dual-site sprints. Co... | `core`, `overlays/seo-publishing` | [`manifest.yaml`](./packs/content-sprint-team/manifest.yaml) | — |
 | **`data-analyst-team`** | Global engineering core plus DuckDB, Metabase, dbt Core 1.9, and Apache Iceberg analytics stack over... | `core`, `overlays/data-analyst-stack` | [`manifest.yaml`](./packs/data-analyst-team/manifest.yaml) | — |
 | **`data-warehouse`** | Comprehensive engineering pack for teams building, scaling, and maintaining the Omnichannel Retail D... | `core`, `overlays/data-warehouse` | [`manifest.yaml`](./packs/data-warehouse/manifest.yaml) | — |
-| **`ecommerce-team`** | Global engineering core plus Go 1.25/Kratos v3 microservices conventions and Ecommerce Microservices... | `core`, `overlays/go-microservices`, `overlays/ecommerce-microservices` | [`manifest.yaml`](./packs/ecommerce-team/manifest.yaml) | — |
+| **`ecommerce-team`** | Global engineering core plus Go 1.26+/Kratos v3 microservices conventions and Ecommerce Microservice... | `core`, `overlays/go-microservices`, `overlays/ecommerce-microservices` | [`manifest.yaml`](./packs/ecommerce-team/manifest.yaml) | — |
 | **`global-engineering`** | Portable global engineering pack without repo-specific overlays. Loads for any project that does not... | `core` | [`manifest.yaml`](./packs/global-engineering/manifest.yaml) | — |
 | **`hugo-authority-team`** | Content + SEO swarm pack for the Hugo twin sites. Enforces mandatory 100-round deep research before ... | `core`, `overlays/hugo-authority-content` | [`manifest.yaml`](./packs/hugo-authority-team/manifest.yaml) | [`README.md`](./packs/hugo-authority-team/README.md) |
 | **`hvac-content-team`** | High-authority content, SEO engineering, and Cloudflare Pages pack for HVAC Authority Portal (https:... | `core`, `overlays/astro-cloudflare`, `overlays/hvac-authority-content`, `overlays/seo-publishing` | [`manifest.yaml`](./packs/hvac-content-team/manifest.yaml) | [`README.md`](./packs/hvac-content-team/README.md) |

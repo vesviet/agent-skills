@@ -45,7 +45,7 @@ This role must follow [role-standard](role-standard.md) first.
 - hand off explicit gaps, risks, and recommended next roles instead of implementation or requirements decisions
 - do not populate `feature-ticket.json` or acceptance criteria — that is Business Analyst ownership
 
-### AI-Era Source Discipline (2025-2026)
+### AI-Era Source Discipline
 
 **Source hierarchy — apply in this order:**
 1. **Primary sources**: government records, official documentation, peer-reviewed journals, primary interviews, original datasets, institutional publications
@@ -76,12 +76,12 @@ This role must follow [role-standard](role-standard.md) first.
 - claims without a verifiable URL must be explicitly labeled: `[INFERENCE]`, `[UNKNOWN]`, or `[UNVERIFIED — source not retrieved]`
 - do not paraphrase AI search result summaries and present them as grounded facts
 
-**Deep Research agent tools (2025-2026):**
+**Deep Research agent tools:**
 - agentic Deep Research tools (OpenAI Deep Research, Gemini Deep Research, Perplexity Deep Research) accelerate multi-round discovery and produce cited reports — treat their output as a first-pass draft synthesis, not finished grounded evidence
 - independently retrieve and confirm every source a Deep Research tool cites; these agents still misattribute, over-generalize, and cite pages that do not support the claim
 - a Deep Research report does not satisfy the depth bar or CoVe on its own — the round log, grounding, and verification obligations still apply
 
-**Content provenance & AI-media verification (2025-2026):**
+**Content provenance & AI-media verification:**
 - when a claim rests on an image, video, audio clip, or document, check its provenance before trusting it: inspect C2PA Content Credentials (cryptographic chain-of-custody adopted by Adobe, Google, OpenAI, and camera makers) and, where available, watermark signals (e.g. SynthID) that mark AI-generated media
 - absence of Content Credentials is not proof of authenticity — C2PA metadata is easily stripped by re-encoding, screenshots, and social uploads; treat missing provenance as unknown, not as verified-human
 - C2PA answers "where did this come from"; watermark detection answers "was this AI-generated" — they address different threat models, so use both and flag media that cannot be confirmed as `[UNVERIFIED — provenance not established]`

@@ -1,147 +1,64 @@
 # Antigravity Adapter — Agent Skills Pack
 
-Use this adapter when running **Google Antigravity IDE v2.5.5+** (or Antigravity-compatible IDEs) with the agent-skills engineering pack.
+Adapter specification for running **Google Antigravity IDE v2.5.5+** with the agent-skills engineering pack.
 
-> **Master Discovery**: **39 Roles** | **184 Skills** (170 Core + 14 Overlays) | **25 Workflows** | **63 Data Contract Schemas**  
-> **Antigravity Registry**: [`adapters/antigravity/role-skill-index.json`](role-skill-index.json)  
-> **Master Index & Router**: [`../../INDEX.md`](../../INDEX.md)  
-> **Authoritative SOTA Audit**: [`../../reports/agent-skills-round-2-audit-report.md`](../../reports/agent-skills-round-2-audit-report.md)
+> **Master Discovery**: **39 Roles** | **187 Skills** (173 Core + 14 Overlays) | **25 Workflows** | **63 Data Contract Schemas**  
+> **Antigravity Registry**: [`adapters/antigravity/role-skill-index.json`](role-skill-index.json) | **Master Index**: [`../../INDEX.md`](../../INDEX.md)
 
 ## Quick Start
-
-1. Install or link this pack into your workspace.
-2. Copy templates into the active project:
 
 ```bash
 mkdir -p .antigravity
 cp adapters/antigravity/rules.template.md .antigravity/rules.md
 cp adapters/antigravity/a2a-config.template.yaml .antigravity/a2a-config.yaml
-```
-
-3. Generate the role registry:
-
-```bash
 python3 core/scripts/generate-a2a-registry.py
 ```
 
-4. Assign roles via Antigravity agent picker or prompt: `Act as @backend-developer`.
+Assign roles via `@<role-name>` (e.g., `Act as @backend-developer`).
 
-## Antigravity 2026 Features (v2.5.5)
+## Antigravity Platform Features (v2.5.5+)
 
-| Feature | Description |
-|---------|-------------|
-| `inheritCustomizations` | Set in agent frontmatter to reuse skills, rules, and subagents from another agent |
-| Plugin system | Package skills + rules + subagents + MCP definitions into a deployable unit via `plugin.json` + `rules.json` |
-| Global rules | `~/.gemini/GEMINI.md` — applied across all workspaces (personal defaults) |
-| Workspace rules | `.antigravity/rules.md` — committed to project (team standards) |
-| Character limit | 12,000 characters per rules file |
+| Feature | Usage |
+|---------|-------|
+| `inheritCustomizations` | Agent frontmatter flag to reuse skills, rules, and subagents from another agent |
+| Plugin packaging | Deploy skills, rules, subagents, and MCP servers together via `plugin.json` + `rules.json` |
+| Rules hierarchy | `~/.gemini/GEMINI.md` (global defaults) overridden by workspace `.antigravity/rules.md` (12,000 char limit per file) |
 
-**Rules file hierarchy** (lower overrides higher):
-```
-~/.gemini/GEMINI.md          ← Global: personal preferences across all workspaces
-.antigravity/rules.md        ← Workspace: committed team standards (from this template)
-```
-
-## Mandatory Behavior (Antigravity + Pack)
-
-When operating under this pack in Antigravity:
+## Mandatory Behavior
 
 1. Read `core/rules/code.md` before state-changing actions.
-2. **Two-Tier JIT Skill Discovery:**
-   - **Tier 1 (Startup):** Load assigned `core/roles/<role>.md` and the passive index `adapters/antigravity/INDEX_TIER1.json` (< 5 KB footprint). Do NOT pre-load all skills.
-   - **Tier 2 (JIT Execution):** When a specific sub-task or delegation requires a skill, retrieve `core/skills/<cat>/<skill>/SKILL.md` on demand, verify its SHA-256 digest against `INDEX_TIER1.json`, and inject into working state.
-3. Emit **structured JSON contracts** from `core/contracts/schemas/` for handoffs — not prose-only.
-4. Use **A2A full lifecycle** via `agent-a2a-protocol` and `agent-delegation`:
-   - Submit: `a2a-task.json` (`state: submitted`)
-   - Stream: `a2a-task-progress.json` events while `working`
-   - Complete: `a2a-artifact.json` + `a2a-task-status.json`
-   - Cancel: set `state: canceled` with `cancel_reason`
-5. Discover workers via `core/a2a/.well-known/agent-registry.json` and per-role `*.agent-card.json`.
-6. Obey `core/policies/action-boundaries.yaml` and `data-classification.yaml`.
+2. **Two-Tier JIT Skill Discovery**:
+   - **Tier 1 (Startup)**: Load assigned `core/roles/<role>.md` and passive index `adapters/antigravity/INDEX_TIER1.json` (`< 5 KB` role slice). Do not pre-load all skills.
+   - **Tier 2 (JIT Execution)**: Fetch `core/skills/<cat>/<skill>/SKILL.md` on demand, verify its SHA-256 digest against `INDEX_TIER1.json`, and load into Layer 4.
+3. Emit structured JSON contracts from `core/contracts/schemas/` for handoffs.
+4. Execute **A2A 1.0 lifecycle** (`agent-a2a-protocol` + `agent-delegation`): `a2a-task.json` → stream `a2a-task-progress.json` → `a2a-artifact.json` + `a2a-task-status.json` (with UUID v4 task IDs and cancel support).
+5. Discover workers via `core/a2a/.well-known/agent-registry.json` and per-role `*.agent-card.json`; obey `core/policies/action-boundaries.yaml` and `data-classification.yaml`.
 
 ## Two-Tier JIT Skill Discovery Architecture
 
-To prevent context window bloat and eliminate prompt degradation (mitigating OWASP ASI06 / Lost-in-the-Middle), the Antigravity adapter implements **Two-Tier Just-In-Time (JIT) Skill Discovery**:
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                   TWO-TIER JIT DISCOVERY ENGINE ARCHITECTURE                │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│  [Turn 1: Agent Initialization]                                              │
-│        │                                                                    │
-│        ▼                                                                    │
-│  ┌─────────────────────────┐     ┌──────────────────────────────────────┐   │
-│  │   Role Specification    │  +  │      Tier 1 Discovery Index          │   │
-│  │ `core/roles/<role>.md`  │     │ `adapters/antigravity/INDEX_TIER1`   │   │
-│  │   (~3.5 KB / ~800 tok)  │     │       (< 5 KB / ~1,200 tok)          │   │
-│  └─────────────────────────┘     └──────────────────┬───────────────────┘   │
-│                                                     │                       │
-│  [Turn 2+: Dynamic Capability Resolution]           │                       │
-│        │                                            │                       │
-│        ▼                                            ▼                       │
-│  ┌──────────────────────────────────────────────────────────────────────┐   │
-│  │ Hybrid Candidate Ranking:                                            │   │
-│  │   S_match = 0.45 * BM25(Q, S_desc) + 0.55 * DenseSim(E(Q), E(S_desc)) │   │
-│  └──────────────────────────────────┬───────────────────────────────────┘   │
-│                                     │                                       │
-│                       ┌─────────────┴─────────────┐                         │
-│                       │ S_match >= 0.72 Threshold │                         │
-│                       └──────┬─────────────┬──────┘                         │
-│                              │ YES         │ NO (< 0.72)                    │
-│                              │             ▼                                │
-│                              │       [Trigger Human-in-the-Loop Clarify]    │
-│                              ▼                                              │
-│  ┌──────────────────────────────────────────────────────────────────────┐   │
-│  │ SHA-256 Digest Verification (OWASP AST02 Supply Chain Check):         │   │
-│  │   Digest(SKILL.md) == Tier1_Digest                                    │   │
-│  └──────────────────────────────────┬───────────────────────────────────┘   │
-│                                     │ PASS                                  │
-│                                     ▼                                       │
-│  ┌──────────────────────────────────────────────────────────────────────┐   │
-│  │ Tier 2 JIT Payload Injection:                                        │   │
-│  │   Inject verified SKILL.md into context Layer 4 (Working State).     │   │
-│  │   Evict/compact on subtask completion.                               │   │
-│  └──────────────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+To eliminate context bloat and Lost-in-the-Middle degradation (OWASP ASI06), Antigravity separates compact Tier 1 discovery metadata from on-demand Tier 2 execution bodies.
 
 ### 1. Token Budget Enforcement (< 5 KB Tier 1 Footprint)
-* **Legacy Monolithic Overhead:** Loading all 183 skills and full indices upfront consumes $> 274,000$ tokens, exceeding initial KV-cache thresholds and degrading reasoning performance.
-* **Tier 1 Budget Constraint:** The Tier 1 manifest (`adapters/antigravity/INDEX_TIER1.json`) generated by `core/scripts/generate-tier1-index.py` is strictly constrained to $< 5\text{ KB}$ (average $\approx 40$ tokens per skill, $\le 7,500$ tokens for the entire catalog), achieving a **97.3% reduction** in startup overhead.
-* **Entry Schema in Tier 1 Index:**
-  ```json
-  {
-    "name": "integrate-payment-gateway",
-    "desc": "Integrate or extend payment gateway (Stripe, VNPay, PayPal, Momo) checkout and webhooks.",
-    "url": "core/skills/commerce/integrate-payment-gateway/SKILL.md",
-    "digest": "sha256:7b2e...c814"
-  }
-  ```
+- **Monolithic Problem**: Loading all 187 skills upfront consumes $> 274,000$ tokens, exceeding KV-cache efficiency limits.
+- **Tier 1 Constraint**: `adapters/antigravity/INDEX_TIER1.json` (generated by `core/scripts/generate-tier1-index.py`) enforces a compact metadata shape (`name`, `< 100`-char `desc`, `url`, `sha256:` `digest`) averaging $\approx 40$ tokens/skill so role-scoped startup slices remain $< 5\text{ KB}$ ($\le 7,500$ tokens catalog-wide — a **97.3% reduction**).
 
 ### 2. Hybrid Candidate Ranking Formula
-When resolving unmapped task requirements to skills, the candidate ranking engine scores skills using:
 
 $$S_{\text{match}}(Q, S) = 0.45 \cdot \text{BM25}(Q, S_{\text{desc}}) + 0.55 \cdot \text{DenseSim}(E(Q), E(S_{\text{desc}}))$$
 
-Where:
-* **$\text{BM25}(Q, S_{\text{desc}})$:** Normalized Okapi BM25 score measuring exact keyword and token overlap between the task query $Q$ and skill description $S_{\text{desc}}$.
-* **$\text{DenseSim}(E(Q), E(S_{\text{desc}}))$:** Cosine similarity $\frac{E(Q) \cdot E(S_{\text{desc}})}{\|E(Q)\| \|E(S_{\text{desc}})\|}$ between semantic vector embeddings.
-* **Confidence Threshold Gate ($\tau = 0.72$):**
-  $$\text{Action} = \begin{cases} \text{Load Candidate Skill } S & \text{if } \max(S_{\text{match}}) \ge 0.72 \\ \text{Trigger HITL Clarification} & \text{if } \max(S_{\text{match}}) < 0.72 \end{cases}$$
-* **Role Boundary Invariant & Prohibited Skills Exclusion:** A candidate skill $S$ is eligible for direct JIT activation only if $S$ belongs to the assigned role's `Primary Skills` or `Supporting Skills`, or if an explicit A2A task delegation is initiated. Candidate skills listed under the active role's `### Prohibited Skills` are disqualified unconditionally regardless of $S_{\text{match}}$.
+- **$\text{BM25}(Q, S_{\text{desc}})$**: Normalized Okapi BM25 lexical score between query $Q$ and skill description $S_{\text{desc}}$.
+- **$\text{DenseSim}(E(Q), E(S_{\text{desc}}))$**: Cosine similarity between query and description embeddings.
+- **Threshold Gate ($\tau = 0.72$)**: Load candidate skill $S$ only if $\max(S_{\text{match}}) \ge 0.72$; otherwise fail closed and trigger HITL / human clarification.
+- **Role Boundary Filter**: Candidates must appear in the active role's `Primary Skills` or `Supporting Skills` (or arrive via explicit A2A delegation); skills under `### Prohibited Skills` are disqualified unconditionally regardless of $S_{\text{match}}$.
 
-### 3. Progressive Disclosure 6-Step Lifecycle
-1. **Query Ingestion:** Parse user prompt and extract intent, explicit `@skill` handles, and required capabilities.
-2. **Tier 1 Candidate Evaluation:** Match query against `INDEX_TIER1.json` using the hybrid formula $S_{\text{match}}$.
-3. **Threshold Gate:** If $\max(S_{\text{match}}) \ge 0.72$, select the top candidate ($k \le 3$). If $< 0.72$, halt and ask user for clarification.
-4. **Cryptographic Verification (AST02):** Compute SHA-256 hash of target `SKILL.md` and verify exact match with `digest` in `INDEX_TIER1.json`.
-5. **Tier 2 Context Loading:** Load the verified `SKILL.md` body into session memory Layer 4.
-6. **Task Eviction:** Upon task completion, evict skill body and emit structured output contract (`a2a-artifact.json`).
+### 3. Progressive Disclosure Lifecycle
+1. **Query Ingestion**: Parse prompt intent, `@skill` handles, and required capabilities.
+2. **Tier 1 Ranking**: Score candidates in `INDEX_TIER1.json` via $S_{\text{match}}$.
+3. **Threshold Gate**: Select top candidates ($k \le 3$) when $\max(S_{\text{match}}) \ge 0.72$; escalate to human clarification when $< 0.72$.
+4. **AST02 Integrity Verification**: Recompute SHA-256 of target `SKILL.md` and confirm exact match against `digest` in `INDEX_TIER1.json`.
+5. **Tier 2 Injection & Eviction**: Inject verified `SKILL.md` into Layer 4 for execution, then evict on subtask completion while emitting `a2a-artifact.json`.
 
-## A2A Config Block
-
-Antigravity projects may declare:
+## A2A Config & Wire Methods
 
 ```yaml
 # .antigravity/a2a-config.yaml (from template)
@@ -153,45 +70,24 @@ a2a:
   default_risk_tier: engineering
 ```
 
-Map each capability `id` to a pack role slug (see generated agent cards).
-
-## JSON-RPC Methods (Wire Deployments)
-
-When exposing HTTP services (Cloudflare Workers, AgentKit):
-
-| Method | Pack schema |
-|--------|-------------|
+| JSON-RPC Method | Pack Schema |
+|-----------------|-------------|
 | `agent.getCard` | `agent-card.json` |
 | `agent.invoke` | `a2a-jsonrpc-envelope.json` → `a2a-task.json` |
 | `agent.stream` | SSE of `a2a-task-progress.json` |
-| `tasks/get` | `a2a-task-status.json` |
-| `tasks/list` | array of `a2a-task-status.json` |
+| `tasks/get` / `tasks/list` | `a2a-task-status.json` |
 | `tasks/cancel` | updates `a2a-task-status.json` |
 
-## Coordinator Pattern
-
-For end-to-end delivery, assign **Agent Coordinator**:
-
-- Publishes `coordination-plan.json`
-- Issues `a2a-task.json` per phase with `assignee_agent_card` from registry
-- Validates `a2a-artifact.json` before phase `completed`
+For multi-phase delivery, `@agent-coordinator` publishes `coordination-plan.json`, dispatches `a2a-task.json` with `assignee_agent_card` from `agent-registry.json`, and validates `a2a-artifact.json` before advancing.
 
 ## References
 
 - Antigravity tool mapping: [`adapters/antigravity/antigravity-tools.md`](antigravity-tools.md)
 - Post-compaction bootstrap hook: `core/scripts/hooks/session-start.py` (`startup|clear|compact`)
-- Pack contracts: `core/contracts/README.md`
-- A2A skill: `core/skills/agent/agent-a2a-protocol/SKILL.md`
-- User guide: `USER_GUIDE_v2.md` (full contract table and role examples)
-- Cursor/Kiro adapter: `adapters/cursor/README.md`
-- Claude Code adapter: `adapters/claude/CLAUDE_ADAPTER.md`
-- Official A2A: https://a2a-protocol.org/latest/specification/
+- Contracts & A2A: `core/contracts/README.md`, `core/skills/agent/agent-a2a-protocol/SKILL.md`, [`USER_GUIDE_v2.md`](../../USER_GUIDE_v2.md)
+- Peer adapters & A2A spec: `adapters/cursor/README.md`, `adapters/claude/CLAUDE_ADAPTER.md`, https://a2a-protocol.org/latest/specification/
 
-## Standard 2026 Alignment
-
-This adapter preserves every parity group in `core/adapter-parity.md`. The
-2026 upgrade pass added Failure Modes, Output Contracts, and Security
-Guardrails to match the rest of the pack.
+## Operational Guardrails
 
 ### Failure Modes
 

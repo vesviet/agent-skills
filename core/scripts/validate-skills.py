@@ -21,6 +21,7 @@ from common import (
 
 
 SKILL_NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
+SKILL_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$")
 TOOL_NAME_RE = re.compile(r"^[a-z0-9_]{1,64}$")
 XML_TAG_RE = re.compile(r"<[a-zA-Z][^>]*>")
 FORBIDDEN_TOOL_CHARS = set(";&|`$<>(){}[]*?\\\"'")
@@ -185,6 +186,12 @@ def validate_skill(path: Path, known_skills: set[str]) -> list[str]:
 
     name = metadata.get("name", "")
     description = metadata.get("description", "")
+    version_raw = metadata.get("version")
+
+    if version_raw is None or not str(version_raw).strip():
+        errors.append("missing frontmatter field: version")
+    elif not SKILL_VERSION_RE.fullmatch(str(version_raw).strip()):
+        errors.append(f"version must follow SemVer X.Y.Z (got: {version_raw!r})")
 
     if not name:
         errors.append("missing frontmatter field: name")

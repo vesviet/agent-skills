@@ -1,6 +1,7 @@
 ---
 name: component-composition
 description: Architect scalable UI components using compound components, Radix-style asChild slot delegation, headless hook separation, and anti-boolean prop sprawl patterns. Use when designing reusable component libraries, refactoring prop-heavy components, or decoupling interaction state from presentation.
+version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
 ---
 
@@ -104,6 +105,15 @@ When this skill is invoked as part of a coordinated frontend slice, emit:
 - **ASI04 Supply Chain**: avoid unvetted heavy component utility bundles; implement lightweight `Slot` and composition primitives locally under `src/components/ui/` or vetted packages (`@radix-ui/react-slot`).
 - **ASI05 RCE Guard**: never render dynamic component types from untrusted user input; validate variant names against compile-time string literal unions.
 - **ASI07 Inter-Agent Communication**: emit structured `ui-component-spec.json` documenting the compound component hierarchy for downstream UI and QA agents.
+
+## Red Flags
+
+| Rationalization Thought | Reality & Risk | Positive Corrective Action |
+| :--- | :--- | :--- |
+| "Just add one more `isCompactWithHeaderIcon` boolean prop — faster than refactoring." | Boolean explosion (`> 2` layout flags) creates contradictory render branches. | Decompose into compound parts (`Root`, `Trigger`, `Content`) and context slots. |
+| "`forwardRef` + `useContext` matches older tutorials, so let's keep it." | React 19 flags redundant `forwardRef` wrappers and drifts from repo standards. | Pass `ref` directly as a prop, consume with `use(Context)`, use `FieldGroup`. |
+| "Passing child `onClick` directly into `asChild` works fine." | Overwrites internal accessibility/toggle handlers silently. | Merge callbacks via `composeEventHandlers` and refs via `composeRefs`. |
+| "I'll bind Zustand directly inside the button subcomponent." | Couples reusable primitives to global stores and breaks isolated testing. | Inject `{ state, actions, meta }` solely through the compound provider boundary. |
 
 ## Related Skills
 

@@ -233,6 +233,7 @@ Contracts owned by other roles — do not author these as Technical Lead:
 - `supply-chain-security`
 - `agent-graph-orchestration`
 - `agent-model-routing`
+- `refactor-legacy-code`
 
 ### Prohibited Skills
 
