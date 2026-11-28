@@ -87,6 +87,15 @@ When an active CVE is identified:
 - apply SemVer-safe in-place upgrades; if breaking or unpatched, author virtual patch middleware (input validation/sanitization)
 - run table-driven regression tests to verify exploit payload rejection
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Just scan the modified file — skip upstream auth and downstream trust boundaries." | Partial-diff audits miss lateral privilege escalation; enumerate full trust boundaries before scoping. |
+| "Skip CVSS 4.0 + EPSS/KEV triage and label everything Medium so release stays green." | Severity softening hides active exploitability (`ASI09`); score accurately via `CVSS 4.0 × EPSS × CISA KEV` and lead with blockers. |
+| "Skip OWASP ASI / MAESTRO / PQC checks because the web endpoints already use HTTPS." | HTTPS doesn't stop agent goal hijack, MCP poisoning, or 2030 quantum harvesting; verify `X25519MLKEM768`, CBOM, and ASI01–10. |
+| "Paste a short snippet of the leaked key/token into the audit report so devs find it fast." | Secret values inside user-visible audit artifacts create a second leak; emit redacted identifier/file-line references only. |
+
 ## Checklist
 
 - [ ] trust boundary identified

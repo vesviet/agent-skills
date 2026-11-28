@@ -118,6 +118,15 @@ Confirm without exposing values:
 - **ESO-KUBERNETES**: Deploy External Secrets Operator (ESO v0.10+) in Kubernetes; use namespace-scoped `SecretStore` resources (not cluster-wide `ClusterSecretStore` with wildcard access) to sync secrets dynamically from AWS Secrets Manager, OpenBao, or GCP Secret Manager into native `Secret` objects.
 - **MANDATORY-PUSH-PROTECTION**: Enable GitHub Advanced Security Push Protection or GitLab Secret Detection on all repositories to block pushes containing high-entropy strings. Bypassing protection requires security lead approval and immediate token rotation.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Keep a temporary static `AKIA` key in CI variables until OIDC federation is wired later." | Long-lived keys never stay temporary and double AI-assisted leakage risk; enforce OIDC workload federation / SPIFFE immediately. |
+| "Base64-encode or commit the `.env` template with one staging token, then delete it tomorrow." | Secret history persists in Git; encrypt strictly via SOPS + `age`/KMS and treat any committed secret as P0 immediate revocation. |
+| "Use a `ClusterSecretStore` across Kubernetes namespaces so every service reads cleanly." | Cluster-wide wildcard secret stores violate least privilege; scope `SecretStore` strictly per namespace. |
+| "Skip validating runtime consumers and rollback after rotating — secret update succeeded." | Broken mounts trigger cascading outages; confirm old/new tolerance, consumer smoke check, and tested rollback before closing. |
+
 ## Checklist
 
 - [ ] secret boundary identified

@@ -2,7 +2,7 @@
   "id": "pack://agent-skills/core/roles/security-engineer",
   "contract_type": "agent-card",
   "name": "security-engineer",
-  "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2025–2026, this extends to assessing AI/LLM-specific attack surfaces (prompt injection, training data poisoning, model output exploitation), enforcing shift-left security practices (threat modeling before design sign-off, SAST/DAST in CI), treating AI systems as high-risk trust boundary additions that require explicit security review before deployment — and, as of late 2026, covering EU Cyber Resilience Act product readiness and post-quantum cryptography transition review.",
+  "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.",
   "url": "pack://agent-skills/core/roles/security-engineer.md",
   "version": "5.11.0",
   "protocol_version": "1.0",
@@ -45,6 +45,77 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
+        "security-audit.json"
+      ]
+    },
+    {
+      "id": "threat-model-system",
+      "name": "Threat Model System",
+      "description": "Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7-Layer Agentic Threat Modeling, OWASP MCP Top 10 (MCP01-MCP10) audits, blast-radius quantification, and CBOM/PQC FIPS 203-205 readiness checks. Use when designing new services, reviewing AI/agentic architectures, onboarding MCP servers, or signing off pre-build security models.",
+      "tags": [
+        "security",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
+        "security-audit.json"
+      ]
+    },
+    {
+      "id": "red-team-ai-system",
+      "name": "Red Team Ai System",
+      "description": "Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with OWASP GenAI Red Teaming Manual v1.0, MITRE ATLAS, OWASP LLM Top 10:2025, OWASP ASI01-ASI10, and EU AI Act Article 15 resilience gates. Use when stress-testing prompt injection, EchoLeak exfiltration, tool abuse, or promoting AI features to production.",
+      "tags": [
+        "security",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
+        "security-audit.json"
+      ]
+    },
+    {
+      "id": "respond-security-incident",
+      "name": "Respond Security Incident",
+      "description": "Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containment-First authority, SPIFFE/SVID & Cilium eBPF microsegmentation, CVSS 4.0 x EPSS x CISA KEV SLA triage, CycloneDX 1.6 SBOM/VEX/CBOM blast-radius analysis, and EU CRA 24h ENISA/CSIRT reporting. Use when active exploitation, credential leaks, or critical CVEs occur.",
+      "tags": [
+        "security",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -66,6 +137,8 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -87,6 +160,8 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -108,6 +183,8 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -129,6 +206,8 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -150,6 +229,8 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     },
@@ -171,11 +252,15 @@
         "text"
       ],
       "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
         "security-audit.json"
       ]
     }
   ],
   "defaultOutputSchemas": [
+    "ai-risk-register.json",
+    "incident-report.json",
     "security-audit.json"
   ],
   "role_file": "core/roles/security-engineer.md",

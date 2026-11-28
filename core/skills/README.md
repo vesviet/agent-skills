@@ -2,7 +2,7 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 176 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **190 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 179 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **193 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
@@ -252,12 +252,15 @@ E-commerce catalog, checkout, payment, and fulfillment:
 - `manage-product-catalog`
 - `manage-order-fulfillment`
 
-### Security And Data (10)
+### Security And Data (13)
 
 - `manage-secrets`
 - `database-maintenance`
 - `manage-vietnam-accounting`
+- `red-team-ai-system`
+- `respond-security-incident`
 - `security-audit`
+- `threat-model-system`
 - `build-data-pipeline`
 - `optimize-olap-database`
 - `query-analytical-engine`
@@ -347,6 +350,9 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 | SVPG 4-risk continuous discovery, OST, model interviewing, assumption scoring | `conduct-product-discovery` | Product Manager role |
 | DEEP backlog ordering, Sprint Goal, DoR/DoD, SPIDR slicing, Evals Triad sign-off | `manage-product-backlog` | Product Owner role |
 | Kahn DAG cycle checks, CPM float, Monte Carlo P85 forecast, Token FinOps caps | `manage-project-delivery` | Project Manager role |
+| STRIDE + CSA MAESTRO 7-layer threat modeling, MCP01-10 audit, PQC CBOM | `threat-model-system` | Security Engineer role |
+| Adversarial AI red teaming, Attack Success Rate gates, EU AI Act Art 15 | `red-team-ai-system` | Security Engineer role |
+| NIST CSF GV.RR containment, CVSS4xEPSSxKEV triage, EU CRA 24h SLA | `respond-security-incident` | Security Engineer role |
 
 ## Backlog (not yet skills)
 

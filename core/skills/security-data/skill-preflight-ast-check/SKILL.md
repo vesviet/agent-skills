@@ -106,6 +106,15 @@ When completing AST security preflight analysis, emit `contracts/schemas/securit
 - **Environment Harvesting**: Script scans `os.environ` without mapped policy action. Mitigation: flag AST03 violation and restrict host environment passing.
 - **Prompt Injection in Guide**: Markdown embeds `<|im_start|>` delimiters. Mitigation: regex scan identifies injection tokens and strips or rejects the file.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Execute the third-party skill once in a quick local Python script to see what it does." | Violates zero-execution static preflight (`AST08`); parse solely via `ast.parse()` before running untrusted code inside Tier 2/3 sandboxes. |
+| "Allow `eval` or unpinned `@main` / `^1.0` imports since the GitHub repo looks popular." | Floating refs enable rug pulls (`AST02`) and dynamic builtins violate `AST01`; require immutable 40-char commit SHAs and reject forbidden builtins. |
+| "Ignore outbound webhook permissions — the skill only reads local files + RSS feeds." | Private data + untrusted ingestion + network egress = Lethal Trifecta (`AST03`); reject fail-closed or lock runtime to `--network=none`. |
+| "Trust cached publisher verification after a community skill updates minor versions." | Update drift (`AST07`) introduces new tools/permissions; re-run static AST preflight and digest pin checks on every version update. |
+
 ## Checklist
 
 - [ ] Static AST analysis performed without dynamic code execution

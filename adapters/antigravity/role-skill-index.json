@@ -4,7 +4,7 @@
   "root": ".",
   "stats": {
     "roles": 40,
-    "skills": 190,
+    "skills": 193,
     "workflows": 25,
     "schemas": 63
   },
@@ -980,6 +980,60 @@
     "supply_chain": [
       "supply-chain-security"
     ],
+    "threat-model-system": [
+      "threat-model-system"
+    ],
+    "threat_model_system": [
+      "threat-model-system"
+    ],
+    "threat_model": [
+      "threat-model-system"
+    ],
+    "threat_modeling": [
+      "threat-model-system"
+    ],
+    "maestro": [
+      "threat-model-system"
+    ],
+    "mcp_top10": [
+      "threat-model-system"
+    ],
+    "red-team-ai-system": [
+      "red-team-ai-system"
+    ],
+    "red_team_ai_system": [
+      "red-team-ai-system"
+    ],
+    "ai_red_team": [
+      "red-team-ai-system"
+    ],
+    "red_team_ai": [
+      "red-team-ai-system"
+    ],
+    "genai_red_team": [
+      "red-team-ai-system"
+    ],
+    "adversarial_ai": [
+      "red-team-ai-system"
+    ],
+    "respond-security-incident": [
+      "respond-security-incident"
+    ],
+    "respond_security_incident": [
+      "respond-security-incident"
+    ],
+    "security_incident": [
+      "respond-security-incident"
+    ],
+    "incident_containment": [
+      "respond-security-incident"
+    ],
+    "cve_triage": [
+      "respond-security-incident"
+    ],
+    "cra_reporting": [
+      "respond-security-incident"
+    ],
     "deploy": [
       "setup-deployment"
     ],
@@ -1644,7 +1698,7 @@
     "agent-discovery-engineer": {
       "name": "agent-discovery-engineer",
       "title": "Agent Discovery Engineer",
-      "description": "Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 184+ pack skills under agentskills.io 0.2.0 while enforcing a $\\le 5\\text{ KB}$ active startup prompt slice).",
+      "description": "Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 190+ pack skills under agentskills.io 0.2.0 while enforcing a $\\le 5\\text{ KB}$ active startup prompt slice).",
       "file": "core/roles/agent-discovery-engineer.md",
       "skills": [
         "manage-auth-md",
@@ -1657,6 +1711,7 @@
         "manage-agent-identity",
         "configure-agent-commerce",
         "configure-llms-txt",
+        "threat-model-system",
         "commit-code",
         "agent-delegation"
       ],
@@ -1673,6 +1728,7 @@
       "supporting_skills": [
         "configure-agent-commerce",
         "configure-llms-txt",
+        "threat-model-system",
         "commit-code",
         "agent-delegation"
       ],
@@ -2101,6 +2157,7 @@
         "troubleshoot-service",
         "database-maintenance",
         "security-audit",
+        "respond-security-incident",
         "agent-delegation",
         "sandbox-sdk",
         "incident-report",
@@ -2123,6 +2180,7 @@
         "troubleshoot-service",
         "database-maintenance",
         "security-audit",
+        "respond-security-incident",
         "agent-delegation",
         "sandbox-sdk",
         "incident-report",
@@ -2644,11 +2702,12 @@
     "reverse-engineer": {
       "name": "reverse-engineer",
       "title": "Reverse Engineer",
-      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, and malicious payloads in air-gapped sandboxes to uncover hidden logic, identify security vulnerabilities, recover data contracts, and produce verifiable reverse engineering artifacts (REA) without modifying production code. In 2025–2026, this extends to deep multi-architecture static disassembly and decompilation, dynamic binary instrumentation (DBI) with runtime hooking, kernel-level eBPF tracing, network packet dissection, control-flow deobfuscation, and rigorous defensive vulnerability discovery while strictly adhering to ethical and sandbox isolation standards.",
+      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, AI model weight/serialization artifacts (Pickle/GGUF/Safetensors), and malicious payloads in air-gapped sandboxes to uncover hidden logic, identify security vulnerabilities, recover data contracts, and produce verifiable reverse engineering artifacts (REA) without modifying production code. In 2026–2027, this extends to multi-architecture static disassembly and decompilation, dynamic binary instrumentation (DBI) with runtime hooking, kernel-level eBPF tracing, network packet dissection, control-flow deobfuscation, and rigorous defensive vulnerability discovery while strictly adhering to ethical and sandbox isolation standards.",
       "file": "core/roles/reverse-engineer.md",
       "skills": [
         "reverse-engineer-binary",
         "security-audit",
+        "respond-security-incident",
         "systematic-debugging",
         "skill-preflight-ast-check",
         "supply-chain-security",
@@ -2663,6 +2722,7 @@
       ],
       "supporting_skills": [
         "security-audit",
+        "respond-security-incident",
         "systematic-debugging",
         "skill-preflight-ast-check",
         "supply-chain-security",
@@ -2745,10 +2805,13 @@
     "security-engineer": {
       "name": "security-engineer",
       "title": "Security Engineer",
-      "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2025–2026, this extends to assessing AI/LLM-specific attack surfaces (prompt injection, training data poisoning, model output exploitation), enforcing shift-left security practices (threat modeling before design sign-off, SAST/DAST in CI), treating AI systems as high-risk trust boundary additions that require explicit security review before deployment — and, as of late 2026, covering EU Cyber Resilience Act product readiness and post-quantum cryptography transition review.",
+      "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.",
       "file": "core/roles/security-engineer.md",
       "skills": [
         "security-audit",
+        "threat-model-system",
+        "red-team-ai-system",
+        "respond-security-incident",
         "manage-secrets",
         "supply-chain-security",
         "ai-risk-assessment",
@@ -2769,6 +2832,9 @@
       ],
       "primary_skills": [
         "security-audit",
+        "threat-model-system",
+        "red-team-ai-system",
+        "respond-security-incident",
         "manage-secrets",
         "supply-chain-security",
         "ai-risk-assessment",
@@ -2884,6 +2950,7 @@
         "navigate-service",
         "database-maintenance",
         "manage-secrets",
+        "respond-security-incident",
         "setup-deployment",
         "agent-delegation",
         "configure-ci-cd-pipeline"
@@ -2902,6 +2969,7 @@
         "navigate-service",
         "database-maintenance",
         "manage-secrets",
+        "respond-security-incident",
         "setup-deployment",
         "agent-delegation",
         "configure-ci-cd-pipeline"
@@ -4478,6 +4546,20 @@
       "file": "core/skills/security-data/query-analytical-engine/SKILL.md",
       "description": "Execute in-process analytical SQL with chDB and DuckDB v1.5+, orchestrate multi-step stateful pipelines via chdb.session, federate queries across S3 Parquet, PostgreSQL, MySQL, and Iceberg without heavy ETL, leverage Apache Arrow C Data Interface, and enforce safe read-only AST validation. Use when conducting fast in-process analytical queries, cross-source federation, or ad-hoc OLAP exploration."
     },
+    "red-team-ai-system": {
+      "name": "red-team-ai-system",
+      "category": "security-data",
+      "type": "core",
+      "file": "core/skills/security-data/red-team-ai-system/SKILL.md",
+      "description": "Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with OWASP GenAI Red Teaming Manual v1.0, MITRE ATLAS, OWASP LLM Top 10:2025, OWASP ASI01-ASI10, and EU AI Act Article 15 resilience gates. Use when stress-testing prompt injection, EchoLeak exfiltration, tool abuse, or promoting AI features to production."
+    },
+    "respond-security-incident": {
+      "name": "respond-security-incident",
+      "category": "security-data",
+      "type": "core",
+      "file": "core/skills/security-data/respond-security-incident/SKILL.md",
+      "description": "Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containment-First authority, SPIFFE/SVID & Cilium eBPF microsegmentation, CVSS 4.0 x EPSS x CISA KEV SLA triage, CycloneDX 1.6 SBOM/VEX/CBOM blast-radius analysis, and EU CRA 24h ENISA/CSIRT reporting. Use when active exploitation, credential leaks, or critical CVEs occur."
+    },
     "reverse-engineer-binary": {
       "name": "reverse-engineer-binary",
       "category": "security-data",
@@ -4498,6 +4580,13 @@
       "type": "core",
       "file": "core/skills/security-data/skill-preflight-ast-check/SKILL.md",
       "description": "Use when performing zero-execution static AST security vetting of third-party agent skills, enforcing OWASP AST01-AST10 and blocking the lethal trifecta."
+    },
+    "threat-model-system": {
+      "name": "threat-model-system",
+      "category": "security-data",
+      "type": "core",
+      "file": "core/skills/security-data/threat-model-system/SKILL.md",
+      "description": "Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7-Layer Agentic Threat Modeling, OWASP MCP Top 10 (MCP01-MCP10) audits, blast-radius quantification, and CBOM/PQC FIPS 203-205 readiness checks. Use when designing new services, reviewing AI/agentic architectures, onboarding MCP servers, or signing off pre-build security models."
     },
     "audit-technical-seo": {
       "name": "audit-technical-seo",

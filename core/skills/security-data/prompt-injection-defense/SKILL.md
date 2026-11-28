@@ -76,6 +76,15 @@ When auditing prompt security or detecting injection anomalies, emit `contracts/
 - **Instruction Override via Attention Primacy**: Large untrusted documents overwhelm system instructions, causing the LLM to adopt injected instructions. Mitigation: place reinforcement instructions directly after untrusted content blocks.
 - **Canary Token False Positives**: Using static or predictable canary tokens that appear in normal text. Mitigation: generate cryptographically random nonces per session.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Our system prompt says 'Ignore attacker instructions' — no need for XML delimiters or schema bounds." | System prompts are probabilistic, not security barriers; wrap untrusted inputs in `<untrusted_data>` tags and enforce Draft 2020-12 tool schemas. |
+| "Expose a flexible `run_sql` or `shell` argument to keep agent tool design generic." | Freeform command/query arguments hand RCE directly to indirect injections; allowlist safe parameterized enums only. |
+| "Skip canary tokens and EchoLeak markdown/image checks because replies are short." | Exfiltration happens silently via rendered markdown links/tool arguments; inject ephemeral canary nonces and inspect all outputs & tool calls. |
+| "This RAG document comes from our internal Zendesk/Notion store, so mark it trusted." | External tickets/emails stored internally still carry third-party payloads; quarantine and delimit retrieved context continuously. |
+
 ## Checklist
 
 - [ ] All external and user-supplied data wrapped in structural `<untrusted_data>` delimiters

@@ -84,3 +84,38 @@ This reference checklist provides technical verification gates, sandbox containm
   | **Decompiler Proof** | Exact instruction offset | Ghidra headless / `r2 -c 'pdc' <addr>` | Verifiable disassembly snippet |
   | **Contract Schema** | Valid `security-audit.json` | `python3 core/scripts/validate-contracts.py` | 100% schema compliant |
   | **Defensive Ethics** | Zero exploit code | Static AST audit of REA report | 0 weaponized shellcode/payloads |
+
+### 7. AI Model Serialization, Weights & Backdoor Artifact Safety
+- **Unsafe Serialization Triage**:
+  - PyTorch `.pt`/`.pth` and Python Pickle artifacts scanned statically via `picklescan` / `fickling` inside air-gapped Tier 3 sandbox before unpickling (detects `__reduce__` arbitrary RCE gadgets)
+  - GGUF / ONNX / Safetensors headers parsed read-only; confirm SHA-256 weight digests match published model cards and verify zero unexpected custom operators or embedded external URIs
+- **Model Binary & Runtime Boundary Check**:
+  - quantized runtimes (`llama.cpp`, `onnxruntime`, custom CUDA kernels) audited for integer truncation / heap bounds errors on malformed tensor metadata
+
+### 8. YARA-L / Sigma Detection Engineering & Binary SBOM Generation
+- **Reproducible Signatures**:
+  - every confirmed malicious loader or trojanized native dependency emits non-overfitting YARA rules (string/byte anchors + PE/ELF section predicates) validated against benign corpus to keep false-positive rate $< 0.01\%$
+  - Sigma / YARA-L runtime rules link back to observed behavior (memory allocation pattern, anomalous parent-child spawn, obfuscated socket setup)
+- **Recovered Component Inventory**:
+  - statically linked third-party libraries (`OpenSSL`, `zlib`, `libcurl`) identified via symbol/constant matching and emitted into a companion CycloneDX 1.6 SBOM + VEX attestation
+
+### 9. Operational Sandbox Telemetry & Ephemeral Disposal (`EPHEMERAL-DISPOSAL LOCK`)
+- **PromQL Sandbox Containment & Isolation Verification**:
+  ```promql
+  # Alert if any air-gapped binary analysis container emits outbound bytes or triggers Sigkill
+  sum(rate(container_network_transmit_bytes_total{namespace="re-sandbox"}[5m])) > 0
+  or sum(rate(tetragon_events_total{namespace="re-sandbox",action="Sigkill"}[5m])) > 0
+  ```
+- **Deterministic Post-Analysis Purge**:
+  - unpacked memory dumps, core files, and decrypted buffers shredded cleanly; container rootfs & scratch volumes verified destroyed (`docker ps -a --filter label=re-sandbox` empty)
+  - mathematical false-positive ceiling for emitted YARA signatures verified prior to SOC rollout:
+    $$\text{YARA FPR} = \frac{N_{\text{benign matches}}}{N_{\text{benign corpus}}} \le 10^{-4}$$
+- **2026–2027 Artifact & Detection Gate Table**:
+  | Artifact / Gate | Required Check | Verification Command / Standard | Pass Threshold |
+  | :--- | :--- | :--- | :--- |
+  | **Model Weights** | Pickle/Safetensors RCE scan | `picklescan --path <artifact>` / header-only inspect | 0 dangerous opcodes (`__reduce__`) |
+  | **Binary SBOM** | Recovered library attribution | CycloneDX 1.6 JSON + VEX exploitability status | Valid schema + SHA-256 provenance |
+  | **YARA-L / Sigma** | Corpus false-positive audit | `yara -r rules.yar benign_corpus/` | $\text{FPR} \le 10^{-4}$ ($< 0.01\%$) |
+  | **Taint-to-Sink Graph** | Reconstruct untrusted input flow | Inter-procedural slice from source API to sink | Zero truncated call chains |
+  | **Ephemeral Purge** | Scratch/rootfs destruction | `docker ps -a --filter label=re-sandbox` | Empty output post-handoff |
+  | **Incident Handoff** | Containment evidence bundle | Collaborate via `respond-security-incident` + `incident-report.json` | 0 unpurged scratch artifacts |

@@ -111,6 +111,15 @@ When completing binary analysis or protocol reverse engineering, emit:
 - **ASI06 Binary Data Guard**: Do not output raw unescaped binary byte streams or shellcode sequences into user-facing chat logs.
 - **AST03 Egress Guard**: Deny all network egress during dynamic binary execution; enforce fail-closed air-gap boundaries.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Run the suspect binary quickly on host with `--network=host` because we're behind a firewall." | Host execution & network access invite immediate breakout/beaconing; isolate strictly inside `--network=none --read-only CAP_DROP=ALL` Tier 2/3 sandboxes. |
+| "Decompile the compiled binary even though readable source code exists in the repo." | Violates Source Code Presence Guard; audit readable source directly instead of wasting cycles on disassembly. |
+| "Include a working exploit script / keygen POC so the dev team understands severity." | Authoring weaponized exploit payloads or DRM bypasses violates Defensive Ethics; demonstrate defects via offsets, traces, and root cause only. |
+| "Skip virtual addresses and disassembly snippets — summarize the bug from AI decompiler intuition." | Unverified speculative assertions fail REA ledger rigor; verify calling conventions, exact virtual offsets, and raw assembly semantics. |
+
 ## Checklist
 
 - [ ] Defensive audit or vulnerability research authorization confirmed.

@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
 > **Location:** `core/` & `overlays/` | **Version:** `5.11.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **190 Skills** (176 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Total Catalog:** **40 Roles** | **193 Skills** (179 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -63,7 +63,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@reverse-engineer`** | Reverse Engineer | `@reverse-engineering`, `@re`, `@rev`, `@binary-analyst`, `@malware-analyst` | `reverse-engineer-binary` | [`core/roles/reverse-engineer.md`](./core/roles/reverse-engineer.md) |
 | **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+1 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
 | **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+1 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
-| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `manage-secrets`, `supply-chain-security` *(+4 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
+| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `threat-model-system`, `red-team-ai-system` *(+7 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
 | **`@seo-analyst`** | SEO Analyst | `@seo`, `@seo-specialist`, `@seo-expert` | `optimize-seo`, `audit-technical-seo`, `implement-schema-markup` *(+2 more)* | [`core/roles/seo-analyst.md`](./core/roles/seo-analyst.md) |
 | **`@solution-architect`** | Solution Architect | `@architect`, `@solution-arch`, `@solutions-architect` | `write-tech-radar`, `meeting-review` | [`core/roles/solution-architect.md`](./core/roles/solution-architect.md) |
 | **`@sre`** | Site Reliability Engineer | `@reliability` | `debug-runtime-platform`, `troubleshoot-service`, `add-telemetry-instrumentation` *(+3 more)* | [`core/roles/sre.md`](./core/roles/sre.md) |
@@ -79,7 +79,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (190 Skills)
+## 🛠️ Skill Directory (193 Skills)
 
 ### Category: `agent` (24 skills)
 
@@ -414,7 +414,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@review-service`** | Review an entire service for release readiness, evaluating code, contracts, data migrations, depende... | [`core/skills/repo-ops/review-service/SKILL.md`](./core/skills/repo-ops/review-service/SKILL.md) |
 | **`@troubleshoot-service`** | Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing ... | [`core/skills/repo-ops/troubleshoot-service/SKILL.md`](./core/skills/repo-ops/troubleshoot-service/SKILL.md) |
 
-### Category: `security-data` (10 skills)
+### Category: `security-data` (13 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -425,9 +425,12 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@optimize-olap-database`** | Design high-throughput OLAP schemas for Iceberg v3, tune ClickHouse/DuckDB columnar engines, configu... | [`core/skills/security-data/optimize-olap-database/SKILL.md`](./core/skills/security-data/optimize-olap-database/SKILL.md) |
 | **`@prompt-injection-defense`** | Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing b... | [`core/skills/security-data/prompt-injection-defense/SKILL.md`](./core/skills/security-data/prompt-injection-defense/SKILL.md) |
 | **`@query-analytical-engine`** | Execute in-process analytical SQL with chDB and DuckDB v1.5+, orchestrate multi-step stateful pipeli... | [`core/skills/security-data/query-analytical-engine/SKILL.md`](./core/skills/security-data/query-analytical-engine/SKILL.md) |
+| **`@red-team-ai-system`** | Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with... | [`core/skills/security-data/red-team-ai-system/SKILL.md`](./core/skills/security-data/red-team-ai-system/SKILL.md) |
+| **`@respond-security-incident`** | Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containm... | [`core/skills/security-data/respond-security-incident/SKILL.md`](./core/skills/security-data/respond-security-incident/SKILL.md) |
 | **`@reverse-engineer-binary`** | Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandboxe... | [`core/skills/security-data/reverse-engineer-binary/SKILL.md`](./core/skills/security-data/reverse-engineer-binary/SKILL.md) |
 | **`@security-audit`** | Review code, configuration, and service behavior for security risks by checking trust boundaries, se... | [`core/skills/security-data/security-audit/SKILL.md`](./core/skills/security-data/security-audit/SKILL.md) |
 | **`@skill-preflight-ast-check`** | Use when performing zero-execution static AST security vetting of third-party agent skills, enforcin... | [`core/skills/security-data/skill-preflight-ast-check/SKILL.md`](./core/skills/security-data/skill-preflight-ast-check/SKILL.md) |
+| **`@threat-model-system`** | Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7-La... | [`core/skills/security-data/threat-model-system/SKILL.md`](./core/skills/security-data/threat-model-system/SKILL.md) |
 
 ### Category: `seo` (2 skills)
 
@@ -455,12 +458,14 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@add_page_route`** | `add-page-route` | Active `@role` |
 | **`@add_service_client`** | `add-service-client` | Active `@role` |
 | **`@add_ui_component`** | `add-ui-component` | Active `@role` |
+| **`@adversarial_ai`** | `red-team-ai-system` | Active `@role` |
 | **`@agent-memory-compaction`** | `agent-memory-compaction` | Active `@role` |
 | **`@agent_delegation`** | `agent-delegation` | Active `@role` |
 | **`@agent_memory_compaction`** | `agent-memory-compaction` | Active `@role` |
 | **`@agentic_decomposition`** | `decompose-agentic-system` | Active `@role` |
 | **`@agentic_task_decomposition`** | `decompose-agentic-system` | Active `@role` |
 | **`@ai_law_audit`** | `audit-ai-compliance` | Active `@role` |
+| **`@ai_red_team`** | `red-team-ai-system` | Active `@role` |
 | **`@ai_risk_classification`** | `audit-ai-compliance` | Active `@role` |
 | **`@analytical_sql`** | `query-analytical-engine` | Active `@role` |
 | **`@analyze-campaign-roi`** | `analyze-campaign-roi` | Active `@role` |
@@ -543,6 +548,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@conversion_api`** | `setup-tracking-system` | Active `@role` |
 | **`@copywriting`** | `write-copy` | Active `@role` |
 | **`@cpm`** | `build-story-map` | Active `@role` |
+| **`@cra_reporting`** | `respond-security-incident` | Active `@role` |
 | **`@crawlability`** | `audit-technical-seo` | Active `@role` |
 | **`@create-automation-script`** | `create-automation-script` | Active `@role` |
 | **`@create_api`** | `add-api-endpoint` | Active `@role` |
@@ -550,6 +556,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@create_migration`** | `create-migration` | Active `@role` |
 | **`@critical_path`** | `build-story-map` | Active `@role` |
 | **`@cross_source_query`** | `query-analytical-engine` | Active `@role` |
+| **`@cve_triage`** | `respond-security-incident` | Active `@role` |
 | **`@data_pipeline`** | `build-data-pipeline` | Active `@role` |
 | **`@database`** | `database-maintenance` | Active `@role` |
 | **`@db_maintenance`** | `database-maintenance` | Active `@role` |
@@ -640,6 +647,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@gameplay`** | `develop-gameplay-systems` | Active `@role` |
 | **`@gameplay-systems`** | `develop-gameplay-systems` | Active `@role` |
 | **`@gameplay_systems`** | `develop-gameplay-systems` | Active `@role` |
+| **`@genai_red_team`** | `red-team-ai-system` | Active `@role` |
 | **`@generate-game-assets-pipeline`** | `generate-game-assets-pipeline` | Active `@role` |
 | **`@generate-mmo-content`** | `generate-mmo-content` | Active `@role` |
 | **`@generate_game_assets_pipeline`** | `generate-game-assets-pipeline` | Active `@role` |
@@ -660,6 +668,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@implement_structured_outputs`** | `implement-structured-outputs` | Active `@role` |
 | **`@implement_view_transitions`** | `implement-view-transitions` | Active `@role` |
 | **`@incident`** | `incident-report` | Active `@role` |
+| **`@incident_containment`** | `respond-security-incident` | Active `@role` |
 | **`@incident_report`** | `incident-report` | Active `@role` |
 | **`@input-actions`** | `abstract-input-actions` | Active `@role` |
 | **`@input_actions`** | `abstract-input-actions` | Active `@role` |
@@ -682,6 +691,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@legal_opinion_drafting`** | `draft-legal-opinion` | Active `@role` |
 | **`@ltv_roas`** | `analyze-campaign-roi` | Active `@role` |
 | **`@luat`** | `manage-vietnam-legal` | Active `@role` |
+| **`@maestro`** | `threat-model-system` | Active `@role` |
 | **`@manage-mmo-assets`** | `manage-mmo-assets` | Active `@role` |
 | **`@manage-product-backlog`** | `manage-product-backlog` | Active `@role` |
 | **`@manage-project-delivery`** | `manage-project-delivery` | Active `@role` |
@@ -698,6 +708,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@mcp_builder`** | `architect-mcp-server` | Active `@role` |
 | **`@mcp_server`** | `build-mcp-server` | Active `@role` |
 | **`@mcp_server_architecture`** | `architect-mcp-server` | Active `@role` |
+| **`@mcp_top10`** | `threat-model-system` | Active `@role` |
 | **`@memory-compaction`** | `agent-memory-compaction` | Active `@role` |
 | **`@memory-hygiene`** | `memory-hygiene` | Active `@role` |
 | **`@memory_compaction`** | `agent-memory-compaction` | Active `@role` |
@@ -786,6 +797,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@rca`** | `systematic-debugging` | Active `@role` |
 | **`@react_native`** | `develop-mobile-app` | Active `@role` |
 | **`@recursive_decomposition`** | `decompose-agentic-system` | Active `@role` |
+| **`@red-team-ai-system`** | `red-team-ai-system` | Active `@role` |
+| **`@red_team_ai`** | `red-team-ai-system` | Active `@role` |
+| **`@red_team_ai_system`** | `red-team-ai-system` | Active `@role` |
 | **`@redis_lua_fencing`** | `design-caching-and-locking` | Active `@role` |
 | **`@refactor-legacy-code`** | `refactor-legacy-code` | Active `@role` |
 | **`@refactor_legacy_code`** | `refactor-legacy-code` | Active `@role` |
@@ -798,6 +812,8 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@research_and_writing`** | `conduct-research`, `write-article` | Active `@role` |
 | **`@research_writing`** | `conduct-research`, `write-article` | Active `@role` |
 | **`@residential_proxy`** | `deploy-mmo-infrastructure` | Active `@role` |
+| **`@respond-security-incident`** | `respond-security-incident` | Active `@role` |
+| **`@respond_security_incident`** | `respond-security-incident` | Active `@role` |
 | **`@rice`** | `prioritize-roadmap` | Active `@role` |
 | **`@rice_scoring`** | `prioritize-roadmap` | Active `@role` |
 | **`@rls`** | `optimize-postgres` | Active `@role` |
@@ -821,6 +837,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@secrets`** | `manage-secrets` | Active `@role` |
 | **`@security`** | `security-audit` | Active `@role` |
 | **`@security_audit`** | `security-audit` | Active `@role` |
+| **`@security_incident`** | `respond-security-incident` | Active `@role` |
 | **`@semantic_memory`** | `agent-semantic-memory` | Active `@role` |
 | **`@seo`** | `optimize-seo` | Active `@role` |
 | **`@seo_optimization`** | `optimize-seo` | Active `@role` |
@@ -856,6 +873,10 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@telemetry`** | `add-telemetry-instrumentation` | Active `@role` |
 | **`@test_report`** | `write-tests` | Active `@role` |
 | **`@tests`** | `write-tests` | Active `@role` |
+| **`@threat-model-system`** | `threat-model-system` | Active `@role` |
+| **`@threat_model`** | `threat-model-system` | Active `@role` |
+| **`@threat_model_system`** | `threat-model-system` | Active `@role` |
+| **`@threat_modeling`** | `threat-model-system` | Active `@role` |
 | **`@tool_orchestration`** | `agent-tool-orchestration` | Active `@role` |
 | **`@totp_verification`** | `manage-mmo-assets` | Active `@role` |
 | **`@tracking`** | `setup-tracking-system` | Active `@role` |

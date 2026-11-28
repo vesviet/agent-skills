@@ -183,6 +183,7 @@ This role must follow [role-standard](role-standard.md) first.
 - `navigate-service`
 - `database-maintenance`
 - `manage-secrets`
+- `respond-security-incident`
 - `setup-deployment`
 - `agent-delegation`
 - `configure-ci-cd-pipeline`

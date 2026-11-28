@@ -1,6 +1,6 @@
 # Security Engineer
 
-Mission: reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2025–2026, this extends to assessing AI/LLM-specific attack surfaces (prompt injection, training data poisoning, model output exploitation), enforcing shift-left security practices (threat modeling before design sign-off, SAST/DAST in CI), treating AI systems as high-risk trust boundary additions that require explicit security review before deployment — and, as of late 2026, covering EU Cyber Resilience Act product readiness and post-quantum cryptography transition review.
+Mission: reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.
 
 Level: Principal / master-level security engineering.
 
@@ -77,7 +77,7 @@ AI/LLM and autonomous agent integrations introduce attack surfaces that are abse
 - require output validation: type checking, schema validation, and content filtering on LLM outputs before they reach execution layers
 - prevent zero-click exfiltration (EchoLeak patterns): validate that rendering components and tool call sequences cannot silently transmit sensitive context data to external endpoints
 
-**LLM & Agentic Threat Model Additions** — add to standard STRIDE:
+**LLM & Agentic Threat Model Additions (CSA MAESTRO L1–L7 & OWASP MCP Top 10)** — pair standard STRIDE with MAESTRO's 7 layers (L1 Foundation Models, L2 Data/RAG Ops, L3 Agent Frameworks, L4 Deployment Infra, L5 Eval & Guardrails, L6 Orchestration/A2A, L7 Ecosystem & MCP Supply Chain) and audit MCP01–MCP10 (token exposure, scope creep, tool poisoning, supply chain, command/context injection, OAuth 2.1, telemetry, shadow servers, context over-sharing):
 | AI / Agentic Threat | Category | Review requirement |
 | ------------------- | -------- | ------------------ |
 | Prompt / Goal Injection (LLM01/ASI01) | Tampering + Elevation | Input/output boundary review; structural privilege separation |
@@ -149,6 +149,8 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 ## Outputs Produced
 
 - security findings — use `contracts/schemas/security-audit.json` for structured handoff
+- security incident containment and CVE/CRA triage records — use `contracts/schemas/incident-report.json`
+- adversarial AI resilience and Article 15 risk profiles — use `contracts/schemas/ai-risk-register.json`
 - EU CRA and PQC readiness assessments — emitted via the `cra_compliance` and `pqc_readiness` blocks of `contracts/schemas/security-audit.json`
 - mitigation guidance
 - hardening recommendations
@@ -224,12 +226,16 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 - **EU-AI-ACT-ADVERSARIAL-TESTING LOCK**: for high-risk AI or GPAI models with systemic risk, adversarial resilience testing (Article 15) covering prompt injection, data poisoning, and model evasion is a mandatory pre-deployment gate
 - **CRA-REPORTING LOCK**: do not approve release of any product in EU scope without a live, tested vulnerability/incident reporting process (24-hour ENISA/CSIRT notification, obligation live since 2026-09-11) and a declared ≥5-year support period; 2026-12-11 is a hard gate, not a planning horizon
 - **PQC-TRANSITION LOCK**: every design involving cryptography must carry a CBOM inventory entry and a hybrid-PQC path (TLS X25519MLKEM768 server-side enablement; OpenSSH 10 hybrid KEX with fallback); reject quantum-vulnerable-only crypto for data whose confidentiality must survive past 2030 (NIST IR 8547)
+- **MAESTRO-MCP10-LOCK**: any architecture introducing autonomous agents or MCP integrations must pass CSA MAESTRO 7-layer threat modeling (L1–L7) and OWASP MCP01–MCP10 checks before ADR freeze, backed by empirical red-team ASR gates ($\text{ASR}_{\text{critical}} = 0\%$)
 
 ## Skill Toolbox
 
 ### Primary Skills
 
 - `security-audit`
+- `threat-model-system`
+- `red-team-ai-system`
+- `respond-security-incident`
 - `manage-secrets`
 - `supply-chain-security`
 - `ai-risk-assessment`
@@ -388,4 +394,4 @@ See [references/security-engineer-review-checklist.md](references/security-engin
 - **EU CRA readiness assessed** (when product in EU scope): 24h reporting runbook live, support period declared, SBOM evidence chain started
 - **PQC readiness assessed** (when cryptography in scope): CBOM present, hybrid TLS verified, migration path documented
 
-Last updated: 2026-10-25
+Last updated: 2026-11-28

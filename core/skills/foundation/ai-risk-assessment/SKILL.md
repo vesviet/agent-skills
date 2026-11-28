@@ -7,191 +7,87 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_
 
 # AI Risk Assessment
 
-Use this skill when a product, feature, or system involves AI/ML components that require structured risk governance before delivery commitment or continued operation. Applies NIST AI RMF 1.0 and the NIST AI 600-1 GenAI Profile alongside EU AI Act risk classification.
+Use this skill when a product, feature, or system involves AI/ML components requiring structured risk governance before delivery commitment. Applies NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, OWASP ASI01–10, and EU AI Act risk tiering.
 
 ## When to Use
 
-- onboarding a new AI feature
-- scoping an AI system for delivery
-- periodic AI governance audit
-- classifying EU AI Act tiers + risk register
+- onboarding a new AI/LLM feature or autonomous agent workflow
+- classifying EU AI Act risk tier and HITL obligations prior to AC freeze
+- constructing or reviewing living AI risk registers (`ai-risk-register.json`)
+- conducting periodic AI governance and model drift compliance audits
 
 ## Core Rules
 
-- **Not a checklist**: NIST AI RMF is a "thinking structure" — apply it to inform decisions, not to fill boxes mechanically.
-- **Govern before Map**: establish accountability and policy boundaries before inventorying risks.
-- **Classification first**: determine EU AI Act risk tier before writing any acceptance criteria; high-risk classification changes the delivery contract.
-- **GenAI-specific**: for LLM/generative AI systems, apply all 12 NIST AI 600-1 risk categories — standard software risk assessments are insufficient.
-- **Living register**: the AI risk register is a delivery artifact maintained throughout the system's lifecycle, not a one-time document.
-- **HITL is mandatory for high-risk**: Human-in-the-Loop is not a UX preference — it is a regulatory requirement for EU AI Act high-risk systems.
-- **EU AI Act Article 50 transparency obligations are enforceable from August 2026**: all GPAI and generative content features must implement visible user disclosure (label, watermark, tooltip) for AI-generated content — transparency obligations are no longer "upcoming" compliance, they are current requirements.
-- **Agentic autonomy tier**: for agentic AI systems, declare the level of autonomous decision-making (supervised / semi-autonomous / fully autonomous) and classify every agent action as reversible or irreversible — irreversible actions require explicit human approval gates
-- **OWASP ASI alignment**: map identified agentic risks to OWASP ASI01–ASI10 threat categories
-- **Cascading failure analysis**: for multi-agent systems, trace how a single agent failure propagates through the chain and document the circuit breaker strategy
+- **Govern Before Map**: establish policy accountability, human oversight owner, and review cadence before inventorying technical risks (NIST AI RMF is a thinking structure, not checkbox theater)
+- **EU AI Act Classification First**: determine tier (*Unacceptable* / *High-risk* / *Limited-risk* / *Minimal-risk*) before locking user stories; down-classification without written rationale fails audit
+- **Current EU AI Act Timeline**: **Article 50 transparency obligations and GPAI penalty powers became applicable 2 August 2026** (non-consensual intimate/CSAM prohibitions apply `2026-12-02`); standalone high-risk enforcement lands **`2027-12-02`** and embedded product high-risk **`2028-08-02`**; pre-2025-08-02 GPAI models must comply by `2027-08-02`
+- **NIST AI 600-1 12 GenAI Categories**: evaluate Confabulation, CBRN, Cyber/Malicious Code, Data Privacy, Environmental Impact, Harmful Bias, Human-AI Configuration, Info Integrity, IP Infringement, Harmful Content, Value Chain Risks, and Societal Harms
+- **Mandatory HITL & Deterministic Fallback**: high-risk and regulated paths prohibit fail-open behavior; classify agent actions as reversible vs irreversible cleanly
+- **OWASP ASI01–10 & Multi-Agent Cascades**: trace cascading failure propagation and document circuit-breaker thresholds
+- Reference taxonomy & full risk register template: [`references/nist-ai-rmf-and-eu-ai-act-taxonomy.md`](references/nist-ai-rmf-and-eu-ai-act-taxonomy.md) and [`examples/genai-system-risk-register.md`](examples/genai-system-risk-register.md)
+
+## EU AI Act Risk Tier Matrix
+
+| Tier | Representative Scope | Mandatory Delivery Obligations |
+| :--- | :--- | :--- |
+| **Unacceptable** | Social scoring, manipulative exploitation, unlawful biometric ID | **Prohibited** — halt immediately |
+| **High-Risk** | Credit, hiring, healthcare, safety-critical, regulated agents | Conformity assessment, WORM logging, HITL, Art 15 red-teaming |
+| **Limited-Risk** | Chatbots, synthetic media, decision-assist drafts | **Article 50 disclosure** (`AIDisclosureBanner`, C2PA provenance) |
+| **Minimal-Risk** | Spam filters, benign recommendation sorting | Voluntary governance & monitoring baselines |
 
 ## Suggested Process
 
-Apply the NIST AI RMF 1.0 four functions in sequence:
+### 1. Govern & Classify EU AI Act Tier
+Assign accountable owner, policy profile, and EU AI Act tier with written justification (`2 August 2026` Art 50 disclosure verified upfront).
 
-### 1. Govern
-Establish organizational accountability for AI risk:
+### 2. Map System Context & Dependency Chain
+Document intended use, impacted protected groups, RAG/training sources, deployment runtime, and model/MCP providers.
 
-```yaml
-governance:
-  owner: "[PM / Tech Lead / BA who is accountable]"
-  policy_profile: "[acceptable-use / restricted / prohibited]"
-  human_oversight_mechanism: "[HITL gates / monitoring / kill-switch]"
-  review_cadence: "[monthly / quarterly / per-release]"
-  escalation_path: "[who decides on risk acceptance]"
-```
+### 3. Measure Across 12 NIST AI 600-1 Categories & OWASP ASI
+Score likelihood/impact across all 12 GenAI risk categories and map agentic failure modes (`ASI01`–`ASI10`) + reversibility classes.
 
-### 2. Map
-Identify and contextualize AI risks:
+### 4. Manage Treatments & Emit Living Risk Register
+Define measurable hallucination thresholds, drift alerts, HITL triggers, and emit `contracts/schemas/ai-risk-register.json`.
 
-```yaml
-system_context:
-  intended_use: "[primary task the AI is performing]"
-  users_and_stakeholders: "[who is affected]"
-  data_sources: "[training, validation, retrieval sources]"
-  deployment_environment: "[edge / cloud / on-prem / hybrid]"
-  dependency_chain: "[models, APIs, third-party services relied upon]"
-```
+## Red Flags
 
-### 3. Measure (NIST AI 600-1 — 12 GenAI Risk Categories)
-
-Assess each category for relevance and severity:
-
-| # | Risk Category | In Scope? | Severity | Mitigation |
-|---|---|---|---|---|
-| 1 | **Confabulation / Hallucination** | [yes/no] | [H/M/L] | |
-| 2 | **CBRN Information Hazards** | [yes/no] | [H/M/L] | |
-| 3 | **Cyberattacks / Malicious Code** | [yes/no] | [H/M/L] | |
-| 4 | **Data Privacy Violations** | [yes/no] | [H/M/L] | |
-| 5 | **Environmental Impacts** | [yes/no] | [H/M/L] | |
-| 6 | **Harmful Bias & Homogenization** | [yes/no] | [H/M/L] | |
-| 7 | **Human-AI Configuration Failures** | [yes/no] | [H/M/L] | |
-| 8 | **Information Integrity (Disinformation)** | [yes/no] | [H/M/L] | |
-| 9 | **Intellectual Property Infringement** | [yes/no] | [H/M/L] | |
-| 10 | **Obscene / Harmful Content** | [yes/no] | [H/M/L] | |
-| 11 | **Value Chain & Component Risks** | [yes/no] | [H/M/L] | |
-| 12 | **Societal \& Macro-Level Harms** | [yes/no] | [H/M/L] | |
-
-### 4. Manage
-Prioritize and mitigate identified risks:
-
-```yaml
-risk_treatments:
-  - risk: "Hallucination in user-facing output"
-    treatment: "Output validation layer + human review for high-stakes decisions"
-    owner: "Backend Developer + QA Engineer"
-    deadline: "[sprint or date]"
-    residual_risk: "[acceptable / requires escalation]"
-```
-
-## EU AI Act Risk Classification
-
-Determine risk tier before delivery commitment:
-
-| Tier | Examples | Compliance Obligations |
-|---|---|---|
-| **Unacceptable** | Social scoring, real-time biometric surveillance | **Prohibited** — do not build |
-| **High-risk** | CV screening, credit scoring, safety-critical systems, autonomous agents in regulated domains | Conformity assessment, audit logging, HITL, bias assessment, QMS |
-| **Limited-risk** | Chatbots, deepfakes with disclosure | Transparency obligations only |
-| **Minimal-risk** | Spam filters, AI-powered games | Voluntary code of conduct |
-
-```yaml
-eu_ai_act:
-  risk_tier: "[high-risk / limited-risk / minimal-risk / not-applicable]"
-  classification_rationale: "[why this tier was assigned]"
-  conformity_assessment_required: "[yes / no]"
-  audit_logging_required: "[yes / no]"
-  hitl_required: "[yes / no]"
-  bias_assessment_required: "[yes / no]"
-  target_compliance_date: "2027-12-02"  # standalone high-risk systems deadline
-```
-
-> ⚠️ **Deadline note**: EU AI Act high-risk system enforcement — standalone: 2 December 2027; embedded in products: 2 August 2028 (AI Omnibus update). Use this date for high-risk planning, not "2026." Separately, do not treat 2026 as empty: **Article 50 transparency obligations and GPAI penalty powers became applicable 2 August 2026** — those are not deferred. Additional 2027 runway milestones: **GPAI models placed on market before 2 August 2025 must comply by 2 August 2027** (legacy-model cliff); **prohibitions on non-consensual intimate imagery / CSAM-generating AI apply 2 December 2026**; Commission post-market monitoring guidance + template lands 2 September 2027; member-state AI regulatory sandboxes must be operational 2 August 2027.
-
-## AI Risk Register Template
-
-```yaml
-ai_risk_register:
-  system_id: "[slug or ticket ref]"
-  assessment_date: "[YYYY-MM-DD]"
-  assessor: "[role or person]"
-  review_due: "[YYYY-MM-DD]"
-
-  governance:
-    owner: ""
-    policy_profile: ""
-    human_oversight_mechanism: ""
-
-  eu_ai_act_tier: ""
-
-  nist_600_1_risks:
-    hallucination_threshold: "[% acceptable error rate before intervention]"
-    model_degradation_signal: "[metric that triggers model review]"
-    bias_exposure: "[groups or use cases with bias risk]"
-    data_privacy_classification: "[PII sensitivity level]"
-    ip_risk: "[training data provenance status]"
-
-  owasp_asi_alignment:
-    - asi_id: "ASI01"
-      applicable: "[yes/no]"
-      mitigation: ""
-
-  compliance_drift_indicators:
-    - signal: "[what to monitor]"
-      threshold: "[when to escalate]"
-      responsible: "[who monitors]"
-
-  residual_risks:
-    - { risk: "", accepted_by: "", review_date: "" }
-```
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Label this hiring/credit scoring LLM as Limited-Risk so we avoid conformity & HITL gates." | Down-classification without legal rationale breaches EU AI Act & audit gates; classify honestly by Annex III impact first. |
+| "Return raw LLM advice directly when confidence drops or fallback fails ('fail-open')." | High-Risk fail-open outputs create unmitigated harm; mandate deterministic fallback routing on errors or low confidence. |
+| "Skip NIST AI 600-1 bias & Article 50 disclosure until Q4 post-launch cleanup." | Article 50 has applied since **2 August 2026**; ship upfront disclosure, C2PA marking, and subgroup fairness checks from launch. |
+| "Treat AI risk assessment as a one-time pre-launch PDF and never monitor drift." | Model upgrades and prompt shifts create compliance drift; bind automated degradation triggers into living `ai-risk-register.json`. |
 
 ## Checklist
 
-- [ ] Governance owner assigned and accountability documented
-- [ ] EU AI Act risk tier classified before any acceptance criteria written
-- [ ] All 12 NIST AI 600-1 risk categories assessed for relevance and severity
-- [ ] OWASP ASI01–ASI10 alignment completed for agentic systems
-- [ ] Autonomy tier declared for agentic components (supervised / semi / fully autonomous)
-- [ ] Action reversibility audit completed (irreversible actions identified)
-- [ ] Hallucination threshold defined and measurable
-- [ ] Model degradation signal defined and monitored
-- [ ] HITL mechanism documented (if high-risk tier)
-- [ ] AI risk register produced and stored alongside feature ticket
-- [ ] Review cadence set for ongoing monitoring
-
-## Failure Modes
-
-- **Risk tier down-classified**: a feature is labeled `minimal_risk` when it triggers EU AI Act `high_risk`. **Mitigation:** require a documented rationale for any down-classification; reject the assessment when the rationale is missing.
-- **Fail-open fallback**: a High-Risk AI feature's fallback is "show AI output anyway". **Mitigation:** reject fail-open fallbacks for High-Risk; require a deterministic alternative.
-- **HITL trigger missing**: a High-Risk feature ships without a human-in-the-loop gate. **Mitigation:** require the HITL gate before the feature is promoted; surface the missing gate in the assessment.
-- **AI transparency disclosure missing**: an AI feature ships without a user-facing label. **Mitigation:** require the AI label before promotion; surface the missing label in the assessment.
+- [ ] Governance owner, escalation path, and review cadence assigned
+- [ ] EU AI Act risk tier classified with documented rationale (Art 50 active `>= 2026-08-02`)
+- [ ] All 12 NIST AI 600-1 GenAI risk categories evaluated for scope and severity
+- [ ] Agentic autonomy tier & reversible vs irreversible action classification completed
+- [ ] OWASP ASI01–10 alignment & cascading-failure circuit breakers documented
+- [ ] Measurable hallucination ceiling, degradation signals, and HITL gates locked
+- [ ] `contracts/schemas/ai-risk-register.json` emitted with residual risk acceptance
 
 ## Output Contracts
 
-When completing an AI governance, safety, or compliance risk evaluation, emit:
+- **`contracts/schemas/ai-risk-register.json`** — EU AI Act tier, NIST AI 600-1 profile, OWASP ASI mitigations, drift indicators, and signed residual risks (`produced_by_role` set cleanly). Skip for non-AI slices.
 
-- **`contracts/schemas/ai-risk-register.json`** — Emitted when completing an AI risk governance assessment, documenting EU AI Act tier classification, NIST AI 600-1 risk profile, OWASP ASI mitigations, and residual risk acceptance. Set `produced_by_role: ai-systems-engineer` (or assessing role).
+## Failure Modes
 
-Skip emission for non-AI software delivery slices.
+- **Risk tier down-classified**: feature labeled minimal/limited without rationale. Mitigation: block AC freeze until documented legal classification passes.
+- **Fail-open fallback or missing HITL**: autonomous action ships without escalation gate. Mitigation: enforce deterministic fail-closed fallback cleanly.
 
 ## Security Guardrails (OWASP ASI)
 
-- **ASI01 Goal Hijack**: an assessed agentic system ingests external retrieval content that can reframe its operating objective; the assessment must record prompt-injection exposure. Mitigation: require an explicit ASI01 entry in `owasp_asi_alignment` for every agentic system with external data sources.
-- **ASI03 Identity & Privilege Abuse**: the assessed agent holds credentials whose scope exceeds its declared autonomy tier. Mitigation: verify issued credentials match the declared autonomy level (supervised / semi-autonomous / fully autonomous) and log over-privileged access as a register entry.
-- **ASI06 Memory & Context Poisoning**: retrieval-augmented systems under assessment ingest poisoned memory that persists across sessions. Mitigation: assess cross-session memory validation as a NIST AI 600-1 Human-AI Configuration risk and document the validation mechanism in the register.
-- **ASI08 Cascading Failures**: a multi-agent chain propagates one agent's failure downstream with no circuit breaker. Mitigation: require the cascading-failure trace and circuit breaker strategy as mandatory register content for multi-agent systems.
-- **ASI09 Human-Agent Trust Exploitation**: the tier is down-classified or the HITL gate is waived to hit a delivery deadline, exploiting the sponsor's trust in the compliance artifact. Mitigation: require a documented rationale for any down-classification and reject High-Risk scopes without a mandatory HITL gate.
-- **ASI10 Rogue Agents**: an autonomous component drifts beyond its authorized action set after deployment. Mitigation: classify every agent action as reversible or irreversible in the register; require explicit human approval gates for irreversible actions.
+- **ASI01 Goal Hijack**: require explicit `owasp_asi_alignment` entries when ingesting external RAG/web text.
+- **ASI06 Memory Poisoning**: assess RAG/memory provenance under NIST 600-1 Human-AI Configuration.
+- **ASI09 Human-Agent Trust Exploitation**: prohibit hiding or waiving HITL / EU AI Act obligations to preserve launch dates.
+- **ASI10 Rogue Agents**: declare irreversible vs reversible actions with explicit human gates.
 
 ## Related Skills
 
-- **analyze-business-requirements**: BA is the first to apply EU AI Act tier classification in `feature-ticket.json`
-- **security-audit**: full security review that incorporates AI risk register findings
-- **conduct-research**: domain research on AI risk context, regulations, and comparable systems
-- **agent-tool-orchestration**: agentic action inventory required by this assessment
-- Companion reference: `references/nist-ai-rmf-and-eu-ai-act-taxonomy.md`
-- Companion example: `examples/genai-system-risk-register.md`
+- **analyze-business-requirements**: apply EU AI Act tiering inside `feature-ticket.json`
+- **security-audit**: correlate threat audit findings with AI risk registers
+- **red-team-ai-system**: empirically validate Article 15 adversarial resilience thresholds
+- **threat-model-system**: pair MAESTRO L1–L7 DFDs with NIST AI 600-1 governance
+- **conduct-research**: verify evolving statutory obligations before locking compliance criteria

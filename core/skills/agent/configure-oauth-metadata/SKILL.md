@@ -91,6 +91,15 @@ Prefer **Client ID Metadata Documents (CIMD)** so client agents identify via HTT
 - **CIMD Metadata URL**: Agent presents its HTTPS URL as `client_id`, and the authorization server fetches client metadata/JWKS cleanly (`client_id_metadata_document_supported: true`).
 - **Legacy DCR Fallback (Transitional Only)**: Where older clients require `register_uri` / OIDC Dynamic Client Registration (RFC 7591), validate signed Agent Card payloads strictly and schedule removal once CIMD adoption completes.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Keep `plain` PKCE or legacy `identity_endpoint` names so older test scripts keep passing." | Weak PKCE downgrades expose codes and legacy field names fail scanners; mandate `["S256"]`, `register_uri`, and `claim_uri`. |
+| "Put placeholder `example.com` or unproxied subdomains in `authorization_servers` temporarily." | Non-resolving endpoints cause `530 Origin DNS Error` scanner failures; deploy live DNS-verified HTTPS endpoints only. |
+| "Dump `credential_types_supported` at `agent_auth` root instead of inside credential blocks." | Mis-nested schema breaks WorkOS/agent readiness discovery; nest strictly inside `anonymous` / `identity_assertion`. |
+| "Prefer static OAuth DCR over Client ID Metadata Documents (CIMD) and skip `azp`/DID binding." | DCR faces deprecation ahead of CIMD and unbound tokens enable replay; enable CIMD + bind JWTs to `azp` & agent DID. |
+
 ## Checklist
 
 - [ ] `authorization_servers` URLs are fully resolvable in public DNS (no 530 errors).

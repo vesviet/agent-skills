@@ -59,7 +59,7 @@ This reference checklist provides operational agentic web standards, protocol di
       "supported_parts": ["text", "file", "data"],
       "registration_manifest": {
         "data": {
-          "schema_uri": "contracts/schemas/agent-discovery-report.json",
+          "schema_uri": "contracts/schemas/compliance-report.json",
           "content": {"status": "ACTIVE", "registered_endpoints": 14}
         }
       }
@@ -128,7 +128,7 @@ This reference checklist provides operational agentic web standards, protocol di
 | :--- | :--- | :--- | :--- |
 | **Auth.md & Markdown Syntax** | `# Auth.md` & `Accept: text/markdown` | `curl -sS https://domain.internal/auth.md` | H1 `# Auth.md` & `"agentic registration"` present; `Vary: Accept` on markdown |
 | **Scanner Check** | 19/19 checks passing (L0–L5) | `curl -s "https://isitagentready.com/check?url=YOUR_DOMAIN"` | Score 19/19 or documented blockers with owner |
-| **Tier 1 Manifest & Parity** | Schema 0.2.0 + SHA-256 digests | `python core/scripts/validate-discovery-manifests.py` & `python core/scripts/generate-tier1-index.py --check` | Exit code 0; zero drift across 184+ skills |
+| **Tier 1 Manifest & Parity** | Schema 0.2.0 + SHA-256 digests | `python core/scripts/validate-discovery-manifests.py` & `python core/scripts/generate-tier1-index.py --check` | Exit code 0; zero drift across 190+ skills |
 | **A2A Schema Parity** | Structural Part validation | `python core/scripts/validate-contracts.py` & `python core/scripts/validate-a2a-compliance.py` | 100% conforming to unified Part model |
 | **Zero Secrets Gate** | Entropy $\le 4.5$, 0 leaked keys | `python core/scripts/compact-context.py --validate` / TruffleHog | 0 secret findings in `core/a2a/` and well-known JSON |
 | **DNSSEC Integrity** | RRSIG authenticated | `dig +dnssec domain.internal TXT` | `ad` flag set in DNS response |

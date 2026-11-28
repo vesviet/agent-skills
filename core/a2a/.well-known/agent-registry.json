@@ -152,7 +152,7 @@
       "role": "reverse-engineer",
       "agent_card": "core/a2a/registry/reverse-engineer.agent-card.json",
       "url": "pack://agent-skills/core/roles/reverse-engineer.md",
-      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, and malicious payloads in air-gapped sandboxe"
+      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, AI model weight/serialization artifacts (Pick"
     },
     {
       "role": "reviewer",

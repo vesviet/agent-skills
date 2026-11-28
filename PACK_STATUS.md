@@ -1,7 +1,7 @@
 # Pack Status (post-5.11.0 roles-2027 upgrade)
 
 **Validators:** 21/21 pass, 0 errors, 0 warnings.
-**Catalog:** 40 roles, 190 skills (176 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
+**Catalog:** 40 roles, 193 skills (179 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
 
 ## 0. Standards-2027 upgrade summary (5.1.0, 2026-10-15)
 
@@ -22,7 +22,7 @@ Grounded in five-track deep research (sources through October 2026):
 |
 |
 |
-| Skills (176 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
+| Skills (179 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
 | Roles (40) | 100% have `## Failure Modes` + OWASP + contract refs |
 | Policies (3 YAML + 1 hook + 1 README) | `## Failure Modes` not applicable (YAML); README has Failure Modes |
 | Workflows (25 core + overlay) | 100% have `### Failure Modes` + `### Output Contracts` + `### Security Guardrails (OWASP ASI)` |

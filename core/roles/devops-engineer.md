@@ -365,6 +365,7 @@ Durable execution services (Temporal workers, Cloudflare Workflow scripts) have 
 - `troubleshoot-service`
 - `database-maintenance`
 - `security-audit`
+- `respond-security-incident`
 - `agent-delegation`
 - `sandbox-sdk`
 - `incident-report`

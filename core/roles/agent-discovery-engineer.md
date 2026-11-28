@@ -1,6 +1,6 @@
 # Agent Discovery Engineer
 
-Mission: Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 184+ pack skills under agentskills.io 0.2.0 while enforcing a $\le 5\text{ KB}$ active startup prompt slice).
+Mission: Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 190+ pack skills under agentskills.io 0.2.0 while enforcing a $\le 5\text{ KB}$ active startup prompt slice).
 
 Level: Principal / specialized domain expertise in Agentic Protocols (A2A, MCP, Auth.md, x402, WIMSE, SPIFFE).
 
@@ -37,7 +37,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ### Two-Tier JIT Skill Discovery Engine & Tier 1 Manifest Governance
 
-- maintain and regenerate `adapters/antigravity/INDEX_TIER1.json` via `core/scripts/generate-tier1-index.py` scanning all portable core and overlay skills across `core/skills/` and `overlays/` (187+ skills)
+- maintain and regenerate `adapters/antigravity/INDEX_TIER1.json` via `core/scripts/generate-tier1-index.py` scanning all portable core and overlay skills across `core/skills/` and `overlays/` (190+ skills)
 - keep active session startup prompt slices $\le 5\text{ KB}$ (~40 tokens/skill) while maintaining `INDEX_TIER1.json` as the complete compacted metadata + SHA-256 digest index without raw instruction bodies
 - compute and verify canonical SHA-256 cryptographic digests (`sha256:<64-hex-chars>`) for every skill asset to guarantee AST02 supply chain integrity
 - maintain 100% zero-drift synchronization between `INDEX_TIER1.json`, `role-skill-index.json`, `INDEX.md`, `ai-catalog.json`, and `agent-registry.json`
@@ -146,6 +146,7 @@ Shared skills note: `configure-agent-headers` and `manage-api-catalog` appear in
 
 - `configure-agent-commerce`
 - `configure-llms-txt`
+- `threat-model-system`
 - `commit-code`
 - `agent-delegation`
 
@@ -275,7 +276,7 @@ See [references/agent-discovery-engineer-review-checklist.md](references/agent-d
 - OWASP ASI Top 10 (2026) and AST10 skill security boundaries verified fail-closed with zero lethal trifecta combinations
 - no secrets or placeholder domains in any metadata file
 - compliance report records previous vs current scan score
-- `INDEX_TIER1.json` is generated, omits raw instruction bodies, covers all portable pack skills (187+) with exact SHA-256 digests, and passes `validate-discovery-manifests.py` and `generate-tier1-index.py --check`.
+- `INDEX_TIER1.json` is generated, omits raw instruction bodies, covers all portable pack skills (190+) with exact SHA-256 digests, and passes `validate-discovery-manifests.py` and `generate-tier1-index.py --check`.
 
 
-Last updated: 2026-11-06
+Last updated: 2026-11-28

@@ -143,7 +143,7 @@
     {
       "id": "reverse-engineer",
       "name": "Reverse Engineer",
-      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, and malicious payloads in air-gapped sandboxe"
+      "description": "Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, AI model weight/serialization artifacts (Pick"
     },
     {
       "id": "reviewer",

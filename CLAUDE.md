@@ -2,7 +2,7 @@
 
 Pack version: **5.11.0** | Protocol: **A2A 1.0** | Adapter: `adapters/claude/`
 
-Portable engineering pack (**40 Roles** | **190 Skills** [176 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50**, **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
+Portable engineering pack (**40 Roles** | **193 Skills** [179 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50**, **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
 
 ## Mandatory Rules (Always-On)
 
@@ -40,7 +40,7 @@ When assigned a Role:
 
 ## Skills, Workflows & Validation
 
-- **Core skills (176 across 22 categories)** under `core/skills/` (`agent`, `foundation`, `backend`, `frontend`, `platform`, `commerce`, `security-data`, `documentation`, `education`, etc. — see `core/skills/README.md`).
+- **Core skills (179 across 22 categories)** under `core/skills/` (`agent`, `foundation`, `backend`, `frontend`, `platform`, `commerce`, `security-data`, `documentation`, `education`, etc. — see `core/skills/README.md`).
 - **Overlay-specific skills (14 across 21 overlays)** under `overlays/` — load only when needed (`overlays/README.md`).
 - **Workflows (`core/workflows/README.md`)**: output a markdown checklist `[ ]` for all steps, process only ONE step at a time, mark `[x]` with results, and respect each step's `Role:` tag.
 - **Validation**: `python3 core/scripts/validate-all.py` and `python3 core/scripts/generate-a2a-registry.py`.

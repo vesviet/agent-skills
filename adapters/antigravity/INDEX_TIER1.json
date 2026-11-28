@@ -168,7 +168,7 @@
       "type": "skill-md",
       "description": "Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 Gen...",
       "url": "core/skills/foundation/ai-risk-assessment/SKILL.md",
-      "digest": "sha256:23ed75aa5c0019ddafb79f741735583623f3b11a939af6561bba66a1a5dd14cf"
+      "digest": "sha256:ae0c6eb15d2f7a08b575b672a5ce4fbfa531ef922f2fcf472e95c1a7ac9b2aeb"
     },
     {
       "name": "analyze-business-requirements",
@@ -385,7 +385,7 @@
       "type": "skill-md",
       "description": "Configures well-known OAuth 2.0 and OpenID Connect discovery endpoints (`oauth-protected-resource...",
       "url": "core/skills/agent/configure-oauth-metadata/SKILL.md",
-      "digest": "sha256:9d3cb65d488a507f8715489328fa7b4f0e6e376419a2e63978df102b5fcaddcb"
+      "digest": "sha256:86344ae8c4606f6d3328560f2e79ac9fa1ca0f6b732a27266270ae91409af422"
     },
     {
       "name": "configure-physics-collision",
@@ -441,7 +441,7 @@
       "type": "skill-md",
       "description": "Diagnoses and resolves failures reported by WorkOS Agentic Registration scanners, `isitagentready...",
       "url": "core/skills/agent/debug-identity-provider/SKILL.md",
-      "digest": "sha256:35f1bdbae1caac21c456e700eef2d61d967ba1598b0ea3a463841d20253649a7"
+      "digest": "sha256:5d4d94ea1ad016df115c6504b797e3a8ec7930fedd28c613495f419d38d6f089"
     },
     {
       "name": "debug-runtime-platform",
@@ -819,7 +819,7 @@
       "type": "skill-md",
       "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provis...",
       "url": "core/skills/agent/manage-agent-identity/SKILL.md",
-      "digest": "sha256:f6828e248cfdf1da33de210538ba20291fe97f2a240f22c88dae47d8e931c5b4"
+      "digest": "sha256:0c4a785891b5dbe09f591d5500fb1eb2268b4056eba0bb5ad87576f6b9a3329b"
     },
     {
       "name": "manage-api-catalog",
@@ -882,7 +882,7 @@
       "type": "skill-md",
       "description": "Add, update, rotate, or review secret handling by following the repo's source-of-truth, access-co...",
       "url": "core/skills/security-data/manage-secrets/SKILL.md",
-      "digest": "sha256:832c4ad2d0d4d91be8e294dff6576a4700391d17c01148f2629f8b3ea7b183e7"
+      "digest": "sha256:81bd4534ea9626a8b6ad4bf7416b1c1ff6cf767c02f021898c8d6aa34b2fab2b"
     },
     {
       "name": "manage-vietnam-accounting",
@@ -1043,7 +1043,7 @@
       "type": "skill-md",
       "description": "Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementin...",
       "url": "core/skills/security-data/prompt-injection-defense/SKILL.md",
-      "digest": "sha256:b791e4b828d087b3aef8b94c0af9d02d1e56f6c69e2a8539258d7b92e23aad2a"
+      "digest": "sha256:42a4b9a5043e82b6f4ce5b5d57fe053e51cc5991349f3d465318f505cfa77a56"
     },
     {
       "name": "query-analytical-engine",
@@ -1051,6 +1051,13 @@
       "description": "Execute in-process analytical SQL with chDB and DuckDB v1.5+, orchestrate multi-step stateful pip...",
       "url": "core/skills/security-data/query-analytical-engine/SKILL.md",
       "digest": "sha256:620230afd94f0aa685faf7eeb567b7ef7812c566ea806ac79fb0e7feb43a8e84"
+    },
+    {
+      "name": "red-team-ai-system",
+      "type": "skill-md",
+      "description": "Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned w...",
+      "url": "core/skills/security-data/red-team-ai-system/SKILL.md",
+      "digest": "sha256:b54dfcbae95ee925b705b8d7958eaca288e31b51e2b8c5ff33d567492290c3e7"
     },
     {
       "name": "refactor-legacy-code",
@@ -1081,11 +1088,18 @@
       "digest": "sha256:d3b6bd8e0a71d03b9f0baa6d61c85afe8669fed952fdfb5c58f3128cf83f7386"
     },
     {
+      "name": "respond-security-incident",
+      "type": "skill-md",
+      "description": "Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Conta...",
+      "url": "core/skills/security-data/respond-security-incident/SKILL.md",
+      "digest": "sha256:7a9dec0d1927bb1db7402fb6120013bad4e08031f5ba72ae003403d2f9132520"
+    },
+    {
       "name": "reverse-engineer-binary",
       "type": "skill-md",
       "description": "Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandb...",
       "url": "core/skills/security-data/reverse-engineer-binary/SKILL.md",
-      "digest": "sha256:191c5b7c12bf7ea55b177ce2986ae593c1d59ef486610a1ef3afb57f7ffc9c0b"
+      "digest": "sha256:b68bf66e4b409e30b067ff53eae6fb31af29417ede321d60bb9a44684ea3fc6f"
     },
     {
       "name": "review-code",
@@ -1120,7 +1134,7 @@
       "type": "skill-md",
       "description": "Review code, configuration, and service behavior for security risks by checking trust boundaries,...",
       "url": "core/skills/security-data/security-audit/SKILL.md",
-      "digest": "sha256:163ff1eee6d4067d8c2bef45bc3a4452bf50d3712bfb5d0ad0d98004e6984414"
+      "digest": "sha256:0c8fc3d94aaa44a68ec4c58aafa6ecc2a310415c977cde8191804f3cd714f4e4"
     },
     {
       "name": "setup-deployment",
@@ -1169,14 +1183,14 @@
       "type": "skill-md",
       "description": "Use when performing zero-execution static AST security vetting of third-party agent skills, enfor...",
       "url": "core/skills/security-data/skill-preflight-ast-check/SKILL.md",
-      "digest": "sha256:e2d61baeb9ac2c1d70a11da1a428a013f6b68934adb14211480a88ff3bffb1dc"
+      "digest": "sha256:dbe0c3087245f852653daef590fb62b68cb11d5803417a17d33483257d175e60"
     },
     {
       "name": "supply-chain-security",
       "type": "skill-md",
       "description": "Implement software supply chain security by generating SBOMs (CycloneDX/SPDX), enforcing SLSA bui...",
       "url": "core/skills/platform/supply-chain-security/SKILL.md",
-      "digest": "sha256:eeb15a0d7d849a3cb7218ce6754f8e1331fe513e4c337b220ceca223d45c1273"
+      "digest": "sha256:2b608aabcbf66ca7388cf0b964243669cb3560c520cca0e38f15eb02133b54cd"
     },
     {
       "name": "system-design",
@@ -1191,6 +1205,13 @@
       "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-b...",
       "url": "core/skills/foundation/systematic-debugging/SKILL.md",
       "digest": "sha256:0d4893b06846dec145b12083353ac252181a045315cab42b3997ca226b024a37"
+    },
+    {
+      "name": "threat-model-system",
+      "type": "skill-md",
+      "description": "Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7...",
+      "url": "core/skills/security-data/threat-model-system/SKILL.md",
+      "digest": "sha256:50cce6752400d937a0487c83f38961f01669d367a4cdb2f0a486cd6c76baf0dd"
     },
     {
       "name": "trace-requirements-impact",

@@ -64,6 +64,15 @@ Use this skill to diagnose failures when `isitagentready.com` or another WorkOS 
 
 7. **Deploy corrections and re-scan**: After each fix category, re-run the scanner to confirm the specific rule now passes before moving to the next category. Do not batch multiple fix categories without intermediate validation.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Rewrite `oauth-authorization-server` JSON first even though the scanner threw a `530 Origin DNS Error`." | A `530` is DNS/routing unreachability, not bad JSON; fix live DNS resolution (`dig` / Cloudflare route) before touching schema fields. |
+| "Guess missing metadata fields or combine multiple fixes before re-scanning." | Spec guessing compounds schema drift and edge cache staleness; read exact scanner diagnostic, fix one category, purge cache, and re-scan. |
+| "Paste raw internal callback hostnames and diagnostic headers straight into public issue threads." | Exposes internal topology and discovery surfaces (`ASI03`/`ASI09`); redact internal identifiers cleanly before sharing. |
+| "Declare the scanner fixed after correcting `auth.md` without testing `POST` liveness." | Unreachable `register_uri`/`claim_uri` endpoints fail end-to-end agent claim flows; verify HTTP 200 responses and re-run full scanner. |
+
 ## Checklist
 
 - [ ] Scanner diagnostic logs retrieved and all rule failures listed.

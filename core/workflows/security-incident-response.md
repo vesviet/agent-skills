@@ -40,6 +40,8 @@ Use skill: `conduct-research`
 
 Role: **SRE**, **Security Engineer**, **DevOps Engineer**
 
+Use skill: `respond-security-incident`
+
 Take the fastest safe mitigation first:
 
 - disable the affected endpoint or feature flag
@@ -118,6 +120,7 @@ After the fix is shipped:
 - publish a security advisory in coordination with stakeholders
 - update CVE or vulnerability database entries if applicable
 - notify downstream consumers of affected APIs or libraries
+- submit mandatory EU CRA ENISA/CSIRT 24h early-warning notification (and 72h follow-up / 14d final report) for actively exploited vulnerabilities in EU product scope
 
 Disclosure must happen after the fix is deployed, not before.
 
@@ -162,6 +165,7 @@ Capture blameless:
 ### Related Skills
 
 - **conduct-research**: Investigate vulnerability scope and impact
+- **respond-security-incident**: Zero-Trust SVID/eBPF containment, CVSS4xEPSSxKEV triage, and EU CRA 24h reporting
 - **review-code**: Review security-critical fix before shipping
 - **write-tests**: Add regression coverage for the vulnerable path
 - **commit-code**: Prepare approved fix for delivery

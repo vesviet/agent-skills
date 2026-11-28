@@ -131,6 +131,7 @@ EXPECTED_SUPPORTING_SKILLS = [
     "skill-preflight-ast-check",
     "supply-chain-security",
     "prompt-injection-defense",
+    "respond-security-incident",
     "review-code",
     "performance-profiling",
     "conduct-research",
@@ -438,10 +439,10 @@ class TestReverseEngineerSkillMappings(unittest.TestCase):
         self.assertIn("## Output Contracts", content)
 
     def test_13_all_nine_supporting_skills_exist_on_disk(self):
-        """All 9 declared supporting skills must exist physically in core/skills/."""
+        """All 10 declared supporting skills must exist physically in core/skills/."""
         sup_text = extract_section(self.role_content, "### Supporting Skills (use when collaborating)", level_aware=True)
         declared_skills = re.findall(r"(?m)^- `([a-z0-9-]+)`", sup_text)
-        self.assertEqual(len(declared_skills), 9, f"Expected 9 supporting skills, found {len(declared_skills)}")
+        self.assertEqual(len(declared_skills), 10, f"Expected 10 supporting skills, found {len(declared_skills)}")
 
         for skill in EXPECTED_SUPPORTING_SKILLS:
             self.assertIn(skill, declared_skills, f"Missing expected supporting skill: {skill}")
@@ -481,7 +482,7 @@ class TestReverseEngineerRegistryAndAdapters(unittest.TestCase):
         entry = roles["reverse-engineer"]
         self.assertEqual(entry.get("primary_skills"), ["reverse-engineer-binary"])
         self.assertIn("reverse-engineer-binary", entry.get("skills", []))
-        self.assertEqual(len(entry.get("supporting_skills", [])), 9)
+        self.assertEqual(len(entry.get("supporting_skills", [])), 10)
 
     def test_17_all_six_aliases_resolve_cleanly(self):
         """All 6 reverse engineer aliases must resolve to reverse-engineer."""

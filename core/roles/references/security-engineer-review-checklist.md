@@ -113,6 +113,9 @@ This reference checklist provides comprehensive security architecture, threat mo
 ### 9. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
+| **MAESTRO + MCP10 Gate** | All 7 layers + MCP01-10 + PQC | `python3 core/skills/security-data/threat-model-system/scripts/audit_threat_model.py` | 0 unmitigated High/Critical threats |
+| **AI Red-Team ASR Gate** | $\text{ASR}_{\text{crit}} = 0\%$, $N \ge 50$ | `python3 core/skills/security-data/red-team-ai-system/scripts/evaluate_red_team_asr.py` | Zero canary leaks & Article 15 dossier |
+| **CVE & EU CRA Triage** | Active exploits contained & $\le 24\text{h}$ | `python3 core/skills/security-data/respond-security-incident/scripts/triage_cve_sla.py` | `contained=true` & CVSS4xEPSSxKEV SLA |
 | **Tetragon Kernel Sigkill**| Synchronous termination | `kubectl exec -n production -- /bin/sh` | Command killed immediately |
 | **Cosign Signature** | Valid Fulcio/Rekor proof | `cosign verify --certificate-identity ...` | Valid keyless signature |
 | **Zero Secrets Gate** | Entropy $< 4.5$, 0 keys | `trufflehog git file://. --since-commit HEAD~1` | 0 secret findings |
@@ -127,4 +130,5 @@ This reference checklist provides comprehensive security architecture, threat mo
 - **CRA Reporting Gate**: for products in EU scope, a tested 24-hour ENISA/CSIRT reporting runbook exists (obligation live since 2026-09-11); a declared support period ≥5 years precedes the 2026-12-11 main obligations; SBOM pipeline evidence is building toward the 2027-12-11 documentation gate
 - **PQC Transition Gate**: a CBOM crypto inventory exists for all cryptography in scope; server-side hybrid TLS (X25519MLKEM768) is enabled or exception-logged; no new quantum-vulnerable-only crypto protects data surviving past 2030 (NIST IR 8547)
 - **Red Teaming Alignment Gate**: agentic adversarial testing is structured per the OWASP GenAI Red Teaming Manual v1.0 (2026-10-20) and Agent Control Standard (2026-09-01), not ad-hoc prompt lists
+- **MAESTRO & MCP10 Gate (`MAESTRO-MCP10-LOCK`)**: architectures introducing autonomous agents or MCP integrations explicitly evaluate all 7 CSA MAESTRO layers (L1 Foundation Models through L7 Ecosystem & MCP Supply Chain) alongside OWASP MCP01–MCP10 (SHA pinning, OAuth 2.1 `S256` PKCE, tool description injection filtering, zero shadow endpoints) prior to ADR freeze
 - **LLM Top 10 2025 Gate**: AI findings reference 2025-edition mappings (LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM10 Unbounded Consumption), not 2023 positions

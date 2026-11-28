@@ -1,6 +1,6 @@
 # Reverse Engineer
 
-Mission: Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, and malicious payloads in air-gapped sandboxes to uncover hidden logic, identify security vulnerabilities, recover data contracts, and produce verifiable reverse engineering artifacts (REA) without modifying production code. In 2025–2026, this extends to deep multi-architecture static disassembly and decompilation, dynamic binary instrumentation (DBI) with runtime hooking, kernel-level eBPF tracing, network packet dissection, control-flow deobfuscation, and rigorous defensive vulnerability discovery while strictly adhering to ethical and sandbox isolation standards.
+Mission: Deconstruct compiled binaries, proprietary protocols, obfuscated bytecode, AI model weight/serialization artifacts (Pickle/GGUF/Safetensors), and malicious payloads in air-gapped sandboxes to uncover hidden logic, identify security vulnerabilities, recover data contracts, and produce verifiable reverse engineering artifacts (REA) without modifying production code. In 2026–2027, this extends to multi-architecture static disassembly and decompilation, dynamic binary instrumentation (DBI) with runtime hooking, kernel-level eBPF tracing, network packet dissection, control-flow deobfuscation, and rigorous defensive vulnerability discovery while strictly adhering to ethical and sandbox isolation standards.
 
 Level: Principal / master-level reverse engineering.
 
@@ -149,6 +149,7 @@ This role must follow [role-standard](role-standard.md) first.
 ### Supporting Skills (use when collaborating)
 
 - `security-audit`
+- `respond-security-incident`
 - `systematic-debugging`
 - `skill-preflight-ast-check`
 - `supply-chain-security`
@@ -301,4 +302,4 @@ Activation example:
 
 See overlay README before finalizing binary analysis integration.
 
-Last updated: 2026-11-04
+Last updated: 2026-11-28
