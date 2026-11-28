@@ -89,7 +89,7 @@ This reference checklist provides operational delivery coordination, multi-agent
         feat: implement atomic lua inventory fencing
 
         Co-authored-by: AgentCoordinator <coordinator@internal>
-        X-Agent-Model: anthropic/claude-3-5-sonnet-20241022
+        X-Agent-Model: anthropic/claude-sonnet-4-6
         X-Agent-Task-ID: 4b7b2521-7f8e-4a88-8254-8e1f592e3894
     ```
 - **Regulatory Timeline Compliance (`AI-COMPLIANCE LOCK`)**:
@@ -112,8 +112,8 @@ This reference checklist provides operational delivery coordination, multi-agent
 ### 10. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **Monte Carlo P85** | P85 SLA committed | `python3 scripts/monte_carlo_sim.py` | 85% probability buffer included |
-| **DAG Cycle Check** | $|L| = |V|$ | `python3 core/scripts/validate-graph.py` | 0 cycles; deterministic topological sort |
+| **Monte Carlo P85** | P85 SLA committed | `python3 core/skills/product/manage-project-delivery/scripts/forecast_delivery.py` | 85% probability buffer included |
+| **DAG Cycle Check** | $|L| = |V|$ | `python3 core/skills/product/manage-project-delivery/scripts/forecast_delivery.py --check-dag` | 0 cycles; deterministic topological sort |
 | **Token Budget Cap** | Spend $\le 100\%$ budget | Prometheus `project_token_spend_usd` | Zero unauthorized budget overruns |
 | **GIST Debt Ceiling** | Churn $\le 8\%$, Dup $\le 15\%$ | `jscpd src/ && git log --numstat` | Churn and duplication within limits |
 | **Dwell-Time SLA** | Dwell $\le 4\text{h}$ median | Jira / Linear review queue analytics | Median queue dwell $\le 4.0\text{h}$ |

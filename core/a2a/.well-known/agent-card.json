@@ -116,9 +116,14 @@
       "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding"
     },
     {
+      "id": "product-owner",
+      "name": "Product Owner",
+      "description": "maximize product increment value by owning the Product Backlog, Sprint Goal, Definition of Ready/Done, vertical story sl"
+    },
+    {
       "id": "project-manager",
       "name": "Project Manager",
-      "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2025"
+      "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2026"
     },
     {
       "id": "prompt-engineer",

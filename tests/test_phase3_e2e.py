@@ -83,6 +83,7 @@ EXPECTED_39_ROLES: Set[str] = {
     "task-planner",
     "project-manager",
     "product-manager",
+    "product-owner",
     # Analysis, Data & Research
     "business-analyst",
     "data-analyst",
@@ -145,7 +146,7 @@ class TestTier1FeatureCoverage(unittest.TestCase):
 
         self.assertEqual(len(missing_roles), 0, f"Missing roles in capability_role_map: {missing_roles}")
         self.assertEqual(len(extra_roles), 0, f"Unexpected extra roles in capability_role_map: {extra_roles}")
-        self.assertEqual(len(mapped_roles), 39, "Expected exactly 39 unique mapped roles")
+        self.assertEqual(len(mapped_roles), 40, "Expected exactly 40 unique mapped roles")
 
     def test_t1_r1_seven_clusters_represented(self):
         """R1.3: Verify all 7 functional clusters from ROADMAP Sec 5.2 are mapped."""
@@ -290,7 +291,7 @@ class TestTier1FeatureCoverage(unittest.TestCase):
         """R4.4: Verify INDEX_TIER1.json contains exactly 187 skills with unique names."""
         manifest_data = load_json_file(INDEX_TIER1_PATH)
         skills = manifest_data.get("skills", [])
-        self.assertEqual(len(skills), 187, f"Expected 187 skills in manifest, found {len(skills)}")
+        self.assertEqual(len(skills), 190, f"Expected 190 skills in manifest, found {len(skills)}")
 
         names = [s["name"] for s in skills]
         self.assertEqual(len(names), len(set(names)), "Skill names in manifest must be unique (no duplicates)")
@@ -580,7 +581,7 @@ class TestTier3CrossFeatureCombinations(unittest.TestCase):
 
         self.assertEqual(len(missing_in_tier1), 0, f"Skills missing in INDEX_TIER1.json: {missing_in_tier1}")
         self.assertEqual(len(extra_in_tier1), 0, f"Unexpected extra skills in INDEX_TIER1.json: {extra_in_tier1}")
-        self.assertEqual(len(tier1_skills), 187, "Catalog must contain exactly 187 skills")
+        self.assertEqual(len(tier1_skills), 190, "Catalog must contain exactly 190 skills")
 
     def test_t3_ast02_live_disk_sha256_digest_verification(self):
         """T3.3: Verify live SKILL.md assets on disk match recorded digests in INDEX_TIER1.json (AST02 supply chain)."""
@@ -624,7 +625,7 @@ class TestTier3CrossFeatureCombinations(unittest.TestCase):
             set(generated_map.values()),
             "Roles in a2a-config.template.yaml must match capability-role-map.generated.yaml",
         )
-        self.assertEqual(len(template_map.values()), 39)
+        self.assertEqual(len(template_map.values()), 40)
 
 
 # ==============================================================================

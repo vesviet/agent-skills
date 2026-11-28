@@ -2,7 +2,7 @@
 
 This directory defines reusable roles for the full software delivery lifecycle.
 
-> **Master Roles Inventory**: **39 Roles** | **39 Dedicated Review Checklists** (in `references/`) | **A2A 1.0 JSON-RPC/SSE Native**  
+> **Master Roles Inventory**: **40 Roles** | **40 Dedicated Review Checklists** (in `references/`) | **A2A 1.0 JSON-RPC/SSE Native**  
 > **SOTA 2026–2027 Standards**: Flagship Tier 1 roles equipped with 12–24 Architectural Guardrail Locks, production tech stacks, and dedicated challenge test suites  
 > **Authoritative Audit Matrix**: [`reports/agent-skills-round-2-audit-report.md`](../../reports/agent-skills-round-2-audit-report.md)
 
@@ -51,6 +51,7 @@ All roles in this pack are expected to:
 ### Product And Discovery
 
 - [product-manager](product-manager.md)
+- [product-owner](product-owner.md)
 - [project-manager](project-manager.md)
 - [task-planner](task-planner.md)
 - [business-analyst](business-analyst.md)
@@ -119,6 +120,7 @@ All roles in this pack are expected to:
 
 - Agent Coordinator
 - Product Manager
+- Product Owner
 - Business Analyst
 - Researcher
 - UI/UX Designer
@@ -127,6 +129,7 @@ All roles in this pack are expected to:
 
 - Agent Coordinator
 - Product Manager
+- Product Owner
 - Project Manager
 - Task Planner
 - Solution Architect
@@ -152,6 +155,7 @@ All roles in this pack are expected to:
 ### Validation
 
 - Agent Coordinator
+- Product Owner
 - QA Engineer
 - AWS Engineer
 - Reviewer
@@ -164,6 +168,7 @@ All roles in this pack are expected to:
 ### Release
 
 - Agent Coordinator
+- Product Owner
 - DevOps Engineer
 - Cloudflare Engineer
 - Mobile Engineer
@@ -183,6 +188,7 @@ All roles in this pack are expected to:
 - System Engineer
 - Reviewer
 - Product Manager
+- Product Owner
 - Vietnam Accounting Specialist
 - AI Systems Engineer
 
@@ -216,6 +222,7 @@ All roles in this pack are expected to:
 | Agent Discovery Engineer | `/build-deploy`, `/setup-new-service`, `/troubleshooting` |
 | AI Systems Engineer | `/setup-new-service`, `/add-new-feature`, `/troubleshooting`, `/service-review-release` |
 | Product Manager | `/add-new-feature` |
+| Product Owner | `/add-new-feature`, `/service-review-release`, `/qa-validation` |
 | Project Manager | `/add-new-feature`, `/service-review-release` |
 | Task Planner | `/add-new-feature`, `/refactoring`, `/troubleshooting` |
 | Business Analyst | `/add-new-feature` |

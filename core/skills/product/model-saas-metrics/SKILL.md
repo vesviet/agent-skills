@@ -60,6 +60,15 @@ If AI/LLM components are involved, model total inference, embedding, retrieval, 
 ### 5. Synthesize Executive Financial Report
 Produce a standardized metrics dashboard highlighting unit economic health, expansion efficiency, runway implications, and recommendations.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Budget the AI feature using OpenAI/Anthropic token prices — orchestration and evals are negligible." | Raw inference is only ~20% of AI TCO; model the full 80/20 Cost-per-Verified-Outcome ($CPVO$) including evals, guardrails, and HITL review. |
+| "Omit Gross Margin in LTV and exclude S&M salaries from CAC so payback looks under 6 months." | Inflated LTV/CAC tricks leadership into scaling unprofitable spend; enforce margin-adjusted LTV and fully loaded CAC. |
+| "Mix different churn cohorts across LTV and NRR or cherry-pick whichever Rule-of-40 margin passes." | Inconsistent definitions break executive trust; pin one cohort and FCF/EBITDA basis across every period. |
+| "Cite industry benchmark numbers where internal telemetry isn't ready yet." | External benchmarks are not company measurements; label estimates vs verified data cleanly and flag low confidence. |
+
 ## Checklist
 
 - [ ] LTV calculated with Gross Margin adjustment: $\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin (\%)}}{\text{Churn Rate}}$

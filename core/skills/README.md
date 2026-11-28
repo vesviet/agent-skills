@@ -2,7 +2,7 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 173 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **187 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 176 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **190 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
@@ -231,12 +231,15 @@ Requirements elicitation, use case engineering, and traceability analysis:
 - `trace-requirements-impact`
 - `write-use-cases`
 
-### Product (4)
+### Product (7)
 
-Product strategy, quantitative roadmap prioritization, SaaS unit economics, and user story mapping:
+Product strategy, continuous discovery, backlog ownership, hybrid delivery forecasting, quantitative roadmap prioritization, SaaS unit economics, and user story mapping:
 
 - `build-story-map`
+- `conduct-product-discovery`
 - `define-product-strategy`
+- `manage-product-backlog`
+- `manage-project-delivery`
 - `model-saas-metrics`
 - `prioritize-roadmap`
 
@@ -341,13 +344,15 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 | Redis Lua fencing tokens, cache-stampede protection, hot-key sharding | `design-caching-and-locking` | Backend Developer role |
 | Safe monolith extraction, Strangler Fig seams, characterization tests | `refactor-legacy-code` | Backend / Frontend Developer |
 | SHA-pinned GitHub Actions, OIDC auth, SLSA CI/CD hardening | `configure-ci-cd-pipeline` | DevOps Engineer role |
+| SVPG 4-risk continuous discovery, OST, model interviewing, assumption scoring | `conduct-product-discovery` | Product Manager role |
+| DEEP backlog ordering, Sprint Goal, DoR/DoD, SPIDR slicing, Evals Triad sign-off | `manage-product-backlog` | Product Owner role |
+| Kahn DAG cycle checks, CPM float, Monte Carlo P85 forecast, Token FinOps caps | `manage-project-delivery` | Project Manager role |
 
 ## Backlog (not yet skills)
 
 ### Priority 2
 
 - `3d-material-pipeline` (not yet created)
-- `product-discovery` (not yet created)
 
 ### Priority 3
 

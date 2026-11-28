@@ -246,7 +246,7 @@ class TestAll39RolesChecklistsAndUniversalLocks(unittest.TestCase):
 
     def test_01_all_39_roles_exist_and_link_to_dedicated_checklists(self) -> None:
         roles = self._role_files()
-        self.assertEqual(len(roles), 39, f"Expected 39 roles, found {len(roles)}")
+        self.assertEqual(len(roles), 40, f"Expected 40 roles, found {len(roles)}")
         for r_path in roles:
             chk_path = REFERENCES_DIR / f"{r_path.stem}-review-checklist.md"
             self.assertTrue(chk_path.is_file(), f"Missing checklist for {r_path.stem}")

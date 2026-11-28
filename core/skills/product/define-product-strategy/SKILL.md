@@ -58,6 +58,15 @@ Draft the Press Release capturing customer delight and core value propositions. 
 ### 5. Define Kill Criteria & Validation Gates
 Set explicit, pre-committed negative signals that will trigger an immediate kill or pivot before engineering commitment.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "The CEO asked for this exact feature, so skip the Framing Gate and write the PR/FAQ." | Authority is not problem validation; push back via the Framing Gate until target segment, quantified pain, and outcome evidence exist. |
+| "Ask customers in interviews: 'Would you pay $20/mo for this AI feature?'" | Hypothetical pitch questions violate The Mom Test and create false-positive demand; ask solely about past behavior and workaround costs. |
+| "One obvious solution per OST opportunity is plenty." | Single-solution anchoring hides superior alternatives; compare at least 3 distinct solutions per high-priority opportunity. |
+| "Leave Kill Criteria vague so the team stays flexible." | Missing kill criteria breed sunk-cost zombie initiatives; pre-commit objective negative thresholds before engineering starts. |
+
 ## Checklist
 
 - [ ] Framing Gate executed; verified customer pain and evidence documented

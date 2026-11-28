@@ -79,6 +79,7 @@ EXPECTED_39_ROLES: Set[str] = {
     "task-planner",
     "project-manager",
     "product-manager",
+    "product-owner",
     # Analysis, Data & Research
     "business-analyst",
     "data-analyst",
@@ -688,7 +689,7 @@ class TestTier1FeatureCoverage(unittest.TestCase):
         """F9.3: validate-policies.py output explicitly reports 39 role profiles checked."""
         res = run_python_script(VALIDATE_POLICIES_SCRIPT)
         self.assertEqual(res.returncode, 0)
-        self.assertIn("39", res.stdout)
+        self.assertIn("40", res.stdout)
         self.assertIn("role profiles checked", res.stdout.lower())
 
     def test_t1_f9_validate_policies_checks_prefix_patterns(self):
@@ -1577,7 +1578,7 @@ class TestTier4RealWorldAcceptanceScenarios(unittest.TestCase):
             0,
             f"Multi-role CI/CD policy validation failed:\n{res.stdout}\n{res.stderr}",
         )
-        self.assertIn("39", res.stdout)
+        self.assertIn("40", res.stdout)
 
 
 if __name__ == "__main__":

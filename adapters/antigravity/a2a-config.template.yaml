@@ -39,7 +39,7 @@ a2a:
 
   # Map Antigravity capability ids to pack role slugs.
   # Keys are capability identifiers used in agent invocation; values are role slugs.
-  # Authoritative 39-role mapping covering all active engineering and domain roles.
+  # Authoritative 40-role mapping covering all active engineering and domain roles.
   # Synchronized with: reports/ROADMAP_2026_2027.md (Section 5.2)
   capability_role_map:
     # Coordination & Discovery
@@ -76,6 +76,7 @@ a2a:
     plan-task: task-planner
     manage-project: project-manager
     manage-product: product-manager
+    own-product-backlog: product-owner
 
     # Analysis, Data & Research
     analyze-business: business-analyst

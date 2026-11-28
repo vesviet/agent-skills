@@ -3,7 +3,7 @@
 # Enforcement: agent-tool-orchestration checks this before state-changing actions.
 # Runtime hook: core/scripts/hooks/check-policy.py (text/json/sarif output, OCSF 99001 audit).
 #
-# 2026 coverage: 39 delivery roles x 65 action verbs. Roles that have no explicit entry for a
+# 2026 coverage: 40 delivery roles x 65 action verbs. Roles that have no explicit entry for a
 # given action fall through to `default_policy: requires_approval` (zero-trust fail-closed).
 # Unclassified actions in infra/deploy verbs (apply_iac, drop_storage_volume, terminate_instance,
 # modify_iam_policy, modify_network_topology_production, modify_payment_gateway_config,
@@ -874,6 +874,49 @@ roles:
         - bypass_ai_guardrail
         - clear_agent_memory
         - delegate_task
+        - deploy_ai_model
+        - modify_prompt_template
+        - delete_branch_main
+        - drop_database
+        - force_push
+        - install_dependency
+        - modify_environment_config
+        - modify_secrets
+        - push_to_production
+        - run_migration
+        - apply_iac
+        - delete_cloudflare_resource
+        - drop_storage_volume
+        - modify_iam_policy
+        - modify_network_topology_production
+        - modify_payment_gateway_config
+        - self_approve_iam
+        - shipping_label_generation
+        - terminate_instance
+        - write_database
+        - export_data
+        - verify_svid_token
+        - spill_context_disk
+        - load_jit_skill
+        - export_data_egress
+        - run_migrations
+        - git_push
+    product-owner:
+      allowed:
+        - create_file
+        - read_database
+        - read_file
+        - search_code
+        - write_file
+        - emit_ocsf_audit
+      requires_approval:
+        - delegate_task
+        - delete_file
+        - run_build
+        - execute_stateless_mcp
+      denied:
+        - bypass_ai_guardrail
+        - clear_agent_memory
         - deploy_ai_model
         - modify_prompt_template
         - delete_branch_main

@@ -32,6 +32,7 @@ Use this skill when product direction needs to be turned into a decision-ready b
 - classify any customer-affecting or data-handling decision in the brief with `data-classification.yaml`; surface restricted fields in the risks section
 - never present a "fail-open" behavior as acceptable for High-Risk AI features; require a deterministic fallback in the brief
 - validate that the brief's HITL triggers and AI transparency disclosures match the EU AI Act risk classification; reject briefs where the classification is missing or downgraded
+- Worked EDD & Product Brief guide: [`references/product-brief-and-edd-template.md`](references/product-brief-and-edd-template.md) and [`examples/ai-support-triage-product-brief.md`](examples/ai-support-triage-product-brief.md)
 
 ## Suggested Process
 
@@ -119,6 +120,15 @@ When the brief is intended as the intake artifact for Solution Architect or Tech
 - **`contracts/schemas/solution-brief.json`** — emit when the brief describes a problem that needs architecture or solutioning (as opposed to a pure product/scope decision). Map directly from the markdown sections: `objective` ← Objective, `preserved_behavior` ← Objective → Preserved behavior, `in_scope` / `out_of_scope` ← Scope, `affected_users` ← Scope → Affected users, `acceptance_criteria` ← Acceptance → Success criteria, `trade_offs` ← Trade-Offs, `risks` ← Handoff → Risks. Set `produced_by_role: product-manager` (or whichever role authored the brief) so the architect can route follow-ups.
 
 Skip emission for purely editorial marketing briefs (copy / campaign releases) — those stay as markdown only.
+
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Start with the UI buttons and schema changes — stakeholders already agree on the UX." | Feature Factory briefs without a validated Jobs-to-be-Done problem invite wasted engineering; frame outcome and non-goals first. |
+| "Skip Non-Goals and Accepted Degradation — nobody wants to read caveats." | Unstated non-goals invite scope creep and silent regressions; list explicit non-goals and preserved behaviors before handoff. |
+| "Down-classify the AI feature as Minimal Risk so we don't have to specify HITL." | Misclassifying High-Risk AI violates EU AI Act gates and liability rules; classify upfront and require deterministic fallback. |
+| "Just send Markdown to the Architect without `solution-brief.json`." | Prose-only handoffs break structured downstream validation; emit the `contracts/schemas/solution-brief.json` twin cleanly. |
 
 ## Checklist
 

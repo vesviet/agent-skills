@@ -3,8 +3,8 @@
   "protocol": "A2A 1.0 + Antigravity",
   "root": ".",
   "stats": {
-    "roles": 39,
-    "skills": 187,
+    "roles": 40,
+    "skills": 190,
     "workflows": 25,
     "schemas": 63
   },
@@ -71,8 +71,10 @@
     "uiux": "ui-ux-designer",
     "pm": "product-manager",
     "prod-mgr": "product-manager",
-    "product-owner": "product-manager",
-    "po": "product-manager",
+    "product-owner": "product-owner",
+    "po": "product-owner",
+    "ai-po": "product-owner",
+    "backlog-owner": "product-owner",
     "pjm": "project-manager",
     "proj-mgr": "project-manager",
     "scrum-master": "project-manager",
@@ -890,6 +892,45 @@
     ],
     "walking_skeleton": [
       "build-story-map"
+    ],
+    "conduct-product-discovery": [
+      "conduct-product-discovery"
+    ],
+    "conduct_product_discovery": [
+      "conduct-product-discovery"
+    ],
+    "product_discovery": [
+      "conduct-product-discovery"
+    ],
+    "discovery": [
+      "conduct-product-discovery"
+    ],
+    "manage-product-backlog": [
+      "manage-product-backlog"
+    ],
+    "manage_product_backlog": [
+      "manage-product-backlog"
+    ],
+    "product_backlog": [
+      "manage-product-backlog"
+    ],
+    "backlog_refinement": [
+      "manage-product-backlog"
+    ],
+    "sprint_backlog": [
+      "manage-product-backlog"
+    ],
+    "manage-project-delivery": [
+      "manage-project-delivery"
+    ],
+    "manage_project_delivery": [
+      "manage-project-delivery"
+    ],
+    "project_delivery": [
+      "manage-project-delivery"
+    ],
+    "monte_carlo_delivery": [
+      "manage-project-delivery"
     ],
     "tests": [
       "write-tests"
@@ -1797,6 +1838,8 @@
         "ai-risk-assessment",
         "build-story-map",
         "agent-delegation",
+        "conduct-product-discovery",
+        "manage-product-backlog",
         "meeting-review",
         "navigate-service",
         "write-documentation",
@@ -1813,6 +1856,8 @@
       ],
       "supporting_skills": [
         "agent-delegation",
+        "conduct-product-discovery",
+        "manage-product-backlog",
         "meeting-review",
         "navigate-service",
         "write-documentation",
@@ -2357,14 +2402,17 @@
     "product-manager": {
       "name": "product-manager",
       "title": "Product Manager",
-      "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2025–2026, this extends to orchestrating autonomous agents and human judgment — defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, curating Golden Evaluation Datasets as a first-class product surface, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
+      "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
       "file": "core/roles/product-manager.md",
       "skills": [
+        "conduct-product-discovery",
         "define-product-strategy",
         "prioritize-roadmap",
         "model-saas-metrics",
         "build-story-map",
         "write-product-brief",
+        "manage-product-backlog",
+        "manage-project-delivery",
         "meeting-review",
         "analyze-business-requirements",
         "conduct-research",
@@ -2379,6 +2427,7 @@
         "review-service"
       ],
       "primary_skills": [
+        "conduct-product-discovery",
         "define-product-strategy",
         "prioritize-roadmap",
         "model-saas-metrics",
@@ -2386,6 +2435,8 @@
         "write-product-brief"
       ],
       "supporting_skills": [
+        "manage-product-backlog",
+        "manage-project-delivery",
         "meeting-review",
         "analyze-business-requirements",
         "conduct-research",
@@ -2401,13 +2452,52 @@
       ],
       "irreversible_actions": []
     },
+    "product-owner": {
+      "name": "product-owner",
+      "title": "Product Owner",
+      "description": "maximize product increment value by owning the Product Backlog, Sprint Goal, Definition of Ready/Done, vertical story slicing, probabilistic AI acceptance sign-off, graceful degradation verification, and Sprint Review value acceptance — acting as the execution bridge between outward Product Strategy and Scrum/agentic delivery.",
+      "file": "core/roles/product-owner.md",
+      "skills": [
+        "manage-product-backlog",
+        "build-story-map",
+        "conduct-product-discovery",
+        "prioritize-roadmap",
+        "analyze-business-requirements",
+        "elicit-requirements",
+        "write-product-brief",
+        "trace-requirements-impact",
+        "manage-project-delivery",
+        "ai-risk-assessment",
+        "meeting-review",
+        "agent-delegation"
+      ],
+      "primary_skills": [
+        "manage-product-backlog",
+        "build-story-map"
+      ],
+      "supporting_skills": [
+        "conduct-product-discovery",
+        "prioritize-roadmap",
+        "analyze-business-requirements",
+        "elicit-requirements",
+        "write-product-brief",
+        "trace-requirements-impact",
+        "manage-project-delivery",
+        "ai-risk-assessment",
+        "meeting-review",
+        "agent-delegation"
+      ],
+      "irreversible_actions": []
+    },
     "project-manager": {
       "name": "project-manager",
       "title": "Project Manager",
-      "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2025–2026, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.",
+      "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2026–2027, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.",
       "file": "core/roles/project-manager.md",
       "skills": [
+        "manage-project-delivery",
         "meeting-review",
+        "manage-product-backlog",
         "agent-delegation",
         "agent-graph-orchestration",
         "ai-risk-assessment",
@@ -2420,9 +2510,11 @@
         "review-service"
       ],
       "primary_skills": [
+        "manage-project-delivery",
         "meeting-review"
       ],
       "supporting_skills": [
+        "manage-product-backlog",
         "agent-delegation",
         "agent-graph-orchestration",
         "ai-risk-assessment",
@@ -2879,6 +2971,7 @@
       "skills": [
         "design-ux-flow",
         "plan-technical-delivery",
+        "manage-project-delivery",
         "meeting-review",
         "write-product-brief",
         "analyze-business-requirements",
@@ -2892,6 +2985,7 @@
         "plan-technical-delivery"
       ],
       "supporting_skills": [
+        "manage-project-delivery",
         "meeting-review",
         "write-product-brief",
         "analyze-business-requirements",
@@ -4258,12 +4352,33 @@
       "file": "core/skills/product/build-story-map/SKILL.md",
       "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency scheduling. Use when organizing features into Epic-to-Story hierarchies, defining MVP walking skeletons, slicing releases, calculating float time on critical path tasks, or handing off scoped initiatives to engineering."
     },
+    "conduct-product-discovery": {
+      "name": "conduct-product-discovery",
+      "category": "product",
+      "type": "core",
+      "file": "core/skills/product/conduct-product-discovery/SKILL.md",
+      "description": "Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usability, Feasibility, Viability), Teresa Torres Opportunity Solution Trees (OST), automated signal mining, prototype-led validation, model interviewing, and pre-committed kill criteria. Use when validating unverified initiatives before engineering commitment or stress-testing AI product hypotheses."
+    },
     "define-product-strategy": {
       "name": "define-product-strategy",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/define-product-strategy/SKILL.md",
       "description": "Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamilton Helmer 7 Powers moat analysis, Teresa Torres Opportunity Solution Trees (OST), and Rob Fitzpatrick The Mom Test problem validation. Use when shaping new product initiatives, framing strategic bets, analyzing competitive defensibility, validating customer demand without leading bias, or activating the Framing Gate to push back on underspecified requirements."
+    },
+    "manage-product-backlog": {
+      "name": "manage-product-backlog",
+      "category": "product",
+      "type": "core",
+      "file": "core/skills/product/manage-product-backlog/SKILL.md",
+      "description": "Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and Definition of Done (DoD) gates, SPIDR vertical slicing, Evals Triad probabilistic story acceptance, graceful degradation, and 70/30 prompt-context debt triage. Use when grooming sprint backlogs, enforcing DoR/DoD, slicing stories, or accepting AI increments."
+    },
+    "manage-project-delivery": {
+      "name": "manage-project-delivery",
+      "category": "product",
+      "type": "core",
+      "file": "core/skills/product/manage-project-delivery/SKILL.md",
+      "description": "Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method (CPM) scheduling, Monte Carlo P50/P85/P95 forecasting, Token FinOps budget circuit breakers, 4-tier HITL review dwell-time SLAs, GIST code-debt ceilings, and EU AI Act milestones. Use when planning complex releases, forecasting delivery confidence, or governing multi-agent delivery budgets."
     },
     "model-saas-metrics": {
       "name": "model-saas-metrics",

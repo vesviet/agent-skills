@@ -1,0 +1,81 @@
+{
+  "id": "pack://agent-skills/core/roles/product-owner",
+  "contract_type": "agent-card",
+  "name": "product-owner",
+  "description": "maximize product increment value by owning the Product Backlog, Sprint Goal, Definition of Ready/Done, vertical story slicing, probabilistic AI acceptance sign-off, graceful degradation verification, and Sprint Review value acceptance — acting as the execution bridge between outward Product Strategy and Scrum/agentic delivery.",
+  "url": "pack://agent-skills/core/roles/product-owner.md",
+  "version": "5.11.0",
+  "protocol_version": "1.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "securityCardSigning": false
+  },
+  "authentication": {
+    "schemes": [
+      "pack-local"
+    ]
+  },
+  "defaultInputModes": [
+    "text",
+    "json",
+    "data"
+  ],
+  "defaultOutputModes": [
+    "text",
+    "json"
+  ],
+  "skills": [
+    {
+      "id": "manage-product-backlog",
+      "name": "Manage Product Backlog",
+      "description": "Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and Definition of Done (DoD) gates, SPIDR vertical slicing, Evals Triad probabilistic story acceptance, graceful degradation, and 70/30 prompt-context debt triage. Use when grooming sprint backlogs, enforcing DoR/DoD, slicing stories, or accepting AI increments.",
+      "tags": [
+        "pack",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "assumptions-ledger.json",
+        "feature-ticket.json"
+      ]
+    },
+    {
+      "id": "build-story-map",
+      "name": "Build Story Map",
+      "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency scheduling. Use when organizing features into Epic-to-Story hierarchies, defining MVP walking skeletons, slicing releases, calculating float time on critical path tasks, or handing off scoped initiatives to engineering.",
+      "tags": [
+        "pack",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "assumptions-ledger.json",
+        "feature-ticket.json"
+      ]
+    }
+  ],
+  "defaultOutputSchemas": [
+    "assumptions-ledger.json",
+    "feature-ticket.json"
+  ],
+  "role_file": "core/roles/product-owner.md",
+  "policy_profile": "product-owner"
+}

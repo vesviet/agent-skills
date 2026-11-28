@@ -1,7 +1,7 @@
 # Pack Status (post-5.11.0 roles-2027 upgrade)
 
 **Validators:** 21/21 pass, 0 errors, 0 warnings.
-**Catalog:** 39 roles, 187 skills (173 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
+**Catalog:** 40 roles, 190 skills (176 core + 14 overlay), 25 workflows, 63 contracts, 17 packs, 21 overlays.
 
 ## 0. Standards-2027 upgrade summary (5.1.0, 2026-10-15)
 
@@ -22,8 +22,8 @@ Grounded in five-track deep research (sources through October 2026):
 |
 |
 |
-| Skills (173 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
-| Roles (39) | 100% have `## Failure Modes` + OWASP + contract refs |
+| Skills (176 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` |
+| Roles (40) | 100% have `## Failure Modes` + OWASP + contract refs |
 | Policies (3 YAML + 1 hook + 1 README) | `## Failure Modes` not applicable (YAML); README has Failure Modes |
 | Workflows (25 core + overlay) | 100% have `### Failure Modes` + `### Output Contracts` + `### Security Guardrails (OWASP ASI)` |
 | Adapters (3 dirs) | 100% have Standard 2026 footer + Failure Modes + Output Contracts + Security Guardrails |
@@ -33,7 +33,7 @@ Grounded in five-track deep research (sources through October 2026):
 | VERSION | `5.11.0` consistent across registry, cards, adapters, changelog |
 | CHANGELOG | `[5.11.0]` entry complete |
 | 17 pack manifests | All have version, schema_version, governance, includes, capabilities (incl. affiliate-cashback-team) |
-| 39 agent cards | All regenerated, version 5.11.0, A2A 1.0 |
+| 40 agent cards | All regenerated, version 5.11.0, A2A 1.0 |
 | A2A registry, ai-catalog, agent-card.json | All 5.11.0 / 1.1 |
 | Generated artifacts (INDEX, role-skill-index × 2, capability-map) | All consistent |
 

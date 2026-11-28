@@ -2,7 +2,7 @@
   "id": "pack://agent-skills/core/roles/project-manager",
   "contract_type": "agent-card",
   "name": "project-manager",
-  "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2025–2026, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.",
+  "description": "turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2026–2027, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.",
   "url": "pack://agent-skills/core/roles/project-manager.md",
   "version": "5.11.0",
   "protocol_version": "1.0",
@@ -27,6 +27,28 @@
     "json"
   ],
   "skills": [
+    {
+      "id": "manage-project-delivery",
+      "name": "Manage Project Delivery",
+      "description": "Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method (CPM) scheduling, Monte Carlo P50/P85/P95 forecasting, Token FinOps budget circuit breakers, 4-tier HITL review dwell-time SLAs, GIST code-debt ceilings, and EU AI Act milestones. Use when planning complex releases, forecasting delivery confidence, or governing multi-agent delivery budgets.",
+      "tags": [
+        "pack",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "ai-risk-register.json",
+        "coordination-plan.json"
+      ]
+    },
     {
       "id": "meeting-review",
       "name": "Meeting Review",

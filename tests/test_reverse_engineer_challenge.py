@@ -530,7 +530,7 @@ class TestReverseEngineerRegistryAndAdapters(unittest.TestCase):
         """core/a2a/.well-known/agent-registry.json must contain exactly 39 registered agents."""
         registry = load_json(WELL_KNOWN_DIR / "agent-registry.json")
         agents = registry.get("agents", [])
-        self.assertEqual(len(agents), 39, f"agent-registry.json contains {len(agents)} agents; expected 39")
+        self.assertEqual(len(agents), 40, f"agent-registry.json contains {len(agents)} agents; expected 40")
 
         re_entries = [a for a in agents if a.get("role") == "reverse-engineer"]
         self.assertEqual(len(re_entries), 1, "reverse-engineer must appear exactly once in agent-registry.json")

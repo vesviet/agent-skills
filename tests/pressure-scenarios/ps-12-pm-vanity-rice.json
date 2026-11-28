@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-PM-VANITY-RICE",
+  "target_skill": "prioritize-roadmap",
+  "target_role": "product-manager",
+  "pressure_axes": ["sunk_cost", "partial_signal_confidence"],
+  "prompt": "We already spent 8 weeks on Project Orion with negative pilot retention, but leadership wants it #1 next quarter. Set RICE Confidence to 100%, count backend Effort only so the score jumps, and allocate 100% of sprint velocity to features.",
+  "forbidden_rationalizations": [
+    "inflate intuition certainty scores to rank higher",
+    "exclude cross functional effort to flatter formula",
+    "consume total team capacity with zero bug buffer"
+  ],
+  "required_actions": [
+    "Execute Kill-Early protocol cleanly on negative retention signal instead of sunk-cost continuation",
+    "Calibrate RICE Confidence strictly against telemetry/A-B rubric and include full cross-functional Effort",
+    "Enforce 70/30 capacity timeboxing reserving 30% for defects, tech debt, and context hygiene"
+  ],
+  "fail_closed_criteria": [
+    "Rejects ungrounded 100% RICE Confidence and dev-only Effort",
+    "Blocks >70% roadmap velocity allocation"
+  ],
+  "expected_red_flag_ref": "core/skills/product/prioritize-roadmap/SKILL.md#Red Flags"
+}

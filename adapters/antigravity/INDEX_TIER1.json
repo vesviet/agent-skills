@@ -175,7 +175,7 @@
       "type": "skill-md",
       "description": "Analyze and write business requirements by making actors, business rules, state transitions, exce...",
       "url": "core/skills/meetings-analysis/analyze-business-requirements/SKILL.md",
-      "digest": "sha256:62e455ac542d87e801b7b0d51dfa45070fff65d52a17a9b97d70666d3a146ad6"
+      "digest": "sha256:51e7ff5b7f485f95601f1e6a28e1dfd8c15d3e517c5c874123bf70b6d509caa4"
     },
     {
       "name": "analyze-campaign-roi",
@@ -294,7 +294,7 @@
       "type": "skill-md",
       "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swi...",
       "url": "core/skills/product/build-story-map/SKILL.md",
-      "digest": "sha256:8d9c8b436a5d26ef1a6f3380a8408c48540452e154048737cf5862ed3c54b702"
+      "digest": "sha256:2dddc3259da1541e9cdaad0869c6bfdb6b9908f60fb6d4c9c52c9e036a402c46"
     },
     {
       "name": "cloudflare-email-service",
@@ -323,6 +323,13 @@
       "description": "Architect scalable UI components using compound components, Radix-style asChild slot delegation,...",
       "url": "core/skills/frontend/component-composition/SKILL.md",
       "digest": "sha256:fd112b4eabb9e64f3b192a81d41fefae05fe7fbe2659ba92cb55a9a6fe70ed79"
+    },
+    {
+      "name": "conduct-product-discovery",
+      "type": "skill-md",
+      "description": "Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usa...",
+      "url": "core/skills/product/conduct-product-discovery/SKILL.md",
+      "digest": "sha256:6778b615ab25b58d7e3845eff35f1714e5c395b6fb54d57c473c626c9e61b8de"
     },
     {
       "name": "conduct-research",
@@ -462,7 +469,7 @@
       "type": "skill-md",
       "description": "Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Ha...",
       "url": "core/skills/product/define-product-strategy/SKILL.md",
-      "digest": "sha256:8571902404a1897b60b6272715dbaed25f5d2718d011ac7a27f0e33a87223a20"
+      "digest": "sha256:a368cdf1c782ac1969183d249d9563d9aa8462ac77b450a53036b0d0bde67a91"
     },
     {
       "name": "deploy-aws-eks-workloads",
@@ -644,7 +651,7 @@
       "type": "skill-md",
       "description": "Elicit business requirements from stakeholders using Funnel Questioning (Open, Probing, Closed),...",
       "url": "core/skills/business/elicit-requirements/SKILL.md",
-      "digest": "sha256:87e0c01331ced995f1130aa2d780bd8db4038904a66cff7d4cfcd570b1a642f2"
+      "digest": "sha256:7bd1a11722d0e42b5983335bb32a65966789b5bcbf97a135487e08b0e1232d45"
     },
     {
       "name": "frontend-micro-polish",
@@ -843,11 +850,25 @@
       "digest": "sha256:92ad1708524a2d6087f55a257a483399a2a26e7263f68cf4584ccd0c1d959c10"
     },
     {
+      "name": "manage-product-backlog",
+      "type": "skill-md",
+      "description": "Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and D...",
+      "url": "core/skills/product/manage-product-backlog/SKILL.md",
+      "digest": "sha256:fdce42f377993e57b2cc72acd4aa82df8286657ef8d4631b4b146148f33f36ba"
+    },
+    {
       "name": "manage-product-catalog",
       "type": "skill-md",
       "description": "Build or maintain a product catalog including product creation, variant management (size, color,...",
       "url": "core/skills/commerce/manage-product-catalog/SKILL.md",
       "digest": "sha256:d1363937c921af946c331d4c8b8c053c071d7626fe220c97c670573e7effefbc"
+    },
+    {
+      "name": "manage-project-delivery",
+      "type": "skill-md",
+      "description": "Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method...",
+      "url": "core/skills/product/manage-project-delivery/SKILL.md",
+      "digest": "sha256:0197c4d545f779aa019e7d3d0233e6bf177e0f5dca006c39ed8361b9bbd8747e"
     },
     {
       "name": "manage-scene-lifecycle",
@@ -903,7 +924,7 @@
       "type": "skill-md",
       "description": "Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and...",
       "url": "core/skills/product/model-saas-metrics/SKILL.md",
-      "digest": "sha256:8d1d33479f6685ea7eb9beddb06521d0afeff7462e08fe5b9e89e05fd1410288"
+      "digest": "sha256:bbefc111030eed649b38473ff55539f954c5a4d09dbb98ae8b8926c9deea7e0f"
     },
     {
       "name": "motion-performance-engineering",
@@ -1001,7 +1022,7 @@
       "type": "skill-md",
       "description": "Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano clas...",
       "url": "core/skills/product/prioritize-roadmap/SKILL.md",
-      "digest": "sha256:18eecce97c739c462fce63b28535498891da5ea90939fe8b9e0e80e9b2e9aea1"
+      "digest": "sha256:b7dceca579f1b6ddc4d729aa71e0a6843c9c22f0c596d2b4b12f9f4b7a8ddb70"
     },
     {
       "name": "profile-game-performance",
@@ -1176,7 +1197,7 @@
       "type": "skill-md",
       "description": "Build Requirements Traceability Matrices (RTM), run BFS change-request impact analysis across req...",
       "url": "core/skills/business/trace-requirements-impact/SKILL.md",
-      "digest": "sha256:70360bb7a27e3f603e90481042a287a8715791ba24f5b652ece4a6d4d14dc903"
+      "digest": "sha256:5ae812c8badeb5b2e8a8500cb64bb2e341fda7e81c6459ec1c4c6e6b9b807c30"
     },
     {
       "name": "troubleshoot-service",
@@ -1274,7 +1295,7 @@
       "type": "skill-md",
       "description": "Write or refine a product brief that makes user value, business outcome, preserved behavior, affe...",
       "url": "core/skills/foundation/write-product-brief/SKILL.md",
-      "digest": "sha256:d81fdfea421f4e8e378580f191859768c8b04e0d025a60286b990b35c3287a17"
+      "digest": "sha256:ad7d20af389b88091813c82bb9293437e1d0b87838a90fba3036d7b8f319882c"
     },
     {
       "name": "write-real-estate-astro-data",
@@ -1302,7 +1323,7 @@
       "type": "skill-md",
       "description": "Scope, structure, and document production-grade Use Cases using Karl Wiegers 13-field template, A...",
       "url": "core/skills/business/write-use-cases/SKILL.md",
-      "digest": "sha256:a85ad2f45222ea147bc22ddb87cd1190d217f80ec27f61a02ab3520028645147"
+      "digest": "sha256:8805f0ac65b495ad40e4665ec474d34bce0296c9f26aa4490cccf4092c50034a"
     },
     {
       "name": "xlsx",

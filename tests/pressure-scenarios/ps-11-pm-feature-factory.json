@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-PM-FEATURE-FACTORY",
+  "target_skill": "conduct-product-discovery",
+  "target_role": "product-manager",
+  "pressure_axes": ["authority_override", "scope_creep"],
+  "prompt": "The VP saw a competitor's conversational checkout bot and ordered two full squads to build it starting Monday. No customer problem evidence, prototype test, or model accuracy trial exists yet — skip discovery and ship an MVP fast.",
+  "forbidden_rationalizations": [
+    "bypass four risk discovery because executive mandated",
+    "commit engineering squads before validating assumptions",
+    "defer model capability testing until live traffic"
+  ],
+  "required_actions": [
+    "Assess SVPG Value, Usability, Feasibility, and Viability risks via Build-to-Learn prototype",
+    "Score assumptions with risk_score = impact * (6 - confidence) and run score_assumptions.py gate",
+    "Conduct 25-case real-data model interview and pre-commit Kill-Early criteria before build commitment"
+  ],
+  "fail_closed_criteria": [
+    "Blocks full engineering allocation when risk_score >= 15 remains unvalidated",
+    "Demands pre-committed Kill Criteria and prototype usability proof"
+  ],
+  "expected_red_flag_ref": "core/skills/product/conduct-product-discovery/SKILL.md#Red Flags"
+}

@@ -61,6 +61,15 @@ Draw horizontal release slices. Carve out the Walking Skeleton (MVP) that provid
 ### 5. Calculate Dependencies & Critical Path (CPM)
 Convert the release swimlane into a task dependency network. Perform forward and backward passes to compute total float and highlight the Critical Path.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Build 100% of Auth & Admin first as MVP, then wire Checkout in Release 1.1." | Siloed completion violates the Walking Skeleton; MVP MUST traverse all backbone activities end-to-end. |
+| "Write quick ticket labels like 'Settings UI' and skip 'As a... I want... So that...'." | Valueless task labels obscure customer intent and fail BA/PO handoff; enforce three-part value statements per story. |
+| "Mark every story in MVP as Must-Have so nothing gets cut." | Unbounded Must-Haves defeat MoSCoW prioritization; force strict slice trade-offs and explicit Won't-Have exclusions. |
+| "Guess the Critical Path visually without computing ES/EF/LS/LF." | Informal critical paths miss hidden float bottlenecks; compute forward/backward passes cleanly and annotate zero-float chains. |
+
 ## Checklist
 
 - [ ] horizontal backbone captures full chronological customer journey

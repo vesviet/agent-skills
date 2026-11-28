@@ -98,6 +98,15 @@ Scenario: [Happy path scenario]
 - Performance SLA: - GDPR Legal Basis: - Deletion Propagation SLA:
 ```
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "AI outputs can't be tested cleanly anyway, so just write 'responds accurately' as the AC." | Probabilistic features require statistical thresholds over $N$ samples, an evaluation judge, and degradation triggers — never binary pass/fail fluff. |
+| "Combine 'submits and confirms and notifies' in one `When` step to save lines." | Chained actions hide intermediate failures and break BDD atomicity; enforce the Single-Action Invariant cleanly. |
+| "Security/HITL rules belong in ops docs later, not inside the feature ticket." | High-stakes AI decisions without HITL SLAs or MCP forbidden zones create unreviewed liability; specify them before sprint lock. |
+| "Skip preserved behavior — we're only adding a new flow." | Omitting preserved behavior guarantees silent regressions; enumerate unchanged invariants explicitly. |
+
 ## Checklist
 
 - [ ] problem, actors, and observable business outcome defined

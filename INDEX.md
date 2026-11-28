@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
 > **Location:** `core/` & `overlays/` | **Version:** `5.11.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **39 Roles** | **187 Skills** (173 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Total Catalog:** **40 Roles** | **190 Skills** (176 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -32,7 +32,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🎭 Role Directory (39 Roles)
+## 🎭 Role Directory (40 Roles)
 
 | Role Slug | Title | Common Aliases | Primary Skills | Role File |
 |:---|:---|:---|:---|:---|
@@ -54,8 +54,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@game-developer`** | Game Developer | `@game-dev`, `@gamedev`, `@game`, `@game-engineer`, `@gameplay-engineer` | `integrate-game-engine`, `develop-gameplay-systems`, `architect-ecs-systems` *(+17 more)* | [`core/roles/game-developer.md`](./core/roles/game-developer.md) |
 | **`@mmo-engineer`** | MMO Engineer | `@mmo`, `@affiliate`, `@growth`, `@growth-lead`, `@growth-engineer`, `@media-buyer`, `@affiliate-marketer` | `deploy-mmo-infrastructure`, `setup-tracking-system`, `create-automation-script` *(+4 more)* | [`core/roles/mmo-engineer.md`](./core/roles/mmo-engineer.md) |
 | **`@mobile-engineer`** | Mobile Engineer | `@mobile`, `@flutter`, `@react-native` | `develop-mobile-app`, `deploy-mobile-app`, `add-ui-component` *(+7 more)* | [`core/roles/mobile-engineer.md`](./core/roles/mobile-engineer.md) |
-| **`@product-manager`** | Product Manager | `@pm`, `@prod-mgr`, `@product-owner`, `@po` | `define-product-strategy`, `prioritize-roadmap`, `model-saas-metrics` *(+2 more)* | [`core/roles/product-manager.md`](./core/roles/product-manager.md) |
-| **`@project-manager`** | Project Manager | `@pjm`, `@proj-mgr`, `@scrum-master` | `meeting-review` | [`core/roles/project-manager.md`](./core/roles/project-manager.md) |
+| **`@product-manager`** | Product Manager | `@pm`, `@prod-mgr` | `conduct-product-discovery`, `define-product-strategy`, `prioritize-roadmap` *(+3 more)* | [`core/roles/product-manager.md`](./core/roles/product-manager.md) |
+| **`@product-owner`** | Product Owner | `@po`, `@ai-po`, `@backlog-owner` | `manage-product-backlog`, `build-story-map` | [`core/roles/product-owner.md`](./core/roles/product-owner.md) |
+| **`@project-manager`** | Project Manager | `@pjm`, `@proj-mgr`, `@scrum-master` | `manage-project-delivery`, `meeting-review` | [`core/roles/project-manager.md`](./core/roles/project-manager.md) |
 | **`@prompt-engineer`** | Prompt Engineer | `@prompt`, `@promptops` | `context-optimization`, `memory-hygiene` | [`core/roles/prompt-engineer.md`](./core/roles/prompt-engineer.md) |
 | **`@qa-engineer`** | QA Engineer | `@qa`, `@tester`, `@test-engineer` | `write-tests`, `frontend-testing`, `systematic-debugging` *(+9 more)* | [`core/roles/qa-engineer.md`](./core/roles/qa-engineer.md) |
 | **`@researcher`** | Researcher | `@research`, `@deep-research` | `conduct-research` | [`core/roles/researcher.md`](./core/roles/researcher.md) |
@@ -78,7 +79,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (187 Skills)
+## 🛠️ Skill Directory (190 Skills)
 
 ### Category: `agent` (24 skills)
 
@@ -391,12 +392,15 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@workers-best-practices`** | Reviews and authors Cloudflare Workers code against production best practices — covering async patte... | [`core/skills/platform/workers-best-practices/SKILL.md`](./core/skills/platform/workers-best-practices/SKILL.md) |
 | **`@wrangler`** | Deploys, develops, and manages Cloudflare Workers and their bindings — KV, R2, D1, Vectorize, Hyperd... | [`core/skills/platform/wrangler/SKILL.md`](./core/skills/platform/wrangler/SKILL.md) |
 
-### Category: `product` (4 skills)
+### Category: `product` (7 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
 | **`@build-story-map`** | Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimla... | [`core/skills/product/build-story-map/SKILL.md`](./core/skills/product/build-story-map/SKILL.md) |
+| **`@conduct-product-discovery`** | Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usabil... | [`core/skills/product/conduct-product-discovery/SKILL.md`](./core/skills/product/conduct-product-discovery/SKILL.md) |
 | **`@define-product-strategy`** | Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamil... | [`core/skills/product/define-product-strategy/SKILL.md`](./core/skills/product/define-product-strategy/SKILL.md) |
+| **`@manage-product-backlog`** | Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and Defi... | [`core/skills/product/manage-product-backlog/SKILL.md`](./core/skills/product/manage-product-backlog/SKILL.md) |
+| **`@manage-project-delivery`** | Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method (C... | [`core/skills/product/manage-project-delivery/SKILL.md`](./core/skills/product/manage-project-delivery/SKILL.md) |
 | **`@model-saas-metrics`** | Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and AI... | [`core/skills/product/model-saas-metrics/SKILL.md`](./core/skills/product/model-saas-metrics/SKILL.md) |
 | **`@prioritize-roadmap`** | Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano classif... | [`core/skills/product/prioritize-roadmap/SKILL.md`](./core/skills/product/prioritize-roadmap/SKILL.md) |
 
@@ -490,6 +494,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@aws_infrastructure`** | `aws-infrastructure` | Active `@role` |
 | **`@ba`** | `analyze-business-requirements`, `elicit-requirements` | Active `@role` |
 | **`@babok`** | `elicit-requirements`, `trace-requirements-impact` | Active `@role` |
+| **`@backlog_refinement`** | `manage-product-backlog` | Active `@role` |
 | **`@bandwidth_monetization`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@blended_roas`** | `analyze-campaign-roi` | Active `@role` |
 | **`@blender-rigs`** | `inspect-blender-rigs-motion` | Active `@role` |
@@ -525,6 +530,8 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@composition`** | `component-composition` | Active `@role` |
 | **`@compound-components`** | `component-composition` | Active `@role` |
 | **`@compound_components`** | `component-composition` | Active `@role` |
+| **`@conduct-product-discovery`** | `conduct-product-discovery` | Active `@role` |
+| **`@conduct_product_discovery`** | `conduct-product-discovery` | Active `@role` |
 | **`@conduct_research`** | `conduct-research` | Active `@role` |
 | **`@configure-ci-cd-pipeline`** | `configure-ci-cd-pipeline` | Active `@role` |
 | **`@configure-physics-collision`** | `configure-physics-collision` | Active `@role` |
@@ -584,6 +591,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@direct_response`** | `write-copy` | Active `@role` |
 | **`@discernment-nudge`** | `discernment-nudge` | Active `@role` |
 | **`@discernment_nudge`** | `discernment-nudge` | Active `@role` |
+| **`@discovery`** | `conduct-product-discovery` | Active `@role` |
 | **`@docs`** | `write-documentation` | Active `@role` |
 | **`@documentation`** | `write-documentation` | Active `@role` |
 | **`@docx`** | `docx` | Active `@role` |
@@ -675,9 +683,13 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@ltv_roas`** | `analyze-campaign-roi` | Active `@role` |
 | **`@luat`** | `manage-vietnam-legal` | Active `@role` |
 | **`@manage-mmo-assets`** | `manage-mmo-assets` | Active `@role` |
+| **`@manage-product-backlog`** | `manage-product-backlog` | Active `@role` |
+| **`@manage-project-delivery`** | `manage-project-delivery` | Active `@role` |
 | **`@manage-scene-lifecycle`** | `manage-scene-lifecycle` | Active `@role` |
 | **`@manage-vietnam-legal`** | `manage-vietnam-legal` | Active `@role` |
 | **`@manage_mmo_assets`** | `manage-mmo-assets` | Active `@role` |
+| **`@manage_product_backlog`** | `manage-product-backlog` | Active `@role` |
+| **`@manage_project_delivery`** | `manage-project-delivery` | Active `@role` |
 | **`@manage_scene_lifecycle`** | `manage-scene-lifecycle` | Active `@role` |
 | **`@manage_secrets`** | `manage-secrets` | Active `@role` |
 | **`@manage_vietnam_legal`** | `manage-vietnam-legal` | Active `@role` |
@@ -705,6 +717,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@model_routing`** | `agent-model-routing` | Active `@role` |
 | **`@mom-test`** | `define-product-strategy` | Active `@role` |
 | **`@mom_test`** | `define-product-strategy` | Active `@role` |
+| **`@monte_carlo_delivery`** | `manage-project-delivery` | Active `@role` |
 | **`@motion-physics`** | `implement-view-transitions` | Active `@role` |
 | **`@motion_physics`** | `implement-view-transitions` | Active `@role` |
 | **`@narrative`** | `integrate-dialogue-narrative` | Active `@role` |
@@ -752,12 +765,15 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@procedural_generation`** | `design-procedural-generation` | Active `@role` |
 | **`@procgen`** | `design-procedural-generation` | Active `@role` |
 | **`@product-strategy`** | `define-product-strategy` | Active `@role` |
+| **`@product_backlog`** | `manage-product-backlog` | Active `@role` |
 | **`@product_brief`** | `write-product-brief` | Active `@role` |
+| **`@product_discovery`** | `conduct-product-discovery` | Active `@role` |
 | **`@product_strategy`** | `define-product-strategy` | Active `@role` |
 | **`@profile-game-performance`** | `profile-game-performance` | Active `@role` |
 | **`@profile_game_performance`** | `profile-game-performance` | Active `@role` |
 | **`@program-game-shaders`** | `program-game-shaders` | Active `@role` |
 | **`@program_game_shaders`** | `program-game-shaders` | Active `@role` |
+| **`@project_delivery`** | `manage-project-delivery` | Active `@role` |
 | **`@proxy-fleet`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@proxy_fleet`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@proxyware`** | `deploy-proxyware-fleet` | Active `@role` |
@@ -820,6 +836,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@slides`** | `pptx` | Active `@role` |
 | **`@socratic_nudge`** | `discernment-nudge` | Active `@role` |
 | **`@spreadsheet`** | `xlsx` | Active `@role` |
+| **`@sprint_backlog`** | `manage-product-backlog` | Active `@role` |
 | **`@stealth-automation`** | `create-automation-script` | Active `@role` |
 | **`@stealth_automation`** | `create-automation-script` | Active `@role` |
 | **`@store_compliance`** | `deploy-mobile-app` | Active `@role` |

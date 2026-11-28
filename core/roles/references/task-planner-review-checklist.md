@@ -105,7 +105,7 @@ This reference checklist provides operational task decomposition, execution sequ
 ### 10. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **DAG Cycle Check** | $|L| = |V|$ | `python3 core/scripts/validate-graph.py` | 0 cycles; deterministic topological order |
+| **DAG Cycle Check** | $|L| = |V|$ | `python3 core/skills/product/manage-project-delivery/scripts/forecast_delivery.py --check-dag` | 0 cycles; deterministic topological order |
 | **Output Schema Gate** | Emits `technical-delivery-plan` | `python3 core/scripts/validate-contracts.py` | Valid schema; no SEO contracts |
 | **INVEST Slice Cap** | Duration $\le 2\text{h}$ | Task estimate review | All tasks sized $\le 2\text{ hours}$ |
 | **Autonomy Tier Gate** | Declared in Tiers 1–4 | Plan inspection | Valid Trust Ladder tier assigned |

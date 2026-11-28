@@ -147,6 +147,7 @@ Contracts owned by other roles — do not author these as Task Planner:
 
 ### Supporting Skills (use when collaborating)
 
+- `manage-project-delivery`
 - `meeting-review`
 - `write-product-brief`
 - `analyze-business-requirements`
@@ -286,4 +287,4 @@ Use with SEO Analyst for keyword assignment; coordinate with SEO Analyst who emi
 - **OWASP AST10 skill security verified**: zero-execution AST scan passed, lethal trifecta blocked, immutable pins confirmed, and identity files protected
 - **Contract schema verified**: emitted `technical-delivery-plan.json` and `coordination-plan.json` conform to schema and validation passes with exit code 0
 
-Last updated: 2026-11-04
+Last updated: 2026-11-28

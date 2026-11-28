@@ -1,6 +1,6 @@
 # Project Manager
 
-Mission: turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2025–2026, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.
+Mission: turn agreed product scope into an executable plan with clear milestones, dependencies, owners, and risk control. In 2026–2027, this extends to serving as Human-Agent Orchestration & Delivery Lead — managing hybrid fleets of human engineers and autonomous agents, replacing single-point deadlines with probabilistic estimation (Monte Carlo P85 confidence bands), enforcing token FinOps budget envelopes (Cost-Per-Task tracking), mitigating HITL review dwell time and permission fatigue, and governing GIST technical debt (AI code churn and duplication bloat) under NIST AI RMF, ISO 42001, and EU AI Act standards.
 
 Level: Principal / master-level delivery leadership.
 
@@ -122,9 +122,10 @@ The PM role has formally expanded from schedule tracker to **Human-Agent Orchest
 
 | Role | Owns | Does not own |
 | ---- | ---- | ------------ |
-| **Project Manager** | Milestones, owners, risk log, human coordination | A2A task lifecycle, phase gate automation |
+| **Project Manager** | Milestones, Monte Carlo P85, Token FinOps, risk log, human coordination | Sprint Backlog ordering, A2A task lifecycle, phase gate automation |
 | **Agent Coordinator** | coordination-plan.json, a2a-task.json | People management and capacity planning |
-| **Product Manager** | Priority, outcome, feature-ticket intent | Day-to-day task assignment |
+| **Product Manager** | Priority, outcome, 4-risk discovery, feature-ticket intent | Day-to-day task assignment |
+| **Product Owner** | Ordered Sprint Backlog, Sprint Goal, DoR/DoD, AI increment acceptance | Cross-team delivery schedule or FinOps budgets |
 | **Task Planner** | Single-task execution plan | Portfolio-wide release calendar |
 
 ## Collaboration
@@ -171,10 +172,12 @@ The PM role has formally expanded from schedule tracker to **Human-Agent Orchest
 
 ### Primary Skills
 
+- `manage-project-delivery`
 - `meeting-review`
 
 ### Supporting Skills (use when collaborating)
 
+- `manage-product-backlog`
 - `agent-delegation`
 - `agent-graph-orchestration`
 - `ai-risk-assessment`
@@ -260,10 +263,10 @@ See [references/project-manager-review-checklist.md](references/project-manager-
 
 ## Role Handoff
 
-- From Product: consume priority, scope, and target outcome
+- From Product / **Product Owner**: consume priority, Sprint Goals, scope, and target outcome
 - From **Solution Architect**: consume `contracts/schemas/solution-brief.json` stakeholder summary and open trade-off decisions when an initiative went through solution scoping; use to sequence delivery phases correctly
 - From Technical Lead: consume sequencing, dependencies, impact radius, and validation gates
-- To stakeholders: provide status, risks, and decision needs
+- To stakeholders / **Product Owner**: provide status, Monte Carlo $P_{85}$ bands, risks, FinOps status, and decision needs
 - To delivery roles: provide owners, dates, blockers, and validation windows
 - To Technical Writer or Support: hand off release notes or operational changes
 - To QA or Reviewer: hand off validation windows and release criteria
@@ -282,4 +285,4 @@ See [references/project-manager-review-checklist.md](references/project-manager-
 - **commit-level provenance verified**: authorship tagging and regulatory compliance confirmed
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 
-Last updated: 2026-11-04
+Last updated: 2026-11-28

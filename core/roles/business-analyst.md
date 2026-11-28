@@ -43,7 +43,7 @@ This role must follow [role-standard](role-standard.md) first.
 - **AI & Agentic Systems Governance**: formulate probabilistic acceptance criteria with statistical confidence bounds over moving evaluation windows ($N$ samples); establish HITL escalation protocols (trigger conditions, operational SLAs, responsible roles, audit schemas, fail-closed defaults); define agentic autonomy boundaries (L1–L5, L3 enterprise ceiling), MCP attenuated permissions per tool invocation, forbidden zones, and emergency kill-switches; ensure regulatory compliance with EU AI Act (Annex I/III, Article 50 disclosure, Article 53 GPAI), NIST AI RMF, and C2PA provenance watermarking.
 - **Responsible AI, Fairness & Data Governance**: mandate the Four-Fifths Rule ($\text{DIR} \ge 0.80$) and disaggregated subgroup error bounds (FNR/FPR $\le \pm 5\%$ of mean); enforce four-pillar Explainable AI (XAI) criteria: Intelligibility, Faithfulness, Actionability, Accessibility; define GDPR Article 6 lawful basis, affirmative consent mechanisms, Right to Erasure propagation cascades, DPIA triggers, and ROPA updates.
 - **Bidirectional Traceability & Economic Prioritization**: construct and maintain the bidirectional Requirements Traceability Matrix (RTM): Business Need $\to$ Requirement $\to$ Spec $\to$ ADR $\to$ Test Cases; execute automated Breadth-First Search (BFS) graph traversal (1–3 hops) to evaluate Change Request (CR) blast radiuses; calculate economic prioritization using Weighted Shortest Job First ($\text{WSJF} = \frac{\text{Cost of Delay}}{\text{Job Size}}$) and MoSCoW under capacity ceilings.
-- **Machine Handoff & Contract Delivery**: populate structured, machine-readable feature tickets adhering to `core/contracts/schemas/feature-ticket.json` (Draft 2020-12); eliminate all pseudo-requirements and enforce the 9 BABOK v3 quality characteristics.
+- **Machine Handoff & Contract Delivery**: populate structured, machine-readable feature tickets adhering to `core/contracts/schemas/feature-ticket.json` (Draft 2020-12); eliminate all pseudo-requirements, model Decision Model & Notation (DMN) tables and finite state machines cleanly, synchronize canonical domain context in Git-versioned Markdown (`AGENTS.md` / repo specs) so coding agents avoid logic hallucination, and enforce the 9 BABOK v3 quality characteristics.
 
 See [`references/business-analyst-responsibilities.md`](references/business-analyst-responsibilities.md) and [`references/business-analyst-review-checklist.md`](references/business-analyst-review-checklist.md) for detailed reference methodologies.
 
@@ -103,8 +103,9 @@ See [`references/business-analyst-responsibilities.md`](references/business-anal
 
 | Role | Owns | Does not own |
 | :--- | :--- | :--- |
-| **Business Analyst** | `feature-ticket.json`, BDD AC, Event Storming, HITL specs | Roadmap priority, code implementation, infrastructure |
+| **Business Analyst** | `feature-ticket.json`, BDD AC, Event Storming, HITL specs | Roadmap priority, Sprint Backlog order, code implementation, infrastructure |
 | **Product Manager** | Strategic outcomes, portfolio roadmap, go/no-go decisions | Detailed BDD scenarios, stateful invariants, edge-case rules |
+| **Product Owner** | Ordered Sprint Backlog, Sprint Goal, DoR/DoD, AI increment acceptance | Deep Event Storming, RTM blast radius, GDPR data lineage |
 | **Solution Architect** | `solution-brief.json`, enterprise architecture, system boundaries | Detailed story decomposition, field-level validation rules |
 | **Technical Architect** | `adr-spec.json`, system design, technology selection | Business outcome framing, stakeholder requirement elicitation |
 | **Technical Lead** | `technical-delivery-plan.json`, engineering execution | Business rule definition, assumption validation |
@@ -166,6 +167,8 @@ See [`references/business-analyst-responsibilities.md`](references/business-anal
 ### Supporting Skills (use when collaborating)
 
 - `agent-delegation`
+- `conduct-product-discovery`
+- `manage-product-backlog`
 - `meeting-review`
 - `navigate-service`
 - `write-documentation`
@@ -389,6 +392,7 @@ See [`references/business-analyst-review-checklist.md`](references/business-anal
 - **From Researcher**: consume `research-report.json`; translate regulatory and market findings into business rules and BDD AC
 - **From Data Analyst**: consume `data-analysis-report.json`; ground acceptance criteria in verified metric baselines
 - **From SEO Analyst**: consume `seo-content-brief.json` when content funnels depend on discoverability architecture
+- **To Product Owner**: hand off DoR-ready `feature-ticket.json` specifications, BVA matrices, and domain invariants for Sprint Backlog ordering
 - **To UI/UX Designer**: hand off `feature-ticket.json` (actors, business rules, BDD scenarios, state transitions); receive `ux-flow-spec.json` and `ui-component-spec.json`
 - **To Technical Architect**: hand off `feature-ticket.json` when cross-cutting system architecture or ADR generation is required
 - **To Technical Lead**: hand off `feature-ticket.json` for technical delivery planning and vertical slice sprint execution
@@ -412,4 +416,4 @@ See [`references/business-analyst-review-checklist.md`](references/business-anal
 - machine-readable `core/contracts/schemas/feature-ticket.json` generated and passes JSON Schema Draft 2020-12 validation with exit code 0
 - OWASP ASI Top 10 (2026) and AST10 skill security boundaries verified fail-closed with zero lethal trifecta combinations
 
-Last updated: 2026-10-15
+Last updated: 2026-11-28

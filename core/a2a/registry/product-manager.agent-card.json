@@ -2,7 +2,7 @@
   "id": "pack://agent-skills/core/roles/product-manager",
   "contract_type": "agent-card",
   "name": "product-manager",
-  "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2025–2026, this extends to orchestrating autonomous agents and human judgment — defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, curating Golden Evaluation Datasets as a first-class product surface, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
+  "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
   "url": "pack://agent-skills/core/roles/product-manager.md",
   "version": "5.11.0",
   "protocol_version": "1.0",
@@ -28,6 +28,29 @@
   ],
   "skills": [
     {
+      "id": "conduct-product-discovery",
+      "name": "Conduct Product Discovery",
+      "description": "Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usability, Feasibility, Viability), Teresa Torres Opportunity Solution Trees (OST), automated signal mining, prototype-led validation, model interviewing, and pre-committed kill criteria. Use when validating unverified initiatives before engineering commitment or stress-testing AI product hypotheses.",
+      "tags": [
+        "pack",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
+      ]
+    },
+    {
       "id": "define-product-strategy",
       "name": "Define Product Strategy",
       "description": "Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamilton Helmer 7 Powers moat analysis, Teresa Torres Opportunity Solution Trees (OST), and Rob Fitzpatrick The Mom Test problem validation. Use when shaping new product initiatives, framing strategic bets, analyzing competitive defensibility, validating customer demand without leading bias, or activating the Framing Gate to push back on underspecified requirements.",
@@ -45,7 +68,9 @@
         "text"
       ],
       "output_schema_refs": [
-        "feature-ticket.json"
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
       ]
     },
     {
@@ -66,7 +91,9 @@
         "text"
       ],
       "output_schema_refs": [
-        "feature-ticket.json"
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
       ]
     },
     {
@@ -87,7 +114,9 @@
         "text"
       ],
       "output_schema_refs": [
-        "feature-ticket.json"
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
       ]
     },
     {
@@ -108,7 +137,9 @@
         "text"
       ],
       "output_schema_refs": [
-        "feature-ticket.json"
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
       ]
     },
     {
@@ -129,12 +160,16 @@
         "text"
       ],
       "output_schema_refs": [
-        "feature-ticket.json"
+        "assumptions-ledger.json",
+        "feature-ticket.json",
+        "solution-brief.json"
       ]
     }
   ],
   "defaultOutputSchemas": [
-    "feature-ticket.json"
+    "assumptions-ledger.json",
+    "feature-ticket.json",
+    "solution-brief.json"
   ],
   "role_file": "core/roles/product-manager.md",
   "policy_profile": "product-manager"

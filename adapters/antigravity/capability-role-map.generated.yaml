@@ -20,6 +20,7 @@ capability_role_map:
   mmo-engineer: mmo-engineer
   mobile-engineer: mobile-engineer
   product-manager: product-manager
+  product-owner: product-owner
   project-manager: project-manager
   prompt-engineer: prompt-engineer
   qa-engineer: qa-engineer

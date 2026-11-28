@@ -18,7 +18,7 @@ This reference checklist provides operational product discovery, outcome governa
   - validation type selected and executed before committing engineering capacity: Problem Validation, Solution Validation, Demand Validation, or Pricing Validation
 - **Kill-Early Protocol & Pivot Criteria**:
   - explicit kill criteria and negative signal thresholds defined prior to discovery spikes; negative validation signals trigger immediate pivot or retirement, preventing sunk-cost traps
-  - customer discovery interviews ($\ge 5$ target domain users) transcribed, synthesized, and linked in `contracts/schemas/prd-spec.json`
+  - customer discovery interviews ($\ge 5$ target domain users) transcribed, synthesized, and linked in `contracts/schemas/assumptions-ledger.json` and `contracts/schemas/solution-brief.json`
 
 ### 3. 4-Pillar Agent ROI Framework (`AGENT-ROI-4PILLAR-LOCK`)
 - **Mathematical Multi-Pillar Value Formulation**:
@@ -63,7 +63,7 @@ This reference checklist provides operational product discovery, outcome governa
   ```yaml
   # promptfoo evaluation configuration gate
   prompts: [prompts/system-v2.txt]
-  providers: [anthropic:claude-3-5-sonnet-20241022]
+  providers: [anthropic:claude-sonnet-4-6]
   tests: evals/golden/feature-cases.yaml
   assert:
     - type: latency
@@ -100,14 +100,25 @@ This reference checklist provides operational product discovery, outcome governa
     }
     ```
 
-### 10. Gate Review & Contract Conformance Verification Table
+### 10. Continuous 4-Risk Discovery & Evaluation-Driven Development (EDD)
+- **SVPG 4-Risk Evidence Gate**:
+  - Value, Usability, Feasibility, and Viability risks are explicitly evaluated via Build-to-Learn prototypes and model interviews prior to build commitment (`python3 core/skills/product/conduct-product-discovery/scripts/score_assumptions.py`)
+  - any unvalidated assumption with $\text{Risk Score} = \text{Impact} \times (6 - \text{Confidence}) \ge 15$ blocks downstream Sprint Backlog intake
+- **Evaluation-Driven Development (EDD) 4-Pillar Rubric**:
+  - **Domain-Specific Capability**: niche domain policy/terminology accuracy verified against Golden Dataset
+  - **Generation Quality**: factual grounding, coherence, and tone scored above target percentile
+  - **Instruction-Following**: JSON schema conformance, format locks, and refusal precision verified
+  - **Cost, Latency & Guardrails**: token overhead, TTFT/p95 latency, and $CPVO$ inside gross margin envelope
+
+### 11. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
+| **4-Risk Discovery Gate** | Unvalidated risks $< 15$ | `python3 core/skills/product/conduct-product-discovery/scripts/score_assumptions.py --self-test` | 0 blocking high-risk assumptions |
 | **4-Pillar ROI Margin** | $ROI_{\text{Agent}} \ge 200\%$ | Financial modeling spreadsheet audit | All 4 pillars quantified with data |
 | **CPVO Unit Margin** | Gross margin $\ge 60\%$ | Billing & token telemetry audit | $CPVO \le 0.40 \times \text{Price}$ |
 | **Golden Eval Dataset** | Cases $\ge 100$, Git-versioned | `ls evals/golden/*.json \| wc -l` | $\ge 100$ verified ground-truth pairs |
 | **Hallucination Ceiling**| Hallucination rate $< 1.0\%$ | `promptfoo eval -c eval-config.yaml` | Hallucination $< 1.0\%$ on golden set |
 | **EU Article 50 Gate**  | C2PA & banner present | DOM inspector / `c2patool inspect` | Disclosure visible; metadata signed |
-| **PRD Contract Schema** | Valid `prd-spec.json` | `python3 core/scripts/validate-contracts.py` | 100% schema compliant |
+| **Brief & Ticket Schema** | Valid `solution-brief.json` & `feature-ticket.json` | `python3 core/scripts/validate-contracts.py` | 100% schema compliant |
 | **HITL Tier Boundaries** | Blast radius $\le \text{Tier 2}$ | Security policy validator | Tier 3/4 require explicit approval |
-| **Kill Criteria Defined**| Clear pivot metric set | PRD review rubric sign-off | Documented quantitative kill signal |
+| **Kill Criteria Defined**| Clear pivot metric set | Product brief sign-off | Documented quantitative kill signal |

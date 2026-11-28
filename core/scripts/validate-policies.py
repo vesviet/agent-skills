@@ -3,7 +3,7 @@
 
 Canonical public CLI entrypoint for Phase 4 Policy-as-Code verification.
 Cross-checks core/policies/action-boundaries.yaml against:
-1. All 39 role definition files in core/roles/*.md
+1. All 40 role definition files in core/roles/*.md
 2. Irreversible-action gating standards in core/roles/role-standard.md
 3. Dynamic prefix patterns and tool actions in core/policies/mcp-tool-map.yaml
 

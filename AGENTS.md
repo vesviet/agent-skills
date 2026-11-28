@@ -1,6 +1,6 @@
 # Agent Skills — Global Engineering Pack
 
-Portable, language-agnostic engineering pack (**39 Roles** | **187 Skills** [173 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50** (`AIDisclosureBanner`, C2PA), **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
+Portable, language-agnostic engineering pack (**40 Roles** | **190 Skills** [176 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50** (`AIDisclosureBanner`, C2PA), **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
 
 ## Mandatory Rules (Always-On)
 
@@ -31,7 +31,7 @@ When assigned a Role:
 
 ## Skills & Workflows
 
-- **Core skills (173 across 22 categories)** under `core/skills/` (`agent`, `foundation`, `meetings-analysis`, `repo-ops`, `content`, `backend`, `frontend`, `platform`, `commerce`, `security-data`, `mmo`, `documentation`, `education`, etc. — see `core/skills/README.md`).
+- **Core skills (176 across 22 categories)** under `core/skills/` (`agent`, `foundation`, `meetings-analysis`, `repo-ops`, `content`, `backend`, `frontend`, `platform`, `commerce`, `security-data`, `mmo`, `documentation`, `education`, etc. — see `core/skills/README.md`).
 - **Optional repo-specific skills (14 across 21 overlays)** under `overlays/` — load only when the active repo uses them (`overlays/README.md`).
 - **Workflows (`core/workflows/README.md`)**: output a markdown checklist `[ ]` for all steps, process only ONE step at a time, mark `[x]` with results, and respect each step's `Role:` tag.
 

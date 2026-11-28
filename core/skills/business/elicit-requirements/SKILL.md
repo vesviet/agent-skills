@@ -60,6 +60,15 @@ Inspect each candidate requirement. Refactor compound sentences into atomic unit
 ### 5. Execute System 2 Reflective Check & Handoff
 Review candidate requirements against the anti-rationalization checklist. Flag remaining ambiguities as formal Open Questions with proposed interpretations. Emit machine handoff via `contracts/schemas/feature-ticket.json`.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "The stakeholder probably meant X — fill in the business rule so engineering can start." | Unverified guessing causes expensive rework; run System 2 pause and emit an explicit Open Question instead of inventing rules. |
+| "Just send closed yes/no questions immediately to move faster." | Skipping Open & Probing funnel phases misses hidden batch jobs, tacit exceptions, and real workflow bottlenecks. |
+| "Words like 'fast', 'intuitive', and 'robust' are standard stakeholder phrasing — keep them." | Subjective adjectives fail BABOK Unambiguity and Testability; convert every qualifier into a quantitative SLA/threshold. |
+| "Specify which DB table and button dropdown to use so developers don't have to think." | Prescribing implementation details violates BA boundaries and blocks better architecture choices; specify observable outcomes only. |
+
 ## Checklist
 
 - [ ] interview questions structured along the Funnel Protocol (Open → Probing → Closed)

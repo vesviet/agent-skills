@@ -53,6 +53,15 @@ Apply the chosen framework (WSJF score or MoSCoW tier). Compute Cost of Delay ba
 ### 5. Generate Impact Assessment Report
 Produce a structured Change Impact Assessment containing: blast radius summary table, affected artifacts count, cost/delay estimate, and recommendation (Accept, Accept with Conditions, Defer, or Reject).
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "This change is tiny — only check Hop 1 sibling stories, skip schemas and tests." | Truncated BFS misses Hop 2 schema contracts and Hop 3 compliance suites; always traverse all 3 hops before recommending Accept. |
+| "Wait to check latency/retention NFRs until performance testing after build." | Functional-only impact checks greenlight changes that breach p99 or GDPR constraints; check NFR registry in every CR. |
+| "Skip backward traceability — engineering already added helpful extra flags." | Unlinked features are gold-plating debt; verify every artifact traces backward to an approved Business Need. |
+| "Use gut feel for Cost of Delay so we can publish the WSJF table fast." | Hand-waved CoD invalidates economic ordering; score Value, Time Criticality, and Risk Reduction with stated evidence. |
+
 ## Checklist
 
 - [ ] anchor requirement identified and linked to business objective

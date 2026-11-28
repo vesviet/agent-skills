@@ -362,7 +362,7 @@ class TestBusinessAnalystRoleInvariants(unittest.TestCase):
     def test_24_maintenance_date(self):
         """Role must reflect modern maintenance date."""
         self.assertTrue(
-            "Last updated: 2026-10-05" in self.role_text or "Last updated: 2026-10-15" in self.role_text
+            "Last updated: 2026-10-05" in self.role_text or "Last updated: 2026-10-15" in self.role_text or "Last updated: 2026-11-28" in self.role_text
         )
 
 

@@ -459,7 +459,7 @@ class TestRoleBoundariesAndLevelDowngrade(unittest.TestCase):
         """Verify that zero roles out of 39 have drop_database, modify_secrets, push_to_production, or force_push in allowed."""
         boundaries = yaml.safe_load(ACTION_BOUNDARIES_PATH.read_text(encoding="utf-8")) or {}
         roles = boundaries.get("roles", {})
-        self.assertEqual(len(roles), 39, "Expected 39 role profiles in action-boundaries.yaml")
+        self.assertEqual(len(roles), 40, "Expected 40 role profiles in action-boundaries.yaml")
 
         irreversible = ["drop_database", "modify_secrets", "push_to_production", "force_push"]
         for role_name, profile in roles.items():
@@ -611,13 +611,13 @@ class TestValidatePoliciesValidatorAndMutations(unittest.TestCase):
     def test_validate_policies_cli_baseline_text_and_json(self):
         proc_txt = self._run_validator()
         self.assertEqual(proc_txt.returncode, 0)
-        self.assertIn("39 role profiles checked", proc_txt.stdout)
+        self.assertIn("40 role profiles checked", proc_txt.stdout)
 
         proc_json = self._run_validator(["--format", "json"])
         self.assertEqual(proc_json.returncode, 0)
         data = json.loads(proc_json.stdout)
         self.assertTrue(data.get("passed"))
-        self.assertEqual(data.get("role_profiles_checked"), 39)
+        self.assertEqual(data.get("role_profiles_checked"), 40)
 
     def test_validate_policies_rejects_irreversible_and_overlaps_and_unclassified(self):
         # 1. Irreversible drop_database in allowed

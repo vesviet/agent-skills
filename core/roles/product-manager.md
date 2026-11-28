@@ -1,6 +1,6 @@
 # Product Manager
 
-Mission: maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2025–2026, this extends to orchestrating autonomous agents and human judgment — defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, curating Golden Evaluation Datasets as a first-class product surface, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.
+Mission: maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.
 
 Level: Principal / master-level product leadership.
 
@@ -146,7 +146,8 @@ PM owns the metrics architecture — not just the success metric on the ticket:
 
 - prioritized roadmap
 - release goals
-- scoped feature definitions — use `contracts/schemas/feature-ticket.json` for structured handoff
+- scoped feature definitions — use `contracts/schemas/feature-ticket.json` and `contracts/schemas/solution-brief.json` for structured handoff
+- discovery assumption ledgers — use `contracts/schemas/assumptions-ledger.json` for scored risks and kill criteria
 - success metrics
 - go or no-go product decisions
 - impact notes for user-facing changes, risky fixes, or accepted trade-offs
@@ -171,9 +172,10 @@ PM owns the metrics architecture — not just the success metric on the ticket:
 
 | Role | Owns | Does not own |
 | ---- | ---- | ------------ |
-| **Product Manager** | Priority, outcomes, roadmap, go/no-go | Testable AC detail, implementation slices |
-| **Business Analyst** | feature-ticket.json completeness | Product portfolio strategy alone |
-| **Project Manager** | Delivery timeline and owners | What to build next |
+| **Product Manager** | Outward strategy, outcomes, roadmap, 4-risk discovery, go/no-go | Sprint Backlog ordering, testable AC detail, implementation slices |
+| **Product Owner** | Ordered Sprint Backlog, Sprint Goal, DoR/DoD, AI increment acceptance | Outward pricing/7 Powers strategy, cross-team P85 milestones |
+| **Business Analyst** | feature-ticket.json completeness, Event Storming, RTM | Product portfolio strategy alone |
+| **Project Manager** | Delivery timeline, Monte Carlo P85, Token FinOps, owners | What to build next |
 | **Task Planner** | One-task plan | Roadmap priority |
 
 ## Collaboration
@@ -219,6 +221,7 @@ PM owns the metrics architecture — not just the success metric on the ticket:
 
 ### Primary Skills
 
+- `conduct-product-discovery`
 - `define-product-strategy`
 - `prioritize-roadmap`
 - `model-saas-metrics`
@@ -227,6 +230,8 @@ PM owns the metrics architecture — not just the success metric on the ticket:
 
 ### Supporting Skills (use when collaborating)
 
+- `manage-product-backlog`
+- `manage-project-delivery`
 - `meeting-review`
 - `analyze-business-requirements`
 - `conduct-research`
@@ -365,6 +370,7 @@ See [references/product-manager-review-checklist.md](references/product-manager-
 - From stakeholders: collect goals, constraints, and success measures
 - To **Solution Architect**: provide business goals, constraints, roadmap context, and go/no-go authority when a new initiative requires solution scoping before requirements are written; consume `contracts/schemas/solution-brief.json` stakeholder summary and open trade-off decisions requiring PM decision
 - To Business Analyst: hand off scope, impacted users, and rules needing detailed requirements
+- To **Product Owner**: hand off validated `solution-brief.json`, `assumptions-ledger.json`, and strategic Product Goals for Sprint Backlog execution and DoR/DoD governance
 - To UX: hand off user journeys and experience constraints
 - To Technical Lead or Architect: hand off priority, stability expectations, acceptance criteria, and trade-offs (via `contracts/schemas/feature-ticket.json`)
 - To QA: hand off success criteria, release tolerance, and user-impact risk
@@ -386,4 +392,4 @@ See [references/product-manager-review-checklist.md](references/product-manager-
 - **Article 50 disclosure and C2PA marking specified**: upfront notice and provenance verified
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 
-Last updated: 2026-11-04
+Last updated: 2026-11-28

@@ -60,6 +60,15 @@ Identify all branching decisions, edge cases, system timeouts, validation failur
 ### 5. Run 20-Point Checklist & System 2 Review
 Evaluate the completed specification against the 20-point quality checklist. Verify zero UI micro-mechanics, atomic steps, and complete failure guarantees.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Just put 'User' as the Primary Actor and describe button clicks." | Generic actors hide role-based authorization rules, and GUI verbs lock brittle UI layouts; name exact domain roles and semantic actions. |
+| "Embed `if/else` branches inside the Normal Course so everything sits in one numbered list." | Nested branches make happy paths unreadable; isolate them into numbered Alternative and Exception courses anchored to step IDs. |
+| "Skip Postconditions on exception paths — developers already know how to throw errors." | Missing Minimal/Failure Guarantees leave partial writes, held inventory locks, or unbalanced ledgers; define failure state explicitly. |
+| "Ship it quickly at 14/20 on the quality rubric." | Incomplete use cases trigger rework in QA and dev; gate engineering handover strictly at $\ge 18/20$. |
+
 ## Checklist
 
 - [ ] Use Case title formatted as Active Verb + Noun phrase (e.g. "Enroll in Course")

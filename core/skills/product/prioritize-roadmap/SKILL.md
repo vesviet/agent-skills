@@ -60,6 +60,15 @@ Sort by composite priority. Fit initiatives into quarterly sprints respecting te
 ### 5. Document Trade-offs & Kill Criteria
 Explicitly publish non-goals and deferred candidates. Document kill criteria and milestone checkpoints for every approved bet.
 
+## Red Flags
+
+| Rationalization Thought | Reality & Required Action |
+| :--- | :--- |
+| "Bump Confidence to 100% and Reach to 'everyone' so our strategic pet bet ranks #1." | Inflated intuition scores destroy roadmap credibility; cap Confidence at 50% without telemetry/experiments and 80% without controlled A/B proof. |
+| "Fill 100% of engineering velocity with roadmap features this quarter." | Zero capacity reserve guarantees reliability collapse; enforce the 70/30 rule protecting 30% for bugs, tech debt, and context hygiene. |
+| "Score Effort using backend dev weeks only to keep RICE attractive." | Undercounting Design, QA, Eval curation, and Docs corrupts capacity planning; include full cross-functional person-months. |
+| "Give this lagging bet one more sprint — we've already sunk two months into it." | Violates the Kill-Early Protocol; evaluate against pre-committed leading thresholds and cut losses cleanly when breached. |
+
 ## Checklist
 
 - [ ] RICE Confidence discounted appropriately (no ungrounded 100% scores)
