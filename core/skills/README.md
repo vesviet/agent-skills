@@ -2,11 +2,11 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 180 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **194 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 181 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **195 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
-### Agent (24)
+### Agent (25)
 
 Agent operating discipline, orchestration, and agentic web standards:
 
@@ -24,6 +24,7 @@ Agent operating discipline, orchestration, and agentic web standards:
 - `agent-tool-orchestration`
 - `agent-quality-gate`
 - `architect-mcp-server`
+- `author-agent-skills`
 - `decompose-agentic-system`
 - `manage-agent-identity`
 
@@ -317,6 +318,7 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 | Root-cause analysis & defect reproduction | `systematic-debugging` | QA Engineer |
 | Combinatorial test matrix reduction | `combinatorial-testing` | QA Engineer |
 | Formal 6-property checking & hash-tracked verification ledger | `verify-formal-properties` | SDET role; distributed concurrency -> TLA+ / Alloy |
+| Authoring, refactoring, or auditing SKILL.md bundles | `author-agent-skills` | Agent Coordinator role |
 | Modern auth, OAuth2 PKCE, session revocation, or tenant isolation | `implement-auth` | Backend Developer |
 | PostgreSQL query optimization, connection pooling, or RLS policies | `optimize-postgres` | Backend Developer |
 | Advanced component composition, slot delegation, headless decomposition | `component-composition` | Frontend Developer |

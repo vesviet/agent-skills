@@ -32,7 +32,7 @@ Aligned with **IMDA Model AI Governance Framework for Agentic AI (2026)**, **NIS
 ## Suggested Process
 
 ### 1. Register NHI Identity & Human Owner
-Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "5.11.0"`, and `policy_profile` (`action-boundaries.yaml`).
+Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "5.11.1"`, and `policy_profile` (`action-boundaries.yaml`).
 
 ### 2. Provision Just-In-Time Attenuated Tokens
 Mint short-lived SVID/RFC 8693 tokens scoped solely to declared endpoints/files; inject via secret manager at runtime (never in committed files or agent cards).

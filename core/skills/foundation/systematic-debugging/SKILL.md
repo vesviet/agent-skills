@@ -54,9 +54,9 @@ Use this skill to investigate, isolate, and remediate defects using 4-Phase Syst
 - **Single-Variable Change Discipline**:
   - modify exactly one variable or code statement at a time during diagnostic experimentation.
   - revert exploratory changes immediately if the test does not validate the specific hypothesis.
-- **Minimal Surgical Footprint**:
-  - isolate fixes strictly to the root cause; do not bundle opportunistic refactoring with bug fixes.
-  - execute full regression suites to guarantee zero collateral breakage across adjacent modules.
+- **Minimal Surgical Footprint & Scope-Freeze Circuit-Breaker**:
+  - isolate fixes strictly to the root cause; do not bundle opportunistic refactoring with bug fixes (enforce `core/skills/agent/agent-tool-orchestration/scripts/check_scope_freeze.py`).
+  - halt speculative patching after **3 consecutive failures** on the same target (`check_circuit_breaker`), simplify hypothesis or escalate with empirical logs, and run full regression suites to guarantee zero collateral breakage.
 - **Tight Feedback-Loop-First & Diagnostic Hygiene (`diagnosing-bugs`)**:
   - establish the fastest deterministic red-capable feedback loop (in-process unit test $\rightarrow$ CLI harness $\rightarrow$ container integration test) before reading code to speculate on causes.
   - minimise the reproduction input/configuration down to the smallest failing surface before hypothesizing.

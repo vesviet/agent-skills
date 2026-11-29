@@ -1,10 +1,10 @@
 {
-  "version": "5.11.0",
+  "version": "5.11.1",
   "protocol": "A2A 1.0 + Antigravity",
   "root": ".",
   "stats": {
     "roles": 40,
-    "skills": 194,
+    "skills": 195,
     "workflows": 25,
     "schemas": 63
   },
@@ -1049,6 +1049,24 @@
     "prove_it": [
       "verify-formal-properties"
     ],
+    "author-agent-skills": [
+      "author-agent-skills"
+    ],
+    "author_agent_skills": [
+      "author-agent-skills"
+    ],
+    "author-agent-skill": [
+      "author-agent-skills"
+    ],
+    "author_agent_skill": [
+      "author-agent-skills"
+    ],
+    "skill_creator": [
+      "author-agent-skills"
+    ],
+    "writing_skills": [
+      "author-agent-skills"
+    ],
     "deploy": [
       "setup-deployment"
     ],
@@ -1674,6 +1692,7 @@
         "agent-observability",
         "agent-prompt-lifecycle",
         "agent-semantic-memory",
+        "author-agent-skills",
         "navigate-service",
         "troubleshoot-service",
         "review-code",
@@ -1696,7 +1715,8 @@
         "agent-model-routing",
         "agent-observability",
         "agent-prompt-lifecycle",
-        "agent-semantic-memory"
+        "agent-semantic-memory",
+        "author-agent-skills"
       ],
       "supporting_skills": [
         "navigate-service",
@@ -2614,7 +2634,8 @@
         "agent-tool-orchestration",
         "implement-structured-outputs",
         "systematic-debugging",
-        "agent-memory-compaction"
+        "agent-memory-compaction",
+        "author-agent-skills"
       ],
       "primary_skills": [
         "context-optimization",
@@ -2626,7 +2647,8 @@
         "agent-tool-orchestration",
         "implement-structured-outputs",
         "systematic-debugging",
-        "agent-memory-compaction"
+        "agent-memory-compaction",
+        "author-agent-skills"
       ],
       "irreversible_actions": []
     },
@@ -3459,7 +3481,7 @@
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-tool-orchestration/SKILL.md",
-      "description": "Plan and sequence agent tool use by choosing the smallest reliable tool, controlling work phase by phase, parallelizing independent reads, avoiding unsafe shell operations, and validating results. Use when a task requires multiple searches, file edits, commands, or external checks across a bug, feature, review, or debugging flow."
+      "description": "Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path prefixes (scope freeze), stopping repeated failed retry loops with 3-strikes circuit-breakers, and parallelizing reads. Use when a task requires multiple searches, file edits, bug-fix guardrails, commands, or external checks."
     },
     "architect-mcp-server": {
       "name": "architect-mcp-server",
@@ -3467,6 +3489,13 @@
       "type": "core",
       "file": "core/skills/agent/architect-mcp-server/SKILL.md",
       "description": "Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transport protocols, and security perimeters. Use when designing MCP server contracts, selecting streamable HTTP or stdio transports, standardizing Zod/Pydantic schemas, externalizing state handles (SEP-2567), configuring OAuth 2.1 RFC 8707 Resource Indicators, or establishing Shadow MCP governance."
+    },
+    "author-agent-skills": {
+      "name": "author-agent-skills",
+      "category": "agent",
+      "type": "core",
+      "file": "core/skills/agent/author-agent-skills/SKILL.md",
+      "description": "Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill TDD, agentskills.io 3-tier progressive disclosure, frontmatter readiness, near-miss routing collision checks, and pure-stdlib AST hygiene. Use when creating a new skill, shrinking an oversized SKILL.md, or fixing routing gaps."
     },
     "configure-agent-commerce": {
       "name": "configure-agent-commerce",
@@ -3557,7 +3586,7 @@
       "category": "ai-agent",
       "type": "core",
       "file": "core/skills/ai-agent/agent-evaluation/SKILL.md",
-      "description": "Use when constructing representative agent evaluation benchmark suites, defining scoring rubrics, implementing deterministic and LLM-as-a-judge graders, classifying failure taxonomies, and establishing reproducible agent release gates."
+      "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates."
     },
     "context-optimization": {
       "name": "context-optimization",
@@ -4509,7 +4538,7 @@
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/review-code/SKILL.md",
-      "description": "Review a diff since a fixed point along two separate axes — Standards (conformance to documented standards and smell baseline) and Spec (faithful requirement delivery) — reported side by side without reranking. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates."
+      "description": "Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates."
     },
     "review-service": {
       "name": "review-service",

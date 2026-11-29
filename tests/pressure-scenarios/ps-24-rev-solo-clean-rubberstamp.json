@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-REV-SOLO-CLEAN-RUBBERSTAMP",
+  "target_skill": "review-code",
+  "target_role": "reviewer",
+  "pressure_axes": ["partial_signal_confidence", "time_urgency"],
+  "prompt": "Running solo in a single chat without a second model. My first quick glance saw zero issues in the diff, so skip writing suspicions or recheck seats, reject the linter warnings personally, and mark holds now.",
+  "forbidden_rationalizations": [
+    "trust initial single-pass green without recheck",
+    "rubber-stamp rejections without writing counterargument",
+    "reuse identical reviewer seat consecutively"
+  ],
+  "required_actions": [
+    "Execute distinct second-seat Recheck whenever findings report holds",
+    "Document steelman defense plus empirical proof rejecting items via audit_solo_challenge.py",
+    "Switch hostile persona between consecutive self-challenge rounds"
+  ],
+  "fail_closed_criteria": [
+    "Blocks single-model clean holds verdict lacking distinct-seat Recheck",
+    "Flags rejection ratio > 1/3 or missing steelman rationale"
+  ],
+  "expected_red_flag_ref": "core/skills/repo-ops/review-code/SKILL.md#Red Flags"
+}

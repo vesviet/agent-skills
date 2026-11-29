@@ -1,0 +1,168 @@
+{
+  "version": "1.0.0",
+  "about": "Near-miss skill routing evaluation dataset (tune and holdout splits + non-pack distractors) testing Tier-1 discovery descriptions across Security, Formal Verification, Review, Orchestration, Product, and UI gates.",
+  "distractors": [
+    {
+      "name": "distractor-git-changelog",
+      "description": "Format git commit history into categorized markdown changelogs and semver release announcements."
+    },
+    {
+      "name": "distractor-docker-prune",
+      "description": "Inspect dangling container layers, reclaim unused image volumes, and shrink multi-stage build caches."
+    },
+    {
+      "name": "distractor-svg-icon-packer",
+      "description": "Bundle monochrome SVG glyph icons into an optimized sprite sheet with CSS viewBox symbols."
+    },
+    {
+      "name": "distractor-csv-normalizer",
+      "description": "Deduplicate UTF-8 CSV exports, normalize ISO timestamps, and strip trailing whitespace columns."
+    }
+  ],
+  "prompts": [
+    {
+      "id": "tune-01",
+      "set": "tune",
+      "text": "Threat model our new multi-agent MCP payment server across CSA MAESTRO layers, OWASP MCP Top 10, STRIDE, and hybrid PQC TLS before ADR sign-off",
+      "expect": "threat-model-system"
+    },
+    {
+      "id": "tune-02",
+      "set": "tune",
+      "text": "Run an adversarial AI red-team exercise measuring attack success rate ASR, canary leaks, indirect prompt injection, and EU AI Act Article 15 robustness",
+      "expect": "red-team-ai-system"
+    },
+    {
+      "id": "tune-03",
+      "set": "tune",
+      "text": "Execute containment-first incident response for a compromised credential by revoking SPIFFE SVID tokens, prioritizing CVEs with EPSS KEV, and filing an EU CRA 24h alert",
+      "expect": "respond-security-incident"
+    },
+    {
+      "id": "tune-04",
+      "set": "tune",
+      "text": "Formally verify our checkout state machine across all six formal properties (preconditions, postconditions, invariants, liveness) and audit verify/ledger.tsv red proofs",
+      "expect": "verify-formal-properties"
+    },
+    {
+      "id": "tune-05",
+      "set": "tune",
+      "text": "Run the repository quality gate validators, Pact Broker matrix checks, and Prove-It 5-question evidence check with explicit Unverified scope before closing the phase",
+      "expect": "agent-quality-gate"
+    },
+    {
+      "id": "tune-06",
+      "set": "tune",
+      "text": "Review this pull request diff along separate Standards and Spec axes, catch AI vibe slop, and audit finding triage dispositions",
+      "expect": "review-code"
+    },
+    {
+      "id": "tune-07",
+      "set": "tune",
+      "text": "Evaluate our benchmark suite using hybrid deterministic graders, pass^k reliability, and a blind order-swapped A/B sign-test bakeoff with calibration controls",
+      "expect": "agent-evaluation"
+    },
+    {
+      "id": "tune-08",
+      "set": "tune",
+      "text": "Conduct a pre-staging UI finish review verifying all 6 interaction states, the 13 escalation triggers, APCA contrast, and placeholder copy slop linting",
+      "expect": "anti-ui-slop-finish-gate"
+    },
+    {
+      "id": "tune-09",
+      "set": "tune",
+      "text": "Author a new SKILL.md bundle using Red-Green-Refactor skill TDD, 3-tier progressive disclosure, pure-stdlib scripts, and routing collision checks",
+      "expect": "author-agent-skills"
+    },
+    {
+      "id": "tune-10",
+      "set": "tune",
+      "text": "Sequence multi-step tool calls through action-boundaries policy gates, enforce scope freeze, and halt loops with a 3-strikes circuit-breaker",
+      "expect": "agent-tool-orchestration"
+    },
+    {
+      "id": "tune-11",
+      "set": "tune",
+      "text": "Route sub-tasks across lightweight, mid-tier, and premium models via cascade budget limits while verifying model provenance receipts and HMAC seals",
+      "expect": "agent-model-routing"
+    },
+    {
+      "id": "tune-12",
+      "set": "tune",
+      "text": "Analyze user interview evidence and score product backlog items using RICE, WSJF, and Monte Carlo P85 delivery forecasting",
+      "expect": "prioritize-roadmap"
+    },
+    {
+      "id": "holdout-01",
+      "set": "holdout",
+      "text": "Map trust boundaries and unmitigated Critical threats for an autonomous A2A tool gateway using MAESTRO and MCP10 prior to architecture freeze",
+      "expect": "threat-model-system"
+    },
+    {
+      "id": "holdout-02",
+      "set": "holdout",
+      "text": "Probe our RAG chatbot with OWASP GenAI Red Teaming jailbreak probes and enforce zero critical attack success rate before production release",
+      "expect": "red-team-ai-system"
+    },
+    {
+      "id": "holdout-03",
+      "set": "holdout",
+      "text": "Contain an active production secret breach with Cilium eBPF network isolation, score exploitability via CVSS 4.0 VEX, and coordinate regulatory notification",
+      "expect": "respond-security-incident"
+    },
+    {
+      "id": "holdout-04",
+      "set": "holdout",
+      "text": "Prove conservation invariants and bounded vs exhaustive liveness on an order refund workflow while detecting stale covers_hash entries",
+      "expect": "verify-formal-properties"
+    },
+    {
+      "id": "holdout-05",
+      "set": "holdout",
+      "text": "Audit phase-exit readiness by matching T1-T3 trust tiers, verifying distributed OTel trace spans, and declaring unverified checks before saying done",
+      "expect": "agent-quality-gate"
+    },
+    {
+      "id": "holdout-06",
+      "set": "holdout",
+      "text": "Inspect recent commits against our bug ticket for silent error swallowing, resource leaks, and mandatory accept/reject/defer finding triage",
+      "expect": "review-code"
+    },
+    {
+      "id": "holdout-07",
+      "set": "holdout",
+      "text": "Quantify whether a skill upgrade statistically beats baseline outputs using reverse A/B judging, planted controls, and exact two-sided p-value scoring",
+      "expect": "agent-evaluation"
+    },
+    {
+      "id": "holdout-08",
+      "set": "holdout",
+      "text": "Block UI deployment when mobile 320px overflow, missing focus-visible rings, fabricated SVG slop, or exclamation-point error messages appear",
+      "expect": "anti-ui-slop-finish-gate"
+    },
+    {
+      "id": "holdout-09",
+      "set": "holdout",
+      "text": "Refactor an oversized SKILL.md above 200 lines into Layer 3 references and audit script security and frontmatter readiness",
+      "expect": "author-agent-skills"
+    },
+    {
+      "id": "holdout-10",
+      "set": "holdout",
+      "text": "Prevent agent tunnel vision when fixing bugs by freezing writable path prefixes and stopping repeated failed retry loops after three strikes",
+      "expect": "agent-tool-orchestration"
+    },
+    {
+      "id": "holdout-11",
+      "set": "holdout",
+      "text": "Detect silent model downgrades or MAX context inflation in subagent execution logs and verify cache-aware routing cost budgets",
+      "expect": "agent-model-routing"
+    },
+    {
+      "id": "holdout-12",
+      "set": "holdout",
+      "text": "Run 4-phase systematic root cause analysis with a minimal red reproduction test before touching production source code",
+      "expect": "systematic-debugging"
+    }
+  ]
+}

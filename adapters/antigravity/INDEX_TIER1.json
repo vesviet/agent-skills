@@ -82,9 +82,9 @@
     {
       "name": "agent-evaluation",
       "type": "skill-md",
-      "description": "Use when constructing representative agent evaluation benchmark suites, defining scoring rubrics,...",
+      "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics...",
       "url": "core/skills/ai-agent/agent-evaluation/SKILL.md",
-      "digest": "sha256:2590530e46faaf254664c3fb7a3e3d0a767cc39df27920e1472c491439900524"
+      "digest": "sha256:fbfe0ba930f7e83391df16973dac2704795de8d3e1779e83eb0d581daa2a0e1b"
     },
     {
       "name": "agent-graph-orchestration",
@@ -112,7 +112,7 @@
       "type": "skill-md",
       "description": "Select the most cost-effective model for each task or sub-task based on complexity, risk tier, an...",
       "url": "core/skills/agent/agent-model-routing/SKILL.md",
-      "digest": "sha256:633eafc4bb6e0b590ecc2faa6dda7ba084089a0b7bbaafa79d34c6aab1e22686"
+      "digest": "sha256:6f6d3690230db2d791049ff760cd21e15eb61c9d2fd1446ff0b4de9c7fb5f5aa"
     },
     {
       "name": "agent-observability",
@@ -152,9 +152,9 @@
     {
       "name": "agent-tool-orchestration",
       "type": "skill-md",
-      "description": "Plan and sequence agent tool use by choosing the smallest reliable tool, controlling work phase b...",
+      "description": "Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path...",
       "url": "core/skills/agent/agent-tool-orchestration/SKILL.md",
-      "digest": "sha256:1fbd76fed3e9a18cb90a2c4e1308bbfdb7cdc13332d28df4bbf81a341c8ebb00"
+      "digest": "sha256:587e11e155df2adc46b2f25018da890ba9213268baa2d617908b07d6f0c5c893"
     },
     {
       "name": "agents-sdk",
@@ -239,6 +239,13 @@
       "description": "Audit crawl budgets, search and AI bot access in robots.txt (Googlebot, Bingbot, OAI-SearchBot, P...",
       "url": "core/skills/seo/audit-technical-seo/SKILL.md",
       "digest": "sha256:e9ba450ed6c4b38d21b61babbd3d6a7b3c2c45312e32c46bfeb4fd2c48b16eb7"
+    },
+    {
+      "name": "author-agent-skills",
+      "type": "skill-md",
+      "description": "Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill...",
+      "url": "core/skills/agent/author-agent-skills/SKILL.md",
+      "digest": "sha256:5047751dd8b8d344bd1ccbf18d177019a0165cb2dc3658883924c37acb2a446f"
     },
     {
       "name": "author-game-ai",
@@ -819,7 +826,7 @@
       "type": "skill-md",
       "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provis...",
       "url": "core/skills/agent/manage-agent-identity/SKILL.md",
-      "digest": "sha256:0c4a785891b5dbe09f591d5500fb1eb2268b4056eba0bb5ad87576f6b9a3329b"
+      "digest": "sha256:a2cd59a86c6019a469c47bd8015b69926a5917fe5adce8ee504b0cc8456d3d1e"
     },
     {
       "name": "manage-api-catalog",
@@ -1104,9 +1111,9 @@
     {
       "name": "review-code",
       "type": "skill-md",
-      "description": "Review a diff since a fixed point along two separate axes — Standards (conformance to documented...",
+      "description": "Review a diff along separate Standards and Spec axes without reranking, catching silent error swa...",
       "url": "core/skills/repo-ops/review-code/SKILL.md",
-      "digest": "sha256:a1d6fe5937deca3a18088882884d276e0e11ac1451402ef18f0aaf163600c8c6"
+      "digest": "sha256:5f60d1431c2f407a064a29aeaf317314a6044559e7421924e0f289ed3877dc4a"
     },
     {
       "name": "review-service",
@@ -1204,7 +1211,7 @@
       "type": "skill-md",
       "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-b...",
       "url": "core/skills/foundation/systematic-debugging/SKILL.md",
-      "digest": "sha256:0d4893b06846dec145b12083353ac252181a045315cab42b3997ca226b024a37"
+      "digest": "sha256:4402f384049d9f064831c14d742dea2b08cf24db2d4694db632be5dd2eecc0b7"
     },
     {
       "name": "threat-model-system",

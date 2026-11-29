@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a diff since a fixed point along two separate axes — Standards (conformance to documented standards and smell baseline) and Spec (faithful requirement delivery) — reported side by side without reranking. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.
+description: Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
@@ -60,6 +60,10 @@ Present findings side by side under `## Standards` and `## Spec` headings withou
 - Every finding from Standards, Spec, or an independent second-model judge MUST receive an explicit disposition before merge approval: **`accept`** (fixed + artifact/commit evidence), **`reject`** (disproven against live code/invariant + technical rationale), or **`defer`** (tracked follow-up ID + rationale).
 - Silent omissions, rubber-stamping "fixed" without verification, or closing a review loop with untriaged findings blocks merge (`python core/skills/repo-ops/review-code/scripts/audit_finding_triage.py <triage.json>`).
 
+### Solo Self-Challenge Mode (Single-Model Fallback)
+
+- When no independent second-model judge is available, apply [references/solo-self-challenge-protocol.md](references/solo-self-challenge-protocol.md) and validate with `audit_solo_challenge.py`: adopt a hostile `Seat:`, write $\ge 5$ falsifiable suspicions (`S1..S5`) before running checks, steelman every rejection (re-auditing if `> 1/3` rejected), and mandate a different-seat `Recheck` (`R1..R3`) whenever initial checks pass clean (`holds`).
+
 ## Checklist
 
 - [ ] fixed point resolves and non-empty diff captured against merge-base
@@ -72,6 +76,7 @@ Present findings side by side under `## Standards` and `## Spec` headings withou
 - [ ] supply chain security verified (no typosquatted packages, unpinned versions, or untrusted install hooks)
 - [ ] `code-review-finding.json` emitted for cross-role handoff when gating merge
 - [ ] all review findings explicitly triaged (`accept` / `reject` / `defer` + reason + evidence) via `audit_finding_triage.py`
+- [ ] single-model reviews enforce `audit_solo_challenge.py` (5+ suspicions, distinct-seat recheck, steelman rejections)
 
 ## Red Flags
 

@@ -523,6 +523,12 @@ SKILL_ALIASES = {
     "formal_verification": ["verify-formal-properties"],
     "property_ledger": ["verify-formal-properties"],
     "prove_it": ["verify-formal-properties"],
+    "author-agent-skills": ["author-agent-skills"],
+    "author_agent_skills": ["author-agent-skills"],
+    "author-agent-skill": ["author-agent-skills"],
+    "author_agent_skill": ["author-agent-skills"],
+    "skill_creator": ["author-agent-skills"],
+    "writing_skills": ["author-agent-skills"],
     
     # DevOps & Cloud
     "deploy": ["setup-deployment"],

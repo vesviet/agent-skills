@@ -144,6 +144,7 @@ Contracts owned by other roles — do not author these as Prompt Engineer:
 - `implement-structured-outputs`
 - `systematic-debugging`
 - `agent-memory-compaction`
+- `author-agent-skills`
 
 ### Prohibited Skills
 

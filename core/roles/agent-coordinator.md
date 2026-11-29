@@ -184,6 +184,7 @@ When executing an approved multi-step plan, keep forward momentum instead of par
 - `agent-observability`
 - `agent-prompt-lifecycle`
 - `agent-semantic-memory`
+- `author-agent-skills`
 
 ### Supporting Skills (use when collaborating)
 
@@ -361,4 +362,4 @@ Before advancing a phase gate or closing a coordinated task, verify all orchestr
 - **supporting skills used within boundary**: no specialist execution skills (implementation, migration, deployment) were invoked directly by Coordinator; all such actions were delegated to the owning specialist role
 
 
-Last updated: 2026-11-06
+Last updated: 2026-11-29

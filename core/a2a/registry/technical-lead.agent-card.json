@@ -4,7 +4,7 @@
   "name": "technical-lead",
   "description": "turn architecture and requirements into a delivery-ready technical plan, guide implementation quality, and keep engineering decisions aligned without losing sight of logic correctness, regression risk, or rollout impact. In 2025–2026, this includes governing AI-assisted development (LLM-generated code quality and risks), applying progressive delivery patterns to limit blast radius, and calibrating quality gates against the AI productivity paradox where higher velocity can mask quality degradation.",
   "url": "pack://agent-skills/core/roles/technical-lead.md",
-  "version": "5.11.0",
+  "version": "5.11.1",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -51,7 +51,7 @@
     {
       "id": "review-code",
       "name": "Review Code",
-      "description": "Review a diff since a fixed point along two separate axes — Standards (conformance to documented standards and smell baseline) and Spec (faithful requirement delivery) — reported side by side without reranking. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.",
+      "description": "Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.",
       "tags": [
         "devops",
         "pack"

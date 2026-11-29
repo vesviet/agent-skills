@@ -2,6 +2,19 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [5.11.1] - 2026-11-29
+
+Expanded catalog to **40 Roles | 195 Skills (181 Core + 14 Overlays) | 25 Workflows | 63 Contracts** with product/security domain suites, deterministic verification gates, harness rigor tooling, and Antigravity plugin synchronization.
+
+### Product, Security & Meta-Skill Expansions
+- Added `product-owner` role (`@po`) plus three product skills (`conduct-product-discovery`, `manage-product-backlog`, `manage-project-delivery`) and upgraded `business-analyst`, `product-manager`, `project-manager` checklists and workflows.
+- Added three security skills (`threat-model-system`, `red-team-ai-system`, `respond-security-incident`) covering STRIDE + CSA MAESTRO L1–L7, OWASP MCP Top 10, adversarial AI red-teaming ASR gates, and NIST CSF 2.0 / EU CRA 24h triage.
+- Added `verify-formal-properties` (explicit 6-property BFS verification + hash-tracked `verify/ledger.tsv` red-proof auditor) and `author-agent-skills` (skill TDD, 3-tier progressive disclosure, AST & frontmatter readiness auditor).
+
+### Verification Rigor & Harness Tooling
+- Upgraded `agent-quality-gate` (5-question evidence gate + unverified scope), `review-code` (mandatory `accept`/`reject`/`defer` finding triage + solo self-challenge protocol), `agent-evaluation` (blind order-swapped A/B sign-test scorer), `anti-ui-slop-finish-gate` (copy-slop linter), `agent-tool-orchestration` (scope-freeze + 3-strikes circuit-breaker), and `agent-model-routing` (model-provenance receipts & HMAC-SHA256 evidence seals).
+- Added `core/scripts/validate-routing-collisions.py` with `tests/evals/routing-triggers.json` (`tune`/`holdout` splits) and `core/scripts/sync-antigravity-plugin.py` to synchronize the installed Antigravity plugin directory cleanly.
+
 ## [5.11.0] - 2026-11-27
 
 Expanded developer role/skill coverage (187 skills), behavioral pressure-test verification, and Layer 1–2 prompt footprint compaction.

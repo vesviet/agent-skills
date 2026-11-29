@@ -42,25 +42,15 @@ Skip explicit routing when the task is a **single-phase** handoff to one special
 
 ## Model Tiers
 
-### Lightweight (Routine)
-
-Best for: autocomplete, formatting, simple extraction, template filling, boilerplate generation.
-
-Characteristics: fast, cheap ($0.10-$2/M tokens), may lack deep reasoning.
-
-### Mid-Tier (Standard)
-
-Best for: feature implementation, code review, CRUD operations, documentation, most day-to-day development work.
-
-Characteristics: balanced cost and capability ($2-$15/M tokens), reliable structured output.
-
-### Premium (Complex & Reasoning)
-
-Best for: architectural decisions, security audits, complex debugging, multi-file refactoring, production incident response.
-
-Characteristics: highest capability ($15-$60/M tokens), strongest reasoning (o1/o3, Opus), higher latency.
+- **Lightweight (Routine, `$0.10–$2/M`)**: autocomplete, formatting, simple extraction, template filling; fast but shallow reasoning.
+- **Mid-Tier (Standard, `$2–$15/M`)**: feature work, standard code review, CRUD, docs; balanced cost and structured JSON reliability.
+- **Premium (Complex, `$15–$60/M`)**: architecture, security audits, complex debugging, refactors, production incident response; strongest reasoning, higher latency.
 
 ## Routing Strategies (2026)
+
+### Model-Provenance Receipts & Evidence Sealing
+
+- Always verify `actual_model == requested_model` and `actual_context_window <= max_context_window` with `scripts/seal_evidence_receipt.py` (exit `3` on silent harness downgrade or unrequested MAX-mode escalation), and seal machine reports (`validation-result.json`, `agent-eval-report.json`) with HMAC-SHA256 before handoff.
 
 ### Rule-Based Routing
 
@@ -143,7 +133,16 @@ After completion:
 - [ ] output quality monitored for escalation triggers
 - [ ] escalation justified and documented when used
 - [ ] final cost reported with breakdown by model tier
-- [ ] optimization opportunities identified for future tasks
+- [ ] execution receipts verify `actual_model == requested_model` and HMAC evidence seals (`seal_evidence_receipt.py`)
+
+## Red Flags
+
+| Rationalization Thought | Positive Corrective Action |
+|---|---|
+| "The harness silently routed to a faster cheap model; close enough." | Verify `actual_model == requested_model` via `seal_evidence_receipt.py` and fail closed (exit `3`) on mismatch. |
+| "Security or architecture is minor; downgrade to lightweight tier." | Reserve Premium reasoning for security audits, architecture, and production incidents per Risk Tier policy. |
+| "Run the full task in default 1M MAX context mode without caps." | Enforce explicit context window caps and inspect KV-cache affinity before dispatching helpers. |
+| "Skip sealing eval/validation artifacts; notes are sufficient." | Sign quantitative evidence with HMAC-SHA256 seals so post-run tampering is immediately detectable. |
 
 ## Security Guardrails (OWASP ASI)
 

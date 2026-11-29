@@ -4,7 +4,7 @@
   "name": "product-manager",
   "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
   "url": "pack://agent-skills/core/roles/product-manager.md",
-  "version": "5.11.0",
+  "version": "5.11.1",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

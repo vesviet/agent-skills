@@ -1,6 +1,6 @@
 ---
 name: agent-evaluation
-description: Use when constructing representative agent evaluation benchmark suites, defining scoring rubrics, implementing deterministic and LLM-as-a-judge graders, classifying failure taxonomies, and establishing reproducible agent release gates.
+description: Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build]
 version: 2.0.0
 ---

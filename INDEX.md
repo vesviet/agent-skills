@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `5.11.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **194 Skills** (180 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Location:** `core/` & `overlays/` | **Version:** `5.11.1` (A2A 1.0 + Antigravity)
+> **Total Catalog:** **40 Roles** | **195 Skills** (181 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -37,7 +37,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | Role Slug | Title | Common Aliases | Primary Skills | Role File |
 |:---|:---|:---|:---|:---|
 | **`@3d-graphics-engineer`** | 3D Graphics Engineer | `@3d`, `@r3f`, `@threejs` | `render-webgl-threejs`, `debug-3d-scene`, `integrate-r3f-three-legacy` *(+2 more)* | [`core/roles/3d-graphics-engineer.md`](./core/roles/3d-graphics-engineer.md) |
-| **`@agent-coordinator`** | Agent Coordinator | `@coordinator`, `@swarm-coordinator` | `agent-a2a-protocol`, `agent-delegation`, `agent-graph-orchestration` *(+10 more)* | [`core/roles/agent-coordinator.md`](./core/roles/agent-coordinator.md) |
+| **`@agent-coordinator`** | Agent Coordinator | `@coordinator`, `@swarm-coordinator` | `agent-a2a-protocol`, `agent-delegation`, `agent-graph-orchestration` *(+11 more)* | [`core/roles/agent-coordinator.md`](./core/roles/agent-coordinator.md) |
 | **`@agent-discovery-engineer`** | Agent Discovery Engineer | `@discovery`, `@agent-discovery` | `manage-auth-md`, `configure-oauth-metadata`, `debug-identity-provider` *(+5 more)* | [`core/roles/agent-discovery-engineer.md`](./core/roles/agent-discovery-engineer.md) |
 | **`@ai-systems-engineer`** | AI Systems Engineer | `@ai`, `@ml`, `@llm` | `deploy-vllm-inference`, `openrouter-task`, `setup-llm-gateway` *(+5 more)* | [`core/roles/ai-systems-engineer.md`](./core/roles/ai-systems-engineer.md) |
 | **`@aws-engineer`** | AWS Engineer | `@aws`, `@cloud` | `aws-infrastructure`, `setup-deployment`, `add-telemetry-instrumentation` | [`core/roles/aws-engineer.md`](./core/roles/aws-engineer.md) |
@@ -79,9 +79,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (194 Skills)
+## 🛠️ Skill Directory (195 Skills)
 
-### Category: `agent` (24 skills)
+### Category: `agent` (25 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -97,8 +97,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@agent-prompt-lifecycle`** | Manage prompt assets through their full lifecycle including versioning, evaluation against golden da... | [`core/skills/agent/agent-prompt-lifecycle/SKILL.md`](./core/skills/agent/agent-prompt-lifecycle/SKILL.md) |
 | **`@agent-quality-gate`** | Run and interpret repository quality gates for agent-delivered changes, including validators, lint, ... | [`core/skills/agent/agent-quality-gate/SKILL.md`](./core/skills/agent/agent-quality-gate/SKILL.md) |
 | **`@agent-semantic-memory`** | Read from and write to persistent memory stores so agents retain codebase patterns, past fixes, and ... | [`core/skills/agent/agent-semantic-memory/SKILL.md`](./core/skills/agent/agent-semantic-memory/SKILL.md) |
-| **`@agent-tool-orchestration`** | Plan and sequence agent tool use by choosing the smallest reliable tool, controlling work phase by p... | [`core/skills/agent/agent-tool-orchestration/SKILL.md`](./core/skills/agent/agent-tool-orchestration/SKILL.md) |
+| **`@agent-tool-orchestration`** | Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path pre... | [`core/skills/agent/agent-tool-orchestration/SKILL.md`](./core/skills/agent/agent-tool-orchestration/SKILL.md) |
 | **`@architect-mcp-server`** | Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transport p... | [`core/skills/agent/architect-mcp-server/SKILL.md`](./core/skills/agent/architect-mcp-server/SKILL.md) |
+| **`@author-agent-skills`** | Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill TD... | [`core/skills/agent/author-agent-skills/SKILL.md`](./core/skills/agent/author-agent-skills/SKILL.md) |
 | **`@configure-agent-commerce`** | Implements agentic commerce standards — x402 and Stripe's Machine Payments Protocol (MPP) for HTTP 4... | [`core/skills/agent/configure-agent-commerce/SKILL.md`](./core/skills/agent/configure-agent-commerce/SKILL.md) |
 | **`@configure-agent-headers`** | Exposes well-known agentic endpoints via RFC 8288 HTTP Link headers and optional DNS-AID SVCB record... | [`core/skills/agent/configure-agent-headers/SKILL.md`](./core/skills/agent/configure-agent-headers/SKILL.md) |
 | **`@configure-agent-skills`** | Creates and manages the agentskills.io manifest index at `/.well-known/agent-skills/index.json`, exp... | [`core/skills/agent/configure-agent-skills/SKILL.md`](./core/skills/agent/configure-agent-skills/SKILL.md) |
@@ -121,7 +122,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@agent-evaluation`** | Use when constructing representative agent evaluation benchmark suites, defining scoring rubrics, im... | [`core/skills/ai-agent/agent-evaluation/SKILL.md`](./core/skills/ai-agent/agent-evaluation/SKILL.md) |
+| **`@agent-evaluation`** | Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, r... | [`core/skills/ai-agent/agent-evaluation/SKILL.md`](./core/skills/ai-agent/agent-evaluation/SKILL.md) |
 | **`@context-optimization`** | Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates... | [`core/skills/ai-agent/context-optimization/SKILL.md`](./core/skills/ai-agent/context-optimization/SKILL.md) |
 | **`@memory-hygiene`** | Use when auditing, triaging, compacting, and archiving agent persistent memory stores (MEMORY.md, .c... | [`core/skills/ai-agent/memory-hygiene/SKILL.md`](./core/skills/ai-agent/memory-hygiene/SKILL.md) |
 
@@ -411,7 +412,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 |:---|:---|:---|
 | **`@commit-code`** | Validate and package a finished change into a clean commit by following repo-local validation, gener... | [`core/skills/repo-ops/commit-code/SKILL.md`](./core/skills/repo-ops/commit-code/SKILL.md) |
 | **`@navigate-service`** | Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, ... | [`core/skills/repo-ops/navigate-service/SKILL.md`](./core/skills/repo-ops/navigate-service/SKILL.md) |
-| **`@review-code`** | Review a diff since a fixed point along two separate axes — Standards (conformance to documented sta... | [`core/skills/repo-ops/review-code/SKILL.md`](./core/skills/repo-ops/review-code/SKILL.md) |
+| **`@review-code`** | Review a diff along separate Standards and Spec axes without reranking, catching silent error swallo... | [`core/skills/repo-ops/review-code/SKILL.md`](./core/skills/repo-ops/review-code/SKILL.md) |
 | **`@review-service`** | Review an entire service for release readiness, evaluating code, contracts, data migrations, depende... | [`core/skills/repo-ops/review-service/SKILL.md`](./core/skills/repo-ops/review-service/SKILL.md) |
 | **`@troubleshoot-service`** | Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing ... | [`core/skills/repo-ops/troubleshoot-service/SKILL.md`](./core/skills/repo-ops/troubleshoot-service/SKILL.md) |
 
@@ -491,7 +492,11 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@audit_technical_seo`** | `audit-technical-seo` | Active `@role` |
 | **`@auth`** | `implement-auth` | Active `@role` |
 | **`@authentication`** | `implement-auth` | Active `@role` |
+| **`@author-agent-skill`** | `author-agent-skills` | Active `@role` |
+| **`@author-agent-skills`** | `author-agent-skills` | Active `@role` |
 | **`@author-game-ai`** | `author-game-ai` | Active `@role` |
+| **`@author_agent_skill`** | `author-agent-skills` | Active `@role` |
+| **`@author_agent_skills`** | `author-agent-skills` | Active `@role` |
 | **`@author_game_ai`** | `author-game-ai` | Active `@role` |
 | **`@automate-game-publishing`** | `automate-game-publishing` | Active `@role` |
 | **`@automate_game_publishing`** | `automate-game-publishing` | Active `@role` |
@@ -854,6 +859,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@setup_tracking_system`** | `setup-tracking-system` | Active `@role` |
 | **`@setup_visual_regression`** | `setup-visual-regression` | Active `@role` |
 | **`@shadcn`** | `component-composition` | Active `@role` |
+| **`@skill_creator`** | `author-agent-skills` | Active `@role` |
 | **`@slides`** | `pptx` | Active `@role` |
 | **`@socratic_nudge`** | `discernment-nudge` | Active `@role` |
 | **`@spreadsheet`** | `xlsx` | Active `@role` |
@@ -929,6 +935,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@write_tech_radar`** | `write-tech-radar` | Active `@role` |
 | **`@write_tests`** | `write-tests` | Active `@role` |
 | **`@writing`** | `write-article` | Active `@role` |
+| **`@writing_skills`** | `author-agent-skills` | Active `@role` |
 | **`@xlsx`** | `xlsx` | Active `@role` |
 
 ---

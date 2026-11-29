@@ -1,6 +1,6 @@
 ---
 name: agent-tool-orchestration
-description: Plan and sequence agent tool use by choosing the smallest reliable tool, controlling work phase by phase, parallelizing independent reads, avoiding unsafe shell operations, and validating results. Use when a task requires multiple searches, file edits, commands, or external checks across a bug, feature, review, or debugging flow.
+description: Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path prefixes (scope freeze), stopping repeated failed retry loops with 3-strikes circuit-breakers, and parallelizing reads. Use when a task requires multiple searches, file edits, bug-fix guardrails, commands, or external checks.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, delegate_task, a2a_send_task, run_tests, execute_command]
 version: "1.0.0"
 ---
@@ -60,44 +60,18 @@ enforcement, OTel instrumentation), see
 
 ## MCP And Context Engineering
 
-Model Context Protocol (MCP) is the 2026 industry standard for connecting agents to external tools, databases, and enterprise systems.
-
-When orchestrating tools in an MCP-aware environment:
-
-- **Discovery**: query the MCP server for available tools before assuming capabilities
-- **Contracts**: respect the input/output schema declared by each tool server
-- **Authentication**: use the standard MCP auth layer rather than embedding credentials in prompts
-- **Idempotency**: prefer idempotent tool calls; confirm side effects before executing non-idempotent actions
-- **Cost awareness**: set budgets for expensive tool calls (API queries, large data retrievals) and report usage
-
-When MCP is not available, apply the same discipline manually:
-
-- document each tool's expected input and output format
-- validate responses before passing them to the next step
-- treat tool failures as retriable unless explicitly marked as fatal
+When orchestrating MCP-aware or manual tool servers:
+- **Discovery & Contracts**: query server tools and validate inputs/outputs against declared schemas before passing downstream.
+- **Auth, Idempotency & Budgets**: use standard MCP auth layers (zero credentials in prompts), prefer idempotent calls, confirm non-idempotent side effects, and track tool costs (`budget_exhausted` on overrun).
+- **Scope Freeze & 3-Strikes Circuit-Breaker**: lock edits to authorized module prefixes (`scripts/check_scope_freeze.py`) during bug fixes/refactors and **halt/simplify after 3 consecutive failures** on the same target per [`references/scope-freeze-and-circuit-breaker.md`](references/scope-freeze-and-circuit-breaker.md).
 
 ## Suggested Process
 
 ### 1. Classify The Work And Phase
-
-Decide:
-
-- whether the task is a bug, feature, review, validation, or documentation task
-- whether the current phase is intake, triage, implementation, validation, review, or handoff
-- what output is required before the phase can end
+Decide work type (bug/feature/review/validation/docs), active phase (intake/triage/implementation/validation/review/handoff), and phase-exit evidence before mutating state.
 
 ### 2. Choose The Smallest Reliable Tool For The Phase
-
-Prefer:
-
-- file read tools for known files
-- search tools for code discovery
-- patch tools for focused edits
-- shell commands for validation, build, test, and git status
-
-Per-phase tool examples (intake, implementation, validation, handoff) and
-parallel-batch patterns are detailed in
-[`references/2026-patterns.md`](references/2026-patterns.md).
+Prefer `read_file` for known files, `search_code` for discovery, targeted edits over full rewrites, and shell execution only for validation, build, test, and git checks (see [`references/2026-patterns.md`](references/2026-patterns.md)).
 
 ### 3. Batch Independent Work
 
@@ -149,7 +123,16 @@ tools, and evidence requirements visible across turns.
 - [ ] state-changing commands sequenced safely
 - [ ] phase progression justified by evidence
 - [ ] edits validated with relevant checks
-- [ ] tool call costs tracked when applicable
+- [ ] frozen write scope and 3-strikes circuit-breaker enforced (`check_scope_freeze.py`)
+
+## Red Flags
+
+| Rationalization Thought | Positive Corrective Action |
+|---|---|
+| "While I'm here, I'll refactor that unrelated module too." | Enforce Scope Freeze (`check_scope_freeze.py`); reject out-of-scope edits outside the active diff budget. |
+| "Retry the same failing command a 5th time with tiny tweaks." | Trigger the 3-strikes circuit-breaker: halt, simplify or reopen triage, and report root cause. |
+| "Tool response didn't match schema, but the text looks right." | Fail closed on schema drift (OWASP ASI04); validate contracts before passing payloads downstream. |
+| "Run destructive cleanup directly without checking policy." | Check `action-boundaries.yaml` and require explicit human approval for irreversible actions. |
 
 ## Related Skills
 
