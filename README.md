@@ -116,12 +116,19 @@ Run the automated validation suite after modifying rules, roles, skills, workflo
 # Run all 21 core pack validators (rules, skills, roles, workflows, packs, overlays, A2A, schemas, policies, indexes, discovery)
 python3 core/scripts/validate-all.py
 
+# Audit Tier-1 skill routing collisions and tune/holdout triggers
+python3 core/scripts/validate-routing-collisions.py
+
 # Regenerate A2A Agent Cards and Master Index after role or version updates
 python3 core/scripts/generate-a2a-registry.py
 python3 core/scripts/generate-index.py --check
+
+# Sync installed Antigravity plugin (~/.gemini/config/plugins/agent-skills)
+python3 core/scripts/sync-antigravity-plugin.py
+python3 core/scripts/sync-antigravity-plugin.py --check
 
 # Run the empirical pytest challenge suite
 pytest tests/ -q
 ```
 
-Last updated: 2026-10-24
+Last updated: 2026-11-29

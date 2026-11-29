@@ -2,7 +2,7 @@
 
 This directory is the portable source of truth for the global engineering pack.
 
-> **Core Catalog**: **39 Roles** | **173 Portable Core Skills** (across 22 categories) | **25 Workflows** | **63 Data Contract Schemas**  
+> **Core Catalog**: **40 Roles** | **181 Portable Core Skills** (across 22 categories) | **25 Workflows** | **63 Data Contract Schemas**  
 > **Master Index & Discovery**: [`INDEX.md`](../INDEX.md) | **Machine Registry**: [`a2a/.well-known/role-skill-index.json`](a2a/.well-known/role-skill-index.json)  
 > **Authoritative SOTA Audit**: [`reports/agent-skills-round-2-audit-report.md`](../reports/agent-skills-round-2-audit-report.md)
 
@@ -17,8 +17,8 @@ Everything in `core/` satisfies these invariants:
 ## Structure
 
 - [rules](rules/README.md): global always-on engineering rules and code guidelines
-- [roles](roles/README.md): 39 principal-level role definitions with 39 dedicated review checklists
-- [skills](skills/README.md): 173 portable skills across 22 categories
+- [roles](roles/README.md): 40 principal-level role definitions with 40 dedicated review checklists
+- [skills](skills/README.md): 181 portable skills across 22 categories
 - [workflows](workflows/README.md): 25 end-to-end multi-agent operating procedures
 - [contracts](contracts/README.md): 63 JSON Schema Draft 2020-12 data contract specifications
 - [policies](policies/README.md): machine-readable action boundaries and data classification

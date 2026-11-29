@@ -46,6 +46,7 @@ python3 core/scripts/validate-all.py --fail-fast
 - `validate-thirdparty-skills.py` — zero-execution static AST security vetting and third-party skill provenance (OWASP AST01-AST10)
 - `validate-skill-security.py` — zero-execution AST Lethal Trifecta scanner (OWASP AST01-AST10)
 - `validate-discovery-manifests.py` — agentskills.io discovery manifest schema and asset integrity validator (`adapters/antigravity/INDEX_TIER1.json`)
+- `validate-routing-collisions.py` — standalone Tier-1 description TF-IDF collision auditor (`cosine < 0.72`) and `tune`/`holdout` near-miss trigger evaluator (`tests/evals/routing-triggers.json`)
 
 ### Which validator catches which drift
 
@@ -60,6 +61,7 @@ python3 core/scripts/validate-all.py --fail-fast
 | Agent coordinator missing A2A delegation section | `validate-2026-compliance.py` |
 | Lethal trifecta pattern or shell escape in skill definition | `validate-skill-security.py` |
 | Discovery manifest stale, corrupted, or digest mismatch | `validate-discovery-manifests.py` |
+| Overlapping skill descriptions or regressed Tier-1 routing recall | `validate-routing-collisions.py` |
 
 ## Generator Scripts
 
@@ -99,6 +101,14 @@ python3 core/scripts/inject_output_contracts.py --dry-run # preview only
 
 # PowerShell equivalent
 .\core\scripts\inject_output_contracts.ps1 -DryRun
+```
+
+Synchronize installed Antigravity plugin (`~/.gemini/config/plugins/agent-skills`) with live `VERSION`, roles (`agents/`), and skills (`skills/`):
+
+```bash
+python3 core/scripts/sync-antigravity-plugin.py
+python3 core/scripts/sync-antigravity-plugin.py --check
+python3 core/scripts/sync-antigravity-plugin.py --self-test
 ```
 
 ## Hooks
