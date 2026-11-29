@@ -362,6 +362,7 @@ This role must follow [role-standard](role-standard.md) first.
 - `troubleshoot-service`
 - `performance-profiling`
 - `agent-evaluation`
+- `verify-formal-properties`
 
 ### Prohibited Skills
 

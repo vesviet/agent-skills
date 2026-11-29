@@ -84,7 +84,7 @@
       "type": "skill-md",
       "description": "Use when constructing representative agent evaluation benchmark suites, defining scoring rubrics,...",
       "url": "core/skills/ai-agent/agent-evaluation/SKILL.md",
-      "digest": "sha256:77b364757a00d47d1b6c5c3b12bccf668124e42e92ca0d49030e5477d8abade0"
+      "digest": "sha256:2590530e46faaf254664c3fb7a3e3d0a767cc39df27920e1472c491439900524"
     },
     {
       "name": "agent-graph-orchestration",
@@ -140,7 +140,7 @@
       "type": "skill-md",
       "description": "Run and interpret repository quality gates for agent-delivered changes, including validators, lin...",
       "url": "core/skills/agent/agent-quality-gate/SKILL.md",
-      "digest": "sha256:dc64073ae246c0f0cb9852710147dd1da268042b6cffbe50c920d6cc56e5bdad"
+      "digest": "sha256:db8cd9ce40acf0171b42fe44e650ccd1006c4cfb18f658efe8994594c085656c"
     },
     {
       "name": "agent-semantic-memory",
@@ -196,7 +196,7 @@
       "type": "skill-md",
       "description": "Use when conducting pre-staging UI finish reviews, enforcing 100% interaction state coverage, and...",
       "url": "core/skills/frontend/anti-ui-slop-finish-gate/SKILL.md",
-      "digest": "sha256:8e93d9bfb8c840608c4a1818d42dc0f4b5ecf344bffb6c370b6900243dab9b2c"
+      "digest": "sha256:e0cae8d92ba3ee47b91fc828cd696ffbcf9ea26a4f517904218a7fbb160a1b4e"
     },
     {
       "name": "architect-ecs-systems",
@@ -1106,7 +1106,7 @@
       "type": "skill-md",
       "description": "Review a diff since a fixed point along two separate axes — Standards (conformance to documented...",
       "url": "core/skills/repo-ops/review-code/SKILL.md",
-      "digest": "sha256:f5351330bf1d9db6d058ccfbbf4d79e76dbe4414698f39f9d104a76219ecd7db"
+      "digest": "sha256:a1d6fe5937deca3a18088882884d276e0e11ac1451402ef18f0aaf163600c8c6"
     },
     {
       "name": "review-service",
@@ -1240,6 +1240,13 @@
       "description": "Implements end-to-end Cloudflare Turnstile CAPTCHA protection — widget creation, managed siteveri...",
       "url": "core/skills/platform/turnstile-spin/SKILL.md",
       "digest": "sha256:d8d174ea9e11f010bcd131c717ea1fa4213ef53a0e121a38d01a119edfece7ce"
+    },
+    {
+      "name": "verify-formal-properties",
+      "type": "skill-md",
+      "description": "Use when verifying complex state machines, financial math, or critical workflows across six forma...",
+      "url": "core/skills/foundation/verify-formal-properties/SKILL.md",
+      "digest": "sha256:64595388ce8e7a62036aca137b3bd537512ae2385a5c9ff98bcc077e5dec96ec"
     },
     {
       "name": "web-perf",

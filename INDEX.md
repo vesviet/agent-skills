@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
 > **Location:** `core/` & `overlays/` | **Version:** `5.11.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **193 Skills** (179 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Total Catalog:** **40 Roles** | **194 Skills** (180 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -62,7 +62,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@researcher`** | Researcher | `@research`, `@deep-research` | `conduct-research` | [`core/roles/researcher.md`](./core/roles/researcher.md) |
 | **`@reverse-engineer`** | Reverse Engineer | `@reverse-engineering`, `@re`, `@rev`, `@binary-analyst`, `@malware-analyst` | `reverse-engineer-binary` | [`core/roles/reverse-engineer.md`](./core/roles/reverse-engineer.md) |
 | **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+1 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
-| **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+1 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
+| **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+2 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
 | **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `threat-model-system`, `red-team-ai-system` *(+7 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
 | **`@seo-analyst`** | SEO Analyst | `@seo`, `@seo-specialist`, `@seo-expert` | `optimize-seo`, `audit-technical-seo`, `implement-schema-markup` *(+2 more)* | [`core/roles/seo-analyst.md`](./core/roles/seo-analyst.md) |
 | **`@solution-architect`** | Solution Architect | `@architect`, `@solution-arch`, `@solutions-architect` | `write-tech-radar`, `meeting-review` | [`core/roles/solution-architect.md`](./core/roles/solution-architect.md) |
@@ -79,7 +79,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (193 Skills)
+## 🛠️ Skill Directory (194 Skills)
 
 ### Category: `agent` (24 skills)
 
@@ -192,7 +192,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@design-learning-plan`** | Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART obje... | [`core/skills/education/design-learning-plan/SKILL.md`](./core/skills/education/design-learning-plan/SKILL.md) |
 | **`@grade-and-review`** | Evaluate learner work and provide constructive feedback on the designated grading scale. Use when gr... | [`core/skills/education/grade-and-review/SKILL.md`](./core/skills/education/grade-and-review/SKILL.md) |
 
-### Category: `foundation` (19 skills)
+### Category: `foundation` (20 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -212,6 +212,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@refactor-legacy-code`** | Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversi... | [`core/skills/foundation/refactor-legacy-code/SKILL.md`](./core/skills/foundation/refactor-legacy-code/SKILL.md) |
 | **`@release-notes`** | Draft, structure, and review release notes for a software change so that users, operators, and downs... | [`core/skills/foundation/release-notes/SKILL.md`](./core/skills/foundation/release-notes/SKILL.md) |
 | **`@systematic-debugging`** | Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-befo... | [`core/skills/foundation/systematic-debugging/SKILL.md`](./core/skills/foundation/systematic-debugging/SKILL.md) |
+| **`@verify-formal-properties`** | Use when verifying complex state machines, financial math, or critical workflows across six formal p... | [`core/skills/foundation/verify-formal-properties/SKILL.md`](./core/skills/foundation/verify-formal-properties/SKILL.md) |
 | **`@webapp-server-runner`** | "Use when executing local web application test suites, managing multi-server background lifecycles v... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
 | **`@write-product-brief`** | Write or refine a product brief that makes user value, business outcome, preserved behavior, affecte... | [`core/skills/foundation/write-product-brief/SKILL.md`](./core/skills/foundation/write-product-brief/SKILL.md) |
 | **`@write-tests`** | Add or update tests by following repo-local test conventions, choosing the right test scope, isolati... | [`core/skills/foundation/write-tests/SKILL.md`](./core/skills/foundation/write-tests/SKILL.md) |
@@ -620,6 +621,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@faceless_video`** | `generate-mmo-content` | Active `@role` |
 | **`@fault_injection`** | `orchestrate-chaos-experiment` | Active `@role` |
 | **`@flashlist`** | `develop-mobile-app` | Active `@role` |
+| **`@formal_verification`** | `verify-formal-properties` | Active `@role` |
 | **`@frontend_testing`** | `frontend-testing` | Active `@role` |
 | **`@game-ai`** | `author-game-ai` | Active `@role` |
 | **`@game-audio`** | `mix-dynamic-game-audio` | Active `@role` |
@@ -785,6 +787,8 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@program-game-shaders`** | `program-game-shaders` | Active `@role` |
 | **`@program_game_shaders`** | `program-game-shaders` | Active `@role` |
 | **`@project_delivery`** | `manage-project-delivery` | Active `@role` |
+| **`@property_ledger`** | `verify-formal-properties` | Active `@role` |
+| **`@prove_it`** | `verify-formal-properties` | Active `@role` |
 | **`@proxy-fleet`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@proxy_fleet`** | `deploy-proxyware-fleet` | Active `@role` |
 | **`@proxyware`** | `deploy-proxyware-fleet` | Active `@role` |
@@ -890,6 +894,8 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@use_case`** | `write-use-cases` | Active `@role` |
 | **`@van_westendorp`** | `model-saas-metrics` | Active `@role` |
 | **`@vcc_isolation`** | `manage-mmo-assets` | Active `@role` |
+| **`@verify-formal-properties`** | `verify-formal-properties` | Active `@role` |
+| **`@verify_formal_properties`** | `verify-formal-properties` | Active `@role` |
 | **`@vietnam-legal`** | `manage-vietnam-legal` | Active `@role` |
 | **`@vietnam_accounting`** | `manage-vietnam-accounting` | Active `@role` |
 | **`@vietnam_ai_compliance`** | `audit-ai-compliance` | Active `@role` |

@@ -71,6 +71,8 @@ Enforce rigorous pre-staging UI finish criteria, verifying 100% interaction stat
   - Absolute ban on fabricated SVG logos, generic swirl vectors, and synthetic abstract brand badges.
   - Absolute ban on fake testimonial quotes, placeholder executive headshots, and ungrounded marketing metrics.
   - Enforce a maximum of 2 self-QA revision passes to prevent infinite polish loops; verify viewports across desktop ($\ge 1280\text{px}$) and mobile ($375\text{px} - 430\text{px}$).
+- **Deterministic Copy & Prose Slop Gate**:
+  - Enforce clean UI strings and documentation free of placeholder leaks (`Lorem ipsum`, `TBD`, `TODO:`, `UNREVIEWED mockup`), exclamation-point error spam (`Oops!`, `Something went wrong!`), and AI hype/boilerplate inflation (`delve into`, `game-changing`, `seamless symphony`) via `python core/skills/frontend/anti-ui-slop-finish-gate/scripts/lint_copy_slop.py <target>`.
 
 ## Suggested Process
 
@@ -118,6 +120,16 @@ When completing an anti-UI-slop review, emit `contracts/schemas/ui-component-spe
 - [ ] Viewport resilience verified at $320\text{px}$ mobile width and $200\%$ browser zoom
 - [ ] Fabricated SVG logos, fake testimonials, and synthetic headshots completely removed
 - [ ] Interactive press states scale by $0.96$ and touch devices exclude desktop hover effects
+- [ ] Copy & UI strings pass `lint_copy_slop.py` with zero placeholders, exclamation spam, or AI inflation tells
+
+## Red Flags
+
+| Rationalization Thought | Positive Corrective Action |
+|---|---|
+| "Visual layout looks clean, so copy placeholders can wait." | Run `lint_copy_slop.py` and fail `Block` on any `Lorem ipsum`, `TBD`, or `UNREVIEWED` string before staging. |
+| "Friendly exclamation points make errors feel warmer." | Replace `"Oops!..."` with factual diagnosis + recovery action button and `aria-live="polite"`. |
+| "Mobile 375px looks fine; skip 320px and 200% zoom." | Test 320px width and 200% browser zoom; trigger #5 blocks immediately on clipped or overlapping controls. |
+| "Do another 4 polish passes just in case." | Cap self-QA revisions at 2 passes and evaluate objectively against all 6 states and 13 triggers. |
 
 ## Security Guardrails (OWASP ASI)
 

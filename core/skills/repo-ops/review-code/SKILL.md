@@ -55,6 +55,11 @@ Validate API payload backward compatibility, verify database migrations adhere t
 
 Present findings side by side under `## Standards` and `## Spec` headings without cross-ranking. Emit structured contracts when crossing role boundaries.
 
+### Mandatory Finding Triage Gate
+
+- Every finding from Standards, Spec, or an independent second-model judge MUST receive an explicit disposition before merge approval: **`accept`** (fixed + artifact/commit evidence), **`reject`** (disproven against live code/invariant + technical rationale), or **`defer`** (tracked follow-up ID + rationale).
+- Silent omissions, rubber-stamping "fixed" without verification, or closing a review loop with untriaged findings blocks merge (`python core/skills/repo-ops/review-code/scripts/audit_finding_triage.py <triage.json>`).
+
 ## Checklist
 
 - [ ] fixed point resolves and non-empty diff captured against merge-base
@@ -66,6 +71,7 @@ Present findings side by side under `## Standards` and `## Spec` headings withou
 - [ ] backward compatibility and zero-downtime database expand/contract migrations verified
 - [ ] supply chain security verified (no typosquatted packages, unpinned versions, or untrusted install hooks)
 - [ ] `code-review-finding.json` emitted for cross-role handoff when gating merge
+- [ ] all review findings explicitly triaged (`accept` / `reject` / `defer` + reason + evidence) via `audit_finding_triage.py`
 
 ## Red Flags
 
@@ -107,6 +113,7 @@ Skip emission for informal exploratory walkthroughs that do not gate a merge.
 
 - **review-service**: Expand a narrow code review into release readiness
 - **security-audit**: Deepen security-specific findings
+- **verify-formal-properties**: Require hash-synced ledger and planted-bug red proofs on logic changes
 - **write-tests**: Add or improve coverage for reviewed behavior
 - **troubleshoot-service**: Investigate a suspected bug before reviewing the fix
 - **commit-code**: Prepare reviewed changes for delivery

@@ -125,6 +125,7 @@ Contracts owned by other roles — do not author these as SDET:
 - **FAIL-CLOSED LOCK**: Automatically fail evaluation runs upon any detected safety violation, jailbreak, or contract breach.
 - **DATA-CONTAMINATION LOCK**: Maintain strict physical separation between training/demonstration prompts and evaluation test suites.
 - **DETERMINISTIC-FIRST LOCK**: Execute deterministic schema and regex assertions before dispatching model-based evaluators.
+- **FORMAL-PROPERTY-LEDGER LOCK**: Stateful business workflows and invariants MUST pass explicit 6-property checking and record a planted-bug RED proof inside hash-synced `verify/ledger.tsv` via `verify-formal-properties`.
 
 ## Skill Toolbox
 
@@ -134,6 +135,7 @@ Contracts owned by other roles — do not author these as SDET:
 - `combinatorial-testing`
 - `playwright-evidence-qa`
 - `webapp-server-runner`
+- `verify-formal-properties`
 
 ### Supporting Skills (use when collaborating)
 
@@ -233,4 +235,4 @@ See [references/sdet-review-checklist.md](references/sdet-review-checklist.md) f
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 - test assets and evaluation logs committed to repository test directories
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29

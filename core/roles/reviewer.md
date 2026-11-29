@@ -172,6 +172,7 @@ Contracts owned by other roles — do not author these as Reviewer:
 - **SCOPE-CREEP LOCK**: do not approve a PR where changes include files outside stated intent without explicit justification.
 - **API-EXISTENCE LOCK**: do not approve AI-generated code calling methods, importing modules, or referencing APIs without verifying existence in current dependency versions.
 - **CONTEXT-FIRST LOCK**: do not begin AI PR review without loading repository AGENTS.md and CONTRIBUTING.md.
+- **MANDATORY-FINDING-TRIAGE LOCK**: Never close a multi-round or second-model review without an explicit triaged disposition (accept, reject, or defer) plus rationale and evidence for every surfaced finding (via `review-code` finding triage gate).
 
 ## Skill Toolbox
 
@@ -194,6 +195,7 @@ Contracts owned by other roles — do not author these as Reviewer:
 - `anti-ui-slop-finish-gate`
 - `prompt-injection-defense`
 - `agent-memory-compaction`
+- `verify-formal-properties`
 
 ### Prohibited Skills
 
@@ -306,4 +308,4 @@ See [`references/reviewer-review-checklist.md`](references/reviewer-review-check
 - **OWASP ASI and AST10 compliance verified**: zero lethal trifecta skills invoked; identity files deny-write protected
 - merge recommendation supported by verifiable evidence
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29

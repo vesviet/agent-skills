@@ -46,17 +46,13 @@ When evaluating autonomous agents, generative features, or RAG pipelines:
 
 ### Consumer-Driven Contract Release Gate
 
-- **Pact Broker can-i-deploy:** require successful matrix verification (`pact-broker can-i-deploy --pacticipant <service> --version <sha> --to-environment <env>`) before approving release promotion.
-- **Provider State Verification:** ensure provider state handlers isolate mock data setup without persistent database pollution.
-- **Schema Compatibility:** enforce Protobuf wire compatibility via `buf breaking --against` (`WIRE_JSON` rules) and OpenAPI 3.1 diff validation to prevent downstream breaking changes.
+- **Pact Broker can-i-deploy:** require `pact-broker can-i-deploy --pacticipant <service> --version <sha> --to-environment <env>` pass before promotion, with isolated provider state handlers.
+- **Schema Compatibility:** enforce `buf breaking --against` (`WIRE_JSON`) and OpenAPI 3.1 diff checks.
 
-### Trust Tiers for AI-Generated Changes
+### Trust Tiers & Prove-It 5-Question Evidence Gate
 
-- **T1 (low-risk):** documentation, comments, formatting, isolated tests — standard validator pass is sufficient.
-- **T2 (medium-risk):** logic in existing modules, new helpers, config — require targeted behavioral tests covering changed paths in addition to validators.
-- **T3 (high-risk):** code touching auth, payments, data retention, public APIs, deployment manifests, or security controls — require adversarial diff review.
-- **Adversarial Diff Review:** for T3 changes, scan for: (a) invented package imports not in lockfiles, (b) hardcoded secrets or credentials, (c) overly permissive IAM or CORS rules, (d) test assertion weakening, and (e) OWASP ASI risks (Goal Hijack, Confused Deputy).
-- **Human Sign-Off:** do not advance a T3 change without explicit human sign-off; record approver in the quality gate report.
+- **T1 (low-risk):** docs/formatting/isolated tests — standard validator pass. **T2 (medium-risk):** logic/helpers/config — targeted behavioral tests + validators. **T3 (high-risk):** auth, payments, retention, public APIs, deployment/security — adversarial diff review (no invented imports, hardcoded secrets, permissive IAM/CORS, assertion weakening, or ASI hijack) + explicit human sign-off.
+- **Prove-It 5-Question Gate (Mandatory Before "Done")**: Never declare completion on "old green" CI, unexecuted inspection, or "should work" prose. Answer all 5 with post-last-edit empirical evidence: (1) one-sentence verifiable claim, (2) smallest real check capable of proving it wrong, (3) command run *after the last edit* with verbatim output/exit code, (4) exact scope covered (no extrapolating one route/unit to "app works"), and (5) explicit list of checks that remain **unverified** and why.
 
 ## Suggested Process
 
@@ -109,6 +105,9 @@ Results:
 
 Skipped checks:
 - ...
+
+Unverified scope:
+- Explicit list of behaviors, environments, or checks not verified after the last edit + exact command to settle them
 
 Residual risk:
 - ...
@@ -179,5 +178,6 @@ Skip emission for local scratch test runs during active development iterations.
 - **agent-prompt-lifecycle**: Include prompt evaluation as a quality gate when prompt assets change
 - **agent-handoff**: Communicate validation results clearly
 - **write-tests**: Add coverage when risk is not protected
+- **verify-formal-properties**: Prove 6-property invariants and hash-tracked ledger status on stateful blocks
 - **commit-code**: Validate changes before approved commit creation
 

@@ -41,6 +41,9 @@ Establish empirical benchmark suites, calibrated multi-dimensional scoring rubri
 - **2026 Benchmark Calibration & pass^k Reliability**:
   - Calibrate internal suites against the current agentic landscape: τ²-bench (dual-control world state; τ-i18n/voice in Bench 2.0), Terminal-Bench 2.0 (hard and unsaturated), BrowseComp (near-saturated ~92%), SWE-bench Verified (saturated — ~1.7-point spread across top-5; prefer harder enterprise variants for discrimination).
   - Report **pass^k** (k-run reliability) alongside single-pass scores — headline single-run scores are gameable and unreproducible; a release gate on pass^1 alone is not evidence of reliability.
+- **Blind A/B Skill Bake-Off & Statistical Significance Gate**:
+  - When claiming a skill/prompt improves outputs over a baseline (`skill-on` vs `skill-off`), freeze protocol rules via SHA-256 hash prior to execution and judge every pair in **both orders (`A/B` and `B/A`)** (conflicting order flips count as ties; see [references/blind-bakeoff-protocol.md](references/blind-bakeoff-protocol.md)).
+  - Include two mandatory judge calibration controls (`planted_control` with intact vs degraded pair, and `identical_control` with two identical outputs), scan rendered/source artifacts for label leaks (`arm-1`, `unreviewed`, skill slugs) setting aside leaked pairs, verify runner model receipts against requested model slugs, and require **exact two-sided sign test $p < 0.05$ over $\ge 6$ decisive pairs** (`scripts/score_blind_bakeoff.py`) before claiming `"ahead"`; otherwise withhold verdict as `"not shown"`.
 
 ## Suggested Process
 
@@ -88,6 +91,16 @@ When completing an evaluation benchmark, emit `contracts/schemas/agent-eval-repo
 - [ ] Output artifacts strictly validate against `agent-eval-report.json`
 - [ ] Automated gate blocks release upon safety violations or pass rate below 90%
 - [ ] pass^k reliability reported alongside single-pass scores; suite calibrated against the 2026 landscape (τ²-bench, Terminal-Bench 2.0)
+- [ ] blind A/B bake-offs use frozen protocol, A/B + B/A order-swapped judging, calibration controls, leak exclusion, and `score_blind_bakeoff.py` ($N_{\text{decisive}} \ge 6, p < 0.05$)
+
+## Red Flags
+
+| Rationalization Thought | Positive Corrective Action |
+|---|---|
+| "5 out of 5 wins looks decisive enough to claim improvement." | Require $\ge 6$ decisive pairs ($5/5$ gives $p = 0.0625 \ge 0.05$); emit `"not shown"` and Wilson 95% CI when underpowered. |
+| "Single-order judging is half the tokens; skip reversing A/B." | Run both A/B and B/A orders on every pair and downgrade position-biased flips to ties. |
+| "Exclude only the bad pairs or change the scoring rule post-hoc." | Freeze protocol hash pre-run; exclude all leaked/contaminated pairs symmetrically and log any post-start rule change as an exploratory amendment. |
+| "pass^1 looks great, so skip k-run reliability and control checks." | Report `pass^k`, enforce `planted_control` + `identical_control`, and verify actual model execution receipts. |
 
 ## Security Guardrails (OWASP ASI)
 

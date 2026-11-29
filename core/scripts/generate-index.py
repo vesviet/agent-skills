@@ -518,6 +518,11 @@ SKILL_ALIASES = {
     "incident_containment": ["respond-security-incident"],
     "cve_triage": ["respond-security-incident"],
     "cra_reporting": ["respond-security-incident"],
+    "verify-formal-properties": ["verify-formal-properties"],
+    "verify_formal_properties": ["verify-formal-properties"],
+    "formal_verification": ["verify-formal-properties"],
+    "property_ledger": ["verify-formal-properties"],
+    "prove_it": ["verify-formal-properties"],
     
     # DevOps & Cloud
     "deploy": ["setup-deployment"],

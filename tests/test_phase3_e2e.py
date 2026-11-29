@@ -291,7 +291,7 @@ class TestTier1FeatureCoverage(unittest.TestCase):
         """R4.4: Verify INDEX_TIER1.json contains exactly 187 skills with unique names."""
         manifest_data = load_json_file(INDEX_TIER1_PATH)
         skills = manifest_data.get("skills", [])
-        self.assertEqual(len(skills), 193, f"Expected 193 skills in manifest, found {len(skills)}")
+        self.assertEqual(len(skills), 194, f"Expected 194 skills in manifest, found {len(skills)}")
 
         names = [s["name"] for s in skills]
         self.assertEqual(len(names), len(set(names)), "Skill names in manifest must be unique (no duplicates)")
@@ -581,7 +581,7 @@ class TestTier3CrossFeatureCombinations(unittest.TestCase):
 
         self.assertEqual(len(missing_in_tier1), 0, f"Skills missing in INDEX_TIER1.json: {missing_in_tier1}")
         self.assertEqual(len(extra_in_tier1), 0, f"Unexpected extra skills in INDEX_TIER1.json: {extra_in_tier1}")
-        self.assertEqual(len(tier1_skills), 193, "Catalog must contain exactly 193 skills")
+        self.assertEqual(len(tier1_skills), 194, "Catalog must contain exactly 194 skills")
 
     def test_t3_ast02_live_disk_sha256_digest_verification(self):
         """T3.3: Verify live SKILL.md assets on disk match recorded digests in INDEX_TIER1.json (AST02 supply chain)."""

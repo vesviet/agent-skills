@@ -4,7 +4,7 @@
   "root": ".",
   "stats": {
     "roles": 40,
-    "skills": 193,
+    "skills": 194,
     "workflows": 25,
     "schemas": 63
   },
@@ -1033,6 +1033,21 @@
     ],
     "cra_reporting": [
       "respond-security-incident"
+    ],
+    "verify-formal-properties": [
+      "verify-formal-properties"
+    ],
+    "verify_formal_properties": [
+      "verify-formal-properties"
+    ],
+    "formal_verification": [
+      "verify-formal-properties"
+    ],
+    "property_ledger": [
+      "verify-formal-properties"
+    ],
+    "prove_it": [
+      "verify-formal-properties"
     ],
     "deploy": [
       "setup-deployment"
@@ -2639,7 +2654,8 @@
         "review-code",
         "troubleshoot-service",
         "performance-profiling",
-        "agent-evaluation"
+        "agent-evaluation",
+        "verify-formal-properties"
       ],
       "primary_skills": [
         "write-tests",
@@ -2662,7 +2678,8 @@
         "review-code",
         "troubleshoot-service",
         "performance-profiling",
-        "agent-evaluation"
+        "agent-evaluation",
+        "verify-formal-properties"
       ],
       "irreversible_actions": []
     },
@@ -2753,7 +2770,8 @@
         "meeting-review",
         "anti-ui-slop-finish-gate",
         "prompt-injection-defense",
-        "agent-memory-compaction"
+        "agent-memory-compaction",
+        "verify-formal-properties"
       ],
       "primary_skills": [
         "review-code",
@@ -2771,7 +2789,8 @@
         "meeting-review",
         "anti-ui-slop-finish-gate",
         "prompt-injection-defense",
-        "agent-memory-compaction"
+        "agent-memory-compaction",
+        "verify-formal-properties"
       ],
       "irreversible_actions": []
     },
@@ -2785,6 +2804,7 @@
         "combinatorial-testing",
         "playwright-evidence-qa",
         "webapp-server-runner",
+        "verify-formal-properties",
         "write-tests",
         "agent-quality-gate",
         "systematic-debugging"
@@ -2793,7 +2813,8 @@
         "agent-evaluation",
         "combinatorial-testing",
         "playwright-evidence-qa",
-        "webapp-server-runner"
+        "webapp-server-runner",
+        "verify-formal-properties"
       ],
       "supporting_skills": [
         "write-tests",
@@ -3887,6 +3908,13 @@
       "type": "core",
       "file": "core/skills/foundation/systematic-debugging/SKILL.md",
       "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions."
+    },
+    "verify-formal-properties": {
+      "name": "verify-formal-properties",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/verify-formal-properties/SKILL.md",
+      "description": "Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs."
     },
     "webapp-server-runner": {
       "name": "webapp-server-runner",

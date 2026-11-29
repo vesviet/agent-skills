@@ -110,6 +110,27 @@
       "output_schema_refs": [
         "agent-eval-report.json"
       ]
+    },
+    {
+      "id": "verify-formal-properties",
+      "name": "Verify Formal Properties",
+      "description": "Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "agent-eval-report.json"
+      ]
     }
   ],
   "defaultOutputSchemas": [
