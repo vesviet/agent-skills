@@ -12,11 +12,14 @@ Supports `--check` to verify zero SHA-256 content drift (CRLF-normalized) across
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import sys
 import tempfile
 
@@ -74,6 +77,41 @@ def expected_plugin_description(version: str, roles_cnt: int, skills_cnt: int) -
     )
 
 
+def _write_text_atomic(path: Path, content: str) -> None:
+    """Write UTF-8 LF text atomically via sibling temp file to handle Windows Hidden files."""
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="\n",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            tmp_path = Path(handle.name)
+            handle.write(content)
+        os.replace(tmp_path, path)
+    except BaseException:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def _handle_remove_readonly(func, path: str, _exc) -> None:
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def _remove_tree(path: Path) -> None:
+    """Remove directory tree cleanly even when Windows ReadOnly attributes are set."""
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_handle_remove_readonly)
+    else:
+        shutil.rmtree(path, onerror=_handle_remove_readonly)
+
+
 def _iter_skill_files(skill_dir: Path) -> list[Path]:
     out: list[Path] = []
     for p in sorted(skill_dir.rglob("*")):
@@ -99,7 +137,7 @@ def sync_plugin(target_dir: Path) -> dict[str, int]:
         "author": {"name": "vesviet"},
     }
     meta["description"] = expected_plugin_description(version, len(roles), len(skills))
-    plugin_json_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _write_text_atomic(plugin_json_path, json.dumps(meta, indent=2) + "\n")
 
     agents_dir = target_dir / "agents"
     agents_dir.mkdir(parents=True, exist_ok=True)
@@ -108,17 +146,17 @@ def sync_plugin(target_dir: Path) -> dict[str, int]:
         if old.name not in desired_agent_names:
             old.unlink()
     for role_path in roles:
-        (agents_dir / role_path.name).write_text(render_agent_markdown(role_path), encoding="utf-8", newline="\n")
+        _write_text_atomic(agents_dir / role_path.name, render_agent_markdown(role_path))
 
     skills_dir = target_dir / "skills"
     skills_dir.mkdir(parents=True, exist_ok=True)
     for old_dir in list(skills_dir.iterdir()):
         if old_dir.is_dir() and old_dir.name not in skills:
-            shutil.rmtree(old_dir)
+            _remove_tree(old_dir)
     for sname, src_dir in skills.items():
         dst_dir = skills_dir / sname
         if dst_dir.exists():
-            shutil.rmtree(dst_dir)
+            _remove_tree(dst_dir)
         shutil.copytree(src_dir, dst_dir, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
     return {"version": version, "roles": len(roles), "skills": len(skills)}
@@ -179,6 +217,18 @@ def run_self_test() -> int:
         summary = sync_plugin(target)
         errs = check_plugin(target)
         assert errs == [], f"unexpected sync drift in self-test: {errs}"
+        if os.name == "nt":
+            file_attribute_hidden = 0x02
+            ctypes.windll.kernel32.SetFileAttributesW(str(target / "plugin.json"), file_attribute_hidden)
+            sample_agent = next((target / "agents").glob("*.md"), None)
+            if sample_agent is not None:
+                ctypes.windll.kernel32.SetFileAttributesW(str(sample_agent), file_attribute_hidden)
+            sample_skill_md = next((target / "skills").glob("*/SKILL.md"), None)
+            if sample_skill_md is not None:
+                ctypes.windll.kernel32.SetFileAttributesW(str(sample_skill_md), file_attribute_hidden)
+            summary = sync_plugin(target)
+            errs = check_plugin(target)
+            assert errs == [], f"unexpected sync drift over Windows Hidden files: {errs}"
     print(
         f"sync-antigravity-plugin.py --self-test PASSED "
         f"(v{summary['version']}, {summary['roles']} agents, {summary['skills']} skills, 0 SHA-256 drift)."

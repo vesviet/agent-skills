@@ -112,6 +112,12 @@ class TestWave2HarnessRigor(unittest.TestCase):
         ):
             self.assertTrue((SCENARIOS_DIR / fname).is_file(), f"Missing {fname}")
 
+    def test_06_sync_antigravity_plugin_self_test(self) -> None:
+        script = SCRIPTS_DIR / "sync-antigravity-plugin.py"
+        res = subprocess.run([sys.executable, str(script), "--self-test"], capture_output=True, text=True, check=False)
+        self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+        self.assertIn("0 SHA-256 drift", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
