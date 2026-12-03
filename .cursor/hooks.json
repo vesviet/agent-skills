@@ -1,16 +1,32 @@
 {
   "version": 1,
-  "description": "Agent-skills pack policy hooks. Uses core/policies/mcp-tool-map.yaml for tool-to-action resolution.",
+  "description": "Agent-skills pack policy hooks — uses core/policies/mcp-tool-map.yaml for tool-to-action resolution. Runtime profile controlled via AGENT_HOOK_PROFILE (minimal|standard|strict); specific hooks bypassed via AGENT_DISABLED_HOOKS.",
   "hooks": {
     "sessionStart": [
       {
-        "command": "echo 'agent-skills: load core/rules/code.md + active role before acting'"
+        "command": "python3 core/scripts/hooks/session-start.py --format text"
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "python3 core/scripts/hooks/check-policy.py",
+        "matcher": "*.env,*.dev.vars,.env.*,*.pem,*.key"
       }
     ],
     "preToolUse": [
       {
         "command": "python3 core/scripts/hooks/check-policy.py",
         "matcher": "Shell|run_terminal_cmd|write|delete|write_file|delete_file|create_file|edit_file|move_file"
+      },
+      {
+        "command": "python3 core/scripts/hooks/suggest-compact.py",
+        "matcher": "*"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "python3 core/scripts/hooks/check-policy.py",
+        "matcher": "*"
       }
     ],
     "beforeMCPExecution": [
@@ -19,7 +35,25 @@
         "matcher": "*"
       }
     ],
+    "afterFileEdit": [
+      {
+        "command": "python3 core/scripts/hooks/log-trace-span.py",
+        "matcher": "*.go,*.ts,*.tsx,*.py,*.php,*.json,*.yaml"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "python3 core/scripts/hooks/check-policy.py",
+        "matcher": "*"
+      }
+    ],
     "postToolUse": [
+      {
+        "command": "python3 core/scripts/hooks/log-trace-span.py",
+        "matcher": "*"
+      }
+    ],
+    "stop": [
       {
         "command": "python3 core/scripts/hooks/log-trace-span.py",
         "matcher": "*"
@@ -33,7 +67,11 @@
     ]
   },
   "environment": {
+    "AGENT_SKILLS_ROOT": ".",
     "AGENT_ACTIVE_ROLE": "agent-coordinator",
-    "AGENT_TRACE_ID": ""
+    "AGENT_HOOK_PROFILE": "standard",
+    "AGENT_DISABLED_HOOKS": "",
+    "AGENT_TRACE_ID": "",
+    "OTEL_SEMCONV_STABILITY_OPT_IN": "genai"
   }
 }

@@ -111,6 +111,17 @@ python3 core/scripts/sync-antigravity-plugin.py --check
 python3 core/scripts/sync-antigravity-plugin.py --self-test
 ```
 
+Run Tier-2 hardened container execution (OWASP ASI05-1..ASI05-5) and behavioral pressure-scenario evaluations (`validate`, `replay`, `live`):
+
+```bash
+python3 core/scripts/sandbox-exec.py --self-test
+python3 core/scripts/sandbox-exec.py --dry-run --role qa-engineer --format json -- pytest -q tests/
+
+python3 core/scripts/run-pressure-evals.py --self-test
+python3 core/scripts/run-pressure-evals.py --mode validate
+python3 core/scripts/run-pressure-evals.py --mode replay --responses evals.jsonl --format json
+```
+
 ## Hooks
 
 Hooks run as Cursor/Antigravity `postToolUse` and `preToolUse` hooks:
