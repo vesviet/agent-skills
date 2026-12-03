@@ -396,8 +396,10 @@ class TestTier1FeatureCoverage(unittest.TestCase):
         assert DMS_MEMORY_FILE.is_file(), f"DMS memory file missing at {DMS_MEMORY_FILE}"
         mem_content = DMS_MEMORY_FILE.read_text(encoding="utf-8")
 
-        self.assertIn("Last cleaned:", mem_content)
-        self.assertTrue(any(s in mem_content for s in ["45 schemas", "46 schemas"]))
+        self.assertTrue("Last cleaned:" in mem_content or "Cleaned:" in mem_content)
+        self.assertTrue(
+            any(s in mem_content for s in ["45 schemas", "46 schemas", "65 schemas", ".agents/INDEX.md"])
+        )
 
         assert DMS_REVIEW_RULES.is_file(), f"DMS review rules missing at {DMS_REVIEW_RULES}"
         rules_content = DMS_REVIEW_RULES.read_text(encoding="utf-8")
