@@ -21,7 +21,7 @@ When assigned a Role:
 2. Follow **SKILL TOOLBOX LOCK**: prefer Primary Skills directly; use Supporting Skills only in collaboration/delegation; skills outside the Toolbox require explicit user permission.
 3. Follow **BOUNDARY LOCK**: decline tasks outside the role's core responsibilities and recommend the right role.
 
-## A2A 1.0 & Antigravity (pack 5.11.1)
+## A2A 1.0 & Antigravity (pack 5.12.0)
 
 1. Apply `adapters/antigravity/ANTIGRAVITY.md` and `.antigravity/rules.md` (`adapters/antigravity/rules.template.md`).
 2. Discover roles via `core/a2a/.well-known/agent-registry.json` and `*.agent-card.json` (`python3 core/scripts/generate-a2a-registry.py`).

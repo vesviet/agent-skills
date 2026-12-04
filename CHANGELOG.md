@@ -2,6 +2,28 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [5.12.0] - 2026-12-04
+
+Added deterministic runtime harness gates, externalized task contracts, commit-time diff auditing, CI trace-replay & skill-lift evaluation harnesses, per-repo profile scoping, memory vault lineage tracking, Deterministify tooling, and `HARNESS_CARD.md`.
+
+### Runtime Finish Gate, Externalized `TaskContract` & Spend Rails
+- Added `core/contracts/task-contract.schema.json` and `core/scripts/task-contract.py` to externalize task goal, `owns`, `forbidden_paths`, `required_checks`, `acceptance_criteria`, and `budgets` outside chat context while preserving backward compatibility when absent.
+- Added `core/scripts/hooks/finish-gate.py` (wired into `.cursor/hooks.json`, `adapters/cursor/hooks.template.json`, and `adapters/claude/settings.template.json`) to enforce post-edit verification evidence (`exit_code == 0`) and ownership boundaries on stop.
+- Added spend rails and process-level circuit breakers (`max_tool_calls`, `max_tokens`, `max_cost_usd`, `max_consecutive_failures`, `max_missing_progress_steps`) to `core/scripts/hooks/check-policy.py`, hardened `core/scripts/sandbox-exec.py` Win32 path checks, and enhanced `core/scripts/hooks/log-trace-span.py`.
+
+### Commit-Time Diff Auditing, CI Trace Replay & Skill-Lift Evaluation
+- Added `core/scripts/audit-git-diff.py`, `adapters/git/pre-commit.template`, and `docs/git-diff-auditor.md` for zero-token staged/branch diff auditing (`owns` enforcement, blind-edit detection, prompt-injection & credential checks, and optional HMAC-SHA256 chained OCSF 99001 logs).
+- Added `core/scripts/replay-trace-gate.py` for CI golden-trace regression checks (`core/observability/golden-traces/`) and `core/scripts/eval-skill-lift.py` for paired `no-skill` vs `with-skill` evaluation with exact sign-test and Wilson confidence intervals.
+
+### Per-Repo Scoping, Memory Lineage, Deterministify & `HARNESS_CARD.md`
+- Added `core/policies/harness-presets.json` and `core/scripts/profile-scope.py` supporting `.agent-skills.yaml` and 7 task-first presets (`review`, `security-audit`, `debug`, `backend-api`, `frontend-ui`, `architect`, `full`), cutting active skill scope by 90.8%–95.9%.
+- Extended `core/scripts/manage-memory-vault.py` with `source_refs` (`path#lines@commit`), `valid_until`, and `doctor --check-staleness`.
+- Added `core/scripts/deterministify.py` and `docs/deterministify.md` to convert recurring prose conventions and corrections into AST-checked deterministic tests and validators.
+- Added `HARNESS_CARD.md` mapping `agent-skills` across Control–Agency–Runtime (CAR) and all 38 HARNESS-DB dimensions with verified `file:line` locators and locally measured results.
+
+### Onboarding DX, CLI Parity & Metadata
+- Synchronized `package.json` description (`195 skills, 40 roles, 25 workflows, 63 data contracts`), expanded `bin/agent-skills.mjs` across 6 targets (`antigravity`, `claude`, `cursor`, `codex`, `zcode`, `generic`) with `--preset` / `--config` support, and added `docs/agent-install.md`, `docs/github-metadata.md`, and `README.md` Measured Harness Proof.
+
 ## [5.11.1] - 2026-11-29
 
 Expanded catalog to **40 Roles | 195 Skills (181 Core + 14 Overlays) | 25 Workflows | 63 Contracts** with product/security domain suites, deterministic verification gates, harness rigor tooling, and Antigravity plugin synchronization.

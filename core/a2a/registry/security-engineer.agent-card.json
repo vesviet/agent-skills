@@ -4,7 +4,7 @@
   "name": "security-engineer",
   "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.",
   "url": "pack://agent-skills/core/roles/security-engineer.md",
-  "version": "5.11.1",
+  "version": "5.12.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

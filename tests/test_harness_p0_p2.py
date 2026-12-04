@@ -36,7 +36,8 @@ class TestHarnessEngineeringP0P2(unittest.TestCase):
             check=False,
         )
         self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
-        self.assertIn("VERSION 5.11.1 consistent", res.stdout)
+        version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertIn(f"VERSION {version} consistent", res.stdout)
 
     def test_02_live_cursor_hooks_wired(self) -> None:
         hooks_path = REPO_ROOT / ".cursor" / "hooks.json"

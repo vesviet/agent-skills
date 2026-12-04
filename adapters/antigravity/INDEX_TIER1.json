@@ -826,7 +826,7 @@
       "type": "skill-md",
       "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provis...",
       "url": "core/skills/agent/manage-agent-identity/SKILL.md",
-      "digest": "sha256:a2cd59a86c6019a469c47bd8015b69926a5917fe5adce8ee504b0cc8456d3d1e"
+      "digest": "sha256:add8349ccb445983a3cbade917456d8b84340e7fb6e7ec5f3538cee265d0ba4a"
     },
     {
       "name": "manage-api-catalog",

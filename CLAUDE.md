@@ -1,6 +1,6 @@
 # Agent Skills — Global Engineering Pack (Claude Code)
 
-Pack version: **5.11.1** | Protocol: **A2A 1.0** | Adapter: `adapters/claude/`
+Pack version: **5.12.0** | Protocol: **A2A 1.0** | Adapter: `adapters/claude/`
 
 Portable engineering pack (**40 Roles** | **195 Skills** [181 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50**, **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
 

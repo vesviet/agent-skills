@@ -43,13 +43,18 @@ DEFAULT_IMAGE = "python:3.12-slim"
 SHELL_BINARIES = frozenset({
     "sh", "bash", "zsh", "dash", "ksh", "ash",
     "/bin/sh", "/bin/bash", "/usr/bin/sh", "/usr/bin/bash",
+    "cmd", "cmd.exe", "powershell", "powershell.exe", "pwsh", "pwsh.exe",
 })
-SHELL_STRING_FLAGS = frozenset({"-c", "-lc", "-ic", "/c"})
+SHELL_STRING_FLAGS = frozenset({
+    "-c", "-lc", "-ic", "/c", "/k", "/r",
+    "-command", "--command", "-encodedcommand", "--encodedcommand", "-enc", "-ec",
+})
+WRAPPER_BINARIES = frozenset({"env", "nohup", "nice", "timeout", "stdbuf", "command"})
 DISALLOWED_FIRST_TOKENS = frozenset({"eval", "source", "."})
 SHELL_META_PATTERNS = (";", "&&", "||", "|", "`", "$(", ">", "<")
 
 SECRET_KEY_PATTERN = re.compile(
-    r"(?:^|_)(?:TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY|CREDENTIAL|AUTH_KEY|ACCESS_KEY)(?:_|$)"
+    r"(?:^|_)(?:TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY|CREDENTIAL|AUTH_KEY|ACCESS_KEY|KEY)(?:_|$)"
     r"|^AWS_ACCESS_KEY_ID$|^AWS_SECRET_ACCESS_KEY$|^GITHUB_TOKEN$|^CLOUDFLARE_API_TOKEN$",
     re.IGNORECASE,
 )
@@ -87,22 +92,89 @@ def generate_trace_id() -> str:
     return secrets.token_hex(16)
 
 
+def _unwrap_command_index(tokens: list[str]) -> int:
+    """Advance past env KEY=VAL assignments and leading wrapper binaries."""
+    idx = 0
+    n = len(tokens)
+    while idx < n:
+        tok = tokens[idx].strip()
+        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=.*", tok):
+            idx += 1
+            continue
+        base = Path(tok.replace("\\", "/")).name.lower()
+        if base not in WRAPPER_BINARIES:
+            break
+        idx += 1
+        if base == "env":
+            while idx < n:
+                arg = tokens[idx].strip()
+                if arg == "--":
+                    idx += 1
+                    break
+                if (
+                    arg in {"-S", "--split-string"}
+                    or arg.startswith(("--split-string=", "-S"))
+                    or (
+                        arg.startswith("-")
+                        and not arg.startswith(("--", "-u", "-C"))
+                        and "S" in arg[1:]
+                    )
+                ):
+                    raise SandboxViolationError(
+                        f"ASI05-2: Shell split-string wrapper '{tok} {arg}' is prohibited."
+                    )
+                if arg in {"-u", "--unset", "-C", "--chdir"}:
+                    idx += 2
+                    continue
+                if arg.startswith("-"):
+                    idx += 1
+                    continue
+                break
+        elif base == "nice":
+            if idx < n:
+                arg = tokens[idx].strip()
+                if arg in {"-n", "--adjustment"}:
+                    idx += 2
+                elif arg.startswith("-"):
+                    idx += 1
+        elif base == "timeout":
+            while idx < n:
+                arg = tokens[idx].strip()
+                if arg == "--":
+                    idx += 1
+                    break
+                if arg in {"-s", "--signal", "-k", "--kill-after"}:
+                    idx += 2
+                    continue
+                if arg.startswith("-"):
+                    idx += 1
+                    continue
+                if re.fullmatch(r"\d+(?:\.\d+)?[smhd]?", arg, re.IGNORECASE):
+                    idx += 1
+                break
+        elif base == "stdbuf":
+            while idx < n:
+                arg = tokens[idx].strip()
+                if arg in {"-i", "-o", "-e", "--input", "--output", "--error"}:
+                    idx += 2
+                    continue
+                if arg.startswith("-"):
+                    idx += 1
+                    continue
+                break
+        elif base == "command":
+            while idx < n and tokens[idx].strip() in {"-p", "-v", "-V", "--"}:
+                end_opts = tokens[idx].strip() == "--"
+                idx += 1
+                if end_opts:
+                    break
+    return idx
+
+
 def validate_command_tokens(tokens: list[str]) -> list[str]:
     """Validate ASI05-2: tokenized command with zero shell wrappers or injection tokens."""
     if not tokens:
         raise SandboxViolationError("ASI05-2: Empty command array; pass explicit tokenized command after '--'.")
-
-    first = tokens[0].strip()
-    first_base = Path(first).name
-    if first in DISALLOWED_FIRST_TOKENS or first_base in DISALLOWED_FIRST_TOKENS:
-        raise SandboxViolationError(f"ASI05-2: Disallowed interpreter/command primitive '{first}'.")
-
-    if first in SHELL_BINARIES or first_base in SHELL_BINARIES:
-        for flag in tokens[1:3]:
-            if flag in SHELL_STRING_FLAGS or flag.startswith("-c"):
-                raise SandboxViolationError(
-                    f"ASI05-2: Shell string execution ('{first} {flag} ...') is prohibited."
-                )
 
     for idx, tok in enumerate(tokens):
         if not isinstance(tok, str) or tok == "":
@@ -115,7 +187,83 @@ def validate_command_tokens(tokens: list[str]) -> list[str]:
                     f"ASI05-2: Shell metacharacter '{meta}' detected in argument token '{tok}'."
                 )
 
+    cmd_idx = _unwrap_command_index(tokens)
+    if cmd_idx >= len(tokens):
+        raise SandboxViolationError("ASI05-2: Missing target command after wrapper prefix.")
+
+    first = tokens[cmd_idx].strip()
+    first_lower = first.lower()
+    first_base = Path(first.replace("\\", "/")).name.lower()
+    if first_lower in DISALLOWED_FIRST_TOKENS or first_base in DISALLOWED_FIRST_TOKENS:
+        raise SandboxViolationError(f"ASI05-2: Disallowed interpreter/command primitive '{first}'.")
+
+    if first_lower in SHELL_BINARIES or first_base in SHELL_BINARIES:
+        is_powershell = first_base in {"powershell", "powershell.exe", "pwsh", "pwsh.exe"}
+        is_cmd = first_base in {"cmd", "cmd.exe"}
+        for flag in tokens[cmd_idx + 1 :]:
+            flag_s = flag.strip()
+            if flag_s == "--" and not is_cmd and not is_powershell:
+                break
+            flag_lower = flag_s.lower()
+            flag_name = re.split(r"[=:]", flag_lower, maxsplit=1)[0]
+            if is_powershell:
+                norm_ps = re.sub(
+                    r"^[-/\u2010-\u2015\u2212]+",
+                    lambda m: "-" * len(m.group(0)),
+                    flag_name,
+                )
+                is_ps_cmd_flag = (
+                    norm_ps in SHELL_STRING_FLAGS
+                    or norm_ps in {"-c", "-ec", "--command", "--encodedcommand"}
+                    or (
+                        len(norm_ps) >= 2
+                        and (
+                            "-encodedcommand".startswith(norm_ps)
+                            or "-command".startswith(norm_ps)
+                        )
+                    )
+                )
+                if is_ps_cmd_flag:
+                    raise SandboxViolationError(
+                        f"ASI05-2: Shell string execution ('{first} {flag} ...') is prohibited."
+                    )
+                continue
+            if is_cmd:
+                if (
+                    flag_lower in SHELL_STRING_FLAGS
+                    or flag_lower in {"/r", "-r"}
+                    or (
+                        flag_lower.startswith("/")
+                        and any(
+                            seg.startswith(("c", "k", "r"))
+                            for seg in flag_lower.lstrip("/").split("/")
+                        )
+                    )
+                ):
+                    raise SandboxViolationError(
+                        f"ASI05-2: Shell string execution ('{first} {flag} ...') is prohibited."
+                    )
+                continue
+            is_clustered_c = flag_s.startswith("-") and not flag_s.startswith("--") and "c" in flag_lower[1:]
+            if (
+                flag_lower in SHELL_STRING_FLAGS
+                or flag_name in SHELL_STRING_FLAGS
+                or is_clustered_c
+            ):
+                raise SandboxViolationError(
+                    f"ASI05-2: Shell string execution ('{first} {flag} ...') is prohibited."
+                )
+
     return list(tokens)
+
+
+def _strip_win32_namespace(posix_path: str) -> str:
+    lowered = posix_path.lower()
+    if lowered.startswith("//?/unc/") or lowered.startswith("//./unc/"):
+        return "//" + posix_path[8:]
+    if lowered.startswith("//?/") or lowered.startswith("//./"):
+        return posix_path[4:]
+    return posix_path
 
 
 def validate_workspace_mount(workspace: str | None) -> Path | None:
@@ -125,11 +273,68 @@ def validate_workspace_mount(workspace: str | None) -> Path | None:
     raw = workspace.strip()
     if not raw:
         raise SandboxViolationError("ASI05-2: Empty workspace mount path.")
-    resolved = Path(raw).expanduser().resolve()
+
+    raw_posix = raw.replace("\\", "/")
+    if raw_posix in {"/?", "/.", "/??"} or raw_posix.startswith(("/?/", "/./", "/??/")):
+        raise SandboxViolationError(f"ASI05-2: Win32/NT namespace mount '{raw}' is forbidden.")
+    raw_stripped = _strip_win32_namespace(raw_posix)
+    raw_lower = raw_posix.lower()
+    if re.match(r"^[A-Za-z]:(?![/\\])", raw) or re.match(r"^[A-Za-z]:(?![/\\])", raw_stripped):
+        raise SandboxViolationError(f"ASI05-2: Windows drive-relative mount '{raw}' is forbidden.")
+    if raw_lower.startswith("//./"):
+        raise SandboxViolationError(f"ASI05-2: Win32 device namespace mount '{raw}' is forbidden.")
+    if raw_lower.startswith("//?/globalroot") or raw_stripped.lower().startswith("globalroot"):
+        raise SandboxViolationError(f"ASI05-2: Win32 GLOBALROOT namespace mount '{raw}' is forbidden.")
+    if (
+        raw_stripped.startswith("//")
+        or (raw_posix.startswith("//") and not raw_lower.startswith("//?/"))
+        or raw_lower in {"//?/unc", "//./unc"}
+    ):
+        raise SandboxViolationError("ASI05-2: UNC/network share mounts are forbidden.")
+
+    if raw_posix.startswith("/"):
+        raw_norm = raw_posix.rstrip("/") or "/"
+        raw_stripped_norm = raw_stripped.rstrip("/") or "/"
+        if raw_norm in FORBIDDEN_MOUNT_EXACT or raw_stripped_norm in FORBIDDEN_MOUNT_EXACT:
+            raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{raw}' is forbidden.")
+
+    try:
+        resolved = Path(raw).expanduser().resolve()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise SandboxViolationError(f"ASI05-2: Invalid workspace mount path '{raw}': {exc}") from exc
     resolved_str = str(resolved)
 
-    if resolved_str in FORBIDDEN_MOUNT_EXACT:
+    if resolved == resolved.parent or resolved_str in FORBIDDEN_MOUNT_EXACT:
         raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{resolved_str}' is forbidden.")
+
+    resolved_posix = resolved.as_posix().rstrip("/") or "/"
+    stripped_posix = _strip_win32_namespace(resolved_posix).rstrip("/") or "/"
+    if re.match(r"^[A-Za-z]:(?![/\\])", resolved_posix) or re.match(r"^[A-Za-z]:(?![/\\])", stripped_posix):
+        raise SandboxViolationError(f"ASI05-2: Windows drive-relative mount '{resolved_str}' is forbidden.")
+    if (
+        stripped_posix.startswith("//")
+        or (resolved_posix.startswith("//") and not resolved_posix.lower().startswith("//?/"))
+    ):
+        raise SandboxViolationError("ASI05-2: UNC/network share mounts are forbidden.")
+    if stripped_posix.lower().startswith("globalroot") or resolved_posix.lower().startswith("//?/globalroot"):
+        raise SandboxViolationError(f"ASI05-2: Win32 GLOBALROOT namespace mount '{resolved_str}' is forbidden.")
+    if stripped_posix in FORBIDDEN_MOUNT_EXACT or re.fullmatch(r"[A-Za-z]:/?", stripped_posix):
+        raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{resolved_str}' is forbidden.")
+
+    if sys.platform == "win32" or resolved.drive or re.match(r"^[A-Za-z]:/", stripped_posix):
+        win_norm = stripped_posix.lower()
+        win_root = _strip_win32_namespace(
+            os.environ.get("SystemRoot", "C:\\Windows").replace("\\", "/")
+        ).lower().rstrip("/")
+        if (
+            win_norm == win_root
+            or win_norm.startswith(win_root + "/")
+            or win_norm in {"c:/windows", "c:/program files", "c:/program files (x86)", "c:/programdata", "c:/users"}
+            or win_norm.startswith("c:/windows/")
+        ):
+            raise SandboxViolationError(
+                f"ASI05-2: Mounting sensitive Windows system path '{resolved_str}' is forbidden."
+            )
 
     parts_lower = {p.lower() for p in resolved.parts}
     name_lower = resolved.name.lower()
@@ -139,7 +344,11 @@ def validate_workspace_mount(workspace: str | None) -> Path | None:
                 f"ASI05-2: Mounting sensitive secret/socket path containing '{bad}' is forbidden."
             )
 
-    if not resolved.exists() or not resolved.is_dir():
+    try:
+        is_valid_dir = resolved.exists() and resolved.is_dir()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise SandboxViolationError(f"ASI05-2: Invalid workspace mount path '{resolved_str}': {exc}") from exc
+    if not is_valid_dir:
         raise SandboxViolationError(f"ASI05-2: Workspace path must be an existing directory: '{resolved_str}'.")
     return resolved
 
@@ -216,6 +425,13 @@ def build_docker_argv(
     env_vars: dict[str, str] | None = None,
 ) -> list[str]:
     """Assemble hardened Tier-2 Docker command array per ASI05-1..ASI05-3."""
+    if (
+        not isinstance(image, str)
+        or not image.strip()
+        or image.strip().startswith("-")
+        or any(ch.isspace() or ch == "\x00" for ch in image)
+    ):
+        raise SandboxViolationError(f"ASI05-1: Invalid --image spec '{image}'.")
     if not MEMORY_PATTERN.match(memory):
         raise SandboxViolationError(f"ASI05-1: Invalid --memory spec '{memory}' (example: 512m, 1g).")
     if not CPUS_PATTERN.match(cpus) or float(cpus) <= 0:
