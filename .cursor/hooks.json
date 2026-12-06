@@ -55,6 +55,10 @@
     ],
     "stop": [
       {
+        "command": "python3 core/scripts/hooks/finish-gate.py",
+        "matcher": "*"
+      },
+      {
         "command": "python3 core/scripts/hooks/log-trace-span.py",
         "matcher": "*"
       }

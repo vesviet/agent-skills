@@ -9,8 +9,13 @@ paths = [
   '''tests/test_prune_memory\.py''',
   '''tests/test_memory_hygiene_e2e\.py''',
   '''tests/test_compact_context\.py''',
+  '''tests/test_wave3b_audit_and_replay\.py''',
+  '''tests/test_wave3c_scoping_memory_deterministify\.py''',
   '''reports/backend-developer-repo-research\.md''',
 ]
 regexes = [
   '''ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890''',
+  '''sk_live_1234567890abcdef''',
+  '''sk_test_1234567890abcdef''',
+  '''dGhpcy1pcy1hLXZlcnktc2VjcmV0LXRva2VuLXZhbHVl==''',
 ]

@@ -23,7 +23,7 @@ MAX_BOOTSTRAP_BYTES = 2_500
 def read_pack_version() -> str:
     if VERSION_FILE.is_file():
         return VERSION_FILE.read_text(encoding="utf-8").strip()
-    return "5.11.1"
+    return "5.12.0"
 
 
 def is_disabled() -> bool:

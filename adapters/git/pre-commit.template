@@ -1,0 +1,33 @@
+#!/usr/bin/env sh
+# Pre-commit hook template for core/scripts/audit-git-diff.py.
+# Install manually: cp adapters/git/pre-commit.template .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+SKILLS_ROOT="${AGENT_SKILLS_ROOT:-$REPO_ROOT}"
+AUDITOR="$SKILLS_ROOT/core/scripts/audit-git-diff.py"
+
+if [ ! -f "$AUDITOR" ] && [ -f "$REPO_ROOT/core/scripts/audit-git-diff.py" ]; then
+    AUDITOR="$REPO_ROOT/core/scripts/audit-git-diff.py"
+fi
+
+if [ ! -f "$AUDITOR" ]; then
+    echo "pre-commit: audit-git-diff.py not found under '$SKILLS_ROOT' or '$REPO_ROOT'; skipping." >&2
+    exit 0
+fi
+
+PYTHON_BIN=""
+for cand in python3 python; do
+    if command -v "$cand" >/dev/null 2>&1 && "$cand" -c "import sys; raise SystemExit(0 if sys.version_info[0] >= 3 else 1)" >/dev/null 2>&1; then
+        PYTHON_BIN="$cand"
+        break
+    fi
+done
+
+if [ -z "$PYTHON_BIN" ]; then
+    echo "pre-commit: runnable python3/python not found in PATH." >&2
+    exit 2
+fi
+
+exec "$PYTHON_BIN" "$AUDITOR" --staged --repo-root "$REPO_ROOT" --format text

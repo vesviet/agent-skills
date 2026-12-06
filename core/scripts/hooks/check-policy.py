@@ -26,13 +26,24 @@ Resolution order:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from typing import Any
+
+if sys.platform == "win32":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
 
 try:
     import yaml
@@ -443,10 +454,12 @@ def check_config_protection(tool: str, command: str, file_path: str = "") -> str
     protected_lookup = {f.lower(): f for f in PROTECTED_CONFIG_BASENAMES}
     tool_lower = (tool or "").lower()
 
-    if file_path and tool_lower in {
-        "write", "write_file", "edit_file", "delete_file", "create_file", "modify_file"
-    }:
-        cand = Path(file_path).name.lower()
+    if file_path and (
+        tool_lower in MUTATING_TOOLS
+        or tool_lower == "modify_file"
+        or tool_lower.startswith("fs_write_")
+    ):
+        cand = Path(file_path.replace("\\", "/")).name.lower()
         if cand in protected_lookup:
             return protected_lookup[cand]
 
@@ -634,6 +647,7 @@ def emit_audit_event(
     try:
         audit_path.parent.mkdir(parents=True, exist_ok=True)
         import hashlib
+        import hmac
         import time
 
         role = result.get("role", "agent-coordinator")
@@ -689,15 +703,481 @@ def emit_audit_event(
         if result.get("trace_id"):
             event["trace"] = {"id": result["trace_id"]}
 
+        signing_key = os.environ.get("AGENT_SIGNING_KEY", "").strip()
+        if signing_key:
+            prev_hmac = "0" * 64
+            if audit_path.is_file():
+                existing_lines = [
+                    ln.strip()
+                    for ln in audit_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                    if ln.strip()
+                ]
+                if existing_lines:
+                    try:
+                        last_obj = json.loads(existing_lines[-1])
+                        if isinstance(last_obj, dict) and isinstance(last_obj.get("hmac"), str) and last_obj["hmac"]:
+                            prev_hmac = last_obj["hmac"]
+                    except json.JSONDecodeError:
+                        pass
+            event["prev_hmac"] = prev_hmac
+            event["hmac_alg"] = "HMAC-SHA256"
+            canonical = json.dumps(
+                event,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            ).encode("utf-8")
+            event["hmac"] = hmac.new(signing_key.encode("utf-8"), canonical, hashlib.sha256).hexdigest()
+
         with open(audit_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(event) + "\n")
+            f.write(json.dumps(event, ensure_ascii=False) + "\n")
     except Exception as exc:
         print(f"WARN: failed to write audit event: {exc}", file=sys.stderr)
 
 
+MODEL_PRICING: dict[str, dict[str, float]] = {
+    "claude-3-7-sonnet": {"input": 3.0, "output": 15.0, "cache_read": 0.30, "reasoning": 15.0},
+    "claude-3-5-sonnet": {"input": 3.0, "output": 15.0, "cache_read": 0.30, "reasoning": 15.0},
+    "claude-3-5-haiku": {"input": 0.80, "output": 4.0, "cache_read": 0.08, "reasoning": 4.0},
+    "gpt-4o": {"input": 2.50, "output": 10.0, "cache_read": 1.25, "reasoning": 10.0},
+    "gpt-4o-mini": {"input": 0.15, "output": 0.60, "cache_read": 0.075, "reasoning": 0.60},
+    "deepseek-r1": {"input": 0.55, "output": 2.19, "cache_read": 0.14, "reasoning": 2.19},
+    "deepseek-v3": {"input": 0.27, "output": 1.10, "cache_read": 0.07, "reasoning": 1.10},
+    "gemini-2.0-flash": {"input": 0.10, "output": 0.40, "cache_read": 0.025, "reasoning": 0.40},
+}
+
+MUTATING_ACTIONS = {"write_file", "create_file", "delete_file", "modify_environment_config"}
+MUTATING_TOOLS = {
+    "write",
+    "write_file",
+    "edit",
+    "edit_file",
+    "multiedit",
+    "create_file",
+    "delete_file",
+    "move_file",
+    "replace_file_content",
+    "multi_replace_file_content",
+    "write_to_file",
+}
+LIFECYCLE_OPS = {"sessionstart", "sessionend", "stop", "invoke_agent", "invoke_workflow", "plan"}
+VERIFY_CMD_RE = re.compile(
+    r"\b(pytest|unittest|validate-all\.py|validate-policies(?:\.py)?|npm\s+test|node\s+--test|"
+    r"go\s+test|go\s+build|cargo\s+test|cargo\s+check|vitest|jest|hugo|eslint|ruff|mypy|black|flake8|tsc)\b",
+    re.IGNORECASE,
+)
+
+_TASK_CONTRACT_MOD: Any = None
+
+
+def _load_task_contract_mod() -> Any:
+    global _TASK_CONTRACT_MOD
+    if _TASK_CONTRACT_MOD is not None:
+        return _TASK_CONTRACT_MOD
+    tc_path = Path(__file__).resolve().parents[1] / "task-contract.py"
+    if not tc_path.is_file():
+        tc_path = pack_root() / "core" / "scripts" / "task-contract.py"
+    spec = importlib.util.spec_from_file_location("task_contract_mod", str(tc_path))
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load task-contract helper from {tc_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _TASK_CONTRACT_MOD = mod
+    return mod
+
+
+def _read_stdin_payload() -> dict[str, Any]:
+    if sys.stdin is None or sys.stdin.isatty():
+        return {}
+    try:
+        fd = sys.stdin.fileno()
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes
+            import msvcrt
+
+            handle = msvcrt.get_osfhandle(fd)
+            kernel32 = ctypes.windll.kernel32
+            ftype = kernel32.GetFileType(handle)
+            if ftype == 1:  # FILE_TYPE_DISK
+                raw = sys.stdin.read().strip()
+            elif ftype == 3:  # FILE_TYPE_PIPE
+                avail = wintypes.DWORD(0)
+                ok = kernel32.PeekNamedPipe(handle, None, 0, None, ctypes.byref(avail), None)
+                if ok and avail.value == 0:
+                    import time
+
+                    time.sleep(0.01)
+                    ok = kernel32.PeekNamedPipe(handle, None, 0, None, ctypes.byref(avail), None)
+                if not ok or avail.value == 0:
+                    return {}
+                raw = os.read(fd, min(avail.value, 1_048_576)).decode("utf-8", errors="replace").strip()
+            else:
+                return {}
+        else:
+            import select
+
+            ready, _, _ = select.select([fd], [], [], 0.01)
+            if not ready:
+                return {}
+            raw = os.read(fd, 1_048_576).decode("utf-8", errors="replace").strip()
+        if not raw:
+            return {}
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _safe_int(val: Any, default: int = 0) -> int:
+    try:
+        if val is None or val == "":
+            return default
+        return int(val)
+    except (TypeError, ValueError):
+        return default
+
+
+def _calculate_cost_usd(
+    model: str,
+    input_tokens: int = 0,
+    output_tokens: int = 0,
+    cache_read_tokens: int = 0,
+    reasoning_tokens: int = 0,
+) -> float:
+    pricing = MODEL_PRICING.get((model or "").lower()) or MODEL_PRICING["claude-3-5-haiku"]
+    input_cost = (input_tokens / 1_000_000) * pricing["input"]
+    output_cost = (output_tokens / 1_000_000) * pricing["output"]
+    cache_cost = (cache_read_tokens / 1_000_000) * pricing.get("cache_read", 0.0)
+    reasoning_cost = (reasoning_tokens / 1_000_000) * pricing.get("reasoning", pricing["output"])
+    return round(input_cost + output_cost + cache_cost + reasoning_cost, 6)
+
+
+def _resolve_spans_file(trace_id: str, repo_root: Path, root: Path) -> Path | None:
+    if not trace_id.strip():
+        return None
+    norm = trace_id.strip().replace("-", "")[:32].ljust(32, "0")
+    for env_key in ("AGENT_SPANS_DIR", "AGENT_TRACE_SPANS_DIR"):
+        env_dir = os.environ.get(env_key, "").strip()
+        if env_dir:
+            return Path(env_dir) / f"{norm}.jsonl"
+    repo_cand = repo_root / "core" / "observability" / "spans" / f"{norm}.jsonl"
+    if repo_cand.is_file():
+        return repo_cand
+    return root / "core" / "observability" / "spans" / f"{norm}.jsonl"
+
+
+def _load_spans(span_file: Path | None) -> list[dict[str, Any]]:
+    if span_file is None or not span_file.is_file():
+        return []
+    out: list[dict[str, Any]] = []
+    for line in span_file.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        try:
+            obj = json.loads(s)
+            if isinstance(obj, dict):
+                out.append(obj)
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def _compute_trace_metrics(spans: list[dict[str, Any]]) -> dict[str, Any]:
+    tool_calls = 0
+    consecutive_failures = 0
+    missing_progress_steps = 0
+    total_tokens = 0
+    total_cost_usd = 0.0
+
+    for span in spans:
+        attrs = span.get("attributes") if isinstance(span.get("attributes"), dict) else {}
+        hook = str(attrs.get("hook") or "").strip().lower()
+        op = str(span.get("operation") or "").strip().lower()
+        tool_name = str(attrs.get("tool_name") or op).strip().lower()
+        status = str(span.get("status") or "").strip().lower()
+        exit_code = _safe_int(attrs.get("exit_code") if "exit_code" in attrs else span.get("exit_code"), 0)
+
+        inp = _safe_int(attrs.get("input_tokens") if "input_tokens" in attrs else attrs.get("gen_ai.usage.input_tokens"))
+        out = _safe_int(attrs.get("output_tokens") if "output_tokens" in attrs else attrs.get("gen_ai.usage.output_tokens"))
+        reason_tok = _safe_int(
+            attrs.get("reasoning_tokens")
+            if "reasoning_tokens" in attrs
+            else attrs.get("gen_ai.usage.reasoning.output_tokens")
+        )
+        cache_read = _safe_int(
+            attrs.get("cache_read_tokens")
+            if "cache_read_tokens" in attrs
+            else attrs.get("gen_ai.usage.cache_read.input_tokens")
+        )
+        tok = _safe_int(attrs.get("total_tokens") if "total_tokens" in attrs else attrs.get("gen_ai.usage.total_tokens"))
+        total_tokens += tok if tok > 0 else (inp + out + reason_tok)
+
+        raw_cost = attrs.get("cost_usd")
+        if raw_cost is None:
+            raw_cost = attrs.get("gen_ai.usage.cost_usd")
+        if raw_cost is None:
+            raw_cost = span.get("cost_usd")
+        if raw_cost is not None:
+            try:
+                total_cost_usd += float(raw_cost)
+            except (TypeError, ValueError):
+                pass
+        elif inp or out or reason_tok or cache_read:
+            model = str(attrs.get("model") or attrs.get("gen_ai.request.model") or "")
+            total_cost_usd += _calculate_cost_usd(model, inp, out, cache_read, reason_tok)
+
+        is_lifecycle = hook in {"sessionstart", "sessionend", "stop"} or op in LIFECYCLE_OPS
+        if is_lifecycle:
+            continue
+
+        tool_calls += 1
+        is_error = status == "error" or exit_code != 0
+        if is_error:
+            consecutive_failures += 1
+        else:
+            consecutive_failures = 0
+
+        cmd = str(attrs.get("command") or attrs.get("tool.command") or span.get("command") or "")
+        is_mutating_ok = status == "ok" and (hook == "afterfileedit" or tool_name in MUTATING_TOOLS or op in MUTATING_TOOLS)
+        is_verify_ok = status == "ok" and exit_code == 0 and bool(VERIFY_CMD_RE.search(cmd))
+        has_artifact = status == "ok" and (bool(attrs.get("emitted_artifact")) or attrs.get("progress") is True)
+        if is_mutating_ok or is_verify_ok or has_artifact:
+            missing_progress_steps = 0
+        else:
+            missing_progress_steps += 1
+
+    return {
+        "tool_calls": tool_calls,
+        "consecutive_failures": consecutive_failures,
+        "missing_progress_steps": missing_progress_steps,
+        "total_tokens": total_tokens,
+        "total_cost_usd": round(total_cost_usd, 6),
+    }
+
+
+def _resolve_budgets(contract: dict[str, Any] | None) -> tuple[dict[str, Any], bool]:
+    budgets: dict[str, Any] = dict(contract.get("budgets") or {}) if contract else {}
+    has_env_override = False
+    int_env_map = {
+        "AGENT_MAX_TOOL_CALLS": "max_tool_calls",
+        "AGENT_MAX_CONSECUTIVE_FAILURES": "max_consecutive_failures",
+        "AGENT_MAX_MISSING_PROGRESS_STEPS": "max_missing_progress_steps",
+        "AGENT_MAX_TOKENS": "max_tokens",
+    }
+    for env_key, b_key in int_env_map.items():
+        raw = os.environ.get(env_key, "").strip()
+        if raw:
+            try:
+                budgets[b_key] = int(raw)
+                has_env_override = True
+            except ValueError:
+                pass
+    raw_cost = os.environ.get("AGENT_MAX_COST_USD", "").strip()
+    if raw_cost:
+        try:
+            budgets["max_cost_usd"] = float(raw_cost)
+            has_env_override = True
+        except ValueError:
+            pass
+    raw_hitl = os.environ.get("AGENT_HITL_ON_BUDGET_WARNING", "").strip().lower()
+    if raw_hitl in {"true", "1", "yes"}:
+        budgets["hitl_on_budget_warning"] = True
+    elif raw_hitl in {"false", "0", "no"}:
+        budgets["hitl_on_budget_warning"] = False
+    return budgets, has_env_override
+
+
+def _evaluate_spend_and_circuit_breaker(
+    metrics: dict[str, Any],
+    budgets: dict[str, Any],
+    disabled_hooks: set[str],
+) -> tuple[str | None, str, str]:
+    hitl = bool(budgets.get("hitl_on_budget_warning", True))
+
+    if not is_hook_disabled("spend-rails", disabled_hooks):
+        max_calls = budgets.get("max_tool_calls")
+        if max_calls is not None and metrics["tool_calls"] >= max_calls:
+            return (
+                "denied",
+                "budget.max_tool_calls_exceeded",
+                f"POLICY DENIED: Tool call budget exceeded ({metrics['tool_calls']}/{max_calls}).",
+            )
+        max_tokens = budgets.get("max_tokens")
+        if max_tokens is not None and metrics["total_tokens"] >= max_tokens:
+            return (
+                "denied",
+                "budget.max_tokens_exceeded",
+                f"POLICY DENIED: Token budget exceeded ({metrics['total_tokens']}/{max_tokens}).",
+            )
+        max_cost = budgets.get("max_cost_usd")
+        if max_cost is not None and (
+            (max_cost > 0 and metrics["total_cost_usd"] >= max_cost)
+            or (max_cost == 0 and metrics["total_cost_usd"] > 0)
+        ):
+            return (
+                "denied",
+                "budget.max_cost_usd_exceeded",
+                f"POLICY DENIED: USD spend ceiling exceeded (${metrics['total_cost_usd']:.4f}/${max_cost:.4f}).",
+            )
+
+    if not is_hook_disabled("circuit-breaker", disabled_hooks):
+        max_fail = budgets.get("max_consecutive_failures")
+        if max_fail is not None and metrics["consecutive_failures"] >= max_fail:
+            verdict = "requires_approval" if hitl else "denied"
+            return (
+                verdict,
+                "circuit_breaker.consecutive_failures_tripped",
+                f"CIRCUIT BREAKER: {metrics['consecutive_failures']} consecutive tool failures (limit={max_fail}).",
+            )
+        max_noprog = budgets.get("max_missing_progress_steps")
+        if max_noprog is not None and metrics["missing_progress_steps"] >= max_noprog:
+            verdict = "requires_approval" if hitl else "denied"
+            return (
+                verdict,
+                "circuit_breaker.missing_progress_tripped",
+                f"CIRCUIT BREAKER: {metrics['missing_progress_steps']} consecutive steps without progress (limit={max_noprog}).",
+            )
+
+    if hitl and not is_hook_disabled("spend-rails", disabled_hooks):
+        max_calls = budgets.get("max_tool_calls")
+        if max_calls is not None and max_calls > 0 and metrics["tool_calls"] >= 0.8 * max_calls:
+            return (
+                "requires_approval",
+                "budget.warning_threshold",
+                f"BUDGET WARNING: Tool calls at >=80% ceiling ({metrics['tool_calls']}/{max_calls}).",
+            )
+        max_tokens = budgets.get("max_tokens")
+        if max_tokens is not None and max_tokens > 0 and metrics["total_tokens"] >= 0.8 * max_tokens:
+            return (
+                "requires_approval",
+                "budget.warning_threshold",
+                f"BUDGET WARNING: Token usage at >=80% ceiling ({metrics['total_tokens']}/{max_tokens}).",
+            )
+        max_cost = budgets.get("max_cost_usd")
+        if max_cost is not None and max_cost > 0 and metrics["total_cost_usd"] >= 0.8 * max_cost:
+            return (
+                "requires_approval",
+                "budget.warning_threshold",
+                f"BUDGET WARNING: Cost at >=80% ceiling (${metrics['total_cost_usd']:.4f}/${max_cost:.4f}).",
+            )
+
+    return None, "", ""
+
+
+def run_self_test() -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        contract_path = root / "task-contract.json"
+        spans_dir = root / "spans"
+        spans_dir.mkdir(parents=True, exist_ok=True)
+        trace_id = "b" * 32
+
+        contract = {
+            "schema_version": "1.0",
+            "task_id": "policy-selftest",
+            "goal": "Self-test check-policy gates",
+            "owns": ["src/**"],
+            "forbidden_paths": ["src/secrets/**"],
+            "required_checks": ["pytest"],
+            "acceptance_criteria": ["tests pass"],
+            "budgets": {
+                "max_tool_calls": 5,
+                "max_consecutive_failures": 2,
+                "max_missing_progress_steps": 3,
+                "max_tokens": 1000,
+                "max_cost_usd": 1.0,
+                "hitl_on_budget_warning": True,
+            },
+            "trace_id": trace_id,
+        }
+        contract_path.write_text(json.dumps(contract), encoding="utf-8")
+
+        base_env = os.environ.copy()
+        base_env.update({
+            "AGENT_ACTIVE_ROLE": "backend-developer",
+            "AGENT_HOOK_PROFILE": "standard",
+            "AGENT_DISABLED_HOOKS": "",
+            "AGENT_SPANS_DIR": str(spans_dir),
+            "AGENT_TRACE_ID": trace_id,
+        })
+        script = str(Path(__file__).resolve())
+
+        def _run_hook(env_map: dict[str, str]) -> subprocess.CompletedProcess[str]:
+            return subprocess.run(
+                [sys.executable, script, "--format", "json", "--repo-root", str(root)],
+                env=env_map,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=15,
+            )
+
+        # 1. Pass-through without contract
+        p_pass = _run_hook({**base_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "README.md", "AGENT_TASK_CONTRACT_PATH": ""})
+        assert p_pass.returncode == 0, p_pass.stdout + p_pass.stderr
+
+        # 2. With contract: in-scope allowed, out-of-scope denied, forbidden denied, read_file allowed
+        c_env = {**base_env, "AGENT_TASK_CONTRACT_PATH": str(contract_path)}
+        p_in = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "src/app.py"})
+        assert p_in.returncode == 0, p_in.stdout
+
+        p_out = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "README.md"})
+        assert p_out.returncode == 1, p_out.stdout
+
+        p_forb = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "src/secrets/key.pem"})
+        assert p_forb.returncode == 1, p_forb.stdout
+
+        p_read = _run_hook({**c_env, "CURSOR_TOOL_NAME": "read_file", "CURSOR_FILE_PATH": "README.md"})
+        assert p_read.returncode == 0, p_read.stdout
+
+        # 3. 80% cost warning -> exit 2
+        span_file = spans_dir / f"{trace_id}.jsonl"
+        span_file.write_text(
+            json.dumps({
+                "trace_id": trace_id,
+                "span_id": "1" * 16,
+                "role": "backend-developer",
+                "operation": "edit_file",
+                "status": "ok",
+                "attributes": {"hook": "afterFileEdit", "tool_name": "edit_file", "total_tokens": 100, "cost_usd": 0.85},
+            }) + "\n",
+            encoding="utf-8",
+        )
+        p_warn = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "src/app.py"})
+        assert p_warn.returncode == 2, p_warn.stdout
+
+        # 4. Consecutive failure circuit breaker -> exit 2
+        span_file.write_text(
+            "\n".join([
+                json.dumps({"trace_id": trace_id, "span_id": "2" * 16, "role": "backend-developer", "operation": "run_terminal_cmd", "status": "error", "attributes": {"exit_code": 1}}),
+                json.dumps({"trace_id": trace_id, "span_id": "3" * 16, "role": "backend-developer", "operation": "run_terminal_cmd", "status": "error", "attributes": {"exit_code": 1}}),
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        p_cb = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "src/app.py"})
+        assert p_cb.returncode == 2, p_cb.stdout
+
+        # 5. Hard max_tool_calls ceiling -> exit 1
+        span_file.write_text(
+            "\n".join(
+                json.dumps({"trace_id": trace_id, "span_id": f"{i:016x}", "role": "backend-developer", "operation": "edit_file", "status": "ok", "attributes": {"hook": "afterFileEdit"}})
+                for i in range(5)
+            ) + "\n",
+            encoding="utf-8",
+        )
+        p_max = _run_hook({**c_env, "CURSOR_TOOL_NAME": "edit_file", "CURSOR_FILE_PATH": "src/app.py"})
+        assert p_max.returncode == 1, p_max.stdout
+
+    print("check-policy self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     default_audit_path = pack_root() / ".agent" / "audit" / "policy-events.jsonl"
-    env_audit_path = os.environ.get("AGENT_AUDIT_LOG_PATH")
+    env_audit_path = os.environ.get("AGENT_AUDIT_LOG_PATH", "").strip()
     if env_audit_path:
         default_audit_path = Path(env_audit_path)
 
@@ -727,7 +1207,29 @@ def main() -> int:
         default=default_audit_path,
         help="Path for --emit-audit (default: .agent/audit/policy-events.jsonl in pack root).",
     )
+    parser.add_argument(
+        "--contract",
+        type=Path,
+        default=None,
+        help="Optional explicit path to TaskContract JSON.",
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="Repository root for resolving relative TaskContract paths.",
+    )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help="Run isolated self-test in a temporary directory.",
+    )
     args = parser.parse_args()
+    if args.self_test:
+        return run_self_test()
+
+    stdin_payload = _read_stdin_payload()
+    stdin_tool_input = stdin_payload.get("tool_input") if isinstance(stdin_payload.get("tool_input"), dict) else {}
 
     raw_role = os.environ.get("AGENT_ACTIVE_ROLE")
     role = raw_role.strip() if raw_role else "agent-coordinator"
@@ -743,38 +1245,62 @@ def main() -> int:
 
     disabled_hooks = get_disabled_hooks()
 
-    raw_tool = os.environ.get("CURSOR_TOOL_NAME")
-    if raw_tool is None:
-        raw_tool = os.environ.get("TOOL_NAME", "write")
-    tool = raw_tool.strip()
+    tool = (
+        (os.environ.get("CURSOR_TOOL_NAME") or "").strip()
+        or (os.environ.get("TOOL_NAME") or "").strip()
+        or str(stdin_payload.get("tool_name") or "").strip()
+        or "write"
+    )
 
-    command = os.environ.get("CURSOR_COMMAND", "")
-    trace_id = os.environ.get("AGENT_TRACE_ID", "")
+    command = (
+        (os.environ.get("CURSOR_COMMAND") or "").strip()
+        or (os.environ.get("TOOL_COMMAND") or "").strip()
+        or str(stdin_tool_input.get("command") or "").strip()
+    )
+    trace_id = (
+        (os.environ.get("AGENT_TRACE_ID") or "").strip()
+        or str(stdin_payload.get("trace_id") or "").strip()
+    )
     file_path = (
-        os.environ.get("CURSOR_FILE_PATH")
-        or os.environ.get("FILE_PATH")
-        or os.environ.get("TARGET_FILE")
-        or ""
+        (os.environ.get("CURSOR_FILE_PATH") or "").strip()
+        or (os.environ.get("FILE_PATH") or "").strip()
+        or (os.environ.get("TARGET_FILE") or "").strip()
+        or str(stdin_tool_input.get("file_path") or stdin_tool_input.get("path") or "").strip()
     )
 
     root = pack_root()
     boundaries_path = root / "core" / "policies" / "action-boundaries.yaml"
-    if not boundaries_path.is_file():
+    tc_mod = _load_task_contract_mod()
+    repo_root = tc_mod._resolve_clean_path(args.repo_root or Path.cwd())
+    explicit_contract = (args.contract is not None) or bool(os.environ.get("AGENT_TASK_CONTRACT_PATH", "").strip())
+    contract_path = tc_mod.resolve_contract_path(args.contract, repo_root)
+    has_contract = explicit_contract or contract_path.is_file()
+    _, has_budget_env = _resolve_budgets(None)
+    has_boundaries = boundaries_path.is_file()
+    if not has_boundaries and not has_contract and not has_budget_env:
         print("policy check skipped: no boundaries file", file=sys.stderr)
         return 0
 
-    try:
-        boundaries = load_boundaries(root)
-        mcp_map = load_mcp_tool_map(root)
-        known = set()
-        for prof in boundaries.values():
-            if isinstance(prof, dict):
-                for t in ("allowed", "requires_approval", "denied"):
-                    known.update(prof.get(t) or [])
-        mcp_map["known_actions"] = known
-    except Exception as exc:  # noqa: BLE001
-        print(f"ERROR loading policy files: {exc}", file=sys.stderr)
-        return 2
+    if has_boundaries:
+        try:
+            boundaries = load_boundaries(root)
+            mcp_map = load_mcp_tool_map(root)
+            known = set()
+            for prof in boundaries.values():
+                if isinstance(prof, dict):
+                    for t in ("allowed", "requires_approval", "denied"):
+                        known.update(prof.get(t) or [])
+            mcp_map["known_actions"] = known
+        except Exception as exc:  # noqa: BLE001
+            print(f"ERROR loading policy files: {exc}", file=sys.stderr)
+            return 2
+    else:
+        boundaries = {}
+        try:
+            mcp_map = load_mcp_tool_map(root)
+        except Exception:
+            mcp_map = {}
+        mcp_map.setdefault("known_actions", set())
 
     if role not in boundaries and role.lower() in boundaries:
         role = role.lower()
@@ -782,6 +1308,8 @@ def main() -> int:
     action = map_tool_to_action(tool, command, mcp_map, disabled_hooks)
     warnings: list[str] = []
     rule_override = ""
+    owns_check: dict[str, Any] | None = None
+    budget_status: dict[str, Any] | None = None
 
     # Check if policy checking as a whole is disabled
     if (
@@ -792,57 +1320,126 @@ def main() -> int:
         decision = "allowed"
         level_modifier = "none"
         message = f"Action '{action}' allowed (policy-check bypassed via AGENT_DISABLED_HOOKS)"
-    elif profile == "minimal":
-        # Minimal profile: block lethal operations only
-        if not is_hook_disabled("lethal-operations", disabled_hooks) and is_lethal_operation(action, command):
+    else:
+        if profile == "minimal":
+            # Minimal profile: block lethal operations only for baseline role boundaries
+            if not is_hook_disabled("lethal-operations", disabled_hooks) and is_lethal_operation(action, command):
+                decision = "denied"
+                level_modifier = "none"
+                message = f"POLICY DENIED: Lethal operation '{action}' blocked by minimal policy profile"
+                rule_override = "compliance.safety.lethal_operation_denied"
+            else:
+                decision = "allowed"
+                level_modifier = "none"
+                message = f"Action '{action}' allowed by minimal policy profile"
+        else:
+            # Standard and Strict profiles
+            bypass_detected = False
+            if not is_hook_disabled("block-no-verify", disabled_hooks) and not is_hook_disabled("no-verify", disabled_hooks):
+                if check_git_hook_bypass(command):
+                    bypass_detected = True
+                    decision = "denied"
+                    level_modifier = "none"
+                    action = "bypass_ai_guardrail"
+                    message = "POLICY DENIED: Git hook bypass flag detected (--no-verify / core.hooksPath). AI agents must not bypass verification hooks."
+                    rule_override = "compliance.safety.always_denied"
+
+            config_violation = None
+            if not bypass_detected and not is_hook_disabled("config-protection", disabled_hooks):
+                config_violation = check_config_protection(tool, command, file_path)
+                if config_violation:
+                    decision = "denied"
+                    level_modifier = "none"
+                    action = "modify_environment_config"
+                    message = f"POLICY DENIED: Modification of protected linter/formatter config file '{config_violation}' is blocked by config-protection policy. Fix the code instead."
+                    rule_override = "policy.config_protection.denied"
+
+            if not bypass_detected and not config_violation:
+                if has_boundaries:
+                    decision, level_modifier = check_action(role, action, boundaries, role_level)
+                    message = f"Action '{action}' for role '{role}' (level={role_level}): {decision}"
+                else:
+                    decision, level_modifier = "allowed", "none"
+                    message = f"Action '{action}' allowed (role boundaries skipped: no boundaries file)"
+
+            # Strict profile additional checks
+            if profile == "strict":
+                if not is_hook_disabled("doc-warnings", disabled_hooks) and not is_hook_disabled("doc-warning", disabled_hooks):
+                    doc_warn = check_doc_warning(file_path, command)
+                    if doc_warn:
+                        warnings.append(doc_warn)
+
+                if not is_hook_disabled("git-status-clean", disabled_hooks) and not is_hook_disabled("git-clean", disabled_hooks):
+                    if action in {"git_push", "push_to_production", "run_deployment"}:
+                        if not check_git_clean():
+                            decision = "denied"
+                            level_modifier = "none"
+                            message = "POLICY DENIED: Working tree has uncommitted changes in strict profile. Commit or stash changes before deployment/push."
+                            rule_override = "policy.strict.git_dirty"
+
+        # TaskContract owns & active-trace spend/circuit-breaker gates (active across all profiles)
+        tc_mod = _load_task_contract_mod()
+        explicit_contract = (args.contract is not None) or bool(os.environ.get("AGENT_TASK_CONTRACT_PATH", "").strip())
+        contract_path = tc_mod.resolve_contract_path(args.contract, repo_root)
+        contract: dict[str, Any] | None = None
+        contract_error = ""
+
+        if not is_hook_disabled("task-contract", disabled_hooks) and (explicit_contract or contract_path.is_file()):
+            try:
+                contract = tc_mod.load_contract(contract_path, validate=True)
+            except Exception as exc:
+                contract_error = str(exc)
+
+        if contract_error and decision != "denied":
             decision = "denied"
             level_modifier = "none"
-            message = f"POLICY DENIED: Lethal operation '{action}' blocked by minimal policy profile"
-            rule_override = "compliance.safety.lethal_operation_denied"
-        else:
-            decision = "allowed"
-            level_modifier = "none"
-            message = f"Action '{action}' allowed by minimal policy profile"
-    else:
-        # Standard and Strict profiles
-        bypass_detected = False
-        if not is_hook_disabled("block-no-verify", disabled_hooks) and not is_hook_disabled("no-verify", disabled_hooks):
-            if check_git_hook_bypass(command):
-                bypass_detected = True
-                decision = "denied"
-                level_modifier = "none"
-                action = "bypass_ai_guardrail"
-                message = "POLICY DENIED: Git hook bypass flag detected (--no-verify / core.hooksPath). AI agents must not bypass verification hooks."
-                rule_override = "compliance.safety.always_denied"
+            message = f"POLICY DENIED: Invalid TaskContract ({contract_path}): {contract_error}"
+            rule_override = "task_contract.invalid_contract"
 
-        config_violation = None
-        if not bypass_detected and not is_hook_disabled("config-protection", disabled_hooks):
-            config_violation = check_config_protection(tool, command, file_path)
-            if config_violation:
-                decision = "denied"
-                level_modifier = "none"
-                action = "modify_environment_config"
-                message = f"POLICY DENIED: Modification of protected linter/formatter config file '{config_violation}' is blocked by config-protection policy. Fix the code instead."
-                rule_override = "policy.config_protection.denied"
+        budgets, has_budget_env = _resolve_budgets(contract)
+        if not trace_id and contract and contract.get("trace_id"):
+            trace_id = str(contract["trace_id"])
 
-        if not bypass_detected and not config_violation:
-            decision, level_modifier = check_action(role, action, boundaries, role_level)
-            message = f"Action '{action}' for role '{role}' (level={role_level}): {decision}"
+        if decision != "denied" and (contract is not None or has_budget_env):
+            is_mutating = (
+                action in MUTATING_ACTIONS
+                or tool.lower() in MUTATING_TOOLS
+                or tool.lower().startswith("fs_write_")
+            )
+            if (
+                contract is not None
+                and file_path
+                and is_mutating
+                and not is_hook_disabled("task-contract", disabled_hooks)
+            ):
+                owns_check = tc_mod.check_path_ownership(contract, file_path, repo_root=repo_root)
+                if not owns_check["allowed"]:
+                    decision = "denied"
+                    level_modifier = "none"
+                    message = f"POLICY DENIED: {owns_check['reason']}"
+                    rule_override = f"task_contract.{owns_check['violation']}"
 
-        # Strict profile additional checks
-        if profile == "strict":
-            if not is_hook_disabled("doc-warnings", disabled_hooks) and not is_hook_disabled("doc-warning", disabled_hooks):
-                doc_warn = check_doc_warning(file_path, command)
-                if doc_warn:
-                    warnings.append(doc_warn)
+            if decision != "denied" and budgets:
+                span_file = _resolve_spans_file(trace_id, repo_root, root)
+                spans = _load_spans(span_file)
+                metrics = _compute_trace_metrics(spans)
+                budget_status = {"metrics": metrics, "budgets": budgets}
+                gate_verdict, gate_rule, gate_msg = _evaluate_spend_and_circuit_breaker(
+                    metrics, budgets, disabled_hooks
+                )
+                if gate_verdict == "denied":
+                    decision = "denied"
+                    level_modifier = "none"
+                    message = gate_msg
+                    rule_override = gate_rule
+                elif gate_verdict == "requires_approval":
+                    decision = "requires_approval"
+                    message = gate_msg
+                    rule_override = gate_rule
 
-            if not is_hook_disabled("git-status-clean", disabled_hooks) and not is_hook_disabled("git-clean", disabled_hooks):
-                if action in {"git_push", "push_to_production", "run_deployment"}:
-                    if not check_git_clean():
-                        decision = "denied"
-                        level_modifier = "none"
-                        message = "POLICY DENIED: Working tree has uncommitted changes in strict profile. Commit or stash changes before deployment/push."
-                        rule_override = "policy.strict.git_dirty"
+        if role_level == "read_only" and decision == "requires_approval":
+            decision = "denied"
+            level_modifier = "downgraded_to_denied"
 
     result = {
         "advisory": False,
@@ -858,6 +1455,8 @@ def main() -> int:
         **({"disabled_hooks": sorted(list(disabled_hooks))} if disabled_hooks else {}),
         **({"warnings": warnings} if warnings else {}),
         **({"trace_id": trace_id} if trace_id else {}),
+        **({"owns_check": owns_check} if owns_check is not None else {}),
+        **({"budget_status": budget_status} if budget_status is not None else {}),
     }
 
     if args.emit_audit:

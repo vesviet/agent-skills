@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task-contract",
+  "title": "Task Contract",
+  "description": "Externalized task contract defining scope ownership, required verification checks, acceptance criteria, and execution budgets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "goal",
+    "owns",
+    "required_checks",
+    "acceptance_criteria",
+    "budgets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forbidden_paths": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "command_pattern"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "command_pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_consecutive_failures": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_missing_progress_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hitl_on_budget_warning": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{32}$"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0",
+      "task_id": "auth-token-rotation",
+      "goal": "Implement JWT refresh token rotation and cover with unit tests",
+      "owns": [
+        "src/auth/**",
+        "tests/test_auth*.py"
+      ],
+      "forbidden_paths": [
+        ".env*",
+        "src/auth/keys/**"
+      ],
+      "required_checks": [
+        {
+          "name": "pytest",
+          "command_pattern": "pytest",
+          "required": true
+        }
+      ],
+      "acceptance_criteria": [
+        "All auth rotation tests pass with exit code 0"
+      ],
+      "budgets": {
+        "max_tool_calls": 100,
+        "max_consecutive_failures": 3,
+        "max_missing_progress_steps": 5,
+        "max_tokens": 200000,
+        "max_cost_usd": 5.0,
+        "hitl_on_budget_warning": true
+      },
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "role": "backend-developer",
+      "created_at": "2026-12-03T12:00:00Z"
+    }
+  ]
+}

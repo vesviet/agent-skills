@@ -19,18 +19,35 @@ Modern AI-assisted engineering shifts from ad-hoc prompting to **Context Enginee
 
 ---
 
+## Measured Harness Proof
+
+All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **5.12.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
+
+- **21 / 21 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **195 skills** (`181` core + `14` overlay), **25 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
+- **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).
+- **0 / 181** core skill AST/Lethal Trifecta security violations (`validate-skill-security.py`).
+- **Max pairwise cosine `0.6327 < 0.72`** across **195** skills with **1.0 Top-3 recall** on both `tune` (`12`) and `holdout` (`12`) splits (`python core/scripts/validate-routing-collisions.py`).
+- **17 / 17** golden prompt assets (**178** case pairs) and **26** behavioral pressure scenarios validated (`validate-golden-evals.py`, `run-pressure-evals.py --self-test`).
+- **90.8%–95.9%** skill-surface reduction via task-first presets (`review`: `8/195`, `-95.9%`; `security-audit`: `11/195`, `-94.4%`; `debug`: `10/195`, `-94.9%`; `backend-api`: `15/195`, `-92.3%`; `frontend-ui`: `18/195`, `-90.8%`; `architect`: `14/195`, `-92.8%`).
+- **11 / 11** Wave 3A–3C deterministic `--self-test` scripts pass, **22 / 22** npm CLI tests pass (`node --test tests/npm/cli.test.mjs`), **991** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
+
+---
+
 ## Quick Start
 
 ### 1. Install via npm (Node.js)
 
 ```bash
 npm install @vesviet/agent-skills
-npx agent-skills list --taxonomy gamedev
+npx agent-skills list --list-presets
+npx agent-skills install --target cursor --preset review
 npx agent-skills install --target claude --taxonomy frontend,gamedev
 ```
 
 The CLI copies selected skills into your agent platform's skills directory
-(`zcode`, `claude`, or any directory via `--path`). Requires Node.js >= 20.
+(`antigravity`, `claude`, `cursor`, `codex`, `zcode`, `generic`, or any directory via `--path`),
+supports task-first presets (`--preset`) and per-repo `.agent-skills.yaml` (`--config`), and requires Node.js >= 20.
+See [`docs/agent-install.md`](docs/agent-install.md) for non-interactive setup, runtime hooks, and verification commands, and [`HARNESS_CARD.md`](HARNESS_CARD.md) for the full CAR + 38-dimension evidence card.
 Validations and generators remain Python-side (`requirements-dev.txt`).
 
 ### 2. Add to Your Repository
@@ -131,4 +148,4 @@ python3 core/scripts/sync-antigravity-plugin.py --check
 pytest tests/ -q
 ```
 
-Last updated: 2026-11-29
+Last updated: 2026-12-03
