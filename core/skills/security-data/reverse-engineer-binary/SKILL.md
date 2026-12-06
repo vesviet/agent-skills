@@ -1,8 +1,8 @@
 ---
 name: reverse-engineer-binary
 description: Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandboxes to recover logic, discover vulnerabilities, and produce verifiable REA evidence ledgers. Use when analyzing untrusted binaries, auditing closed-source dependencies, inspecting firmware, or reverse engineering protocols.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, create_file, search_code, execute_command, run_tests, run_linter]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'create_file', 'search_code', 'execute_command', 'run_tests', 'run_linter']
 ---
 
 # Reverse Engineer Binary
@@ -89,6 +89,16 @@ Format results into a structured Reverse Engineering Artifact (REA) ledger:
 | :--- | :--- | :--- | :--- | :--- |
 | `0x004012A0` | CWE-120 Buffer Overflow | High (CVSS 7.8) | Unbounded memory copy | Enforce bounded copy |
 ```
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
 
 ## Failure Modes
 

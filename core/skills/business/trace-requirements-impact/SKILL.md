@@ -1,8 +1,8 @@
 ---
 name: trace-requirements-impact
 description: Build Requirements Traceability Matrices (RTM), run BFS change-request impact analysis across requirements to test cases, and prioritize backlogs using BABOK v3 models (MoSCoW, WSJF, Impact/Effort, Timeboxing). Use when assessing change requests, evaluating regression blast radiuses, prioritizing sprint scope, or maintaining end-to-end compliance audit trails.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Trace Requirements Impact
@@ -79,6 +79,13 @@ No dedicated impact-assessment schema exists; specify the deliverable inline whe
 - **contracts/schemas/feature-ticket.json** — for change requests approved for implementation, carrying the affected test cases and acceptance-criteria updates in the handoff.
 
 Skip emission for read-only RTM health checks with no change request under review.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
 
 ## Failure Modes
 

@@ -4,7 +4,7 @@
   "name": "product-owner",
   "description": "maximize product increment value by owning the Product Backlog, Sprint Goal, Definition of Ready/Done, vertical story slicing, probabilistic AI acceptance sign-off, graceful degradation verification, and Sprint Review value acceptance — acting as the execution bridge between outward Product Strategy and Scrum/agentic delivery.",
   "url": "pack://agent-skills/core/roles/product-owner.md",
-  "version": "5.11.1",
+  "version": "6.0.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

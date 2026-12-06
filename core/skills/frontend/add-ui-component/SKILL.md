@@ -1,8 +1,8 @@
 ---
 name: add-ui-component
 description: Add or evolve a reusable UI component by following the repo's design system, composition patterns, accessibility rules, and state boundaries. Use when building frontend components or shared presentation elements.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
 ---
 
 # Add UI Component
@@ -117,6 +117,24 @@ Cover:
 - [ ] `InputGroup` for compound inputs with `:focus-within` rings
 - [ ] tests added or updated
 - [ ] `implementation-result.json` emitted for the change slice (see Output Contracts)
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 

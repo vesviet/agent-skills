@@ -1,13 +1,15 @@
 ---
 name: agent-prompt-lifecycle
 description: Manage prompt assets through their full lifecycle including versioning, evaluation against golden datasets, drift detection, and controlled promotion across environments. Use when creating, updating, reviewing, or auditing prompt definitions in roles, skills, workflows, or system instructions to ensure measurable quality and safe deployment.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 1.0.0
 ---
 
 # Agent Prompt Lifecycle
 
 Use this skill when prompt changes need structured versioning, automated evaluation, and production observability rather than ad-hoc editing and gut-feel assessment.
+
+See `references/prompt-lifecycle-patterns.md` for extended concepts, 2026 patterns, process details, and output format reference.
 
 ## When to Use
 
@@ -31,118 +33,14 @@ Use this skill when prompt changes need structured versioning, automated evaluat
 - track prompt drift by calculating the cosine similarity of embedding centroids of prompt outputs
 - implement evaluation-driven promotion gates utilizing golden datasets and LLM-as-judge scorers
 
-## Key Concepts
-
-### Context Engineering
-
-In 2026, prompt quality depends more on the context assembled into the model's window than on the phrasing of instructions. When evaluating or designing prompts, consider:
-
-- whether the prompt relies on static text that should be dynamically retrieved (RAG)
-- whether tool integrations follow the Model Context Protocol (MCP) standard
-- whether the context assembly is reproducible and testable
-
-### PromptOps Pipeline
-
-A production prompt lifecycle follows five stages:
-
-1. **Registry**: prompts stored outside application code, with change tracking
-2. **Golden Dataset**: curated input/output pairs representing expected behavior
-3. **Automated Eval**: every change scored against the golden dataset before promotion
-4. **Environment Promotion**: Development → Staging → Production with rollback capability
-5. **Production Observability**: drift detection via sampled output review and quality metrics
-
-### LLM-as-a-Judge
-
-For tasks where output quality is subjective, use a powerful model as an automated evaluator:
-
-- define a scoring rubric (accuracy, completeness, format compliance, hallucination)
-- run the judge against sampled outputs on a schedule
-- flag scores below threshold for human review
-
 ## Suggested Process
 
-### 1. Identify The Prompt Asset
-
-Determine which prompt is changing:
-
-- a role definition (`roles/*.md`)
-- a rule file (`rules/*.md`)
-- a workflow (`workflows/*.md`)
-- a skill (`skills/*/SKILL.md`)
-- a system instruction or adapter file
-
-### 2. Document The Change
-
-For every prompt change, record:
-
-- what changed and why
-- which block was modified (identity, scope, workflow, output contract, fallback, etc.)
-- the expected impact on output behavior
-
-Record in changelog format: `v1.3 — [date]: narrowed scope; added JSON contract; reason: reduce hallucination`.
-
-### 3. Build Or Update The Golden Dataset
-
-For the prompt being changed, ensure a golden dataset exists with:
-
-- at least 10 representative test cases
-- edge cases that historically caused failures
-- adversarial inputs that test guardrails
-- expected behavior described as pass/fail criteria, not exact string matches
-
-### 4. Run Evaluation
-
-Before promoting the change:
-
-- run the updated prompt against the golden dataset
-- compare scores to the previous version
-- if using LLM-as-a-Judge, verify the judge prompt itself has not drifted
-- document any regressions and decide whether they are acceptable trade-offs
-
-### 5. Promote Through Environments
-
-- merge the prompt change into the development branch
-- validate in staging against the full eval suite
-- deploy to production only after staging passes
-- set up a rollback trigger if production quality metrics drop
-
-### 6. Monitor In Production
-
-After deployment:
-
-- sample 1–5% of production outputs for quality review
-- run sampled outputs through the LLM-as-a-Judge weekly
-- track key metrics: format compliance rate, hallucination rate, user correction rate
-- trigger re-evaluation if any metric degrades beyond threshold
-
-## 2026 PromptOps Patterns
-
-### 2026: DSPy Automatic Prompt Optimization
-
-Prompt engineering shifts from manual template editing to programmatic optimization using DSPy:
-- **Signatures and Modules**: Define model behavior using formal DSPy signatures (specifying input/output roles and types) rather than raw string instructions.
-- **Bootstrap Optimizers**: Utilize optimization algorithms (such as `BootstrapFewShotWithRandomSearch` or `MIPROv2`) to automatically compile few-shot examples and instruction variations.
-- **Versioned Artifacts**: Save compiled DSPy program state files (JSON configuration and parameters) under version control alongside source code.
-
-### 2026: Prompt Tracking and A/B Testing
-
-Maintain continuous visibility and statistical rigor for prompt updates:
-- **Observability Platforms**: Integrate tracking platforms such as PromptLayer, LangSmith, or Phoenix to trace prompts, model configurations, and output histories.
-- **A/B Testing**: Run prompt variations in parallel against production traffic splits.
-- **Statistical Significance**: Validate performance differences using statistical tests and require a p-value less than 0.05 (p < 0.05) before full deployment.
-
-### 2026: Embedding-Based Prompt Drift Detection
-
-Detect gradual changes in prompt performance or model behavior over time:
-- **Centroid Embeddings**: Calculate vector embeddings for sample production prompt outputs on a recurring basis.
-- **Cosine Similarity**: Measure the cosine similarity between the current output embedding centroid and the baseline centroid established during initial evaluation.
-- **Alerting Thresholds**: Trigger alert notifications and prompt re-evaluation when cosine similarity drops below the acceptable threshold.
-
-## Output Format
-
-The full prompt lifecycle report template (asset changed, change type,
-eval results, promotion decision, monitoring plan) lives in
-[`references/output-format.md`](references/output-format.md).
+1. **Identify The Prompt Asset**: Determine which prompt is changing (role, rule, workflow, skill, or system instruction).
+2. **Document The Change**: Record what changed, why, which block was modified, and expected impact in changelog format.
+3. **Build Or Update The Golden Dataset**: Ensure at least 10 representative cases, edge cases, adversarial inputs, and pass/fail criteria.
+4. **Run Evaluation**: Run against golden dataset, compare scores to previous version, verify judge prompt hasn't drifted, document regressions.
+5. **Promote Through Environments**: Dev → Staging → Production with rollback triggers.
+6. **Monitor In Production**: Sample 1–5% outputs, run LLM-as-Judge weekly, track compliance/hallucination/correction rates, trigger re-eval on degradation.
 
 ## Checklist
 
@@ -164,6 +62,24 @@ eval results, promotion decision, monitoring plan) lives in
 - **ASI07 Inter-Agent Communication**: golden-set artifacts and eval results are consumed by prompt-engineering and release agents; emit a structured contract so each role can validate.
 - **ASI09 Human-Agent Trust Exploitation**: do not present a prompt change as "improved" without surfacing the cost, latency, and quality delta against the golden set.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
+
 ## Failure Modes
 
 - **Prompt promoted without eval evidence**: a new prompt version is promoted without the golden-set eval passing. **Mitigation:** enforce the eval gate before promotion; reject promotions where the golden-set delta is below the threshold.
@@ -173,8 +89,7 @@ eval results, promotion decision, monitoring plan) lives in
 
 ## Output Contracts
 
-When the prompt lifecycle action is consumed by another agent, an eval
-pipeline, or a release manager, emit:
+When the prompt lifecycle action is consumed by another agent, an eval pipeline, or a release manager, emit:
 
 - **`contracts/schemas/a2a-artifact.json`** adapted for prompt lifecycle: capture the asset id, the change type, the previous and current scores, the regressions, the promotion decision, and the monitoring plan. The receiving agent or release manager can then validate the change.
 - For human-readable reports, the markdown report template in `references/output-format.md` is the canonical format.

@@ -2,7 +2,7 @@
 name: design-content-strategy
 description: Design holistic content portfolio strategies, pillar-and-cluster architectures, topical authority models, audience funnel mappings (TOFU/MOFU/BOFU), editorial calendars, Top 10 SERP Information Gain gating (>=75/100 non-commodity score), 3-tier content decay triage, and safe multi-channel distribution loops. Use when establishing site content architecture, planning editorial calendars, structuring topic clusters, auditing portfolio decay, or defining omnichannel content flywheels.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Design Content Strategy
@@ -83,6 +83,20 @@ When completing portfolio strategy planning, lifecycle audits, or editorial cale
 - **`contracts/schemas/content-audit-report.json`** — Portfolio-wide or URL-level audit classifications, ROT actions (keep, refresh, consolidate, redirect, retire), decay tier flags, and SLA remediations. Set `contract_type: content-audit-report`.
 - **`contracts/schemas/seo-weekly-board.json`** — Sprint topic planning boards, internal link targets, primary keyword assignments, and publishing cadences.
 - For human-readable deliverables, author `content-strategy.md` (pillar architecture, audience journey, governance rules) in the target workspace.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
+| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+
+## Red Flags
+
+- No technical SEO audit before publishing
+- Missing schema markup implementation
+- Content repurposed without audit
+- No keyword/intent validation
 
 ## Failure Modes
 

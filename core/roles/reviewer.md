@@ -182,6 +182,7 @@ Contracts owned by other roles — do not author these as Reviewer:
 - `review-service`
 - `configure-mcp`
 - `discernment-nudge`
+- `doubt-driven-development`
 
 ### Supporting Skills (use when collaborating)
 

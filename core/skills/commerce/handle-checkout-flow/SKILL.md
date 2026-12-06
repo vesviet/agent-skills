@@ -1,8 +1,8 @@
 ---
 name: handle-checkout-flow
 description: Design and implement the end-to-end checkout flow including cart management, tax and shipping calculation, discount/coupon application, and order confirmation. Use when building or fixing any step in the purchase funnel from cart to payment confirmation.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---
 
 # Handle Checkout Flow
@@ -98,6 +98,13 @@ Define the full funnel before building:
 - [ ] tax engine selected per scale (Stripe Tax / TaxJar / Avalara); 80% US economic nexus threshold alerts + auto-registration active
 - [ ] PCI DSS v4.0.1 Req 6.4.3 (SRI + CSP nonce) and Req 11.6.1 (script/header tamper alerts) verified on payment pages
 - [ ] Vietnam Decree 248/2026/ND-CP seller identity verification, disclosures, affiliate rules, and e-ID checks enforced
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
+| "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |
 
 ## Failure Modes
 

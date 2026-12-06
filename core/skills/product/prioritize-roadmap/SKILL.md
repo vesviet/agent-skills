@@ -1,8 +1,8 @@
 ---
 name: prioritize-roadmap
 description: Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano classification, weighted scoring decision matrices, and capacity timeboxing. Use when resolving competing feature requests, evaluating build vs. buy decisions, prioritizing quarterly roadmaps, conducting vendor evaluations, or enforcing the Kill-Early protocol on underperforming bets.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Prioritize Roadmap
@@ -87,6 +87,13 @@ No dedicated roadmap schema exists; specify the deliverable inline when handing 
 - **decision-matrix** (inline deliverable, for build-vs-buy or vendor evaluations) — criteria with weights normalized to 100%, 1–5 rubric scores per candidate, and the ±20% sensitivity-analysis result proving ranking robustness.
 
 Skip emission for individual backlog triage with no cross-team handoff.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

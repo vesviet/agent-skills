@@ -2,7 +2,7 @@
 name: prompt-injection-defense
 description: Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing bounded tool execution, enforcing structural delimiter isolation, and verifying canary token integrity.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 ---
 
 # Prompt Injection Defense
@@ -68,6 +68,16 @@ When auditing prompt security or detecting injection anomalies, emit `contracts/
 - `findings`: Detected injection vectors, missing delimiters, or unbound tool schemas.
 - `severity`: Standardized risk rating (critical, high, medium, low).
 - `remediation`: Concrete defensive mitigations applied.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
 
 ## Failure Modes
 

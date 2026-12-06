@@ -1,8 +1,8 @@
 ---
 name: architect-mcp-server
 description: Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transport protocols, and security perimeters. Use when designing MCP server contracts, selecting streamable HTTP or stdio transports, standardizing Zod/Pydantic schemas, externalizing state handles (SEP-2567), configuring OAuth 2.1 RFC 8707 Resource Indicators, or establishing Shadow MCP governance.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build, run_tests]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
+version: 1.0.0
 ---
 
 # Architect MCP Server
@@ -67,6 +67,24 @@ When architectural design is complete or ready for downstream implementation sli
 - **`contracts/schemas/mcp-server-card.json`**: Primary stateless server card discovery contract defining transports, MRTR support, tools, and auth schemes.
 - **`contracts/schemas/adr-spec.json`**: Architectural decision record detailing MCP server contracts, transport choices, state externalization, and trust boundaries.
 - **`contracts/schemas/architecture-options.json`**: Comparative options evaluation documenting trade-offs between transport modes, schema strategies, and authorization patterns.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
 
 ## Failure Modes
 

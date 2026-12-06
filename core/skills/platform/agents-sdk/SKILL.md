@@ -1,8 +1,8 @@
 ---
 name: agents-sdk
 description: Builds, deploys, and maintains stateful AI agents on Cloudflare Workers and Durable Objects using the Cloudflare Agents SDK. Use when creating stateful agents, implementing RPC methods with @callable(), configuring SQLite-backed agent state, orchestrating agent workflows, running durable fibers, managing chat agents, or handling agent webhooks and schedules.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, wrangler_deploy, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
 
 # Agents SDK
@@ -66,6 +66,24 @@ Your knowledge of the Agents SDK and Cloudflare runtime APIs may be outdated. **
 When this skill is invoked to plan or implement an agentic deployment, emit:
 
 - **`contracts/schemas/edge-deployment-spec.json`** — capture the agent Durable Object bindings, SQLite migration tags, scheduling parameters, observability configuration, and rollback strategy. Set `produced_by_role` to `cloudflare-engineer`.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 

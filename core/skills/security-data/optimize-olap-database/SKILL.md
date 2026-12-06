@@ -2,7 +2,7 @@
 name: optimize-olap-database
 description: Design high-throughput OLAP schemas for Iceberg v3, tune ClickHouse/DuckDB columnar engines, configure 8192-row sparse index granules, govern partition key cardinality, enable MinMax data skipping, implement streaming micro-batch buffering, profile query execution plans, enforce native table encryption (KMS), and prepare for Spark 4.2+/Flink 2.3. Use when designing, tuning, or troubleshooting high-throughput columnar databases and analytical storage engines.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build, run_tests]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
 ---
 
 # Optimize OLAP Database
@@ -87,6 +87,24 @@ When emitting OLAP database specifications and performance audit results, emit:
 
 - `contracts/schemas/data-pipeline-spec.json` — complete table definition, engine parameters, partition key, index granules, buffering rules, TTL policies, **native encryption (KMS) config, Spark 4.2+/Flink 2.3 compatibility notes**.
 - `contracts/schemas/data-analysis-report.json` — query profiling benchmarks, scanned parts/marks metrics, and storage reduction figures.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+
+## Red Flags
+
+- No threat model for new features
+- Secrets or PII in code/logs
+- Skipping supply chain scans
+- No OWASP ASI/ASVS validation
+- Missing red-team pressure scenarios
 
 ## Failure Modes
 

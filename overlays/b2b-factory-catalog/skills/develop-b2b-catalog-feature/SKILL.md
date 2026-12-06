@@ -1,8 +1,8 @@
 ---
 name: develop-b2b-catalog-feature
 description: Develop features for the B2B factory direct catalog — an Astro v5 B2B manufacturing catalog on Cloudflare Pages. Use when adding pages, product data, components, contact forms, or R2 integrations in this project.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, astro_build, astro_check, astro_dev, run_tests]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
 
 # Develop B2B Catalog Feature
@@ -26,6 +26,18 @@ Use this skill when building or modifying features in the B2B factory direct cor
 ### 2. Read existing patterns in `src/pages/`, `src/components/`, `src/data/`
 ### 3. Implement matching established conventions
 ### 4. Run `npm run check` before commit
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

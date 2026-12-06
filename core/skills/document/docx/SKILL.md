@@ -1,11 +1,26 @@
 ---
 name: docx
-description: "Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction."
+description: Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+license: Apache-2.0
+source: anthropics/skills/skills/docx
 ---
 
 # docx
+
+<!--
+Copyright 2024 Anthropic, PBC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
 
 ## Core Rules
 
@@ -33,6 +48,18 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 - [ ] Heading styles follow strict hierarchical levels (`Heading 1`, `Heading 2`, `Heading 3`).
 - [ ] Existing template track changes and comments are preserved or explicitly accepted.
 - [ ] Final document is verified via LibreOffice PDF conversion and manifest is emitted.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

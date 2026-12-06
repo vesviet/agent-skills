@@ -216,6 +216,9 @@ Contracts owned by other roles — do not author these as Technical Lead:
 - `agent-prompt-lifecycle`
 - `ai-risk-assessment`
 - `add-telemetry-instrumentation`
+- `source-driven-development`
+- `incremental-implementation`
+- `constraint-driven-development`
 
 ### Supporting Skills (use when collaborating)
 
@@ -234,6 +237,7 @@ Contracts owned by other roles — do not author these as Technical Lead:
 - `agent-graph-orchestration`
 - `agent-model-routing`
 - `refactor-legacy-code`
+- `doubt-driven-development`
 
 ### Prohibited Skills
 

@@ -2,7 +2,7 @@
 name: anti-ui-slop-finish-gate
 description: Use when conducting pre-staging UI finish reviews, enforcing 100% interaction state coverage, and applying the 13 universal escalation triggers.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
 ---
 
 # Anti UI Slop Finish Gate
@@ -99,6 +99,16 @@ When completing an anti-UI-slop review, emit `contracts/schemas/ui-component-spe
 - `states_verified`: Array of confirmed interaction states (`empty`, `loading`, `error`, `hover`, `active`, `focus-visible`).
 - `escalation_triggers_checked`: Status of the 13 universal escalation criteria.
 - `gate_verdict`: Review decision (`Approve` or `Block`).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
 
 ## Failure Modes
 

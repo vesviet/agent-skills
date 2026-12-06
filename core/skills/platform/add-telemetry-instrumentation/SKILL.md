@@ -2,7 +2,7 @@
 name: add-telemetry-instrumentation
 description: Add or update logging, metrics, and tracing by following the repo's observability patterns and OpenTelemetry (OTel) GenAI Semantic Conventions. Use when a service, feature, endpoint, job, or integration needs operational visibility — including AI/LLM features requiring token-level tracing (gen_ai.usage.tokens, gen_ai.response.model, TTFT), kernel-level eBPF socket telemetry, and MWMBR SLI recording rules.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Add Telemetry Instrumentation
@@ -62,6 +62,24 @@ Confirm that logs, metric labels, and span attributes do not expose secrets, cre
 - [ ] kernel-level eBPF socket and network flow telemetry verified without sidecar overhead
 - [ ] sensitive data exposure checked and restricted fields redacted
 - [ ] dashboards, alerts, and runbooks updated
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 

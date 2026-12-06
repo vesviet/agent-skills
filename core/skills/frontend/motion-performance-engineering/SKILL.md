@@ -1,8 +1,8 @@
 ---
 name: motion-performance-engineering
 description: Use when engineering 60fps/120fps hardware-accelerated animations, restricting transitions to composite-only properties, calibrating spring physics, and enforcing prefers-reduced-motion accessibility guards.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
 ---
 
 # Motion Performance Engineering
@@ -65,6 +65,24 @@ When completing motion performance implementations, emit `contracts/schemas/impl
 - `feature_id`: Animation or component performance task identifier.
 - `files_modified`: Code files updated with hardware-accelerated transitions.
 - `test_results`: Verification of 60fps frame rate and `prefers-reduced-motion` compliance.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 

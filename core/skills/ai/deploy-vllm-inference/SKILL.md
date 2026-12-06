@@ -1,8 +1,8 @@
 ---
 name: deploy-vllm-inference
 description: Deploy, configure, scale, and optimize high-throughput LLM inference workloads using the vLLM V1 engine (default since 2025, current v0.32+). Use when serving self-hosted open-weight models (GLM-5, DeepSeek-V4, Qwen3.8, Kimi K2/K3, gpt-oss) on Kubernetes with Dynamic Resource Allocation (DRA), NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and multi-tier KV cache offloading.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "2.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 2.0.0
 ---
 
 # Deploy vLLM Inference
@@ -134,6 +134,19 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 - **contracts/schemas/deployment-plan.json** — Required fields: `contract_type`, `version` (vLLM engine + model revision), `environments[]`, `steps[]` (each with `order`, `action`, `is_destructive` — GPU ResourceClaim creation, StatefulSet rollout, HPA attachment), and `rollback_plan`. Populate `ai_gpu_infrastructure` with the GPU topology (tensor-parallel size, MIG/DRA claim) and `verification` with `/health` and `vllm:num_requests_waiting` probe evidence.
 - Skip emission for single-node local experiments with no downstream handoff.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Model routing is automatic" | Agent-model-routing with explicit tier selection and cost tracking. |
+| "vLLM deploy is set-and-forget" | Deploy-vllm-inference requires probes, scaling, and GPU optimization. |
+
+## Red Flags
+
+- No model routing configuration
+- Missing vLLM health probes
+- No GPU utilization optimization
 
 ## Failure Modes
 

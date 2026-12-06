@@ -1,8 +1,8 @@
 ---
 name: write-hvac-authority-content
-description: "Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product."
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+description: Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product.
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write HVAC Authority Content
@@ -40,6 +40,18 @@ Populate all mandatory schema fields: `title` (<= 60 chars), `excerpt`, `categor
 ### 4. Self-Review & Quality Verification
 - Verify link paths to `src/data/product/` models.
 - Run local Astro build check (`npm run build` or `npm run check:astro`).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

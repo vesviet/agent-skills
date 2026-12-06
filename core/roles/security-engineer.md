@@ -242,6 +242,7 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 - `manage-agent-identity`
 - `skill-preflight-ast-check`
 - `prompt-injection-defense`
+- `doubt-driven-development`
 
 ### Supporting Skills (use when collaborating)
 

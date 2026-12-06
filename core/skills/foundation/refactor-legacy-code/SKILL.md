@@ -1,8 +1,8 @@
 ---
 name: refactor-legacy-code
 description: Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 ---
 
 # Refactor Legacy Code
@@ -61,6 +61,16 @@ Move extracted units cleanly, run full unit/contract tests + `check_refactor_bla
 When refactoring spans multiple slices or cross-role boundaries, emit:
 
 - **`contracts/schemas/implementation-result.json`** capturing changed vs preserved behavior, characterization tests added, and blast-radius metrics.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
 
 ## Failure Modes
 

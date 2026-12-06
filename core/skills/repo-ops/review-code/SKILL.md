@@ -1,8 +1,8 @@
 ---
 name: review-code
 description: Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Review Code
@@ -95,6 +95,13 @@ When the review produces a structured handoff (CI gate, pre-merge audit, or mult
 - **`contracts/schemas/architecture-options.json`** when the review surfaces 2+ viable options requiring architectural evaluation.
 
 Skip emission for informal exploratory walkthroughs that do not gate a merge.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
+| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
 
 ## Failure Modes
 

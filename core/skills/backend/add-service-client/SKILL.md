@@ -2,7 +2,7 @@
 name: add-service-client
 description: Add or modify a service-to-service client or downstream integration by following the repo's transport, timeout, retry, auth, and error-mapping patterns. Use when one service needs to call another system.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Add Service Client
@@ -42,6 +42,24 @@ When the service client is part of a coordinated multi-role delivery, emit:
 - For human-readable reports, a markdown summary of the client shape, the timeout/retry policy, and the observability instrumentation.
 
 Skip emission for trivial local wrappers that do not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
+| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
+| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
+| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
+| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+
+## Red Flags
+
+- No boundary validation on API endpoints
+- Skipping auth/authorization checks
+- Implicit API contracts without schema validation
+- Missing migration scripts for schema changes
+- No blast radius assessment for shared module changes
 
 ## Failure Modes
 

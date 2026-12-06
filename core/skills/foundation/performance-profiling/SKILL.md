@@ -2,7 +2,7 @@
 name: performance-profiling
 description: Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, and validating improvements with repo-local tools. Use when performance, capacity, or resource usage needs evidence-based diagnosis.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Performance Profiling
@@ -109,6 +109,24 @@ Skip emission for casual development-mode micro-benchmarks with no gate dependen
 - **meeting-review**: Review performance trade-offs across roles
 - **develop-mobile-app**: Profile React Native frame rates, Hermes bytecode, and JS thread starvation
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+
+## Red Flags
+
+- Starting code without written requirements
+- Asking "should I just start building?" before clarifying done
+- Skipping verification checklists
+- Point estimates without uncertainty bounds (P10/P50/P90)
+- No acceptance criteria for deliverables
+
 ## Failure Modes
 
 - **Optimization without baseline**: a "fix" is merged without before/after evidence. Mitigation: enforce baseline-first; the validator rejects performance reports without a documented baseline.
@@ -126,4 +144,3 @@ Skip emission for casual development-mode micro-benchmarks with no gate dependen
 - **ASI04 Supply Chain**: continuous profiler agents must be schema-validated against the expected manifest; treat unknown or schema-drifted profilers as untrusted.
 - **ASI05 RCE Guard**: never run a profiler that evaluates dynamic code from external content; validate every profiler configuration before deployment.
 - **ASI07 Inter-Agent Communication**: profile reports are consumed by SRE and development roles; emit a structured `performance-audit.json` so each role can validate the same evidence.
-

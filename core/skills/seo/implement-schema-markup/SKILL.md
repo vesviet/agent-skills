@@ -1,8 +1,8 @@
 ---
 name: implement-schema-markup
 description: Architect, generate, and validate connected Schema.org @graph JSON-LD structured data linking WebSite, Organization, Person E-E-A-T credentials, TechArticle with Wikidata QIDs, BreadcrumbList, and FAQPage rich snippets. Use when implementing structured data, resolving disconnected schema islands, grounding technical content in Knowledge Graph entities, validating rich results eligibility, or eliminating schema drift across site templates.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
 
 # Implement Schema Markup
@@ -78,6 +78,18 @@ When completing structured data implementation or auditing, emit:
 
 - **`contracts/schemas/seo-metadata.json`** — Populates `schema_types` and inline JSON-LD `@graph` technical specifications for frontend implementation.
 - **`contracts/schemas/seo-audit-report.json`** — Emits `schema_compliance_audit` records documenting validation tools, tested schema types, rich results eligibility, and error logs.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Schema markup is optional" | Implement-schema-markup required for rich results; audit-technical-seo validates. |
+
+## Red Flags
+
+- No schema markup on key pages
+- Technical SEO audit skipped
+- Core Web Vitals not monitored
 
 ## Failure Modes
 

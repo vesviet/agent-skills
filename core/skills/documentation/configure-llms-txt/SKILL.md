@@ -1,8 +1,8 @@
 ---
 name: configure-llms-txt
 description: Create and maintain the llms.txt and llms-full.txt files for a domain or project, making documentation and content discoverable by AI agents, LLMs, and automated tools per the llmstxt.org specification. Use when a site or API has AI agent interfaces, when optimizing for Generative Engine Optimization (GEO) and Agentic SEO (A-SEO), or when implementing the dual-audience documentation standard required by technical-writer role.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
 
 # Configure llms.txt
@@ -138,6 +138,21 @@ jobs:
 - `/public/llms.txt` or `/static/llms.txt` — deployed at domain root
 - `/public/llms-full.txt` — companion full-text (optional but recommended)
 - Updated `robots.txt` with `llms.txt` reference
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
+| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
+| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+
+## Red Flags
+
+- Missing documentation_deltas in delivery plan
+- No LLMs.txt configuration
+- Stale technology radar
+- No structured documentation frameworks
 
 ## Failure Modes
 

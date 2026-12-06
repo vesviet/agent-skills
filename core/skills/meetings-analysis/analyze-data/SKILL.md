@@ -1,8 +1,8 @@
 ---
 name: analyze-data
 description: Explore analytical datasets using DuckDB/Polars, query canonical Semantic Metric Catalogs (dbt MetricFlow, Cube.js, Apache Ossie) to eliminate Text-to-SQL hallucinations, detect statistical distribution drift, track agent query costs as FinOps line item, and deliver quantitatively verified insights with explicit fact/interpretation separation. Use when answering business questions from data without owning production pipeline infrastructure.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests', 'execute_command']
 ---
 
 # Analyze Data
@@ -129,6 +129,18 @@ When delivering analysis to stakeholders, BI engineers, or downstream agent work
 - **`contracts/schemas/data-analysis-report.json`** — structured business context, metric definitions, dataset lineage, findings with fact/interpretation indices, anomalies, drift metrics, causal estimates, recommendations, and agent query costs as FinOps line items (incorporating Apache Ossie semantic models, AST validation rules, and DoWhy causal configurations).
 - **`contracts/schemas/data-pipeline-spec.json`** — when data pipeline ingestion, DuckDB/Polars streaming configurations, or lakehouse ETL steps are required.
 - Markdown summary brief providing executive findings, narrative context, and recommended decisions.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Meeting notes are sufficient" | Analyze-business-requirements extracts structured requirements; meeting-review for decisions. |
+
+## Red Flags
+
+- No structured requirement extraction
+- Decisions not tracked from meetings
+- Data analysis without business context
 
 ## Failure Modes
 

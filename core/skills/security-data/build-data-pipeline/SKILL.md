@@ -2,7 +2,7 @@
 name: build-data-pipeline
 description: Design and implement transactional lakehouse pipelines (Iceberg v3/Delta 4.4), enforce ODCS v3.2.0 data contracts, execute Write-Audit-Publish (WAP) on isolated snapshot branches, route malformed records to DLQ with circuit breaker wired to contract SLA fields, enforce S3 prefix hashing, implement Iceberg REST protocol (scan planning, ETag, Idempotency-Key, credential vending), native table encryption (KMS), and OpenLineage explicit lineage. Use when building or maintaining reliable, contract-governed lakehouse data pipelines.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---
 
 # Build Data Pipeline
@@ -115,6 +115,24 @@ When emitting pipeline specifications for downstream consumers, orchestrators, o
 
 - `contracts/schemas/data-pipeline-spec.json` — complete pipeline definition, ODCS contract version, table format properties, WAP configuration, circuit breaker thresholds, FinOps metadata, **Iceberg REST protocol config, KMS encryption config, OpenLineage facets**.
 - `contracts/schemas/data-analysis-report.json` — summary of ingested row counts, validation metrics, and data quality results when cross-role handoff to Data Analyst is required.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+
+## Red Flags
+
+- No threat model for new features
+- Secrets or PII in code/logs
+- Skipping supply chain scans
+- No OWASP ASI/ASVS validation
+- Missing red-team pressure scenarios
 
 ## Failure Modes
 

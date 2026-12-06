@@ -1,8 +1,8 @@
 ---
 name: agent-quality-gate
 description: Run and interpret repository quality gates for agent-delivered changes, including validators, lint, tests, build checks, diff sanity checks, and phase-exit evidence. Use when reporting completion, advancing a bug or feature to the next phase, or declaring a pack, role, workflow, or code change ready.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 1.0.0
 ---
 
 # Agent Quality Gate
@@ -142,6 +142,16 @@ Risk acceptance owner if needed:
 | "Lint is clean, so behavior is safe." | Verify runtime behavior, exit codes, and side effects directly before closing the phase. |
 | "Skip the failing test; it looks unrelated." | Reproduce and isolate root cause first; record any unresolvable blocker explicitly instead of hiding skips. |
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
 ## Failure Modes
 
 - **Gate bypassed under release pressure**: a release skips the gate to meet a deadline. **Mitigation:** release pipeline rejects unverified artifacts; surface bypass in postmortem.
@@ -180,4 +190,3 @@ Skip emission for local scratch test runs during active development iterations.
 - **write-tests**: Add coverage when risk is not protected
 - **verify-formal-properties**: Prove 6-property invariants and hash-tracked ledger status on stateful blocks
 - **commit-code**: Validate changes before approved commit creation
-

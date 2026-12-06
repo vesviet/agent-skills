@@ -2,7 +2,7 @@
 name: implement-structured-outputs
 description: Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Implement Structured Outputs
@@ -55,6 +55,24 @@ Use skill: `write-tests`
 - Test schema generation and serialization.
 - Author unit tests using mock provider responses (valid payload, partial payload, malformed payload, refusal).
 - Assert that invalid model responses never reach core business logic without triggering the recovery flow.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
+| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
+| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
+| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
+| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+
+## Red Flags
+
+- No boundary validation on API endpoints
+- Skipping auth/authorization checks
+- Implicit API contracts without schema validation
+- Missing migration scripts for schema changes
+- No blast radius assessment for shared module changes
 
 ## Failure Modes
 

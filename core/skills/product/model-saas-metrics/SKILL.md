@@ -1,8 +1,8 @@
 ---
 name: model-saas-metrics
 description: Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and AI Total Cost of Ownership (TCO). Use when calculating CAC, LTV, Magic Number, Rule of 40, Burn Multiple, Net Revenue Retention, analyzing pricing tiers and willingness-to-pay, or budgeting AI inference and orchestration costs per verified outcome.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Model SaaS Metrics
@@ -87,6 +87,13 @@ When this skill feeds an executive briefing or a downstream product decision, em
 - **ai-tco-envelope.md** (inline deliverable) — Cost per Verified Outcome breakdown showing the 80/20 split: raw inference (~20%) vs orchestration, eval pipelines, guardrails, embeddings, caching, and human-in-the-loop review (~80%).
 
 Skip emission for quick solo sanity checks with no stakeholder handoff.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

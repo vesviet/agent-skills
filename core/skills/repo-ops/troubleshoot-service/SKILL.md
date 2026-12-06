@@ -1,8 +1,8 @@
 ---
 name: troubleshoot-service
 description: Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing layer, validating assumptions, and confirming recovery. Use when a service fails, behaves unexpectedly, or differs across environments.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Troubleshoot Service
@@ -95,6 +95,20 @@ runbook update, or multi-role delivery), emit:
 
 Skip emission for trivial symptom captures that do not cross a role boundary.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
+| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+
+## Red Flags
+
+- Rubber-stamp code reviews
+- Non-conventional commit messages
+- Missing service navigation context
+- No troubleshooting runbooks
+
 ## Failure Modes
 
 The full failure-mode catalog and the OWASP ASI security guardrails
@@ -125,4 +139,3 @@ raw evidence.
 - **commit-code**: Prepare the fix for delivery
 - **performance-profiling**: Investigate latency, memory, or load-related failures
 - **meeting-review**: Escalate for structured technical review
-

@@ -156,6 +156,8 @@ Contracts owned by other roles — do not author these as Frontend Developer:
 - `web-perf`
 - `add-telemetry-instrumentation`
 - `security-audit`
+- `source-driven-development`
+- `incremental-implementation`
 
 ### Prohibited Skills
 

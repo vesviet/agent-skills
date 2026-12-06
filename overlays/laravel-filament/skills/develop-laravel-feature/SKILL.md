@@ -1,8 +1,8 @@
 ---
 name: develop-laravel-feature
 description: Develop features in a Laravel 13 + Filament v4 + Livewire 3 monolith. Use when adding admin resources, Blade pages, Livewire components, Actions, Services, or database migrations in this stack.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, php_artisan_test, php_artisan_lint, php_artisan_serve, run_tests]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'php_artisan_test', 'php_artisan_lint', 'php_artisan_serve', 'run_tests']
 ---
 
 # Develop Laravel Feature
@@ -94,6 +94,18 @@ Before writing code, open 1–2 existing files in the same layer to match:
 - Write Pest v5 tests for business logic in Actions/Services.
 - Write Feature tests for critical HTTP flows.
 - Run: `php artisan test` or `./vendor/bin/pest`.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

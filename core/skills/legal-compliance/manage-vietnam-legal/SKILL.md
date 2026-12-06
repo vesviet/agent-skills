@@ -1,13 +1,8 @@
 ---
 name: manage-vietnam-legal
 description: Use when assessing Vietnamese statutory compliance, vetting commercial contracts, auditing Personal Data Protection Law (PDPL) No. 91/2025/QH15 & Decree 356/2025/ND-CP compliance, screening AI Law No. 134/2025/QH15 risk tiers, or drafting formal legal opinions.
-version: "1.0.0"
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Manage Vietnam Legal
@@ -57,6 +52,19 @@ Synthesize legal analysis for questions presented, determine executive opinion, 
 
 ### 7. Contract Emission And HITL Approval Gate
 Assemble workpaper findings, validate against schema, enforce Human-in-the-Loop (HITL) approval tokens, and emit `legal-compliance-review.json` or `legal-opinion-contract.json`.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
+| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+
+## Red Flags
+
+- No legal opinion for new features
+- Missing AI compliance audit
+- Jurisdiction gaps in compliance
 
 ## Failure Modes
 

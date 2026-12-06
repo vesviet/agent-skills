@@ -1,8 +1,8 @@
 ---
 name: setup-visual-regression
 description: Configure automated visual diffing for UI components and pages. Use when establishing pixel-level regression testing, cross-browser snapshot baselines, or CI visual gates.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
 ---
 
 # Setup Visual Regression
@@ -65,6 +65,24 @@ Configure automated workflow execution:
 Document snapshot maintenance procedures:
 - Define the CLI command for regenerating baselines when intentional UI changes land (e.g., `npm run test:visual -- -u`).
 - Enforce mandatory reviewer sign-off from designated UI/UX or frontend leads before updating baselines.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 

@@ -1,8 +1,8 @@
 ---
 name: red-team-ai-system
 description: Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with OWASP GenAI Red Teaming Manual v1.0, MITRE ATLAS, OWASP LLM Top 10:2025, OWASP ASI01-ASI10, and EU AI Act Article 15 resilience gates. Use when stress-testing prompt injection, EchoLeak exfiltration, tool abuse, or promoting AI features to production.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Red Team AI System
@@ -61,6 +61,16 @@ Patch failing guardrails structurally (schema enums, quarantined reader LLM, egr
 
 - **`contracts/schemas/security-audit.json`** — `audit_type: "agentic_ai_review"`, probe counts, ASR metrics, blocking vulnerabilities, and `asi_review`
 - **`contracts/schemas/ai-risk-register.json`** — updated EU AI Act Article 15 resilience status and residual risks
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
 
 ## Failure Modes
 

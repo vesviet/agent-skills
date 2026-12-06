@@ -1,8 +1,8 @@
 ---
 name: create-automation-script
 description: Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camoufox), and behavioral mimicry techniques. Use when deploying new MMO operations, expanding to new ad accounts, or replacing legacy spin-based automation.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 1.0.0
 ---
 
 # Create Automation Script
@@ -115,6 +115,24 @@ When developing, updating, or validating an automation script or browser stealth
 - Markdown summary of script execution parameters, selector maps, and operational caveats.
 
 Skip emission for local scratch testing of browser selectors.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
+| "Proxy fleet doesn't need monitoring" | Deploy-proxyware-fleet requires health checks and scaling policies. |
+| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
+| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
+| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+
+## Red Flags
+
+- No REVIEW-SYSTEM LOCK enforcement
+- Missing proxy fleet health checks
+- Manual asset tracking processes
+- Unattributed campaign ROI
+- Unreviewed automation scripts
 
 ## Failure Modes
 

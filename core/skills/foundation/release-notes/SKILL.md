@@ -1,13 +1,15 @@
 ---
 name: release-notes
 description: Draft, structure, and review release notes for a software change so that users, operators, and downstream consumers understand what changed, what broke compatibility, and what action they must take. Use when shipping a feature, fix, or breaking change that requires external communication.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Release Notes
 
 Use this skill when a release, deployment, or version bump requires communication to users, operators, or downstream teams.
+
+See `references/release-notes-patterns.md` for output format reference and extended process details.
 
 ## When To Use
 
@@ -43,101 +45,10 @@ Use this skill when a release, deployment, or version bump requires communicatio
 
 ## Suggested Process
 
-### 1. Collect The Changes
-
-Gather:
-
-- merged pull requests or commits since the last release
-- closed tickets or issues that changed user-facing behavior
-- schema or API contract changes
-- dependency upgrades with behavioral impact
-- configuration changes that operators must act on
-
-Discard internal refactors, test-only changes, and dependency bumps with no behavioral impact unless they affect upgradeability.
-
-### 2. Classify By Type And Audience
-
-Sort changes into:
-
-| Type | When to use |
-|------|-------------|
-| **Breaking Change** | Removes or incompatibly changes an existing behavior, API, or contract |
-| **New Feature** | Adds net-new capability users can opt into |
-| **Improvement** | Enhances existing behavior without removing anything |
-| **Bug Fix** | Corrects unintended behavior |
-| **Deprecation** | Marks something for future removal with a timeline |
-| **Security** | Addresses a vulnerability — use minimal exploit detail |
-| **Upgrade / Operator Note** | Requires action from operators, admins, or platform teams |
-
-Label each by audience when needed:
-- `[User]` — visible to end users
-- `[API]` — affects API consumers or integrators
-- `[Operator]` — requires infrastructure or config action
-- `[Internal]` — relevant to developers integrating the service
-
-### 3. Draft Notes For Each Change
-
-For each entry:
-
-- **What changed** — one clear sentence from the user's perspective
-- **Why it matters** — optional; include when the benefit is not obvious
-- **Action required** — required for breaking changes and deprecations
-
-Breaking changes must include:
-- what breaks
-- what the migration path is
-- a deadline or timeline if the old behavior will be fully removed
-
-### 4. Review Gate
-
-Before publishing, verify:
-
-- breaking changes are listed first and clearly labeled
-- every breaking change has an upgrade path
-- security fixes do not expose exploit details
-- language is audience-appropriate (no internal process references)
-- notes are accurate and do not over-claim completeness of a partial fix
-- links to migration guides, changelogs, or docs are valid
-
-## Output Format
-
-```markdown
-# Release Notes — <Service or Product> v<version> (<date>)
-
-## ⚠️ Breaking Changes
-
-- **[API]** <What changed and what breaks>. Upgrade path: <what consumers must do>.
-- **[Operator]** <Config or infra change required>. See [migration guide](<link>).
-
-## ✨ New Features
-
-- **[User]** <What users can now do>.
-- **[API]** <New endpoint or capability>.
-
-## 🛠️ Improvements
-
-- <What improved and why it matters to users>.
-
-## 🐛 Defect Fixes
-
-- <What was broken and what correct behavior looks like now>.
-
-## 🔒 Security
-
-- <Minimal description of the vulnerability class fixed>. Update recommended.
-
-## ⚠️ Deprecations
-
-- **<Feature or endpoint>** is deprecated and will be removed in <version or date>. Use <alternative> instead.
-
-## 📋 Operator Notes
-
-- <Config change, migration step, or infra action required>.
-
-## 📦 Upgrade Notes
-
-<Consolidated upgrade path when multiple changes require coordinated action.>
-```
+1. **Collect The Changes**: Gather merged PRs/commits since last release, closed tickets, schema/API changes, dependency upgrades with behavioral impact, operator config changes. Discard internal refactors and no-impact bumps.
+2. **Classify By Type And Audience**: Sort into Breaking Change, New Feature, Improvement, Bug Fix, Deprecation, Security, Upgrade/Operator Note. Label by audience: `[User]`, `[API]`, `[Operator]`, `[Internal]`.
+3. **Draft Notes For Each Change**: For each entry: What changed (user perspective), Why it matters (optional), Action required (required for breaking/deprecations). Breaking changes must include: what breaks, migration path, removal deadline.
+4. **Review Gate**: Verify breaking changes listed first, every breaking change has upgrade path, security fixes omit exploit details, audience-appropriate language, notes accurate, links valid.
 
 ## Checklist
 
@@ -164,14 +75,31 @@ Before publishing, verify:
 
 ## Output Contracts
 
-When the release notes are consumed by a CI pipeline, a release manager, or an
-external publication system, emit:
+When the release notes are consumed by a CI pipeline, a release manager, or an external publication system, emit:
 
 - **`contracts/schemas/document-manifest.json`** (or a markdown frontmatter block listing `version`, `release_date`, `breaking_changes[]`, `new_features[]`, `deprecations[]`, `security_fixes[]`, `operator_notes[]`). The frontmatter block is the minimum-viable contract.
 - For human-readable publication, the markdown template already documented is the canonical format.
 - Every breaking change and deprecation must be machine-readable so downstream consumers can detect upgrade requirements without re-reading the prose.
 
 Skip emission for internal-only release notes that are never consumed by another system.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+
+## Red Flags
+
+- Starting code without written requirements
+- Asking "should I just start building?" before clarifying done
+- Skipping verification checklists
+- Point estimates without uncertainty bounds (P10/P50/P90)
+- No acceptance criteria for deliverables
 
 ## Failure Modes
 

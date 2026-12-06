@@ -244,6 +244,7 @@ PM owns the metrics architecture — not just the success metric on the ticket:
 - `navigate-service`
 - `write-tech-radar`
 - `review-service`
+- `incremental-implementation`
 
 ### Prohibited Skills
 

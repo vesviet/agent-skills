@@ -1,17 +1,8 @@
 ---
 name: implement-save-persistence
 description: Implements monotonic save schemas, version migration pipelines, cryptographic integrity checksums, binary and JSON serialization, and cross-platform cloud saves. Use when building game save systems, profile persistence, autosave checkpoints, or Steam Cloud synchronization.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Implement Save Persistence
@@ -58,6 +49,24 @@ When completing save persistence implementation, emit:
 - [ ] Serialization supports deterministic round-trip encoding in both binary and debug JSON formats
 - [ ] Cloud save paths are scoped per account and handle multi-device sync conflicts safely
 - [ ] Headless unit tests verify migration chains, checksum failure recovery, and round-trip integrity
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

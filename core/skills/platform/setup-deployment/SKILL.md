@@ -1,8 +1,8 @@
 ---
 name: setup-deployment
 description: Add or update deployment source-of-truth configuration for a service or component. Use when a change needs rollout manifests, release config, runtime settings, or environment wiring.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Setup Deployment
@@ -104,6 +104,24 @@ For machine-to-machine handoff, output a structured JSON plan (e.g., `deployment
 - [ ] rollback and smoke test requirements defined
 - [ ] validation commands run
 - [ ] health and rollback behavior reviewed
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 

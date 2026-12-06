@@ -1,17 +1,8 @@
 ---
 name: render-webgl-threejs
 description: Architect interactive WebGL2 and WebGPU 3D scenes using Three.js or React Three Fiber with compressed GLTF streaming, PBR materials, and post-processing pipelines. Use when building browser 3D games, WebGPU render loops, or EffectComposer pipelines.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Render WebGL Threejs
@@ -58,6 +49,24 @@ When completing WebGL and Three.js rendering implementation, emit:
 - [ ] PBR materials share ORM channel-packed textures and pre-filtered PMREM lighting
 - [ ] Post-processing effects are merged into minimal full-screen render passes
 - [ ] Geometries, materials, textures, and render targets execute `.dispose()` on unmount
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

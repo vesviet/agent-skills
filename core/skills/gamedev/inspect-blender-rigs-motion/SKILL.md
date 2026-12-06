@@ -1,17 +1,8 @@
 ---
 name: inspect-blender-rigs-motion
 description: Diagnose and repair Blender armatures, bone roll alignment, animation retargeting hierarchies, and root motion trajectories before game engine import. Use when validating skeletal meshes, fixing bone twists, or extracting root motion for Godot, Unity, or Unreal.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Inspect Blender Rigs Motion
@@ -58,6 +49,24 @@ When completing Blender rig and motion inspection, emit:
 - [ ] Bone roll axes are consistent across symmetric left/right limb chains
 - [ ] Root bone tracks planar locomotion cleanly without pelvis double-transform drift
 - [ ] Exported glTF/FBX passes headless engine import without scale or quaternion warnings
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

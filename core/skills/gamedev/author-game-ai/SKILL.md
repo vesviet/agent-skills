@@ -1,17 +1,8 @@
 ---
 name: author-game-ai
 description: Authors modular game AI architectures using Behavior Trees (BT), shared and local blackboards, Utility AI response curves, local steering behaviors, and time-sliced NavMesh or A* pathfinding budgets. Use when implementing NPC decision-making, combat squad tactics, crowd steering, or pathfinding agents.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Author Game AI
@@ -52,6 +43,24 @@ When completing game AI implementation, emit:
 - [ ] Local steering and RVO avoidance prevent agent overlapping and corridor deadlocks
 - [ ] Squad combat token systems prevent unfair simultaneous enemy dogpiling
 - [ ] Headless automated tests verify BT state transitions, utility scoring, and path resolution
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

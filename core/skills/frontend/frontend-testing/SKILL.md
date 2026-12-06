@@ -1,13 +1,15 @@
 ---
 name: frontend-testing
 description: Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Frontend Testing
 
 Use this skill when adding or updating tests for frontend components, pages, routes, or client-driven state.
+
+See `references/frontend-testing-patterns.md` for extended core rules, test scope guidance, and detailed process.
 
 ## When to Use
 
@@ -25,116 +27,22 @@ Use this skill when adding or updating tests for frontend components, pages, rou
 
 ## Core Rules
 
-- **User-facing behavior over internal implementation**:
-  - test observable user outcomes; never assert on internal component state, private methods, or CSS classes
-  - use accessibility-first query priority: `getByRole` > `getByLabelText` > `getByText` > `getByTestId`
-  - ban querying by raw CSS selectors or DOM IDs unless targeting third-party uninstrumented embeds
-- **Modern Playwright v1.48+ web-first automation**:
-  - make async assertions deterministic with auto-waiting locators (`expect(locator).toBeVisible()`, `expect(locator).toBeEnabled()`)
-  - strictly ban arbitrary delays (`sleep()`, `page.waitForTimeout()`); wait for explicit UI state or network idle predicates
-  - configure Trace Viewer to capture diagnostics on failure (`trace: 'retain-on-failure'`) along with console logs and network traffic
-  - record and replay deterministic network interactions via HAR (`page.routeFromHAR()`) for external third-party API stability
-  - leverage Playwright Component Testing (`@playwright/experimental-ct-*`) or Vitest Browser Mode for real DOM rendering without full browser stack overhead
-- **MSW v2 transport-level network interception**:
-  - intercept network requests via MSW v2 (`setupServer` for Node/Vitest, `setupWorker` for browser dev/Playwright)
-  - author handlers with standard fetch `http.*` methods and typed `HttpResponse.json()`
-  - enforce `onUnhandledRequest: 'error'` to catch unmocked requests and prevent silent leakage to live backends
-  - simulate realistic network variations: latency injection, HTTP 4xx/5xx errors, network disconnection, and malformed payloads
-- **Automated WCAG 2.2 AA accessibility gates**:
-  - run `@axe-core/playwright` (`AxeBuilder.withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()`) in CI with zero violations
-  - verify keyboard focus containment: Tab cycling must be trapped within modal dialogs, flyouts, and drawers while open
-  - verify focus restoration: pressing Escape must dismiss the overlay and restore keyboard focus to the triggering element
-  - validate accessibility trees and semantic landmarks using Playwright ARIA snapshots (`expect(locator).toMatchAriaSnapshot()`)
-- **Font-stabilized visual regression snapshots**:
-  - await web font readiness before capturing screenshots (`await page.evaluate(() => document.fonts.ready)`)
-  - suppress CSS animations, transitions, and blinking text carets (`animations: 'disabled'`)
-  - mask volatile or dynamic elements (timestamps, random avatars, counters) using `mask: [locator]`
-  - execute snapshot suites inside containerized headless Linux environments (Docker) to eliminate cross-OS rasterization diffs
-  - configure tight pixel difference tolerances (`maxDiffPixelRatio: 0.002`) to catch genuine visual defects while ignoring subpixel jitter
-- **AI & LLM-generated UI component resilience**:
-  - test empty, truncated, streaming, and malformed LLM responses explicitly; never assume well-formed model output
-  - establish visual regression baselines before merging AI-generated components to catch missing active/hover/focus states
-  - mandate automated axe-core scans on AI-generated UI to catch syntactically valid but semantically broken ARIA attributes
-- **Pairwise UI matrix & systematic defect isolation**:
-  - use `combinatorial-testing` to generate pairwise covering arrays across viewports, user permissions, and component states
-  - use `systematic-debugging` to isolate non-deterministic UI flakiness, race conditions, and state transition errors
-- **Scope discipline & change governance**:
-  - keep test scope minimal while proving risk coverage; never commit or push test changes without explicit confirmation
-
-## Choose The Right Test Scope
-
-### Component Tests
-
-Best for:
-- isolated rendering variants, props validation, and interactive state changes
-- Playwright Component Testing (`@playwright/experimental-ct-*`) or Vitest Browser Mode
-- disabled, loading, and error states; a11y-sensitive markup and focus traps
-- validating ARIA states, role attributes, and keyboard focus handling at the unit level
-- rapid feedback during component development without full app bundling
-
-### Page Or Route Tests
-
-Best for:
-- route data loading, navigation guards, and auth session state
-- layout integration, responsive breakpoints, and client-side URL routing transitions
-- mock API contract integration with MSW v2 handlers or recorded HAR replays
-- validating page-level metadata, canonical tags, and breadcrumb hierarchy
-
-### End-To-End Or Journey Tests
-
-Best for:
-- high-risk end-to-end user journeys spanning multiple page boundaries
-- cross-browser verification (Chromium, Firefox, WebKit) with Playwright Trace Viewer enabled
-- multi-role interactions (e.g. buyer checkout and admin order review in parallel contexts)
-- critical path release confidence (use sparingly when smaller tests provide sufficient proof)
+- **User-facing behavior over internal implementation**: test observable outcomes; never assert on internal state, private methods, or CSS classes; use accessibility-first queries (`getByRole` > `getByLabelText` > `getByText` > `getByTestId`); ban raw CSS selectors/DOM IDs.
+- **Modern Playwright v1.48+ web-first automation**: use auto-waiting locators (`expect(locator).toBeVisible()`); ban `sleep()`/`waitForTimeout()`; enable Trace Viewer (`trace: 'retain-on-failure'`); use HAR replay (`page.routeFromHAR()`); leverage Component Testing or Vitest Browser Mode.
+- **MSW v2 transport-level network interception**: intercept via `setupServer`/`setupWorker`; use `http.*` handlers with `HttpResponse.json()`; enforce `onUnhandledRequest: 'error'`; simulate latency, errors, disconnection, malformed payloads.
+- **Automated WCAG 2.2 AA accessibility gates**: run `@axe-core/playwright` in CI with zero violations; verify keyboard focus containment (Tab trapped in modals, Escape restores focus); validate ARIA trees via `toMatchAriaSnapshot()`.
+- **Font-stabilized visual regression snapshots**: await `document.fonts.ready`; disable animations (`animations: 'disabled'`); mask dynamic elements (`mask: [locator]`); run in containerized Linux; set `maxDiffPixelRatio: 0.002`.
+- **AI & LLM-generated UI resilience**: test empty, truncated, streaming, malformed responses; establish baselines before merging AI components; mandate axe-core scans on AI-generated UI.
+- **Pairwise UI matrix & systematic defect isolation**: use `combinatorial-testing` for pairwise covering arrays; use `systematic-debugging` for flakiness isolation.
+- **Scope discipline & change governance**: keep test scope minimal; never commit/push test changes without explicit confirmation.
 
 ## Suggested Process
 
-### 1. Inspect Existing Frontend Tests
-
-Match local patterns for:
-- test runner and browser provider (Playwright v1.48+, Vitest browser mode)
-- render helpers, wrapper providers, router mocks, and test fixtures
-- network mocking setup (MSW v2 server/worker handlers and request schemas)
-- assertion libraries, custom matchers, and accessibility assertions
-- visual snapshot configurations and containerized execution parameters
-
-### 2. Identify Risky Behaviors & Accessibility Invariants
-
-At minimum, evaluate:
-- primary rendering paths and interactive state transitions
-- error, empty, loading, timeout, and degraded network states
-- optimistic UI updates, local cache invalidations, and form validation boundaries
-- WCAG 2.2 AA compliance: color contrast, keyboard focus traps, Escape key restoration
-- visual regression sensitivity (custom web fonts, transitions, dynamic date/avatar content)
-- internationalization and bidirectional text (RTL/LTR) layout reflows
-
-### 3. Choose A Stable Dependency Strategy
-
-Use the lightest valid approach:
-- MSW v2 transport-level handlers with `onUnhandledRequest: 'error'` for deterministic API mocking
-- HAR recording and replay (`page.routeFromHAR()`) for external third-party API stability
-- isolated browser contexts per test worker to prevent cookie, session, or local storage leakage
-- minimal deterministic fixture data for component and route state
-- containerized headless browser environment (Docker Linux) for reproducible visual snapshots
-
-### 4. Write Deterministic UI & Accessibility Tests
-
-Keep tests stable by:
-- relying on web-first auto-waiting locators (`toBeVisible()`) instead of arbitrary delays
-- validating modal keyboard focus containment (Tab cycling) and trigger restoration on Escape
-- asserting zero axe-core violations with `@axe-core/playwright` (`AxeBuilder.analyze()`)
-- stabilizing visual snapshots with `document.fonts.ready`, `animations: 'disabled'`, and element masking
-- verifying ARIA structure with Playwright snapshot assertions (`toMatchAriaSnapshot()`)
-
-### 5. Run Validation & Capture Diagnostic Artifacts
-
-Execute:
-- targeted component and route tests first for fast feedback loops
-- full browser suite with Playwright Trace Viewer capturing failure traces (`trace: 'retain-on-failure'`)
-- inspect Playwright Trace Viewer timeline, network panel, and DOM snapshots on failure
-- automated WCAG 2.2 AA accessibility audit and containerized visual snapshot comparisons
-- linter and typecheck before finalizing test deliverables
+1. **Inspect Existing Frontend Tests**: Match local patterns for test runner, render helpers, MSW v2 setup, assertions, and visual snapshot config.
+2. **Identify Risky Behaviors & Accessibility Invariants**: Evaluate rendering paths, state transitions, error/empty/loading states, WCAG 2.2 AA compliance, visual regression sensitivity, i18n/RTL.
+3. **Choose A Stable Dependency Strategy**: MSW v2 with `onUnhandledRequest: 'error'`, HAR replay, isolated browser contexts, minimal fixtures, containerized Linux for snapshots.
+4. **Write Deterministic UI & Accessibility Tests**: Use auto-waiting locators; validate focus containment and Escape restoration; assert zero axe-core violations; stabilize snapshots; verify ARIA structure.
+5. **Run Validation & Capture Diagnostic Artifacts**: Run component/route tests first; full suite with Trace Viewer; inspect traces on failure; run WCAG audit and visual snapshots; lint and typecheck.
 
 ## Checklist
 
@@ -155,6 +63,24 @@ Execute:
 - [ ] **Systematic debugging 4-phase** documented for flaky tests
 - [ ] **Mutation score ≥ 75-80%** via Stryker for critical UI logic
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
+
 ## Failure Modes
 
 - **Coverage theater**: high line coverage without critical failure paths. Mitigation: Testing Trophy + mutation score ≥ 75-80% via Stryker.
@@ -172,6 +98,7 @@ Execute:
 ## Output Contracts
 
 When invoked in coordinated multi-role delivery, emit:
+
 - **`contracts/schemas/test-report.json`** — Frontend test report: suite results, failure traces, mutation scores, WCAG compliance.
 - **`contracts/schemas/implementation-result.json`** — Feature delivery: `change_summary`, `files_touched[]`, `validation_run`. Set `produced_by_role`.
 
@@ -195,5 +122,3 @@ Skip emission for solo refactor work with no downstream handoff.
 - **systematic-debugging**: Isolate flaky browser interactions
 - Companion reference: `references/playwright-msw-and-a11y-testing-standards.md`
 - Companion example: `examples/playwright-e2e-with-msw-and-axe.spec.ts`
-
-Last updated: 2026-11-08

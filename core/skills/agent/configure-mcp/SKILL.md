@@ -1,13 +1,15 @@
 ---
 name: configure-mcp
 description: Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
+version: 1.0.0
 ---
 
 # Configure MCP
 
 Use this skill to set up the full MCP presence for a web service: the server card at `/.well-known/mcp/server-card.json`, the WebMCP browser provider component, and the supporting host/route configuration. This makes AI clients (Claude, Copilot, custom agents) auto-discover and connect to the service's MCP server without manual configuration.
+
+See `references/mcp-configuration-patterns.md` for 2026 production patterns, extended process, output format reference, and migration guide.
 
 ## Core Rules
 
@@ -45,77 +47,13 @@ Use this skill to set up the full MCP presence for a web service: the server car
 
 ## Suggested Process
 
-1. **Define server capabilities**: List all MCP tools the server exposes (e.g., `list_orders`, `assign_courier`, `get_product`). Each tool needs a `name`, `description`, and `inputSchema`.
-
-2. **Build the server card**: Create `server-card.json` with the required structure:
-   ```json
-   {
-     "name": "My Service MCP",
-     "description": "MCP server for order management operations",
-     "mcp_version": "2026-07-28",
-     "transport": {
-       "type": "http",
-       "url": "https://api.example.com/mcp"
-     },
-     "capabilities": {
-       "tools": {}
-     }
-   }
-   ```
-   Add optional fields: `icon`, `auth`, `resources`, `prompts` as needed.
-
-3. **Place the server card**: For Cloudflare Pages, add `server-card.json` to `public/.well-known/mcp/`. For Workers, serve it from the `GET /.well-known/mcp/server-card.json` route.
-
-4. **Verify content-type**: The server card must be served with `Content-Type: application/json`. Check this via `curl -I`.
-
-5. **Mount WebMCP provider**: In the root layout component (e.g., `Layout.astro`, `_app.tsx`, `layout.tsx`), import and mount the WebMCP provider that calls `navigator.modelContext.provideContext()`. Ensure it runs client-side only (guard with `typeof window !== 'undefined'` if needed for SSR frameworks).
-
-6. **Expose via Link header**: Configure a `Link: </.well-known/mcp/server-card.json>; rel="mcp-server-card"` header on the root response via `configure-agent-headers` so AI clients find the server card without a full crawl.
-
-7. **Validate**: Scan the domain with `isitagentready.com`. Confirm the MCP server card check passes. Test tool invocation from an MCP client (e.g., Claude Desktop with the MCP extension, or a curl request to the transport URL).
-
-## 2026 MCP Production Patterns
-
-### 2026: OAuth 2.1 + PKCE for HTTP Transport
-
-1. **Configure OAuth 2.1 Authorization**: Set up the authorization server endpoint and token endpoint on the MCP gateway.
-2. **Enforce PKCE**: Require code verifier and challenge parameters for the authorization flow. The client uses these parameters to generate a verification token without exposing client secrets.
-3. **Document Auth in Server Card**: Reference the auth endpoints in `server-card.json`:
-   ```json
-   "auth": {
-     "type": "oauth2",
-     "grant_types": ["authorization_code"],
-     "authorization_endpoint": "https://auth.example.com/oauth/authorize",
-     "token_endpoint": "https://auth.example.com/oauth/token",
-     "pkce": true
-   }
-   ```
-
-### 2026: Streamable HTTP Transport
-
-1. **Define Stateless Semantics**: Ensure the MCP server maintains no persistent session memory on the server side. Every tool invocation request must carry the tenant/auth token.
-2. **Establish Stream Headers**: Require the client to set `Accept: text/event-stream` and `Content-Type: application/json`.
-3. **Stream Chunks**: Stream response chunks back to the client using chunked transfer encoding, writing each tool progress update or output segment as a structured event message.
-
-### 2026: Official MCP Registry Discovery
-
-1. **Prepare Registry Manifest**: Package the server card, tool schemas, and capabilities into the registry submission schema.
-2. **Register Server**: Submit the manifest to the Official MCP Registry.
-3. **Verify Indexing**: Confirm the registry exposes the tools and schemas to registered client discovery services.
-
-### 2026: Multi-Tenant MCP Pattern
-
-1. **JWT Verification**: Intercept every incoming tool request at the gateway. Validate the JSON Web Token (JWT) in the `Authorization: Bearer <JWT>` header.
-2. **Scope Context**: Extract the tenant ID and user scopes from the validated JWT payload. Inject this tenant context into the request context (`context.Context`).
-3. **Enforce Isolation**: Ensure all database queries and tool actions are strictly scoped using the tenant context.
-4. **Gateway Rate Limiting**: Apply token-bucket rate limiting at the gateway level based on the tenant ID and user ID extracted from the JWT.
-
-## Output Format
-
-- `/.well-known/mcp/server-card.json` — server discovery metadata
-- Root layout update: WebMCP provider component mounted globally
-- Official MCP Registry submission manifest
-- JWT authorization middleware and rate limiting config files
+1. **Define server capabilities**: List all MCP tools with `name`, `description`, and `inputSchema`.
+2. **Build the server card**: Create `server-card.json` with required fields (`name`, `description`, `mcp_version`, `transport`, `capabilities`).
+3. **Place the server card**: Serve at `/.well-known/mcp/server-card.json` (and `/.well-known/mcp-server-card` for extension compatibility).
+4. **Verify content-type**: Must be served with `Content-Type: application/json`.
+5. **Mount WebMCP provider**: In global root layout, call `navigator.modelContext.provideContext()` (feature-detect first).
+6. **Expose via Link header**: Configure `Link: </.well-known/mcp/server-card.json>; rel="mcp-server-card"` via `configure-agent-headers`.
+7. **Validate**: Scan with `isitagentready.com` and test tool invocation from an MCP client.
 
 ## Checklist
 
@@ -135,7 +73,6 @@ Use this skill to set up the full MCP presence for a web service: the server car
 - [ ] Tool requests are authenticated via JWT-scoped validation per tenant.
 - [ ] Gateway-level rate limiting is enforced on a per-tenant/per-user basis.
 
-
 ## Related Skills
 
 - **configure-agent-skills**: Set up the agent skills manifest — often deployed alongside MCP for capability routing.
@@ -144,24 +81,33 @@ Use this skill to set up the full MCP presence for a web service: the server car
 - **configure-oauth-metadata**: Wire up the OAuth 2.1 + PKCE endpoints that the MCP server card references.
 - **manage-agent-identity**: Issue scoped, short-lived NHI credentials for MCP gateway access.
 
-## Stateless Architecture Migration (MCP 2026-07-28)
-
-The full migration reference (breaking change summary, what-is-changing
-table, migration steps, readiness checklist, governance note) lives in
-[`references/2026-07-28-migration.md`](references/2026-07-28-migration.md).
-Load that file when migrating an existing MCP server or reviewing a
-deployment against the `2026-07-28` revision.
-
 ## Output Contracts
 
-When the MCP server card, WebMCP provider, or gateway config is consumed by
-another agent (CI pipeline, infra agent, or registry publisher), emit:
+When the MCP server card, WebMCP provider, or gateway config is consumed by another agent (CI pipeline, infra agent, or registry publisher), emit:
 
 - **`contracts/schemas/edge-deployment-spec.json`** describing the served paths (`/.well-known/mcp/server-card.json`, `/.well-known/mcp-server-card`, transport endpoint, OAuth metadata), the content types, and the migration status (pre-`2025-11-25` vs `2026-07-28`).
 - **`contracts/schemas/api-contract-spec.json`** for the transport endpoint, listing the JSON-RPC methods, their request/response schemas, and the auth requirements.
 - For human-readable deploy reports, a markdown summary of the server card, the WebMCP mount, and the OAuth/PKCE configuration.
 
 Skip emission for trivial local edits that do not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
 
 ## Failure Modes
 

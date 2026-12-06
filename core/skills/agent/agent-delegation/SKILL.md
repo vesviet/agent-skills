@@ -1,8 +1,8 @@
 ---
 name: agent-delegation
 description: Delegate scoped sub-tasks from a supervisor agent to specialist worker agents using structured A2A task contracts, validate returned artifacts against output schemas, and handle delegation failures. Use when a task exceeds one agent's role boundary, requires parallel specialist work, or benefits from isolated context to reduce hallucination risk.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, delegate_task, a2a_send_task, run_tests, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
+version: 1.0.0
 ---
 
 # Agent Delegation
@@ -115,6 +115,16 @@ To satisfy the 2026 security requirements:
 - **Zero-Trust Communication**: Treat every interaction as untrusted. Authenticate and authorize every API call, status poll, or streaming update message independently.
 - **Data Minimization**: Pass only the specific data subsets required for the sub-task; avoid leaking entire session history or broad PII to specialized workers.
 - **Attestation Hooks**: Require workers to sign a hardware-backed attestation (if available) confirming their environment state before trusting sensitive payloads.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

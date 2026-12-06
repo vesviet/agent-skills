@@ -1,8 +1,8 @@
 ---
 name: respond-security-incident
 description: Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containment-First authority, SPIFFE/SVID & Cilium eBPF microsegmentation, CVSS 4.0 x EPSS x CISA KEV SLA triage, CycloneDX 1.6 SBOM/VEX/CBOM blast-radius analysis, and EU CRA 24h ENISA/CSIRT reporting. Use when active exploitation, credential leaks, or critical CVEs occur.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Respond Security Incident
@@ -62,6 +62,16 @@ Emit `contracts/schemas/incident-report.json` + `contracts/schemas/security-audi
 
 - **`contracts/schemas/incident-report.json`** — severity, timeline (`MTTD/MTTR`), containment actions, rotated secret names (never values), and postmortem prevention gates
 - **`contracts/schemas/security-audit.json`** — CVE/exploit findings, `cra_compliance` evidence, VEX rationale, and closing verification proof
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
 
 ## Failure Modes
 

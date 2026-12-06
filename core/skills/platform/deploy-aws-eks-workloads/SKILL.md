@@ -1,8 +1,8 @@
 ---
 name: deploy-aws-eks-workloads
 description: Deploy, scale, and govern cloud-native application workloads on Amazon EKS using SOTA 2026-2027 AWS standards. Use when configuring Karpenter v1.0+ declarative NodePools, EKS Pod Identity associations, AWS VPC Lattice Gateway API routes, ADOT telemetry pipelines, ECR image verification, and GitOps delivery pipelines on AWS.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 1.0.0
 ---
 
 # Deploy AWS EKS Workloads
@@ -139,6 +139,24 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **contracts/schemas/deployment-plan.json** — Required fields: `contract_type`, `version` (deployed manifest revision), `environments[]`, `steps[]` (each with `order`, `action`, `is_destructive` — Pod Identity association, NodePool apply, GitOps sync, HTTPRoute exposure), and `rollback_plan`. Populate `gitops_compliance` with the ArgoCD `ServerSideApply=true` sync options and `supply_chain_security` with the ECR immutable-tag and Kyverno/Cosign verification state.
 - Include credential-mount, HTTPRoute binding, and ADOT/X-Ray export evidence in the `verification` field so SRE and Technical Lead can validate the rollout without re-probing the cluster.
 - Skip emission for local dry runs that do not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 

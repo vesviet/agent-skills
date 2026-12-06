@@ -1,8 +1,8 @@
 ---
 name: write-product-brief
 description: Write or refine a product brief that makes user value, business outcome, preserved behavior, affected users, acceptance boundaries, and trade-offs explicit. Use when a feature, bug fix, workaround, rollback, or scope decision needs a product-facing decision artifact before implementation or release.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Write Product Brief
@@ -143,6 +143,16 @@ Skip emission for purely editorial marketing briefs (copy / campaign releases) â
 - [ ] for AI-backed features, HITL triggers and AI transparency disclosures defined
 - [ ] for AI-backed features, deterministic fallback behavior defined (no fail-open for High-Risk)
 - [ ] residual release risk and accepted degradation surfaced honestly
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score â‰¥75% and blast radius verification required per Gate 4. |
 
 ## Failure Modes
 

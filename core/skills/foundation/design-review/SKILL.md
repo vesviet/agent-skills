@@ -2,7 +2,7 @@
 name: design-review
 description: Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs and user goals. Use when validating ui-component-spec or ux-flow-spec before implementation, or critiquing marketing/product UI without reviewing application code.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Design Review
@@ -129,6 +129,24 @@ board, or a follow-up ticket), emit:
 - For human-readable reports, the markdown findings table already documented is sufficient; emit the JSON variant only when the findings cross a role boundary.
 
 Skip emission for a single-screen review consumed by the same author.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+
+## Red Flags
+
+- Starting code without written requirements
+- Asking "should I just start building?" before clarifying done
+- Skipping verification checklists
+- Point estimates without uncertainty bounds (P10/P50/P90)
+- No acceptance criteria for deliverables
 
 ## Failure Modes
 

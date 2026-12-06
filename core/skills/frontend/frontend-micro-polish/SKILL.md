@@ -1,8 +1,8 @@
 ---
 name: frontend-micro-polish
 description: Use when applying micro-typographic polish, optical padding compensations, mobile input zoom guards, active tap scales, and 3-layer shadow elevations.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Frontend Micro Polish
@@ -99,6 +99,24 @@ When completing frontend micro-polish changes, emit `contracts/schemas/implement
 - `files_modified`: Paths of updated component and style files.
 - `status`: Verification status (`success` or `failed`).
 - `test_results`: Results of component visual and unit tests.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 

@@ -1,8 +1,8 @@
 ---
 name: develop-b2b-golf-feature
 description: Develop features for the B2B Golf niche catalog — an Astro v5 golf apparel site on Cloudflare Pages. Use when adding pages, gallery content, MDX articles, or components for the golf apparel niche.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, astro_build, astro_check, astro_dev, run_tests]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
 
 # Develop B2B Golf Feature
@@ -43,6 +43,18 @@ Make the change following project conventions. For galleries: add images to `pub
 ### 4. Validate
 
 Run `npm run check` before commit; fix type, Astro, and lint errors until clean.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

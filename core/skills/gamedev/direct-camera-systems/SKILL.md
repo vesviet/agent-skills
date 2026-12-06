@@ -1,17 +1,8 @@
 ---
 name: direct-camera-systems
 description: Directs 2D and 3D virtual camera systems including frame-rate independent smooth dampening, deadzone framing, velocity look-ahead lead targeting, confinement bounds, room transitions, and multi-target zoom framing. Use when implementing follow cameras, cinematic transitions, lock-on targeting, or 3D spring arms.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Direct Camera Systems
@@ -54,6 +45,24 @@ When completing camera system implementation, emit:
 - [ ] Confiner volumes and 3D sphere-cast spring arms prevent camera clipping through level geometry
 - [ ] Multi-target framing smoothly interpolates centroid position and clamped zoom limits
 - [ ] Additive shake/impulse offsets respect user accessibility reduction sliders
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

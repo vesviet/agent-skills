@@ -2,7 +2,7 @@
 name: write-article
 description: Plan, research, outline, and draft long-form articles and blog posts with explicit evidence discipline, answer-first structure, GEO/AEO execution, non-commodity quality gates, E-E-A-T experience signals, and SEO-brief alignment. Use when writing narrative long-form content, guides, reviews, or announcements—not for API runbooks or pure technical reference docs.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write Article
@@ -127,6 +127,20 @@ When AI support is used anywhere in drafting, apply three disciplines — full t
 - [ ] facts vs judgment separated
 - [ ] content-handoff.json complete with GEO/AEO and non-commodity fields
 - [ ] SEO audit requested before publish when required
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
+| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+
+## Red Flags
+
+- No technical SEO audit before publishing
+- Missing schema markup implementation
+- Content repurposed without audit
+- No keyword/intent validation
 
 ## Failure Modes
 

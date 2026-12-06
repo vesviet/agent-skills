@@ -1,8 +1,8 @@
 ---
 name: manage-project-delivery
 description: Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method (CPM) scheduling, Monte Carlo P50/P85/P95 forecasting, Token FinOps budget circuit breakers, 4-tier HITL review dwell-time SLAs, GIST code-debt ceilings, and EU AI Act milestones. Use when planning complex releases, forecasting delivery confidence, or governing multi-agent delivery budgets.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Manage Project Delivery
@@ -64,6 +64,13 @@ Track subagent progress heartbeats ($\le 15\text{m}$), review dwell ($\le 4\text
 
 - **`contracts/schemas/coordination-plan.json`** — topologically ordered DAG phase graph, disjoint write scopes, checkpoints, and rollback SLAs
 - **`contracts/schemas/ai-risk-register.json`** — project AI risks, FinOps thresholds, GIST debt triggers, and EU AI Act milestone gates
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

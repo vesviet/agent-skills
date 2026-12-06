@@ -1,8 +1,8 @@
 ---
 name: write-real-estate-astro-data
 description: Draft or update Astro Content Collection Markdown/MDX for the Real Estate and HVAC portals. Use when editing files under `src/data` (paths relative to the workspace root).
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write Real Estate Astro Data
@@ -63,6 +63,18 @@ Check `src/content/config.ts` and recent files. Ensure `title` ≤ 60 chars, `un
 
 ### 5. Validate Implicit Contracts
 Check slugs, internal link paths, and ensure affiliate links use the `/go/partner` cloaking standard.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

@@ -1,8 +1,8 @@
 ---
 name: agent-semantic-memory
 description: Read from and write to persistent memory stores so agents retain codebase patterns, past fixes, and architectural facts across conversations. Use when starting work in a known repo, after fixing a non-obvious bug, after discovering a codebase convention, or when the same mistake has occurred more than once.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, delegate_task, a2a_send_task, run_tests, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
+version: 1.0.0
 ---
 
 # Agent Semantic Memory
@@ -146,6 +146,24 @@ Skip emission for trivial in-session memory lookups that do not cross a role bou
 - **agent-memory-compaction**: Identify knowledge worth promoting from working to long-term memory
 - **agent-tool-orchestration**: Use memory retrieval tools (vector search, graph query) as part of task setup
 - **agent-prompt-lifecycle**: Version prompt changes that were informed by memory-driven insights
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
 
 ## Failure Modes
 

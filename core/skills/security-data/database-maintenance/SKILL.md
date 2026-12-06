@@ -2,7 +2,7 @@
 name: database-maintenance
 description: Plan and execute operational data store and modern lakehouse maintenance, including Apache Iceberg/Delta 256MB bin-pack compaction merging Deletion Vectors, manifest rewriting, snapshot expiration, 72h orphan vacuuming, and FinOps cost attribution. Use when performing cleanup, compaction, repair, index reindexing, or operational performance tuning.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---
 
 # Database Maintenance
@@ -85,6 +85,24 @@ When maintenance operations are coordinated with SRE, release managers, or audit
 - `contracts/schemas/deployment-plan.json` — detailing maintenance window, target tables, execution steps, rollback procedure, and validation benchmarks.
 - `contracts/schemas/data-pipeline-spec.json` — verifying storage format properties, compaction schedule, and FinOps budget thresholds.
 - Markdown runbook / FinOps report summarizing file reduction ratio, storage reclaimed (GB), projected monthly S3 GET savings, and resource tags (`CostCenter`, `Environment`, `TableOwner`).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+
+## Red Flags
+
+- No threat model for new features
+- Secrets or PII in code/logs
+- Skipping supply chain scans
+- No OWASP ASI/ASVS validation
+- Missing red-team pressure scenarios
 
 ## Failure Modes
 

@@ -2,7 +2,7 @@
 name: design-ux-flow
 description: Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction rules, edge cases, and adjacent flow impact. Use when a feature, bug fix, or behavior change needs a UX/UI brief that frontend and QA can implement and validate reliably.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Design UX Flow
@@ -127,6 +127,24 @@ Markdown brief (see `core/roles/ui-ux-designer.md` template) **plus** JSON contr
 - [ ] dark-pattern compliance review recorded (dark_pattern_review in ux-flow-spec.json)
 - [ ] Figma variables used to prototype dynamic data states (empty states, errors, long values)
 - [ ] progressive disclosure applied to separate primary actions from advanced configuration options
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+
+## Red Flags
+
+- Starting code without written requirements
+- Asking "should I just start building?" before clarifying done
+- Skipping verification checklists
+- Point estimates without uncertainty bounds (P10/P50/P90)
+- No acceptance criteria for deliverables
 
 ## Failure Modes
 

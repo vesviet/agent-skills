@@ -1,13 +1,15 @@
 ---
 name: agent-context-management
 description: Manage working context across long or multi-step agent tasks by tracking user intent, current phase, active owner, repo rules, explored evidence, assumptions, and remaining work. Use when a task spans many files, resumes after interruption, or needs reliable bug or feature control across phases.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, delegate_task, a2a_send_task, run_tests, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
+version: 1.0.0
 ---
 
 # Agent Context Management
 
 Use this skill when the work requires preserving the user's latest request, repository constraints, current phase state, evidence gathered so far, and the next safe action.
+
+See `references/agent-context-patterns.md` for extended procedures, output format reference, and 2026 context window optimization details.
 
 ## When to Use
 
@@ -31,108 +33,13 @@ Use this skill when the work requires preserving the user's latest request, repo
 - prefer dynamically assembled context over static hardcoded context when both are available
 - validate that injected context (from RAG, MCP tools, or memory) is relevant to the current task
 
-## Context Engineering (2026)
-
-In 2026, agent context management extends beyond tracking user intent and evidence. Context Engineering is the discipline of assembling the right information into the model's context window at the right time while preventing attention degradation ("lost in the middle").
-
-When managing context for a task, enforce:
-
-- **Attention Budgeting & Smart Zones**: place invariant rules and current phase exit criteria in the top 10% (system instructions) and bottom 15% (recency prompt suffix); restrict middle zones to ephemeral working scratchpads
-- **PromptOps Lifecycle**: enforce strict Write-Select-Compress-Isolate flow across all multi-turn interactions
-- **Context Caching**: leverage Anthropic Prompt Caching and Gemini `cachedContent` for static tool lists and baseline architecture definitions to reduce TTFT and token costs
-- **Staleness & Conflict Resolution**: verify timestamps of retrieved data; when external tools report state differing from memory, flag the contradiction and let verified live state supersede stale memory
-- **Provenance & Zero Poisoning**: record origin of every injected context fragment; sanitize raw external data before feeding it into the primary reasoning buffer
-
 ## Suggested Process
 
-### 1. Restate The Active Goal Internally
-
-Identify:
-
-- the current user request
-- any newer correction
-- the expected output
-- whether the work is a bug, feature, review, or documentation task
-- what behavior must stay stable
-
-### 2. Gather Required Constraints
-
-Check the applicable source of truth:
-
-- repo rules
-- active role or workflow
-- relevant skill instructions
-- open validation requirements
-- current phase exit criteria if already established
-
-### 3. Track Evidence
-
-Keep a compact record of:
-
-- current phase and active owner
-- phase entry condition and exit condition
-- files inspected
-- decisions already made
-- commands or validators run
-- failures and fixes attempted
-- reproduction status or feature acceptance criteria when relevant
-- likely impact radius and dependent areas
-- unresolved assumptions
-
-### 4. Preserve Continuity
-
-After a long run, interruption, or context transition:
-
-- continue from the last confirmed state
-- re-check only the facts needed for the next action
-- avoid duplicating completed exploration
-- reopen the prior phase if new evidence invalidates an earlier conclusion
-- verify the final answer matches the newest request
-
-### 5. Report Clearly
-
-When reporting progress or completion, include only high-signal context:
-
-- current phase and active owner
-- what changed
-- what passed
-- what remains risky
-- what was skipped
-- what must happen before the next phase begins
-
-## Output Format
-
-Use this format when a task needs an internal or user-visible state checkpoint:
-
-```markdown
-## Working State
-
-Work type:
-- ...
-
-Current goal:
-- ...
-
-Phase control:
-- Current phase:
-- Active owner:
-- Exit criteria:
-
-Preserved behavior:
-- ...
-
-Evidence:
-- ...
-
-Impact radius:
-- ...
-
-Open questions or blockers:
-- ...
-
-Next safe action:
-- ...
-```
+1. **Restate The Active Goal Internally**: Identify the current user request, any newer correction, expected output, work type, and preserved behavior.
+2. **Gather Required Constraints**: Check repo rules, active role/workflow, relevant skills, open validation requirements, and phase exit criteria.
+3. **Track Evidence**: Record phase/owner, entry/exit conditions, files inspected, decisions made, validators run, failures/fixes, reproduction status, impact radius, and unresolved assumptions.
+4. **Preserve Continuity**: Continue from last confirmed state, re-check only needed facts, avoid duplicating exploration, reopen prior phase if evidence invalidates conclusions, verify final answer matches newest request.
+5. **Report Clearly**: Include phase/owner, what changed, what passed, risks, what was skipped, and prerequisites for next phase.
 
 ## Checklist
 
@@ -155,6 +62,24 @@ When the context state is consumed by another agent or persisted as durable stat
 - For local persistence only, write `STATE.json` (or `NOTES.md`) as a JSON state file.
 
 Skip structured emission for purely internal session continuity that does not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
 
 ## Failure Modes
 
@@ -180,8 +105,3 @@ Skip structured emission for purely internal session continuity that does not cr
 - **agent-handoff**: Produce a concise continuation or completion summary
 - **navigate-service**: Gather codebase context for service work
 - **meeting-review**: Structure multi-perspective decisions
-
-### 2026: Context Window Optimization
-
-- **Position-aware context assembly:** Avoid "lost-in-the-middle" degradation in large-context models. Place the most critical instructions at the beginning AND end of the context window. Use LLMLingua-2 compression for middle-of-context content that must be preserved but can be compressed.
-- **Anthropic/Gemini context caching:** For repeated large system prompts (tools list, documents), use Anthropic's prompt caching or Gemini's `cachedContent` API to reduce TTFT and token costs by 60 to 90 percent.

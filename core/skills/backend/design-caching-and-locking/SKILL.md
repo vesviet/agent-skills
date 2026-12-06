@@ -1,8 +1,8 @@
 ---
 name: design-caching-and-locking
 description: Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protection (singleflight / XFetch), and hot-spot key mitigation without split-brain or race conditions. Use when building distributed locks, inventory reservations, rate limiters, session/JTI caches, or flash-sale hot-key pipelines.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Design Caching and Locking
@@ -60,6 +60,16 @@ Use skill: `write-tests`. Simulate parallel checkout bursts, expired lease takeo
 When caching or locking alters cross-service contracts or rollout configuration, emit:
 
 - **`contracts/schemas/implementation-result.json`** documenting Lua scripts, key prefixes, TTLs, and concurrency test results.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
+| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
+| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
+| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
+| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
 
 ## Failure Modes
 

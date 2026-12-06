@@ -1,17 +1,8 @@
 ---
 name: mix-dynamic-game-audio
 description: Architect dynamic game audio hierarchies, bus mixers, sidechain ducking, adaptive music stem crossfading, and pooled 3D positional sound emitters. Use when implementing interactive soundscapes, adaptive music states, or spatial SFX systems.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Mix Dynamic Game Audio
@@ -55,6 +46,24 @@ When completing dynamic game audio implementation, emit:
 - [ ] Sidechain ducking attenuates music and ambience cleanly during dialogue or heavy impacts
 - [ ] 3D spatial emitters configure distance attenuation curves and occlusion low-pass filtering
 - [ ] Adaptive music stems transition smoothly across game states without timeline drift
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

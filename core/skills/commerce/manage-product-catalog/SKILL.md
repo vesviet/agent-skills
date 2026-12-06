@@ -1,13 +1,15 @@
 ---
 name: manage-product-catalog
 description: Build or maintain a product catalog including product creation, variant management (size, color, SKU), pricing, and inventory synchronization across channels. Use when adding, updating, or structuring product data in an e-commerce system.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---
 
 # Manage Product Catalog
 
 Use this skill when the task involves designing the data model or implementing the CRUD operations for products, product variants, categories, pricing, and stock levels in an e-commerce context.
+
+See `references/product-catalog-patterns.md` for extended 2026 architecture patterns and detailed process.
 
 ## When to Use
 
@@ -52,6 +54,20 @@ When the catalog change is consumed by a storefront, a marketplace sync, or a do
 
 Skip emission for read-only catalog queries that do not cross a role boundary.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
+| "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |
+
+## Red Flags
+
+- Missing PCI DSS compliance checks
+- No webhook signature validation
+- Missing idempotency keys
+- Untested checkout edge cases
+
 ## Failure Modes
 
 - **Duplicate SKU**: a SKU collision is created at the application layer. Mitigation: enforce SKU uniqueness at the database constraint level; reject duplicate inserts.
@@ -80,71 +96,15 @@ Skip emission for read-only catalog queries that do not cross a role boundary.
 
 ## Suggested Process
 
-### 1. Define the Product Data Model
-
-Clarify before building:
-
-- what are the product types (simple, configurable/variant, bundle, digital)?
-- which attributes are shared across variants (description, images) vs variant-specific (price, SKU, weight, stock)?
-- what category taxonomy structure is required (flat list, nested tree)?
-- what pricing model applies (fixed, tiered, time-limited sale)?
-
-### 2. Implement Product and Variant Structure
-
-- create a `Product` entity with shared fields: name, description, slug, images, category, status
-- create a `ProductVariant` entity with: SKU, price, compare-at price, weight, stock quantity, and attribute options (e.g., `size: M`, `color: blue`)
-- enforce uniqueness constraint on SKU at the database level
-- generate URL-friendly slugs from product names; ensure uniqueness
-
-### 3. Implement Inventory Management
-
-- store `quantity_on_hand` per variant — never per product
-- implement `reserve_stock(variant_id, qty)` and `release_stock(variant_id, qty)` as atomic transactions
-- expose `is_in_stock` as a computed property: `quantity_on_hand - reserved_quantity > 0`
-- implement a low-stock threshold alert mechanism for operations teams
-
-### 4. Implement Pricing and Promotions Support
-
-- store `price` and `compare_at_price` (strike-through) separately to support sale display
-- support scheduled price changes with `effective_from` and `effective_until` timestamps
-- never compute price purely on the client side; always resolve from the server
-
-### 5. Implement Multi-channel Sync (when applicable)
-
-- if syncing from an external source (POS, ERP, supplier feed), treat the external system as source of truth
-- implement idempotent upsert by SKU to safely re-run sync without duplicating products
-- log sync runs with counts of created, updated, and failed records
+1. **Define the Product Data Model**: Clarify product types (simple, variant, bundle, digital), shared vs variant-specific attributes, category taxonomy, pricing model.
+2. **Implement Product and Variant Structure**: Create `Product` entity (name, description, slug, images, category, status); create `ProductVariant` entity (SKU, price, compare-at price, weight, stock, attribute options); enforce SKU uniqueness at DB level; generate URL-friendly slugs.
+3. **Implement Inventory Management**: Store `quantity_on_hand` per variant; implement atomic `reserve_stock`/`release_stock`; expose `is_in_stock` computed property; configure low-stock alerts.
+4. **Implement Pricing and Promotions**: Store `price` and `compare_at_price` separately; support scheduled price changes with `effective_from`/`effective_until`; always resolve price server-side.
+5. **Implement Multi-channel Sync**: Treat external system as source of truth; implement idempotent upsert by SKU; log sync runs with created/updated/failed counts.
 
 ## 2026 Catalog Architecture Patterns
 
-### Semantic Vector Search Layer (Production Standard)
-- **Embeddings**: `text-embedding-3-large` or Cohere `embed-v4` on write/update
-- **Storage**: `pgvector` (PostgreSQL) or Pinecone
-- **Hybrid Fusion**: BM25 + dense vector via Reciprocal Rank Fusion (RRF)
-
-### AI Content Governance Pipeline (Mandatory)
-- **Review Gate**: Human review REQUIRED before `published` status
-- **Audit Metadata**: `generated_by`, `reviewed_by`, `generated_at`, `generation_model`
-- **Brand Voice Validation**: Automated banned words, claim accuracy, brand guidelines checks
-- **Draft Status**: Unreviewed AI output = `draft` (never `published`)
-
-### Event-Sourced Inventory
-- **Publish Mutations**: Inventory adjustments/reservations → Kafka/Cloudflare Queues immediately
-- **Consumers**: Search indexes, fulfillment dispatchers, AI shopping agents
-- **No DB Locking**: Eventual consistency via event stream
-- **CDC Alternative**: Debezium for database → Kafka
-
-### Knowledge Graph + GraphRAG
-- **Graph DBs**: Neo4j, Neptune, TigerGraph, Memgraph for recommendations, compatibility, bundles
-- **GraphRAG Pattern**: Structured subgraphs → LLM chains for grounded recommendations
-- **Entity Resolution**: Validated against labels, CDC from Salesforce/Jira/GitHub/ServiceNow/SQL via Kafka/Airbyte
-- **Pydantic Schema Enforcement**: All entities/relations/LLM outputs validated — drift fails in CI
-- **Cited Reasoning**: GraphCypherQAChain for NL → Cypher → structured results + Qdrant vectors → cited output
-
-### Vietnam Seller Verification (Decree 248/2026)
-- Seller verification gate before product publish (effective July 1, 2026)
-- Platform obligations: service standards, pricing, promotions, complaints
-- Electronic ID verification for sellers/livestreamers from Jan 1, 2027
+See `references/product-catalog-patterns.md` for detailed patterns: Semantic Vector Search Layer, AI Content Governance Pipeline, Event-Sourced Inventory, Knowledge Graph + GraphRAG, Vietnam Seller Verification.
 
 ## Checklist
 
@@ -184,5 +144,3 @@ Clarify before building:
 - **database-maintenance**: Maintain catalog indexes and handle bulk data operations
 - Companion reference: `references/semantic-vector-catalog-and-graphrag.md`
 - Companion example: `examples/hybrid-search-and-governance-pipeline.ts`
-
-Last updated: 2026-11-08

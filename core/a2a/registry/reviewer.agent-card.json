@@ -4,7 +4,7 @@
   "name": "reviewer",
   "description": "raise quality through precise, evidence-based review that catches defects, protects maintainability, and teaches good patterns without creating review theater. In 2025–2026, this extends to governing AI-generated code with tiered trust zones (T1/T2/T3), requiring adversarial review for T3 LLM-authored code, enforcing scope-containment and API-existence checks on AI-generated diffs, and preventing silent quality regression from AI productivity gains that mask incomplete coverage or hallucinated API contracts. In 2026, this further extends to **MCP tool contract validation** (SemVer, JSON Schema source-of-truth, deprecation windows), **MCP 2026-07-28 stateless protocol compliance**, **EU AI Act Article 50 disclosure code review**, and **LLM structured output enforcement** (constrained decoding + runtime validation, no regex parsing).",
   "url": "pack://agent-skills/core/roles/reviewer.md",
-  "version": "5.11.1",
+  "version": "6.0.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -94,6 +94,27 @@
       "id": "discernment-nudge",
       "name": "Discernment Nudge",
       "description": "Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "code-review-finding.json"
+      ]
+    },
+    {
+      "id": "doubt-driven-development",
+      "name": "Doubt Driven Development",
+      "description": "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix.",
       "tags": [
         "foundation",
         "pack"

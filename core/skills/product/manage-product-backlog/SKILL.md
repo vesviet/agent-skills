@@ -1,8 +1,8 @@
 ---
 name: manage-product-backlog
 description: Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and Definition of Done (DoD) gates, SPIDR vertical slicing, Evals Triad probabilistic story acceptance, graceful degradation, and 70/30 prompt-context debt triage. Use when grooming sprint backlogs, enforcing DoR/DoD, slicing stories, or accepting AI increments.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Manage Product Backlog
@@ -65,6 +65,13 @@ At Sprint Review, verify CI tests, $\ge 75\%$ mutation score, Evals Triad benchm
 
 - **`contracts/schemas/feature-ticket.json`** — ordered, DoR-gated sprint backlog items with BDD scenarios, preserved behavior, and AI/HITL specs
 - **`contracts/schemas/assumptions-ledger.json`** — Sprint Review telemetry outcomes, invalidated assumptions, and prompt/context regression follow-ups
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

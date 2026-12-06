@@ -2,7 +2,7 @@
 name: implement-auth
 description: Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis revocation, Row-Level Security, and worker runtime state isolation. Use when adding or hardening auth, tokens, sessions, or multi-tenant boundaries.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Implement Auth
@@ -67,6 +67,16 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 - **`contracts/schemas/api-contract-spec.json`** — Declares auth endpoints, security schemes (OAuth2/Bearer), token exchange shapes, and RFC 9457 error contracts.
 - **`contracts/schemas/implementation-result.json`** — Records files modified, security invariants tested, and sandbox test execution evidence.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
+| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
+| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
+| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
+| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
 
 ## Failure Modes
 

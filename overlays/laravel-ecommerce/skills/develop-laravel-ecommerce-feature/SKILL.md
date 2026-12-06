@@ -1,8 +1,8 @@
 ---
 name: develop-laravel-ecommerce-feature
 description: Develop features for Laravel 13 + Filament v4 e-commerce. Use when adding Filament admin resources, Blade pages, Livewire components, or e-commerce logic (cart, checkout, orders) in this project.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, astro_build, astro_check, astro_dev, run_tests]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
 
 # Develop Laravel Ecommerce Feature
@@ -76,6 +76,18 @@ Use this skill when building or modifying features in the Laravel e-commerce pla
 
 - Cart total calculation and checkout flow (Pest PHP).
 - Run: `php artisan test` or `./vendor/bin/pest`.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

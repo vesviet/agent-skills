@@ -2,7 +2,7 @@
 name: build-mcp-server
 description: Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend tools or resources to AI agents.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, mcp_call, run_tests, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'mcp_call', 'run_tests', 'execute_command']
 ---
 
 # Build MCP Server
@@ -60,6 +60,24 @@ Use skill: `add-telemetry-instrumentation`
 Use skill: `write-tests`
 - Test tool discovery via MCP Inspector or mock client initialization.
 - Author unit and integration tests covering happy paths, schema validation failures, and downstream error handling.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
+| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
+| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
+| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
+| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+
+## Red Flags
+
+- No boundary validation on API endpoints
+- Skipping auth/authorization checks
+- Implicit API contracts without schema validation
+- Missing migration scripts for schema changes
+- No blast radius assessment for shared module changes
 
 ## Failure Modes
 

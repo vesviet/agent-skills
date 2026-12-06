@@ -1,8 +1,8 @@
 ---
 name: deploy-proxyware-fleet
 description: Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Deploy Proxyware Fleet
@@ -111,6 +111,24 @@ When the DePIN fleet deployment is finalized or updated for handoff, emit:
 - Markdown summary of fleet performance, uptime metrics, epoch reward accrual, and compliance boundaries.
 
 Skip emission for local single-node test runs that do not cross role boundaries.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
+| "Proxy fleet doesn't need monitoring" | Deploy-proxyware-fleet requires health checks and scaling policies. |
+| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
+| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
+| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+
+## Red Flags
+
+- No REVIEW-SYSTEM LOCK enforcement
+- Missing proxy fleet health checks
+- Manual asset tracking processes
+- Unattributed campaign ROI
+- Unreviewed automation scripts
 
 ## Failure Modes
 

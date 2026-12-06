@@ -1,8 +1,8 @@
 ---
 name: decompose-agentic-system
 description: Architect recursive system and task decomposition for large-scale multi-agent architectures (100+ files, 50K+ tokens), DAG dependency trees, disk-backed persistent planning (planning-with-files), anti-context-rot mechanisms, NHI autonomy-tier classification, and policy-as-code fitness functions. Use when scoping complex multi-agent workflows, establishing durable markdown planning, isolating agent blast radiuses, or preventing LLM context rot.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build, run_tests]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
+version: 1.0.0
 ---
 
 # Decompose Agentic System
@@ -58,6 +58,24 @@ When decomposition and planning architecture is established:
 
 - **`contracts/schemas/adr-spec.json`**: Primary architectural decision record specifying DAG topology, persistent planning protocols, NHI autonomy tiers, and fitness functions.
 - **`contracts/schemas/architecture-options.json`**: Comparative analysis evaluating decomposition granularities, state persistence strategies, and sandbox isolation boundaries.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+
+## Red Flags
+
+- Delegating prohibited skills outside role toolbox
+- Skipping contract validation on returned artifacts
+- Assuming worker has prior conversation context
+- Accepting failed delegations without retry/escalation
+- Not tracking token usage and model for cost observability
 
 ## Failure Modes
 

@@ -69,7 +69,7 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
     """Verifies that validate-discovery-manifests.py is properly wired into validate-all.py."""
 
     def test_validator_registration_and_count(self):
-        """validate-all.py VALIDATORS tuple must contain exactly 21 validators including validate-discovery-manifests.py."""
+        """validate-all.py VALIDATORS tuple must contain exactly 23 validators including validate-discovery-manifests.py."""
         code = VALIDATE_ALL_SCRIPT.read_text(encoding="utf-8")
         self.assertIn('"validate-discovery-manifests.py"', code)
 
@@ -83,9 +83,10 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
                     if isinstance(target, ast.Name) and target.id == "VALIDATORS":
                         if isinstance(node.value, ast.Tuple):
                             validators = [elt.value for elt in node.value.elts if isinstance(elt, ast.Constant)]
-        self.assertEqual(len(validators), 21, f"Expected 21 validators in VALIDATORS tuple, found {len(validators)}")
+        self.assertEqual(len(validators), 23, f"Expected 23 validators in VALIDATORS tuple, found {len(validators)}")
         self.assertIn("validate-discovery-manifests.py", validators)
-        self.assertEqual(validators[-1], "validate-discovery-manifests.py", "Expected validate-discovery-manifests.py to be registered at index 20")
+        self.assertIn("validate-routing.py", validators)
+        self.assertEqual(validators[-1], "run-pressure-evals.py", "Expected run-pressure-evals.py to be registered last")
 
     def test_clean_master_validator_sequential_exit_0(self):
         """validate-all.py in default text mode passes with exit code 0."""
@@ -95,15 +96,15 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
         self.assertIn("All core validators passed.", proc.stdout)
 
     def test_clean_master_validator_json_format(self):
-        """validate-all.py --format json outputs complete and schema-valid JSON report with 21 passed validators."""
+        """validate-all.py --format json outputs complete and schema-valid JSON report with 23 passed validators."""
         proc = run_master_validator(["--parallel", "--format", "json"], timeout=60.0)
         self.assertEqual(proc.returncode, 0)
         data = json.loads(proc.stdout)
         self.assertEqual(data.get("tool"), "agent-pack-validator")
         self.assertTrue(data.get("passed"))
         self.assertEqual(data.get("failed"), 0)
-        self.assertEqual(data.get("total"), 21)
-        self.assertEqual(len(data.get("results", [])), 21)
+        self.assertEqual(data.get("total"), 23)
+        self.assertEqual(len(data.get("results", [])), 23)
 
         # Locate validate-discovery-manifests.py in results
         results_by_name = {r["name"]: r for r in data["results"]}
@@ -114,7 +115,7 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
         self.assertEqual(len(dm_result["errors"]), 0)
 
     def test_clean_master_validator_sarif_format(self):
-        """validate-all.py --format sarif outputs SARIF 2.1.0 with 21 rules and empty results on clean repo."""
+        """validate-all.py --format sarif outputs SARIF 2.1.0 with 23 rules and empty results on clean repo."""
         proc = run_master_validator(["--parallel", "--format", "sarif"], timeout=60.0)
         self.assertEqual(proc.returncode, 0)
         sarif = json.loads(proc.stdout)
@@ -124,7 +125,7 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
         self.assertEqual(len(runs), 1)
 
         rules = runs[0].get("tool", {}).get("driver", {}).get("rules", [])
-        self.assertEqual(len(rules), 21)
+        self.assertEqual(len(rules), 23)
         rule_ids = {r["id"] for r in rules}
         self.assertIn("validate_discovery_manifests", rule_ids)
 
@@ -179,7 +180,7 @@ class TestInjectedFailurePropagation(unittest.TestCase):
             data = json.loads(proc.stdout)
             self.assertFalse(data["passed"])
             self.assertEqual(data["failed"], 1)
-            self.assertEqual(data["total"], 21)
+            self.assertEqual(data["total"], 23)
 
             dm_entry = next(r for r in data["results"] if r["name"] == "validate-discovery-manifests.py")
             self.assertFalse(dm_entry["passed"])
@@ -255,7 +256,7 @@ class TestFailFastMechanics(unittest.TestCase):
     """Verifies that --fail-fast interrupts immediately upon validator failure."""
 
     def test_fail_fast_on_early_validator_stops_subsequent_execution(self):
-        """When an early validator fails, --fail-fast halts after 1 validator instead of executing all 21."""
+        """When an early validator fails, --fail-fast halts after 1 validator instead of executing all 23."""
         claude_md = REPO_ROOT / "CLAUDE.md"
         claude_bak = REPO_ROOT / "CLAUDE.md.challenger_bak"
         claude_md.rename(claude_bak)
@@ -264,7 +265,7 @@ class TestFailFastMechanics(unittest.TestCase):
             proc_no_ff = run_master_validator(["--format", "json"], timeout=60.0)
             self.assertEqual(proc_no_ff.returncode, 1)
             data_no_ff = json.loads(proc_no_ff.stdout)
-            self.assertEqual(data_no_ff["total"], 21, "Without fail-fast, all 21 validators must run")
+            self.assertEqual(data_no_ff["total"], 23, "Without fail-fast, all 23 validators must run")
 
             # 2. With fail-fast: halts immediately on validator #1 (validate-rules.py)
             proc_ff = run_master_validator(["--fail-fast", "--format", "json"], timeout=30.0)
@@ -389,7 +390,7 @@ class TestSarifSchemaCompliance(unittest.TestCase):
         self.assertEqual(driver.get("version"), "4.1.0")
 
         rules = driver.get("rules", [])
-        self.assertEqual(len(rules), 21)
+        self.assertEqual(len(rules), 23)
         for r in rules:
             self.assertIn("id", r)
             self.assertIn("name", r)
@@ -428,6 +429,8 @@ class TestSarifSchemaCompliance(unittest.TestCase):
             "validate_thirdparty_skills",
             "validate_skill_security",
             "validate_discovery_manifests",
+            "validate_routing",
+            "run_pressure_evals",
         ]
         self.assertEqual(rule_ids, expected_rule_ids)
 

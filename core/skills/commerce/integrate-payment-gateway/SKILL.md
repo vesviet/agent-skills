@@ -1,8 +1,8 @@
 ---
 name: integrate-payment-gateway
 description: Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce application. Use when adding, replacing, or auditing a payment provider's checkout, refund, or webhook flow.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---
 
 # Integrate Payment Gateway
@@ -102,6 +102,13 @@ Answer before building:
 - [ ] idempotency keys on all charge/capture calls, safe error mapping, and refund validation against original charge ID
 - [ ] zero PAN/CVV in logs or responses (EMVCo Network Tokens + sandbox replay tested)
 - [ ] BNPL messaging, A2A settlement webhooks + inventory TTL, and HTTP 402 MPP/x402 validated (`npx mppx@latest validate`) + webhook replay tested
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
+| "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |
 
 ## Failure Modes
 

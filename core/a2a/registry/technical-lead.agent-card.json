@@ -4,7 +4,7 @@
   "name": "technical-lead",
   "description": "turn architecture and requirements into a delivery-ready technical plan, guide implementation quality, and keep engineering decisions aligned without losing sight of logic correctness, regression risk, or rollout impact. In 2025–2026, this includes governing AI-assisted development (LLM-generated code quality and risks), applying progressive delivery patterns to limit blast radius, and calibrating quality gates against the AI productivity paradox where higher velocity can mask quality degradation.",
   "url": "pack://agent-skills/core/roles/technical-lead.md",
-  "version": "5.11.1",
+  "version": "6.0.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -159,6 +159,69 @@
       "description": "Add or update logging, metrics, and tracing by following the repo's observability patterns and OpenTelemetry (OTel) GenAI Semantic Conventions. Use when a service, feature, endpoint, job, or integration needs operational visibility — including AI/LLM features requiring token-level tracing (gen_ai.usage.tokens, gen_ai.response.model, TTFT), kernel-level eBPF socket telemetry, and MWMBR SLI recording rules.",
       "tags": [
         "platform",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "technical-delivery-plan.json"
+      ]
+    },
+    {
+      "id": "source-driven-development",
+      "name": "Source Driven Development",
+      "description": "Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "technical-delivery-plan.json"
+      ]
+    },
+    {
+      "id": "incremental-implementation",
+      "name": "Incremental Implementation",
+      "description": "Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.",
+      "tags": [
+        "foundation",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "technical-delivery-plan.json"
+      ]
+    },
+    {
+      "id": "constraint-driven-development",
+      "name": "Constraint Driven Development",
+      "description": "Define quality bars and constraints upfront: interview → quality bar → CONSTRAINTS.md → place checks by cost → enforce. Catches agents silencing checks, skipping tests to get green, and drifting from requirements.",
+      "tags": [
+        "foundation",
         "pack"
       ],
       "inputModes": [

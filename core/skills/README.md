@@ -2,7 +2,7 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 181 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **195 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 185 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **199 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
@@ -56,7 +56,7 @@ Context engineering, token optimization, prompt injection defense, and empirical
 - `agent-evaluation`
 - `memory-hygiene`
 
-### Foundation (20)
+### Foundation (24)
 
 Cross-cutting portable skills:
 
@@ -64,17 +64,21 @@ Cross-cutting portable skills:
 - `ai-risk-assessment`
 - `combinatorial-testing`
 - `conduct-research`
+- `constraint-driven-development`
 - `create-migration`
 - `design-review`
 - `design-ux-flow`
 - `discernment-nudge`
+- `doubt-driven-development`
 - `hostile-component-stress-testing`
 - `incident-report`
+- `incremental-implementation`
 - `performance-profiling`
 - `plan-technical-delivery`
 - `playwright-evidence-qa`
 - `refactor-legacy-code`
 - `release-notes`
+- `source-driven-development`
 - `systematic-debugging`
 - `verify-formal-properties`
 - `webapp-server-runner`

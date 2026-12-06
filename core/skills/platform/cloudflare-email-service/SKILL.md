@@ -1,8 +1,8 @@
 ---
 name: cloudflare-email-service
 description: Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routing). Use when building email sending (Workers binding or REST API), email routing, Agents SDK email handling, or integrating email into any app — Workers, Node.js, Python, Go, etc. Also use for email deliverability, SPF/DKIM/DMARC, wrangler email setup, MCP email tools, or when a coding agent needs to send emails. Even for simple requests like "add email to my Worker" — this skill has critical config details.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, wrangler_deploy, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
 
 # Cloudflare Email Service
@@ -141,6 +141,24 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
 
 Skip emission for solo refactor work where no downstream handoff is expected.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 

@@ -2,7 +2,7 @@
 name: optimize-seo
 description: Research search intent, define keywords, produce SEO content briefs, audit on-page elements, optimize for AI search visibility (GEO/AEO), specify structured data, enforce E-E-A-T quality gates, and deliver metadata and recommendations without owning full article drafting or technical deployment. Use when planning publishable content, reviewing drafts before release, mapping internal links, interpreting Search Console signals, or ensuring AI citation readiness.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
 
 # Optimize SEO
@@ -145,6 +145,20 @@ When completing search intent analysis, keyword planning, on-page audits, or mul
 
 Skip emission for quick ad-hoc keyword checks that do not feed downstream editorial workflows.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
+| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+
+## Red Flags
+
+- No technical SEO audit before publishing
+- Missing schema markup implementation
+- Content repurposed without audit
+- No keyword/intent validation
+
 ## Failure Modes
 
 - **Cannibalization ignored**: two pages target the same primary keyword and split ranking. Mitigation: run the keyword-to-page mapping check pre-publish; resolve overlap by consolidation, intent differentiation, canonical, 301-redirect, or anchor cleanup.
@@ -177,4 +191,3 @@ Skip emission for quick ad-hoc keyword checks that do not feed downstream editor
 - **analyze-data**: formal GSC/CTR tables and AI citation tracking when SEO Analyst needs verified baselines
 - **write-documentation**: metric catalogs or SEO playbooks for a site
 - **agent-delegation**: delegate drafting to Content Writer or technical work to Frontend
-

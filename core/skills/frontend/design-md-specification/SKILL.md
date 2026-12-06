@@ -2,7 +2,7 @@
 name: design-md-specification
 description: Use when generating machine-readable DESIGN.md documents, specifying YAML frontmatter design tokens, enforcing two-tier token architectures, calculating concentric radii, and codifying tabular-nums standards.
 version: 1.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
 ---
 
 # Design Md Specification
@@ -70,6 +70,24 @@ When authoring or updating design specifications, emit `contracts/schemas/design
 - `contract_type`: `"design-tokens-spec"`
 - `spec_id`: Unique token specification ID.
 - `tokens`: Complete token dictionary covering color, typography, radii, spacing, and elevation.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 

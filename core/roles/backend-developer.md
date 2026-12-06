@@ -215,6 +215,8 @@ Contracts owned by other roles — do not author these as Backend Developer:
 - `add-telemetry-instrumentation`
 - `setup-llm-gateway`
 - `security-audit`
+- `source-driven-development`
+- `incremental-implementation`
 
 ### Prohibited Skills
 

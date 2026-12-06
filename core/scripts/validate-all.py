@@ -45,6 +45,8 @@ VALIDATORS = (
     "validate-thirdparty-skills.py",
     "validate-skill-security.py",
     "validate-discovery-manifests.py",
+    "validate-routing.py",
+    "run-pressure-evals.py",
 )
 
 TOOL_NAME = "agent-pack-validator"
@@ -138,15 +140,45 @@ def emit_sarif(results: list[ValidatorResult]) -> None:
     rules: list[dict] = []
     rule_ids: set[str] = set()
 
+    # Rule metadata with fix suggestions
+    RULE_METADATA = {
+        "validate_rules": {"description": "Validate rules syntax and structure", "fix": "Run `python core/scripts/validate-rules.py` for details"},
+        "validate_skills": {"description": "Validate skill frontmatter and structure", "fix": "Check skill frontmatter matches schema; run `python core/scripts/validate-skills.py`"},
+        "validate_roles": {"description": "Validate role definitions", "fix": "Ensure role toolbox references valid skills; run `python core/scripts/validate-roles.py`"},
+        "validate_workflows": {"description": "Validate workflow structure", "fix": "Check workflow steps have Role tags; run `python core/scripts/validate-workflows.py`"},
+        "validate_packs": {"description": "Validate pack manifests", "fix": "Verify pack manifest.yaml structure; run `python core/scripts/validate-packs.py`"},
+        "validate_overlays": {"description": "Validate overlay skills", "fix": "Check overlay skills follow conventions; run `python core/scripts/validate-overlays.py`"},
+        "validate_2026_compliance": {"description": "Validate 2026 compliance requirements", "fix": "Ensure ASI/ASVS/AST checks pass; run `python core/scripts/validate-2026-compliance.py`"},
+        "validate_contracts": {"description": "Validate A2A contract schemas", "fix": "Check JSON schemas are valid; run `python core/scripts/validate-contracts.py`"},
+        "validate_a2a_compliance": {"description": "Validate A2A protocol compliance", "fix": "Verify agent cards and task flows; run `python core/scripts/validate-a2a-compliance.py`"},
+        "validate_agent_cards": {"description": "Validate agent card definitions", "fix": "Check agent cards conform to A2A spec; run `python core/scripts/validate-agent-cards.py`"},
+        "validate_standardization": {"description": "Validate skill/role standardization", "fix": "Check naming and structure conventions; run `python core/scripts/validate-standardization.py`"},
+        "validate_version_sync": {"description": "Validate version synchronization", "fix": "Run `python core/scripts/generate-index.py` and `python core/scripts/validate-version-sync.py`"},
+        "validate_indexes": {"description": "Validate generated indexes", "fix": "Run `python core/scripts/generate-index.py` and `python core/scripts/generate-a2a-registry.py`"},
+        "validate_policy_consistency": {"description": "Validate policy consistency", "fix": "Check action-boundaries.yaml and data-classification.yaml; run `python core/scripts/validate-policy-consistency.py`"},
+        "validate_skill_ownership": {"description": "Validate skill ownership toolbox lock", "fix": "Ensure skills have primary owners; run `python core/scripts/validate-skill-ownership.py`"},
+        "validate_skill_sections": {"description": "Validate skill governance sections", "fix": "Add Common Rationalizations and Red Flags sections; run `python core/scripts/validate-skill-sections.py`"},
+        "validate_contract_coverage": {"description": "Validate contract coverage", "fix": "Ensure skills declare output contracts; run `python core/scripts/validate-contract-coverage.py`"},
+        "validate_golden_evals": {"description": "Validate golden evaluation benchmarks", "fix": "Check eval benchmarks exist; run `python core/scripts/validate-golden-evals.py`"},
+        "validate_thirdparty_skills": {"description": "Validate third-party skills", "fix": "Check third-party skill licenses; run `python core/scripts/validate-thirdparty-skills.py`"},
+        "validate_skill_security": {"description": "Validate skill security (OWASP AST02)", "fix": "Check for supply chain risks; run `python core/scripts/validate-skill-security.py`"},
+        "validate_discovery_manifests": {"description": "Validate discovery manifests", "fix": "Regenerate INDEX_TIER1.json; run `python core/scripts/generate-tier1-index.py`"},
+        "validate_routing": {"description": "Validate skill routing collisions", "fix": "Check skill descriptions for uniqueness; run `python core/scripts/validate-routing-collisions.py`"},
+        "run_pressure_evals": {"description": "Validate pressure scenario evaluations", "fix": "Ensure pressure scenarios pass; run `python core/scripts/run-pressure-evals.py --mode validate`"},
+    }
+
     for r in results:
         rule_id = r.name.removesuffix(".py").replace("-", "_")
         if rule_id not in rule_ids:
             rule_ids.add(rule_id)
+            meta = RULE_METADATA.get(rule_id, {})
             rules.append(
                 {
                     "id": rule_id,
                     "name": r.name.removesuffix(".py").replace("-", " ").title(),
                     "shortDescription": {"text": f"Agent pack validator: {r.name}"},
+                    "fullDescription": {"text": meta.get("description", f"Agent pack validator: {r.name}")},
+                    "help": {"text": meta.get("fix", "Run the validator for details"), "markdown": meta.get("fix", "Run the validator for details")},
                     "defaultConfiguration": {"level": "error"},
                 }
             )

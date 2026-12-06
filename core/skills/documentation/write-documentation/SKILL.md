@@ -1,8 +1,8 @@
 ---
 name: write-documentation
 description: Draft or update technical documentation by following the repo's existing doc structure, audience needs, Diátaxis framework, and source-of-truth boundaries. Use when writing or updating README files, service docs, runbooks, architecture overviews, integration notes, or change explanations.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write Documentation
@@ -42,6 +42,21 @@ content management system, or another cross-role handoff, emit:
 - Reference docs are auto-generated from the OpenAPI/AsyncAPI spec; the spec is the source of truth and the doc handoff points to the spec, not a hand-typed endpoint list.
 
 Skip emission for trivial inline edits that do not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
+| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
+| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+
+## Red Flags
+
+- Missing documentation_deltas in delivery plan
+- No LLMs.txt configuration
+- Stale technology radar
+- No structured documentation frameworks
 
 ## Failure Modes
 

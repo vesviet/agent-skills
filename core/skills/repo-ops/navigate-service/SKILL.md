@@ -1,8 +1,8 @@
 ---
 name: navigate-service
 description: Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
 ---
 
 # Navigate Service
@@ -68,6 +68,20 @@ Structure service overviews as: 1) Service purpose, 2) Entrypoints & primary flo
 - [ ] config source, build steps, and rollout/runtime constraints noted
 - [ ] confirmed facts separated from assumptions (zero secrets/PII in summary)
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
+| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+
+## Red Flags
+
+- Rubber-stamp code reviews
+- Non-conventional commit messages
+- Missing service navigation context
+- No troubleshooting runbooks
+
 ## Failure Modes
 
 - **Wrong file from AI search**: AI tools misattribute behavior. Mitigation: verify every suggested file against source before citing.
@@ -92,4 +106,3 @@ Structure service overviews as: 1) Service purpose, 2) Entrypoints & primary flo
 - **meeting-review**: Run a structured cross-role review
 - Companion reference: [`references/service-topology-mapping-guide.md`](references/service-topology-mapping-guide.md)
 - Companion example: [`examples/service-boundary-map-example.md`](examples/service-boundary-map-example.md)
-

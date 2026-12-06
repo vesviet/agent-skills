@@ -1,8 +1,8 @@
 ---
 name: webapp-server-runner
-description: "Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup."
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+description: Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup.
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # webapp-server-runner
@@ -36,6 +36,24 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_
 - [ ] Process cleanup handles SIGTERM/SIGINT signals cleanly without socket collisions.
 - [ ] Test command returncode propagates accurately to the caller.
 - [ ] Test execution failures capture tripartite evidence (screenshot + DOM + console).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+
+## Red Flags
+
+- Starting code without written requirements
+- Asking "should I just start building?" before clarifying done
+- Skipping verification checklists
+- Point estimates without uncertainty bounds (P10/P50/P90)
+- No acceptance criteria for deliverables
 
 ## Failure Modes
 

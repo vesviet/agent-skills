@@ -2,7 +2,7 @@
 name: security-audit
 description: Review code, configuration, and service behavior for security risks by checking trust boundaries, secret handling, auth, validation, and operational exposure, applying OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting focused security reviews of changes, pre-deployment audits, or full-service risk assessments.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Security Audit
@@ -110,6 +110,16 @@ When an active CVE is identified:
 - [ ] SLSA Level 3 supply chain integrity checked for production builds
 - [ ] EU CRA readiness checked for products in EU scope: 24h reporting runbook live (since 2026-09-11), support period declared, SBOM pipeline building toward the 2027-12-11 gate
 - [ ] PQC readiness checked: CBOM crypto inventory present, hybrid TLS (X25519MLKEM768) enabled server-side, no quantum-vulnerable-only crypto for long-lived data
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
 
 ## Failure Modes
 

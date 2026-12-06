@@ -49,6 +49,10 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run all pack validators (SARIF 2.1.0)
         run: python core/scripts/validate-all.py --format sarif > agent-pack.sarif
+      - name: Routing collision validation (Tier 2)
+        run: python core/scripts/validate-routing-collisions.py
+      - name: Pressure scenario validation (Tier 3)
+        run: python core/scripts/run-pressure-evals.py --mode validate
       - name: Upload SARIF to Code Scanning
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4

@@ -1,8 +1,8 @@
 ---
 name: manage-agent-identity
 description: Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provisioning scoped credentials, enforcing just-in-time access, behavioral baseline monitoring, and secure offboarding. Use when onboarding a new agent role to production, rotating agent credentials, auditing active agent sessions, or responding to anomalous agent behavior.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Manage Agent Identity
@@ -32,7 +32,7 @@ Aligned with **IMDA Model AI Governance Framework for Agentic AI (2026)**, **NIS
 ## Suggested Process
 
 ### 1. Register NHI Identity & Human Owner
-Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "5.11.1"`, and `policy_profile` (`action-boundaries.yaml`).
+Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "6.0.0"`, and `policy_profile` (`action-boundaries.yaml`).
 
 ### 2. Provision Just-In-Time Attenuated Tokens
 Mint short-lived SVID/RFC 8693 tokens scoped solely to declared endpoints/files; inject via secret manager at runtime (never in committed files or agent cards).
@@ -71,6 +71,16 @@ Track tool invocations against baseline continuously; upon completion or anomaly
 
 - **`agent_identity.yaml` & `session_baseline.yaml`** — inline/repo registration and behavioral envelope manifests
 - **`contracts/schemas/incident-report.json`** — mandatory machine handoff for post-session audit trails or anomaly-triggered revocations (`produced_by_role` set cleanly)
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

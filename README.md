@@ -1,8 +1,8 @@
 # Agent Skills — Engineering & Multi-Agent Pack
 
-**Version 5.11.1** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
+**Version 6.0.0** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
 
-> **Catalog**: **40 Roles** · **195 Skills** (181 Core + 14 Overlays) · **25 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
+> **Catalog**: **40 Roles** · **199 Skills** (185 Core + 14 Overlays) · **25 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
 > **Standards**: OWASP ASI01-10 · OWASP AST01-10 · EU AI Act Article 50 · A2A 1.0 · MCP 2026-07-28 · WCAG 2.2 · Core Web Vitals INP  
 > **Navigation**: [Master Index (`INDEX.md`)](INDEX.md) · [Machine Registry (`role-skill-index.json`)](core/a2a/.well-known/role-skill-index.json) · [Contributing Guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
@@ -73,14 +73,14 @@ git submodule add <repo-url> agent-skills
 
 ## Core Catalog Overview
 
-### 1. Skills by Domain (195 Total: 181 Core + 14 Overlays)
+### 1. Skills by Domain (199 Total: 185 Core + 14 Overlays)
 
 Full searchable inventory: [`core/skills/README.md`](core/skills/README.md)
 
 | Domain Group | Categories & Representative Capabilities |
 |---|---|
 | **Agent & AI Systems** | **`agent`** (25), **`ai`** (2), **`ai-agent`** (3) — A2A 1.0 protocol, graph orchestration, context compaction, semantic memory, MCP server architecture, skill TDD (`author-agent-skills`), vLLM v1 inference (`deploy-vllm-inference`) |
-| **Software Engineering** | **`foundation`** (20), **`backend`** (9), **`frontend`** (17), **`mobile`** (2), **`repo-ops`** (5) — API endpoints, auth, Postgres optimization, UI components, design systems, systematic debugging, 6-property verification (`verify-formal-properties`), code/service review |
+| **Software Engineering** | **`foundation`** (24), **`backend`** (9), **`frontend`** (17), **`mobile`** (2), **`repo-ops`** (5) — API endpoints, auth, Postgres optimization, UI components, design systems, systematic debugging, 6-property verification (`verify-formal-properties`), code/service review |
 | **Cloud & Platform** | **`platform`** (20), **`security-data`** (13) — AWS OpenTofu/Crossplane (`aws-infrastructure`), EKS Karpenter (`deploy-aws-eks-workloads`), Cloudflare Workers/DO, GPU FinOps, LLM gateway, MAESTRO threat modeling, AI red-teaming & incident containment |
 | **Product, Business & QA** | **`product`** (7), **`business`** (3), **`meetings-analysis`** (3) — continuous discovery, DEEP backlog & DoR/DoD, Monte Carlo P85, RICE/WSJF roadmaps, SaaS metrics, BABOK requirements elicitation, story mapping, panel reviews |
 | **Specialized Verticals** | **`gamedev`** (20), **`commerce`** (6), **`content`** (6), **`seo`** (2), **`mmo`** (8), **`legal-compliance`** (3), **`education`** (5), **`document`** (4), **`documentation`** (3) |

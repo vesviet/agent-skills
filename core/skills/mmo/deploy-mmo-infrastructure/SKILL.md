@@ -1,8 +1,8 @@
 ---
 name: deploy-mmo-infrastructure
 description: Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Deploy MMO Infrastructure
@@ -115,6 +115,24 @@ When the infrastructure change is consumed by an infra agent, a release pipeline
 - Markdown summary of infrastructure topology, proxy health benchmarks, and compliance boundaries.
 
 Skip emission for local sandbox experiments that do not cross role boundaries.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
+| "Proxy fleet doesn't need monitoring" | Deploy-proxyware-fleet requires health checks and scaling policies. |
+| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
+| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
+| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+
+## Red Flags
+
+- No REVIEW-SYSTEM LOCK enforcement
+- Missing proxy fleet health checks
+- Manual asset tracking processes
+- Unattributed campaign ROI
+- Unreviewed automation scripts
 
 ## Failure Modes
 

@@ -2,6 +2,37 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [6.0.0] - 2026-12-06
+
+Comprehensive upgrade to 199 skills (185 core + 14 overlay), 40 roles, with governance hardening, cross-platform CLI, and platform adapter expansion.
+
+### Governance & Standards
+- Added `doubt-driven-development`, `constraint-driven-development`, `source-driven-development`, `incremental-implementation` foundation skills with Common Rationalizations and Red Flags tables
+- Added 7 reference checklists in `core/references/` (Definition of Done, Testing Patterns, Security, Performance, Accessibility, Observability, Orchestration Patterns)
+- Enhanced Three-Tier Evaluation Framework: Tier 2 routing validator (BM25 + DenseSim), Tier 3 pressure scenarios with golden evals
+- All document skills (docx, pdf, pptx, xlsx) updated with Apache 2.0 license headers
+
+### Cross-Platform CLI (`cli/`)
+- New npx-compatible CLI at `cli/index.mjs` with `add`, `list`, `search`, `install` commands
+- 11 platform adapters: claude-code, cursor, gemini, antigravity, opencode, windsurf, copilot, codex, kiro, commandcode, auto-detect
+- Skill manifest loading, platform auto-detection, dry-run support
+
+### Platform Adapter Expansion
+- Updated existing adapters with improved skill installation logic
+- Antigravity INDEX_TIER1.json and role-skill-index.json synchronization
+- Opencode AGENTS.md skill registry, Copilot agents directory, Codex plugin manifests
+
+### Governance Hardening
+- Mutation testing workflow (Stryker JS, mutmut Python, go-mutesting Go) with 75% threshold
+- Contract testing workflow (Pact consumer/provider, Specmatic)
+- Dependency governance with Renovate configuration (automerge patch/minor, vulnerability alerts, SBOM generation)
+- Enhanced SARIF 2.1.0 output with rule IDs, fix suggestions, and help URLs
+
+### Version Sync
+- Updated all pack version references to 6.0.0
+- Updated AGENTS.md, CLAUDE.md, .cursorrules, README.md, USER_GUIDE_v2.md, PACK_STATUS.md catalog counts
+- Regenerated INDEX.md, role-skill-index.json, INDEX_TIER1.json, A2A registry
+
 ## [5.11.1] - 2026-11-29
 
 Expanded catalog to **40 Roles | 195 Skills (181 Core + 14 Overlays) | 25 Workflows | 63 Contracts** with product/security domain suites, deterministic verification gates, harness rigor tooling, and Antigravity plugin synchronization.

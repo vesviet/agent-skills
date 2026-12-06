@@ -1,8 +1,8 @@
 ---
 name: isometric-svg-projection
 description: Use when generating precision isometric vector diagrams, engineering schematics, and CAD projections with standardized SVG millimeter coordinates and stroke weights.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_build]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
 ---
 
 # Isometric SVG Projection
@@ -89,6 +89,18 @@ Outputs should include the generated SVG document and an engineering metadata br
 ## SVG Artifact
 [Embedded or referenced SVG vector drawing]
 ```
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

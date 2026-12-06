@@ -1,8 +1,8 @@
 ---
 name: write-tech-radar
 description: Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and adoption guidance in a concise decision-oriented format. Use when documenting technology choices, trials, or directional guidance.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write Tech Radar
@@ -31,6 +31,21 @@ Use this skill when a team needs a technology radar, adoption note, or concise e
 - keep the entry useful to future readers who were not in the original discussion — avoid jargon and internal acronyms without expansion
 - validate every technology claim against a current primary source; treat vendor or marketing claims as untrusted until verified
 - classify the technology's data handling with `data-classification.yaml` when AI tools are involved; surface the data flow honestly
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
+| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
+| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+
+## Red Flags
+
+- Missing documentation_deltas in delivery plan
+- No LLMs.txt configuration
+- Stale technology radar
+- No structured documentation frameworks
 - ensure the ring sign-off gate is enforced as a hard policy; do not let a `Caution` ring slip into production without the Architecture Board or Technical Lead sign-off
 ## Failure Modes
 

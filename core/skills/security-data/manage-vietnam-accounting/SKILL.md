@@ -1,8 +1,8 @@
 ---
 name: manage-vietnam-accounting
 description: Prepare and review Vietnam accounting controls, accounting-regime evidence, reconciliations, invoice data, period-close workpapers, and retention records without executing filings or external accounting actions. Use when a Vietnamese entity needs an accounting-domain handoff, control review, or implementation-ready accounting rule clarification.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Manage Vietnam Accounting
@@ -53,6 +53,24 @@ Reconcile subledgers to GL. Allocate TK 242 ($\le$ 36-month cap). Compute TK 214
 
 ### 7. Financial Statements, WORM Snapshot And HITL Sign-Off
 Assemble B01-DN, B02-DN, B03-DN, B09-DN with balance equality checks. Emit SHA-256 snapshot and OCSF 99001 audit event. Obtain Chief Accountant and Legal Representative HITL approval tokens before period lock.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
+| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
+| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
+| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
+| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+
+## Red Flags
+
+- No threat model for new features
+- Secrets or PII in code/logs
+- Skipping supply chain scans
+- No OWASP ASI/ASVS validation
+- Missing red-team pressure scenarios
 
 ## Failure Modes
 

@@ -1,8 +1,8 @@
 ---
 name: define-product-strategy
 description: Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamilton Helmer 7 Powers moat analysis, Teresa Torres Opportunity Solution Trees (OST), and Rob Fitzpatrick The Mom Test problem validation. Use when shaping new product initiatives, framing strategic bets, analyzing competitive defensibility, validating customer demand without leading bias, or activating the Framing Gate to push back on underspecified requirements.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Define Product Strategy
@@ -87,6 +87,13 @@ When this skill feeds a coordinated multi-role delivery, emit:
 - **pr-faq.md** (inline deliverable; no dedicated schema exists) — the 1-page Press Release (Headline, Subheadline, Summary, Problem, Solution, Leader Quote, Customer Quote, Call to Action) plus Customer FAQ and Internal FAQ.
 
 Skip emission for early exploratory framing with no downstream consumer.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

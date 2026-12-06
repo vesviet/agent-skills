@@ -1,8 +1,8 @@
 ---
 name: elicit-requirements
 description: Elicit business requirements from stakeholders using Funnel Questioning (Open, Probing, Closed), the Colombo Method, and the 9 BABOK v3 requirement quality criteria. Use when scoping ambiguous business needs, conducting stakeholder interviews, uncovering tacit domain knowledge, or validating requirement quality before architecture handoff.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Elicit Requirements
@@ -86,6 +86,13 @@ When elicitation feeds an architecture or engineering handoff, emit:
 - **open-questions.md** (inline deliverable) — every unresolved business decision with proposed interpretations and options, so engineering never silently defaults on an ambiguity.
 
 Skip emission for discovery-only interviews that produce no requirement baseline.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
 
 ## Failure Modes
 

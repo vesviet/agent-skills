@@ -363,6 +363,7 @@ This role must follow [role-standard](role-standard.md) first.
 - `performance-profiling`
 - `agent-evaluation`
 - `verify-formal-properties`
+- `constraint-driven-development`
 
 ### Prohibited Skills
 

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://docs.renovateapi.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":automergePatch",
+    ":automergeMinor",
+    ":label(dependencies)",
+    ":prHourlyLimit2"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "schedule": ["after 10pm on monday"]
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "schedule": ["after 10pm on monday"]
+    },
+    {
+      "matchPackageNames": ["@types/*", "typescript", "eslint", "prettier", "jest", "vitest"],
+      "groupName": "dev-tools",
+      "automerge": true
+    },
+    {
+      "matchPackageNames": ["commander", "yaml", "glob", "console-table-printer"],
+      "groupName": "cli-deps",
+      "automerge": true
+    },
+    {
+      "matchDatasources": ["github-actions"],
+      "groupName": "github-actions",
+      "automerge": true,
+      "schedule": ["after 10pm on sunday"]
+    }
+  ],
+  "schedule": ["after 10pm on monday", "after 10pm on thursday"],
+  "timezone": "UTC",
+  "prConcurrentLimit": 10,
+  "branchConcurrentLimit": 5,
+  "rebaseWhen": "conflicted",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["after 10pm on sunday"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security", "vulnerability"]
+  },
+  "postUpdateOptions": ["npmDedupe"],
+  "npm": {
+    "fileMatch": ["package.json", "packages/*/package.json"]
+  },
+  "github-actions": {
+    "fileMatch": [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+  },
+  "dockerfile": {
+    "fileMatch": ["Dockerfile*", "*.dockerfile", "docker-compose*.yml"]
+  }
+}

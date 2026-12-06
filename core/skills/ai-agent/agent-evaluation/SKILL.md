@@ -1,7 +1,7 @@
 ---
 name: agent-evaluation
 description: Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 version: 2.0.0
 ---
 
@@ -72,6 +72,13 @@ When completing an evaluation benchmark, emit `contracts/schemas/agent-eval-repo
 - `rubrics`: Weighted rubric scores and threshold compliance flags.
 - `failure_taxonomy`: Quantified failure distribution across defect classes.
 - `verdict`: Automated release recommendation (`pass`, `conditional_approval`, `fail_closed`).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Agent evaluation is optional" | Agent-evaluation with golden benchmarks and blind bakeoff required. |
+| "Context optimization is premature" | Context-optimization and memory-hygiene prevent token bloat. |
 
 ## Failure Modes
 

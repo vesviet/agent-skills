@@ -1,8 +1,8 @@
 ---
 name: grade-and-review
 description: Evaluate learner work and provide constructive feedback on the designated grading scale. Use when grading assignments, reviewing student submissions, or providing improvement guidance at any educational level.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Grade And Review
@@ -66,6 +66,18 @@ When the assessment result is handed off to a gradebook, LMS, student, or cross-
 - **`contracts/schemas/learning-assessment-report.json`** — primary contract populating `student_token`, `overall_score`, `rubric_breakdown` (with line citations + executable verification), `cognitive_error_diagnosis`, `growth_mindset_feedback`, `zpd_progression`, `bkt_mastery_posteriors`, `stanbkt_uncertainty` (Bayesian confidence intervals), `ai_fluency_detection` (LLM pattern markers), `audit_metadata`, and `conformity_assessment_ref` (High-Risk grading system compliance metadata).
 - **`contracts/schemas/learning-handoff.json`** — secondary contract for multi-agent educational state, learning plan progression, curriculum handoffs, and Socratic tutoring hint ladders.
 - For human-readable reports, emit markdown assessment summaries with BKT mastery trajectories, executable verification results, fluency detection flags, Socratic hint ladders, compliance evidence.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+
+## Red Flags
+
+- No learning objectives defined
+- Missing assessment criteria
+- Exercises not aligned to objectives
 
 ## Failure Modes
 

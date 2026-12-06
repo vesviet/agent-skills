@@ -2,7 +2,7 @@
 
 Adapter specification for running **Google Antigravity IDE v2.5.5+** with the agent-skills engineering pack.
 
-> **Master Discovery**: **40 Roles** | **195 Skills** (181 Core + 14 Overlays) | **25 Workflows** | **63 Data Contract Schemas**  
+> **Master Discovery**: **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **25 Workflows** | **63 Data Contract Schemas**  
 > **Antigravity Registry**: [`adapters/antigravity/role-skill-index.json`](role-skill-index.json) | **Master Index**: [`../../INDEX.md`](../../INDEX.md)
 
 ## Quick Start

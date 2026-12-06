@@ -1,8 +1,8 @@
 ---
 name: verify-formal-properties
 description: Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
+version: 1.0.0
 ---
 
 # Verify Formal Properties
@@ -69,6 +69,16 @@ When completing formal property verification or closing a verification gate, emi
 | "Bounded search reached 10k states cleanly, so liveness is proven." | Report `bounded` and mark liveness `not_decided`; only an `exhaustive` state-space pass decides liveness under stated fairness. |
 | "I only tweaked a helper line in the covered file; no need to re-sync the ledger." | Run `audit-ledger` to recompute SHA-256 `covers_hash`; any covered byte change flags `stale` until re-run and synced. |
 | "Our property model is 1-threaded, so concurrent webhook races are fine." | Disclose omitted concurrency in model assumptions and escalate distributed interleavings to TLA+/TLC or Alloy. |
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
 
 ## Failure Modes
 

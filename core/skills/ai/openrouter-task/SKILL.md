@@ -1,8 +1,8 @@
 ---
 name: openrouter-task
 description: Offload lightweight tasks, boilerplate code generation, unit tests, summarization, and data transformations to OpenRouter FREE LLMs pool (:free) using the local environment key configured via OPENROUTER_ENV_FILE (or local .env) to preserve Google Gemini quota. Use when running secondary, repetitive, or lightweight coding and data transformation tasks via free model rotation.
-allowed-tools: [execute_command, read_file, write_file]
-version: "1.1.0"
+allowed-tools: ['execute_command', 'read_file', 'write_file']
+version: 1.1.0
 ---
 
 # Openrouter Task
@@ -66,6 +66,19 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 - **contracts/schemas/implementation-result.json** — Required fields: `contract_type`, `version`, `changed_files[]`, `tests_run[]`, and `verification_status` capturing validated outputs produced from offloaded tasks.
 - Skip emission for ad-hoc local CLI queries with no downstream role handoff.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Model routing is automatic" | Agent-model-routing with explicit tier selection and cost tracking. |
+| "vLLM deploy is set-and-forget" | Deploy-vllm-inference requires probes, scaling, and GPU optimization. |
+
+## Red Flags
+
+- No model routing configuration
+- Missing vLLM health probes
+- No GPU utilization optimization
 
 ## Failure Modes
 

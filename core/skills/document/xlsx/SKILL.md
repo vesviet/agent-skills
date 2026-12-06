@@ -1,11 +1,26 @@
 ---
 name: xlsx
-description: "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming."
+description: Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests, execute_command]
+license: Apache-2.0
+source: anthropics/skills/skills/xlsx
 ---
 
 # xlsx
+
+<!--
+Copyright 2024 Anthropic, PBC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
 
 ## Core Rules
 
@@ -33,6 +48,18 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code, quer
 - [ ] Header rows have frozen panes enabled and distinct background fill styling.
 - [ ] Numbers, currencies, and dates have explicit cell formatting applied.
 - [ ] Large dataset exports (>10,000 rows) use memory-safe streaming mode.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

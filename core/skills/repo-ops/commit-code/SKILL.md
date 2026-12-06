@@ -1,13 +1,15 @@
 ---
 name: commit-code
 description: Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
 ---
 
 # Commit Code
 
 Use this skill when a change is complete and needs to be prepared for commit in a safe, reviewable way.
+
+See `references/commit-patterns.md` for extended process, multi-repo changes, and adaptation notes.
 
 This skill covers commit preparation and commit creation. It does not imply permission to push, tag, or publish a release.
 
@@ -43,6 +45,20 @@ When the commit is part of a coordinated multi-role delivery, emit:
 
 Skip emission for single-commit local changes that do not cross a role boundary.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
+| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+
+## Red Flags
+
+- Rubber-stamp code reviews
+- Non-conventional commit messages
+- Missing service navigation context
+- No troubleshooting runbooks
+
 ## Failure Modes
 
 - **Commit without approval**: a commit is created without explicit user approval. Mitigation: per the meta-rule, never commit without explicit in-session approval; the commit is an irreversible action.
@@ -66,102 +82,14 @@ Skip emission for single-commit local changes that do not cross a role boundary.
 
 ## Suggested Process
 
-### 1. Review What Changed
-
-Check:
-
-- which files changed
-- whether the diff matches the intended scope
-- whether unrelated local edits should stay out of the commit
-- whether generated files changed intentionally
-
-### 2. Clean Local-Only Artifacts
-
-Remove or unstage files that should not ship, such as:
-
-- build outputs
-- temporary logs
-- local config overrides
-- editor or OS artifacts
-
-If the repo expects certain generated files to be committed, keep them only when they match the source changes.
-
-### 3. Regenerate What The Repo Requires
-
-Run only the generators that apply to this change, for example:
-
-- API or schema generation
-- dependency injection generation
-- client or SDK generation
-- code formatting or scaffolding steps
-
-Use the repo's official commands instead of guessing.
-
-### 4. Validate
-
-Run the normal quality gates for the repo, such as:
-
-- tests
-- lint or static analysis
-- build
-- targeted checks for migrations, contracts, or packaging
-
-If you intentionally skip a check, capture the reason explicitly.
-
-### 5. Update User-Visible Metadata
-
-Update what the repo expects, when applicable:
-
-- changelog
-- release notes
-- migration notes
-- README or operational docs
-
-Do not include internal workflow wording in commit text or other user-visible artifacts.
-
-### 6. Prepare The Commit Message
-
-The commit message should:
-
-- follow repo-local conventions first
-- describe the actual change, not the process around it
-- stay free of internal workflow labels or AI/agent wording
-- stay scoped to the files being committed
-
-If the repo uses structured commit formats, follow that format. Otherwise prefer a short, descriptive subject.
-
-Examples:
-
-- `add order history endpoint`
-- `fix duplicate payment callback handling`
-- `split pricing validation into separate module`
-
-### 7. Commit
-
-Before committing, confirm:
-
-- validation is complete
-- staged files are intentional
-- user approval exists for the commit action
-
-Then create the commit using the repo's normal workflow.
-
-### 8. Handle Push Or Publish Separately
-
-After the commit exists, treat these as separate gated actions:
-
-- pushing a branch or commit
-- creating a tag
-- opening or publishing a release
-- updating remote release metadata
-
-Do not assume commit approval also covers any of these actions.
-
-## Multi-Repo Or Shared Module Changes
-
-Multi-repo or shared-module changes and deployment or release config
-changes are documented in
-[`references/multi-repo-and-deployment.md`](references/multi-repo-and-deployment.md).
+1. **Review What Changed**: Check diff matches intended scope, unrelated local edits stay out, generated files changed intentionally.
+2. **Clean Local-Only Artifacts**: Remove build outputs, temp logs, local config overrides, editor/OS artifacts. Keep generated files only when they match source changes.
+3. **Regenerate What The Repo Requires**: Run applicable generators (API/schema, DI, client/SDK, formatting) using repo's official commands.
+4. **Validate**: Run quality gates (tests, lint, build, targeted checks for migrations/contracts/packaging). Capture skip reasons explicitly.
+5. **Update User-Visible Metadata**: Update changelog, release notes, migration notes, README/operational docs when applicable. No internal workflow wording.
+6. **Prepare Commit Message**: Follow repo conventions; describe actual change; no internal workflow/AI wording; scoped to committed files.
+7. **Commit**: Confirm validation complete, staged files intentional, user approval exists. Create commit using repo's normal workflow.
+8. **Handle Push/Publish Separately**: Treat push, tag, release, remote metadata as separate gated actions — commit approval never covers them.
 
 ## Checklist
 
@@ -174,13 +102,6 @@ changes are documented in
 - [ ] explicit approval exists for the commit action
 - [ ] explicit approval exists for any push, tag, or release action
 
-## Adaptation Notes
-
-- not every repo uses structured commit types
-- not every repo commits generated files
-- validation may be full-repo or target-specific depending on the codebase
-- release notes, version files, or deployment manifests may live in another repo
-
 ## Related Skills
 
 - **review-code**: Check risky changes before committing
@@ -188,4 +109,3 @@ changes are documented in
 - **review-service**: Confirm release readiness for broad changes
 - **setup-deployment**: Validate deployment source-of-truth changes
 - **manage-secrets**: Keep sensitive values out of committed artifacts
-

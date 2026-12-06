@@ -693,7 +693,7 @@ class TestMasterCiPipelineMultiMode(unittest.TestCase):
         data = json.loads(proc.stdout)
         self.assertTrue(data.get("passed"))
         self.assertEqual(data.get("failed"), 0)
-        self.assertEqual(data.get("total"), 21)
+        self.assertEqual(data.get("total"), 23)
         results_by_name = {r["name"]: r for r in data["results"]}
         self.assertIn("validate-skill-security.py", results_by_name)
         self.assertTrue(results_by_name["validate-skill-security.py"]["passed"])

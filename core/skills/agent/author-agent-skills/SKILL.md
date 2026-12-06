@@ -1,8 +1,8 @@
 ---
 name: author-agent-skills
 description: Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill TDD, agentskills.io 3-tier progressive disclosure, frontmatter readiness, near-miss routing collision checks, and pure-stdlib AST hygiene. Use when creating a new skill, shrinking an oversized SKILL.md, or fixing routing gaps.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
+version: 1.0.0
 ---
 
 # Author Agent Skills
@@ -60,6 +60,16 @@ When finalizing a new or refactored skill package for pack inclusion, emit:
 | "Skip the pressure scenario and write instructions from memory." | Capture concrete failure rationalizations (RED) first so every rule in `## Red Flags` closes a real loophole. |
 | "Write a quick helper script using subprocess or eval." | Use pure stdlib logic only so `validate-skill-security.py` reports zero AST/Lethal Trifecta violations. |
 | "Adding a few extra trigger keywords won't hurt sibling skills." | Run `validate-routing-collisions.py` to keep pairwise description similarity `< 0.72` and near-miss recall high. |
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

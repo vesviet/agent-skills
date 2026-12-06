@@ -1,8 +1,8 @@
 ---
 name: conduct-product-discovery
 description: Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usability, Feasibility, Viability), Teresa Torres Opportunity Solution Trees (OST), automated signal mining, prototype-led validation, model interviewing, and pre-committed kill criteria. Use when validating unverified initiatives before engineering commitment or stress-testing AI product hypotheses.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Conduct Product Discovery
@@ -63,6 +63,13 @@ Promote validated opportunities into `contracts/schemas/solution-brief.json` and
 
 - **`contracts/schemas/assumptions-ledger.json`** — risk-scored assumptions, confidence ratings, impact, and verification experiment paths
 - **`contracts/schemas/solution-brief.json`** — promoted problem statement, validated scope, constraints, and non-goals when moving to backlog or architecture
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
+| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
 
 ## Failure Modes
 

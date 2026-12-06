@@ -1,0 +1,81 @@
+name: Contract Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pact-consumer:
+    name: Pact Consumer Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Pact consumer tests
+        run: |
+          # Run consumer tests that generate pact files
+          npx jest --testPathPattern=pact-consumer --passWithNoTests
+      - name: Publish pacts to Pact Broker
+        if: github.ref == 'refs/heads/main'
+        run: |
+          npx @pact-foundation/pact-broker-cli publish pacts/ \
+            --broker-base-url=${{ secrets.PACT_BROKER_URL }} \
+            --consumer-app-version=${{ github.sha }} \
+            --tag=main
+        env:
+          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+
+  pact-provider:
+    name: Pact Provider Verification
+    runs-on: ubuntu-latest
+    needs: pact-consumer
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify pacts against provider
+        run: |
+          npx @pact-foundation/pact-broker-cli can-i-deploy \
+            --pacticipant=provider \
+            --version=${{ github.sha }} \
+            --broker-base-url=${{ secrets.PACT_BROKER_URL }} \
+            --broker-token=${{ secrets.PACT_BROKER_TOKEN }}
+        env:
+          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+
+  specmatic:
+    name: Specmatic Contract Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Specmatic
+        run: |
+          curl -sL https://github.com/specmatic/specmatic/releases/latest/download/specmatic.jar -o specmatic.jar
+      - name: Run Specmatic contract tests
+        run: |
+          java -jar specmatic.jar test core/contracts/schemas/ \
+            --specmatic_config_file=specmatic.yaml
+        continue-on-error: true
+      - name: Generate Specmatic report
+        run: |
+          java -jar specmatic.jar generate core/contracts/schemas/ \
+            --specmatic_config_file=specmatic.yaml \
+            --output_dir=specmatic-report
+        continue-on-error: true
+      - name: Upload Specmatic report
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-report
+          path: specmatic-report/

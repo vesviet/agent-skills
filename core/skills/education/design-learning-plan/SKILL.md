@@ -1,8 +1,8 @@
 ---
 name: design-learning-plan
 description: Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART objectives, and spaced repetition. Use when planning a study schedule, syllabus, exam preparation roadmap, or grade transition plan for any educational level.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Design Learning Plan
@@ -72,6 +72,18 @@ When the learning plan is handed off to an educator, automated tutor, or LMS, em
 
 - **`contracts/schemas/learning-handoff.json`** — populating `artifact_type: "learning_plan"`, `zpd_assessment`, `smart_objectives`, `formative_scaffolding_tiers`, `spaced_repetition_schedule`, `bkt_mastery_posteriors`, `es_llms_orchestrator_config`, `cognitive_load_budget`, `growth_mindset_strategies`, `peer_matching_config`, and `eu_ai_act_compliance`.
 - For human-readable reports, emit markdown learning plans with timeline tables, Feynman checkpoints, graduated hint prompts, BKT mastery trajectories, cognitive load budgets.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+
+## Red Flags
+
+- No learning objectives defined
+- Missing assessment criteria
+- Exercises not aligned to objectives
 
 ## Failure Modes
 

@@ -1,13 +1,11 @@
 ---
 name: agent-memory-compaction
 description: Use when compacting long-running agent conversation context into an anchored 10-slot working state via a 3-tier cascade (observation masking, iterative delta merge, hybrid 60/80 and token-ceiling triggers), 20/80 Head-Tail TOC truncation, git artifact reconciliation, and entropy secret redaction.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, delegate_task, a2a_send_task, run_tests, execute_command]
-version: "2.1.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
+version: 2.1.0
 taxonomy: agent
-tags: [compaction, context-window, anchored-schema, sota-memory, attention-management]
-owners:
-  primary: "@agent-coordinator"
-  supporting: ["@prompt-engineer", "@reviewer", "@researcher"]
+tags: ['compaction', 'context-window', 'anchored-schema', 'sota-memory', 'attention-management']
+owners: {'primary': '@agent-coordinator', 'supporting': ['@prompt-engineer', '@reviewer', '@researcher']}
 ---
 
 # Agent Memory Compaction
@@ -87,6 +85,16 @@ Prevents context rot, KV-cache busting, artifact amnesia, and goal drift in mult
 | "Let me summarize mid-edit to free tokens right now." | Apply Tier 1 observation masking (`--mask-observations --recent-turns 4`) first; reserve Tier 2 merge for phase gates or 80% ceiling. |
 | "I already remember which files I edited." | Pass `--reconcile-git` so `files_modified_and_inspected.modified` unions live `git status --porcelain`. |
 | "Skip `--validate`; the checkpoint looks clean." | Always run `python3 core/scripts/compact-context.py --validate` to verify schema compliance and zero secret leaks. |
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
+| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
+| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
+| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

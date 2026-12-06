@@ -1,7 +1,7 @@
 ---
 name: context-optimization
 description: Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates, scoring relevance density, and ordering context to mitigate lost-in-the-middle degradation.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 version: 2.0.0
 ---
 
@@ -79,6 +79,19 @@ When context optimization produces structured task dispatches or plans, emit:
 
 - **`contracts/schemas/coordination-plan.json`**: Sliced execution stages respecting token budget allocations and prefix cache boundaries.
 - **`contracts/schemas/compact-working-state.json`**: Anchored 10-slot durable working state preserving verified facts across turns.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Agent evaluation is optional" | Agent-evaluation with golden benchmarks and blind bakeoff required. |
+| "Context optimization is premature" | Context-optimization and memory-hygiene prevent token bloat. |
+
+## Red Flags
+
+- No agent evaluation benchmarks
+- Unbounded context growth
+- Memory compaction not configured
 
 ## Failure Modes
 

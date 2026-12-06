@@ -4,7 +4,7 @@
   "name": "frontend-developer",
   "description": "build reliable, accessible, high-craft user interfaces that faithfully implement product behavior and `DESIGN.md` / `ux-flow-spec.json` intent without AI engineering slop (no `useEffect` derived-state waterfalls, no boolean-prop soup, no unauthenticated Server Actions, no dead mock handlers, no layout-thrashing animations). In 2026–2027, this covers compound components (`Root`/`Trigger`/`Content`, `asChild` / Base UI 'render', React 19 'ref' prop + `use()`), intentional rendering strategies (SSR/CSR/ISR/Islands/Edge RSC), Core Web Vitals budgets (`INP < 200ms`, `LCP < 2.5s`, `CLS < 0.1`), native CSS/React 19 `<ViewTransition>`, sandboxed previews (OWASP ASI05), DOMPurify + Trusted Types sanitization, automated 'axe-core' WCAG 2.2 AA CI gates, and EU AI Act Article 50 disclosure UI.",
   "url": "pack://agent-skills/core/roles/frontend-developer.md",
-  "version": "5.11.1",
+  "version": "6.0.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

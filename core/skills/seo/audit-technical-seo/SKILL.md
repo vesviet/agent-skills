@@ -1,8 +1,8 @@
 ---
 name: audit-technical-seo
 description: Audit crawl budgets, search and AI bot access in robots.txt (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Applebot-Extended, and other AI search crawlers), XML sitemaps, canonical tags, HTTP status codes, redirect chains (301/404/410), and Core Web Vitals (LCP, INP, CLS) emitting structured audit reports. Use when diagnosing crawlability issues, auditing staging or production sites for technical health, resolving redirect loops or canonical errors, or preparing engineering escalation tickets for frontend and infrastructure teams.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
 
 # Audit Technical SEO
@@ -84,6 +84,18 @@ Use this skill with the **SEO Analyst** role to perform technical audits of craw
 When completing a technical SEO audit, emit:
 
 - **`contracts/schemas/seo-audit-report.json`** — Populates `traditional_seo.issues` with `category: "technical_seo"` and severitized issues (`critical`, `high`, `medium`, `low`, `info`), `ai_extractability.ai_bot_crawlability` for crawler permissions, and `technical_escalations` defining explicit owners (`frontend-developer`, `devops-engineer`, `cloudflare-engineer`) and priorities (`must_do_before_publish`, `post_publish`, `next_sprint`).
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Schema markup is optional" | Implement-schema-markup required for rich results; audit-technical-seo validates. |
+
+## Red Flags
+
+- No schema markup on key pages
+- Technical SEO audit skipped
+- Core Web Vitals not monitored
 
 ## Failure Modes
 

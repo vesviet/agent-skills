@@ -1,17 +1,8 @@
 ---
 name: profile-game-performance
 description: Profile and optimize CPU/GPU frame budgets, eliminate garbage collection stalls, batch draw calls, manage LODs, and audit VRAM footprints. Use when diagnosing frame drops, stutter, high draw calls, or memory leaks in game engines.
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
-  - run_build
-  - run_tests
-  - run_linter
-  - execute_command
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+version: 1.0.0
 ---
 
 # Profile Game Performance
@@ -56,6 +47,24 @@ When completing game performance profiling and optimization, emit:
 - [ ] 3D meshes and terrain chunks configure distance/screen-size LOD transitions and culling
 - [ ] Transparent particle overdraw and real-time shadow casters are bounded and profiled
 - [ ] Before/after telemetry metrics are recorded in the implementation handoff
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
+| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
+| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
+| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
+| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+
+## Red Flags
+
+- Non-fixed timestep in game loop
+- Frame allocations without budgets
+- Non-deterministic simulation state
+- Missing save/load persistence
+- Unprofiled WebGL/shader performance
 
 ## Failure Modes
 

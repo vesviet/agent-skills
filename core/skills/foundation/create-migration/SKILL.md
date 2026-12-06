@@ -1,8 +1,8 @@
 ---
 name: create-migration
 description: Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---
 
 # Create Migration
@@ -132,6 +132,16 @@ downstream reviewer, emit the JSON contract alongside the migration file.
 The JSON must name the migration's forward and rollback behavior, the
 rollout phases (Expand-Contract when applicable), the batch size for any
 backfill, and the data classification of any new column.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
+| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
+| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
 
 ## Failure Modes
 

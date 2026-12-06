@@ -370,6 +370,7 @@ Durable execution services (Temporal workers, Cloudflare Workflow scripts) have 
 - `sandbox-sdk`
 - `incident-report`
 - `setup-gpu-finops`
+- `incremental-implementation`
 
 ### Prohibited Skills
 

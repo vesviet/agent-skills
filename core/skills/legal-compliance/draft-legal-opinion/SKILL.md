@@ -1,13 +1,8 @@
 ---
 name: draft-legal-opinion
 description: Use when drafting a structured formal legal opinion on a Vietnamese legal matter — covering question framing, statutory authority research, legal analysis, executive conclusion, reliance conditions, action plan, and HITL approval gate before external issuance.
-version: "1.0.0"
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Draft Legal Opinion
@@ -55,6 +50,19 @@ Formulate explicit qualifying assumptions, document completeness conditions, non
 
 ### 8. Action Plan + HITL Approval Gate
 Draft a prioritized remedial implementation roadmap and assemble the opinion package for licensed human legal counsel peer review and formal sign-off.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
+| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+
+## Red Flags
+
+- No legal opinion for new features
+- Missing AI compliance audit
+- Jurisdiction gaps in compliance
 
 ## Failure Modes
 

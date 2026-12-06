@@ -1,8 +1,8 @@
 ---
 name: create-exercises
 description: Design educational assignments, practice tests, and quizzes following designated curriculum matrices, Webb's DOK 1-4, and cognitive models. Use when generating exercises, mock exams, or exam preparation materials for specific learning objectives.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Create Exercises
@@ -66,6 +66,18 @@ When the exercise set crosses a role boundary or is handed off to an LMS, tutori
 - **`contracts/schemas/learning-handoff.json`** — populating `artifact_type: "exercises"`, `dok_level`, `bloom_2026_taxonomy_tier` (including Orchestration), `cognitive_resilience_mechanisms` (deliberate friction, bounded AI patterns), `stanbkt_irt_parameters` (Bayesian IRT parameters, posteriors, uncertainty quantification), `eu_ai_act_compliance` (High-Risk AI metadata), and adaptive exercise selection specifications.
 - For human-readable formats, emit exercise matrix markdown with questions, DOK tags, Bloom 2026 tiers, IRT parameters, partial-credit barems, compliance metadata.
 - Every AI-generated question set must record human review metadata before student assignment.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+
+## Red Flags
+
+- No learning objectives defined
+- Missing assessment criteria
+- Exercises not aligned to objectives
 
 ## Failure Modes
 

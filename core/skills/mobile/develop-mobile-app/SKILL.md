@@ -1,8 +1,8 @@
 ---
 name: develop-mobile-app
 description: Architect high-performance mobile applications using React Native New Architecture, Hermes bytecode engine, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and offline-first state persistence with MMKV and WatermelonDB. Use when building or optimizing React Native apps, virtualizing heavy lists, creating 60/120 FPS UI animations, or designing offline-first mobile sync architectures.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # Develop Mobile App
@@ -86,6 +86,19 @@ Measure TTI (< 1.5s cold start), JS thread frame drop rate (< 1%), and memory fo
 - [ ] Codegen TypeScript specs for TurboModules (TS interfaces → native code)
 - [ ] Hermes V1: pin `expo@57.0.9+` (memory), `expo@57.0.17+` (dev startup)
 - [ ] `contracts/schemas/implementation-result.json` emitted with performance benchmarks and test evidence
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Mobile deploy is same as web" | Deploy-mobile-app requires code signing, store compliance, OTA strategy. |
+| "Cross-platform means no testing" | Develop-mobile-app with platform-specific test matrices. |
+
+## Red Flags
+
+- Missing code signing setup
+- No app store compliance check
+- Platform-specific bugs untested
 
 ## Failure Modes
 

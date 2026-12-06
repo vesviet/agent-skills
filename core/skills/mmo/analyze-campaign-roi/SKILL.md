@@ -1,8 +1,8 @@
 ---
 name: analyze-campaign-roi
 description: Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a new campaign, migrating from pixel-only to server-side tracking, or diagnosing attribution gaps.
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
-version: "1.0.0"
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+version: 1.0.0
 ---
 
 # Analyze Campaign ROI
@@ -111,6 +111,24 @@ When the campaign ROI analysis is completed for financial handoff or orchestrati
 - Markdown summary detailing cohort retention curves, payback periods, and operational risk factors.
 
 Skip emission for single-campaign one-off queries that do not cross role boundaries.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
+| "Proxy fleet doesn't need monitoring" | Deploy-proxyware-fleet requires health checks and scaling policies. |
+| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
+| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
+| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+
+## Red Flags
+
+- No REVIEW-SYSTEM LOCK enforcement
+- Missing proxy fleet health checks
+- Manual asset tracking processes
+- Unattributed campaign ROI
+- Unreviewed automation scripts
 
 ## Failure Modes
 

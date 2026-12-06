@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `5.11.1` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **195 Skills** (181 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Location:** `core/` & `overlays/` | **Version:** `6.0.0` (A2A 1.0 + Antigravity)
+> **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -61,9 +61,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@qa-engineer`** | QA Engineer | `@qa`, `@tester`, `@test-engineer` | `write-tests`, `frontend-testing`, `systematic-debugging` *(+9 more)* | [`core/roles/qa-engineer.md`](./core/roles/qa-engineer.md) |
 | **`@researcher`** | Researcher | `@research`, `@deep-research` | `conduct-research` | [`core/roles/researcher.md`](./core/roles/researcher.md) |
 | **`@reverse-engineer`** | Reverse Engineer | `@reverse-engineering`, `@re`, `@rev`, `@binary-analyst`, `@malware-analyst` | `reverse-engineer-binary` | [`core/roles/reverse-engineer.md`](./core/roles/reverse-engineer.md) |
-| **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+1 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
+| **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `configure-mcp` *(+2 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
 | **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+2 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
-| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `threat-model-system`, `red-team-ai-system` *(+7 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
+| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `threat-model-system`, `red-team-ai-system` *(+8 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
 | **`@seo-analyst`** | SEO Analyst | `@seo`, `@seo-specialist`, `@seo-expert` | `optimize-seo`, `audit-technical-seo`, `implement-schema-markup` *(+2 more)* | [`core/roles/seo-analyst.md`](./core/roles/seo-analyst.md) |
 | **`@solution-architect`** | Solution Architect | `@architect`, `@solution-arch`, `@solutions-architect` | `write-tech-radar`, `meeting-review` | [`core/roles/solution-architect.md`](./core/roles/solution-architect.md) |
 | **`@sre`** | Site Reliability Engineer | `@reliability` | `debug-runtime-platform`, `troubleshoot-service`, `add-telemetry-instrumentation` *(+3 more)* | [`core/roles/sre.md`](./core/roles/sre.md) |
@@ -71,7 +71,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@task-planner`** | Task Planner | `@planner`, `@task-scheduler` | `design-ux-flow`, `plan-technical-delivery` | [`core/roles/task-planner.md`](./core/roles/task-planner.md) |
 | **`@teacher`** | Teacher | `@instructor`, `@educator`, `@mentor` | `design-learning-plan`, `create-exercises`, `grade-and-review` | [`core/roles/teacher.md`](./core/roles/teacher.md) |
 | **`@technical-architect`** | Technical Architect | `@tech-architect`, `@enterprise-architect` | `system-design`, `agent-panel-meeting`, `meeting-review` *(+3 more)* | [`core/roles/technical-architect.md`](./core/roles/technical-architect.md) |
-| **`@technical-lead`** | Technical Lead | `@lead`, `@tech-lead`, `@engineering-lead` | `plan-technical-delivery`, `review-code`, `meeting-review` *(+4 more)* | [`core/roles/technical-lead.md`](./core/roles/technical-lead.md) |
+| **`@technical-lead`** | Technical Lead | `@lead`, `@tech-lead`, `@engineering-lead` | `plan-technical-delivery`, `review-code`, `meeting-review` *(+7 more)* | [`core/roles/technical-lead.md`](./core/roles/technical-lead.md) |
 | **`@technical-writer`** | Technical Writer | `@tech-writer`, `@doc-writer`, `@docs`, `@documentation-writer` | `write-documentation`, `release-notes`, `configure-llms-txt` *(+1 more)* | [`core/roles/technical-writer.md`](./core/roles/technical-writer.md) |
 | **`@ui-ux-designer`** | UI/UX Designer | `@designer`, `@ui`, `@ux`, `@ui-ux`, `@uiux` | `design-ux-flow`, `design-review`, `design-system-engineering` *(+3 more)* | [`core/roles/ui-ux-designer.md`](./core/roles/ui-ux-designer.md) |
 | **`@vietnam-accounting-specialist`** | Vietnam Accounting Specialist | `@accounting`, `@accountant`, `@ke-toan`, `@vietnam-accounting` | `manage-vietnam-accounting` | [`core/roles/vietnam-accounting-specialist.md`](./core/roles/vietnam-accounting-specialist.md) |
@@ -79,7 +79,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (195 Skills)
+## 🛠️ Skill Directory (199 Skills)
 
 ### Category: `agent` (25 skills)
 
@@ -172,10 +172,10 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@docx`** | "Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing D... | [`core/skills/document/docx/SKILL.md`](./core/skills/document/docx/SKILL.md) |
-| **`@pdf`** | "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdf... | [`core/skills/document/pdf/SKILL.md`](./core/skills/document/pdf/SKILL.md) |
-| **`@pptx`** | "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks v... | [`core/skills/document/pptx/SKILL.md`](./core/skills/document/pptx/SKILL.md) |
-| **`@xlsx`** | "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Z... | [`core/skills/document/xlsx/SKILL.md`](./core/skills/document/xlsx/SKILL.md) |
+| **`@docx`** | Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DX... | [`core/skills/document/docx/SKILL.md`](./core/skills/document/docx/SKILL.md) |
+| **`@pdf`** | Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfp... | [`core/skills/document/pdf/SKILL.md`](./core/skills/document/pdf/SKILL.md) |
+| **`@pptx`** | Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks vi... | [`core/skills/document/pptx/SKILL.md`](./core/skills/document/pptx/SKILL.md) |
+| **`@xlsx`** | Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Ze... | [`core/skills/document/xlsx/SKILL.md`](./core/skills/document/xlsx/SKILL.md) |
 
 ### Category: `documentation` (3 skills)
 
@@ -193,7 +193,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@design-learning-plan`** | Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART obje... | [`core/skills/education/design-learning-plan/SKILL.md`](./core/skills/education/design-learning-plan/SKILL.md) |
 | **`@grade-and-review`** | Evaluate learner work and provide constructive feedback on the designated grading scale. Use when gr... | [`core/skills/education/grade-and-review/SKILL.md`](./core/skills/education/grade-and-review/SKILL.md) |
 
-### Category: `foundation` (20 skills)
+### Category: `foundation` (24 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -201,20 +201,24 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@ai-risk-assessment`** | Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 GenAI ... | [`core/skills/foundation/ai-risk-assessment/SKILL.md`](./core/skills/foundation/ai-risk-assessment/SKILL.md) |
 | **`@combinatorial-testing`** | Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering parameter m... | [`core/skills/foundation/combinatorial-testing/SKILL.md`](./core/skills/foundation/combinatorial-testing/SKILL.md) |
 | **`@conduct-research`** | Execute iterative, deeply-verified research to discover, validate, and synthesize complex informatio... | [`core/skills/foundation/conduct-research/SKILL.md`](./core/skills/foundation/conduct-research/SKILL.md) |
+| **`@constraint-driven-development`** | "Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. Def... | [`core/skills/foundation/constraint-driven-development/SKILL.md`](./core/skills/foundation/constraint-driven-development/SKILL.md) |
 | **`@create-migration`** | Create safe schema or data migrations by following the repo's local migration tool, naming rules, ro... | [`core/skills/foundation/create-migration/SKILL.md`](./core/skills/foundation/create-migration/SKILL.md) |
 | **`@design-review`** | Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs a... | [`core/skills/foundation/design-review/SKILL.md`](./core/skills/foundation/design-review/SKILL.md) |
 | **`@design-ux-flow`** | Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction ru... | [`core/skills/foundation/design-ux-flow/SKILL.md`](./core/skills/foundation/design-ux-flow/SKILL.md) |
-| **`@discernment-nudge`** | "Use when evaluating high-stakes architectural plans, financial projections, or critical code review... | [`core/skills/foundation/discernment-nudge/SKILL.md`](./core/skills/foundation/discernment-nudge/SKILL.md) |
+| **`@discernment-nudge`** | Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews... | [`core/skills/foundation/discernment-nudge/SKILL.md`](./core/skills/foundation/discernment-nudge/SKILL.md) |
+| **`@doubt-driven-development`** | "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use wh... | [`core/skills/foundation/doubt-driven-development/SKILL.md`](./core/skills/foundation/doubt-driven-development/SKILL.md) |
 | **`@hostile-component-stress-testing`** | Use when subjecting UI components to hostile edge-case inputs across 6 scenario axes on an isolated ... | [`core/skills/foundation/hostile-component-stress-testing/SKILL.md`](./core/skills/foundation/hostile-component-stress-testing/SKILL.md) |
 | **`@incident-report`** | Capture, structure, and communicate an incident from triage through resolution and prevention. Use w... | [`core/skills/foundation/incident-report/SKILL.md`](./core/skills/foundation/incident-report/SKILL.md) |
+| **`@incremental-implementation`** | "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical s... | [`core/skills/foundation/incremental-implementation/SKILL.md`](./core/skills/foundation/incremental-implementation/SKILL.md) |
 | **`@performance-profiling`** | Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, a... | [`core/skills/foundation/performance-profiling/SKILL.md`](./core/skills/foundation/performance-profiling/SKILL.md) |
 | **`@plan-technical-delivery`** | Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quali... | [`core/skills/foundation/plan-technical-delivery/SKILL.md`](./core/skills/foundation/plan-technical-delivery/SKILL.md) |
 | **`@playwright-evidence-qa`** | Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snaps... | [`core/skills/foundation/playwright-evidence-qa/SKILL.md`](./core/skills/foundation/playwright-evidence-qa/SKILL.md) |
 | **`@refactor-legacy-code`** | Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversi... | [`core/skills/foundation/refactor-legacy-code/SKILL.md`](./core/skills/foundation/refactor-legacy-code/SKILL.md) |
 | **`@release-notes`** | Draft, structure, and review release notes for a software change so that users, operators, and downs... | [`core/skills/foundation/release-notes/SKILL.md`](./core/skills/foundation/release-notes/SKILL.md) |
+| **`@source-driven-development`** | "Use when selecting frameworks, implementing library integrations, or writing code against APIs. Gro... | [`core/skills/foundation/source-driven-development/SKILL.md`](./core/skills/foundation/source-driven-development/SKILL.md) |
 | **`@systematic-debugging`** | Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-befo... | [`core/skills/foundation/systematic-debugging/SKILL.md`](./core/skills/foundation/systematic-debugging/SKILL.md) |
 | **`@verify-formal-properties`** | Use when verifying complex state machines, financial math, or critical workflows across six formal p... | [`core/skills/foundation/verify-formal-properties/SKILL.md`](./core/skills/foundation/verify-formal-properties/SKILL.md) |
-| **`@webapp-server-runner`** | "Use when executing local web application test suites, managing multi-server background lifecycles v... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
+| **`@webapp-server-runner`** | Use when executing local web application test suites, managing multi-server background lifecycles vi... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
 | **`@write-product-brief`** | Write or refine a product brief that makes user value, business outcome, preserved behavior, affecte... | [`core/skills/foundation/write-product-brief/SKILL.md`](./core/skills/foundation/write-product-brief/SKILL.md) |
 | **`@write-tests`** | Add or update tests by following repo-local test conventions, choosing the right test scope, isolati... | [`core/skills/foundation/write-tests/SKILL.md`](./core/skills/foundation/write-tests/SKILL.md) |
 
@@ -335,7 +339,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@write-hvac-authority-content`** | "Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority... | [`overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md`](./overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md) |
+| **`@write-hvac-authority-content`** | Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority ... | [`overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md`](./overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md) |
 
 ### Category: `overlay/laravel-ecommerce` (1 skills)
 

@@ -125,11 +125,14 @@ def validate_workspace_mount(workspace: str | None) -> Path | None:
     raw = workspace.strip()
     if not raw:
         raise SandboxViolationError("ASI05-2: Empty workspace mount path.")
-    resolved = Path(raw).expanduser().resolve()
+    raw_path = Path(raw).expanduser()
+    resolved = raw_path.resolve()
     resolved_str = str(resolved)
 
-    if resolved_str in FORBIDDEN_MOUNT_EXACT:
-        raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{resolved_str}' is forbidden.")
+    # Check both the raw path and the resolved path so that macOS symlinks
+    # such as /etc -> /private/etc are caught by the exact-match list.
+    if str(raw_path) in FORBIDDEN_MOUNT_EXACT or resolved_str in FORBIDDEN_MOUNT_EXACT:
+        raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{raw_path}' is forbidden.")
 
     parts_lower = {p.lower() for p in resolved.parts}
     name_lower = resolved.name.lower()

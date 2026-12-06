@@ -2,7 +2,7 @@
 name: repurpose-content
 description: Extract and format micro-content variants (social threads, newsletters, short video scripts) from a core long-form article or asset. Use when creating derivative content for omnichannel distribution.
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Repurpose Content
@@ -100,6 +100,20 @@ content scheduler, or another cross-role handoff, emit:
 - Every variant that introduces a new claim must be flagged `UNVERIFIED`; the human editorial gate must re-validate before publish.
 
 Skip emission for trivial single-channel variants that do not cross a role boundary.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
+| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+
+## Red Flags
+
+- No technical SEO audit before publishing
+- Missing schema markup implementation
+- Content repurposed without audit
+- No keyword/intent validation
 
 ## Failure Modes
 

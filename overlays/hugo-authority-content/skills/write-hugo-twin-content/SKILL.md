@@ -1,8 +1,8 @@
 ---
 name: write-hugo-twin-content
 description: Draft or update Hugo Markdown for the authority blog or the learn notes site. Use when creating or editing content under Hugo twin content roots (paths relative to workspace root), including posts, series, radar entries, or learn docs.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Write Hugo Twin Content
@@ -58,6 +58,18 @@ Decide `authority-blog` (Technical Engineering) vs `learn` (Affiliate Marketing)
 
 ### 5. Sanity Check
 Confirm `draft` flag, schema completeness, zero orphan status, and `rel="sponsored"` for affiliate links.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

@@ -8,7 +8,13 @@ import sys
 
 from common import ROOT, collect_skill_files, strip_fenced_blocks
 
-REQUIRED_SECTIONS = ("Failure Modes", "Output Contracts", "Security Guardrails")
+REQUIRED_SECTIONS = (
+    "Failure Modes",
+    "Output Contracts",
+    "Security Guardrails",
+    "Common Rationalizations",
+    "Red Flags",
+)
 
 
 def missing_sections(body: str) -> list[str]:

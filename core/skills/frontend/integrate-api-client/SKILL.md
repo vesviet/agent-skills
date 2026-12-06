@@ -1,13 +1,15 @@
 ---
 name: integrate-api-client
 description: Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handling, and state-management patterns. Use when a UI needs to read or mutate backend data.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, run_dev_server, execute_command]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
 ---
 
 # Integrate API Client
 
 Use this skill when frontend code needs to call a backend API or when an existing integration must change.
+
+See `references/api-client-integration-patterns.md` for extended 2026 standards and detailed process.
 
 ## When to Use
 
@@ -40,90 +42,12 @@ Use this skill when frontend code needs to call a backend API or when an existin
 
 ## Suggested Process
 
-### 1. Inspect Existing API Usage
-
-Find how the repo currently handles:
-
-- request construction
-- auth headers or session context
-- caching or stale-data behavior
-- error normalization
-- optimistic updates or invalidation
-
-### 2. Define The Data Contract
-
-Clarify:
-
-- endpoint or operation used
-- request payload
-- response shape
-- error cases the UI must handle
-- whether the call is query, mutation, or streaming-like behavior
-
-### 3. Add Or Update The Client Layer
-
-Implement the narrowest useful integration:
-
-- client helper or hook
-- request serialization
-- response mapping
-- cache key or invalidation logic when the repo uses it
-
-### 4. Connect The UI
-
-Wire the integration into the right layer:
-
-- page-level loader
-- container or view-model layer
-- mutation handler
-- form submit or interaction callback
-
-### 5. Check State And Failure Behavior
-
-Verify:
-
-- loading states are visible
-- retries are appropriate
-- stale data is invalidated correctly
-- failure messages are useful but safe
-- auth expiration or permission failures are handled intentionally
-
-### 6. Add Tests
-
-Use skill: `frontend-testing`
-
-Cover:
-
-- success path
-- API failure path
-- loading state
-- mutation side effects or cache updates
-
-## 2026 API Integration Standards
-
-### Orval OpenAPI Codegen Pipeline
-
-- Configure Orval as the code generation pipeline to automatically convert OpenAPI specifications into TanStack Query v5 queries, MSW (Mock Service Worker) mocks, and TypeScript types.
-- Leverage the queryOptions pattern to write reusable, type-safe query configurations across components.
-- Ensure that MSW mocks are updated and run in test and development environments when schemas change.
-
-### React 19 use() vs TanStack Query
-
-- Use React 19's `use()` hook to read promises directly in Server-rendered components, facilitating React Server Component (RSC) streaming and lazy data resolution.
-- Keep TanStack Query for interactive client-side operations that require cache invalidation, background refetching, or request deduplication.
-- Avoid nesting client-side query hooks when RSC-based streaming can resolve initial page load data.
-
-### React 19 useActionState for Mutations
-
-- Utilize React 19's `useActionState` hook for handling straightforward form actions and state updates.
-- Keep `useMutation` from TanStack Query for complex mutations that require advanced cache manipulation, pagination updates, or optimistic UI responses.
-- Ensure validation errors returned from actions are correctly bound back to the UI inputs.
-
-### Streaming AI Responses
-
-- Handle streaming responses using `ReadableStream` and `TextDecoderStream` to parse chunked responses.
-- Implement token-by-token UI updates via a `useReducer` pattern to avoid unnecessary re-renders during rapid stream updates.
-- Provide clear cancellation hooks to allow users to abort active stream requests.
+1. **Inspect Existing API Usage**: Find how the repo handles request construction, auth headers, caching, error normalization, optimistic updates.
+2. **Define The Data Contract**: Clarify endpoint, request payload, response shape, error cases, call type (query/mutation/streaming).
+3. **Add Or Update The Client Layer**: Implement narrowest integration — client helper/hook, request serialization, response mapping, cache key/invalidation.
+4. **Connect The UI**: Wire into page-level loader, container/view-model, mutation handler, form submit callback.
+5. **Check State And Failure Behavior**: Verify loading states, retries, stale data invalidation, safe failure messages, auth/permission handling.
+6. **Add Tests**: Use skill `frontend-testing` — cover success path, API failure, loading state, mutation side effects/cache updates.
 
 ## Checklist
 
@@ -142,6 +66,24 @@ Cover:
 - [ ] Explicit error code handling (4xx vs 5xx differentiated)
 - [ ] tests added or updated
 - [ ] `implementation-result.json` emitted
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
+| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
+| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
+| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
+| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+
+## Red Flags
+
+- Missing accessibility attributes (ARIA, keyboard, screen reader)
+- No state coverage in tests
+- Untested responsive breakpoints
+- Ignoring Core Web Vitals budgets
+- No feature flags for user-visible slices
 
 ## Failure Modes
 
@@ -182,5 +124,3 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **develop-mobile-app**: Connect mobile clients with offline-first persistence (MMKV, WatermelonDB) and NetInfo synchronization
 - Companion reference: `references/orval-tanstack-query-and-streaming-specs.md`
 - Companion example: `examples/orval-query-and-streaming-mutation.ts`
-
-Last updated: 2026-11-08

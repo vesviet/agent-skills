@@ -183,6 +183,7 @@ Contracts owned by other roles — do not author these as Technical Architect:
 - `agent-delegation`
 - `write-documentation`
 - `discernment-nudge`
+- `source-driven-development`
 
 ### Prohibited Skills
 

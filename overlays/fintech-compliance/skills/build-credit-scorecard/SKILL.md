@@ -1,8 +1,8 @@
 ---
 name: build-credit-scorecard
 description: Use when building regulatory credit risk scorecards, performing monotonic WOE binning, evaluating IV thresholds, calibrating PDO point scales, and tracking PSI drift.
-version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database]
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database']
 ---
 
 # Build Credit Scorecard
@@ -90,6 +90,18 @@ Outputs should include the scorecard specification table, validation metrics, an
 - 10-decile reference distribution established
 - Re-calibration threshold: PSI > 0.25
 ```
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
+| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+
+## Red Flags
+
+- Starting to write code without any written requirements
+- Asking "should I just start building?" before clarifying what "done" means
 
 ## Failure Modes
 

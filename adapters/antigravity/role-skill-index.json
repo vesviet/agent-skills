@@ -1,10 +1,10 @@
 {
-  "version": "5.11.1",
+  "version": "6.0.0",
   "protocol": "A2A 1.0 + Antigravity",
   "root": ".",
   "stats": {
     "roles": 40,
-    "skills": 195,
+    "skills": 199,
     "workflows": 25,
     "schemas": 63
   },
@@ -1885,7 +1885,9 @@
         "configure-mcp",
         "add-telemetry-instrumentation",
         "setup-llm-gateway",
-        "security-audit"
+        "security-audit",
+        "source-driven-development",
+        "incremental-implementation"
       ],
       "primary_skills": [
         "add-api-endpoint",
@@ -1912,7 +1914,9 @@
         "configure-mcp",
         "add-telemetry-instrumentation",
         "setup-llm-gateway",
-        "security-audit"
+        "security-audit",
+        "source-driven-development",
+        "incremental-implementation"
       ],
       "irreversible_actions": []
     },
@@ -2196,7 +2200,8 @@
         "agent-delegation",
         "sandbox-sdk",
         "incident-report",
-        "setup-gpu-finops"
+        "setup-gpu-finops",
+        "incremental-implementation"
       ],
       "primary_skills": [
         "setup-deployment",
@@ -2219,7 +2224,8 @@
         "agent-delegation",
         "sandbox-sdk",
         "incident-report",
-        "setup-gpu-finops"
+        "setup-gpu-finops",
+        "incremental-implementation"
       ],
       "irreversible_actions": []
     },
@@ -2309,7 +2315,9 @@
         "configure-mcp",
         "web-perf",
         "add-telemetry-instrumentation",
-        "security-audit"
+        "security-audit",
+        "source-driven-development",
+        "incremental-implementation"
       ],
       "primary_skills": [
         "accessibility-review",
@@ -2343,7 +2351,9 @@
         "configure-mcp",
         "web-perf",
         "add-telemetry-instrumentation",
-        "security-audit"
+        "security-audit",
+        "source-driven-development",
+        "incremental-implementation"
       ],
       "irreversible_actions": []
     },
@@ -2517,7 +2527,8 @@
         "configure-agent-skills",
         "navigate-service",
         "write-tech-radar",
-        "review-service"
+        "review-service",
+        "incremental-implementation"
       ],
       "primary_skills": [
         "conduct-product-discovery",
@@ -2541,7 +2552,8 @@
         "configure-agent-skills",
         "navigate-service",
         "write-tech-radar",
-        "review-service"
+        "review-service",
+        "incremental-implementation"
       ],
       "irreversible_actions": []
     },
@@ -2677,7 +2689,8 @@
         "troubleshoot-service",
         "performance-profiling",
         "agent-evaluation",
-        "verify-formal-properties"
+        "verify-formal-properties",
+        "constraint-driven-development"
       ],
       "primary_skills": [
         "write-tests",
@@ -2701,7 +2714,8 @@
         "troubleshoot-service",
         "performance-profiling",
         "agent-evaluation",
-        "verify-formal-properties"
+        "verify-formal-properties",
+        "constraint-driven-development"
       ],
       "irreversible_actions": []
     },
@@ -2783,6 +2797,7 @@
         "review-service",
         "configure-mcp",
         "discernment-nudge",
+        "doubt-driven-development",
         "implement-structured-outputs",
         "design-review",
         "accessibility-review",
@@ -2799,7 +2814,8 @@
         "review-code",
         "review-service",
         "configure-mcp",
-        "discernment-nudge"
+        "discernment-nudge",
+        "doubt-driven-development"
       ],
       "supporting_skills": [
         "implement-structured-outputs",
@@ -2861,6 +2877,7 @@
         "manage-agent-identity",
         "skill-preflight-ast-check",
         "prompt-injection-defense",
+        "doubt-driven-development",
         "conduct-research",
         "review-code",
         "navigate-service",
@@ -2883,7 +2900,8 @@
         "ai-risk-assessment",
         "manage-agent-identity",
         "skill-preflight-ast-check",
-        "prompt-injection-defense"
+        "prompt-injection-defense",
+        "doubt-driven-development"
       ],
       "supporting_skills": [
         "conduct-research",
@@ -3161,7 +3179,8 @@
         "setup-deployment",
         "agent-delegation",
         "write-documentation",
-        "discernment-nudge"
+        "discernment-nudge",
+        "source-driven-development"
       ],
       "primary_skills": [
         "system-design",
@@ -3183,7 +3202,8 @@
         "setup-deployment",
         "agent-delegation",
         "write-documentation",
-        "discernment-nudge"
+        "discernment-nudge",
+        "source-driven-development"
       ],
       "irreversible_actions": []
     },
@@ -3200,6 +3220,9 @@
         "agent-prompt-lifecycle",
         "ai-risk-assessment",
         "add-telemetry-instrumentation",
+        "source-driven-development",
+        "incremental-implementation",
+        "constraint-driven-development",
         "review-service",
         "navigate-service",
         "scaffold-new-service",
@@ -3214,7 +3237,8 @@
         "supply-chain-security",
         "agent-graph-orchestration",
         "agent-model-routing",
-        "refactor-legacy-code"
+        "refactor-legacy-code",
+        "doubt-driven-development"
       ],
       "primary_skills": [
         "plan-technical-delivery",
@@ -3223,7 +3247,10 @@
         "agent-quality-gate",
         "agent-prompt-lifecycle",
         "ai-risk-assessment",
-        "add-telemetry-instrumentation"
+        "add-telemetry-instrumentation",
+        "source-driven-development",
+        "incremental-implementation",
+        "constraint-driven-development"
       ],
       "supporting_skills": [
         "review-service",
@@ -3240,7 +3267,8 @@
         "supply-chain-security",
         "agent-graph-orchestration",
         "agent-model-routing",
-        "refactor-legacy-code"
+        "refactor-legacy-code",
+        "doubt-driven-development"
       ],
       "irreversible_actions": []
     },
@@ -3761,28 +3789,28 @@
       "category": "document",
       "type": "core",
       "file": "core/skills/document/docx/SKILL.md",
-      "description": "\"Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction.\""
+      "description": "Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction."
     },
     "pdf": {
       "name": "pdf",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/pdf/SKILL.md",
-      "description": "\"Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfplumber/pypdf, discovering and filling interactive AcroForms, performing OCR, or verifying digital signatures.\""
+      "description": "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfplumber/pypdf, discovering and filling interactive AcroForms, performing OCR, or verifying digital signatures."
     },
     "pptx": {
       "name": "pptx",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/pptx/SKILL.md",
-      "description": "\"Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks via pptxgenjs, generating visual slide thumbnail grids via thumbnail.py, duplicating layouts via add_slide.py, or pruning dead relationships via clean.py.\""
+      "description": "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks via pptxgenjs, generating visual slide thumbnail grids via thumbnail.py, duplicating layouts via add_slide.py, or pruning dead relationships via clean.py."
     },
     "xlsx": {
       "name": "xlsx",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/xlsx/SKILL.md",
-      "description": "\"Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming.\""
+      "description": "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming."
     },
     "configure-llms-txt": {
       "name": "configure-llms-txt",
@@ -3854,6 +3882,13 @@
       "file": "core/skills/foundation/conduct-research/SKILL.md",
       "description": "Execute iterative, deeply-verified research to discover, validate, and synthesize complex information applying AI-era source discipline, Citation DAG topology, and Chain-of-Verification. Use when conducting deep (10+ round) or scoped (3+ round with waiver) investigations before architecture, product, or content decisions. Primary skill for the Researcher role."
     },
+    "constraint-driven-development": {
+      "name": "constraint-driven-development",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/constraint-driven-development/SKILL.md",
+      "description": "\"Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. Define quality bars and constraints upfront: interview → quality bar → CONSTRAINTS.md → place checks by cost → enforce. Catches agents silencing checks, skipping tests to get green, and drifting from requirements.\""
+    },
     "create-migration": {
       "name": "create-migration",
       "category": "foundation",
@@ -3880,7 +3915,14 @@
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/discernment-nudge/SKILL.md",
-      "description": "\"Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context.\""
+      "description": "Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context."
+    },
+    "doubt-driven-development": {
+      "name": "doubt-driven-development",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/doubt-driven-development/SKILL.md",
+      "description": "\"Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix.\""
     },
     "hostile-component-stress-testing": {
       "name": "hostile-component-stress-testing",
@@ -3895,6 +3937,13 @@
       "type": "core",
       "file": "core/skills/foundation/incident-report/SKILL.md",
       "description": "Capture, structure, and communicate an incident from triage through resolution and prevention. Use when a production failure, degradation, or security event requires a formal timeline, impact assessment, root cause analysis, and follow-up action items."
+    },
+    "incremental-implementation": {
+      "name": "incremental-implementation",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/incremental-implementation/SKILL.md",
+      "description": "\"Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.\""
     },
     "performance-profiling": {
       "name": "performance-profiling",
@@ -3931,6 +3980,13 @@
       "file": "core/skills/foundation/release-notes/SKILL.md",
       "description": "Draft, structure, and review release notes for a software change so that users, operators, and downstream consumers understand what changed, what broke compatibility, and what action they must take. Use when shipping a feature, fix, or breaking change that requires external communication."
     },
+    "source-driven-development": {
+      "name": "source-driven-development",
+      "category": "foundation",
+      "type": "core",
+      "file": "core/skills/foundation/source-driven-development/SKILL.md",
+      "description": "\"Use when selecting frameworks, implementing library integrations, or writing code against APIs. Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.\""
+    },
     "systematic-debugging": {
       "name": "systematic-debugging",
       "category": "foundation",
@@ -3950,7 +4006,7 @@
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/webapp-server-runner/SKILL.md",
-      "description": "\"Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup.\""
+      "description": "Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup."
     },
     "write-product-brief": {
       "name": "write-product-brief",
@@ -4706,7 +4762,7 @@
       "category": "overlay/hvac-authority-content",
       "type": "overlay",
       "file": "overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md",
-      "description": "\"Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product.\""
+      "description": "Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product."
     },
     "develop-laravel-ecommerce-feature": {
       "name": "develop-laravel-ecommerce-feature",

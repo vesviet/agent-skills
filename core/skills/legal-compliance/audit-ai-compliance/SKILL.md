@@ -1,13 +1,8 @@
 ---
 name: audit-ai-compliance
 description: Use when auditing AI systems, agentic workflows, or automated decision engines for compliance with Vietnam Law on Artificial Intelligence No. 134/2025/QH15 — including risk-tier classification, conformity assessment, registration, incident reporting, and transparency obligations.
-version: "1.0.0"
-allowed-tools:
-  - read_file
-  - write_file
-  - edit_file
-  - create_file
-  - search_code
+version: 1.0.0
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
 
 # Audit AI Compliance
@@ -52,6 +47,19 @@ Verify operational playbooks for logging and reporting AI incidents: urgent/unco
 
 ### 7. Grace Period Compliance Tracking & HITL Gate
 Track statutory transition grace periods (18 months for Healthcare/Education/Finance; 12 months for others) and enforce licensed attorney sign-off before emitting `legal-compliance-review.json`.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
+| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+
+## Red Flags
+
+- No legal opinion for new features
+- Missing AI compliance audit
+- Jurisdiction gaps in compliance
 
 ## Failure Modes
 

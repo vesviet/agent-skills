@@ -2,12 +2,14 @@
 name: system-design
 description: Design, specify, and document complex system architectures covering compute, network, storage, middleware, and AI inference layers. Translate NFRs into measurable infrastructure targets and produce capacity models. Use when designing or reviewing system topology, sizing infrastructure, planning capacity, or specifying AI infrastructure (GPU, inference servers, vector databases).
 version: 2.0.0
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
+allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
 # System Design
 
 Use this skill when designing system topology for a new service or infrastructure layer, translating non-functional requirements into engineering specifications, planning capacity for growth, or architecting AI inference infrastructure.
+
+See `references/system-design-patterns.md` for extended process details.
 
 ## When to Use
 
@@ -35,103 +37,16 @@ Use this skill when designing system topology for a new service or infrastructur
 - **KV-CACHE-TIERING (2026)**: For agentic and long-context workloads, evaluate KV-cache offloading tiers (GPU → CPU RAM → storage; vLLM/SGLang offloading, NVIDIA ICMS) before scaling GPU count; record the tiering decision in `ai_infrastructure.kv_cache_tiering` — idle GPU VRAM used as a KV warehouse is the most expensive storage in the stack.
 - **SPECULATIVE-DECODING-DECISION (2026)**: Evaluate EAGLE-3/MTP speculative decoding as a capacity lever for decode-bound workloads (up to 6.5x throughput on supported stacks); gate the decision on measured draft acceptance rate (net loss below ~70%) and record it in `ai_infrastructure.speculative_decoding`.
 - **DRA-GPU-ALLOCATION (2026)**: On Kubernetes v1.34+, allocate accelerators via DRA ResourceClaims (GA; admin-access and extended-resource support GA in v1.36/v1.37) with structured VRAM requests instead of opaque integer `nvidia.com/gpu` counts; combine with MIG partitioning for multi-tenant isolation.
-- See [`references/cellular-topology-and-capacity-sizing.md`](references/cellular-topology-and-capacity-sizing.md) for combinatorial proofs, Go HRW router code, and worked GPU sizing examples.
 
 ## Suggested Process
 
-### Step 1: Collect Inputs
-
-Before designing, gather:
-
-- NFRs from Technical Architect (ADRs) or Product Manager (feature briefs)
-- traffic and load projections (current and forecast)
-- service topology (what services exist and how they communicate)
-- security requirements and data residency constraints
-- cost envelope and budget constraints
-- AI model specifications if inference infrastructure is in scope: model name/version, parameter count, quantization target, expected QPS, P99 latency target, context window length
-
-### Step 2: Translate NFRs Into Measurable Targets
-
-For each NFR, produce a specific, measurable engineering target:
-
-| NFR (vague) | Engineering target (specific) |
-|-------------|-------------------------------|
-| "High availability" | 99.9% availability = max 8.7h downtime/year; RTO < 15min; RPO < 5min |
-| "Fast response" | P99 API latency < 200ms at 1000 req/s peak load |
-| "Handle growth" | Scale to 10x current traffic without design changes; scale to 100x with horizontal sharding |
-| "Low cost AI inference" | < $0.005 per LLM request; token budget: 2K input + 500 output average |
-
-Return NFRs to their source if a measurable target cannot be derived from available information.
-
-### Step 3: Design System Topology
-
-Specify each layer of the system:
-
-**Compute layer:**
-- instance types and sizing rationale
-- replica count and autoscaling policy (scale-out trigger, scale-in threshold)
-- placement strategy (availability zones, regions)
-
-**Network layer:**
-- VLAN/subnet segmentation
-- load balancer type and configuration (L4 vs L7, health check intervals, session persistence)
-- DNS strategy (TTL, health-check-aware failover)
-- service mesh or direct connection decision
-
-**Storage layer:**
-- database type selection and sizing
-- storage tier hierarchy (hot/warm/cold)
-- replication and backup strategy
-- retention policy
-
-**Middleware layer:**
-- message queue topology (Kafka partition strategy, consumer group design; or Redis Streams; or cloud-native alternatives)
-- cache hierarchy (L1 in-process, L2 Redis/Memcached, L3 CDN)
-- API gateway or service mesh configuration
-
-**AI inference layer (when in scope):**
-- GPU type, count, and allocation plan
-- inference serving stack selection with configuration
-- vector database selection and index parameters
-- embedding pipeline design
-
-### Step 4: Build Capacity Model
-
-Produce a capacity model for every primary resource:
-
-```
-| Resource     | Current  | P95 (3mo) | P95 (12mo) | Headroom | Action trigger |
-|--------------|----------|-----------|------------|----------|----------------|
-| CPU (avg)    | 35%      | 52%       | 78%        | 22%      | Scale at 70%   |
-| Memory       | 12 GB    | 18 GB     | 28 GB      | 4 GB     | Scale at 80%   |
-| Storage      | 500 GB   | 750 GB    | 1.2 TB     | 300 GB   | Expand at 80%  |
-| GPU VRAM     | 18 GB    | 22 GB     | 30 GB      | 10 GB    | Upgrade at 85% |
-| Network egr. | 50 GB/d  | 75 GB/d   | 120 GB/d   | —        | Review at 2x   |
-```
-
-Derive forecasts from: current usage × growth rate (from traffic projections or business targets).
-
-### Step 5: Document Trade-offs
-
-For every significant design decision, record:
-
-- what was chosen and why
-- what alternatives were considered and rejected
-- what trade-off was accepted (e.g., higher cost for lower latency; lower availability for simpler design)
-
-### Step 6: Analyze Cross-Layer Impact
-
-Before finalizing:
-
-- trace each infrastructure decision to its second-order effects: "changing connection pool max from 50 to 200 enables higher concurrency but increases database memory pressure by ~4 GB"
-- identify changes that affect multiple layers simultaneously
-- flag any changes that require coordination with adjacent roles (DevOps for pipeline, SRE for SLO alignment, Security Engineer for security review)
-
-### Step 7: Produce IaC and Deliverable
-
-- author or update Terraform modules, Ansible playbooks, or Kubernetes manifests for all infrastructure changes
-- produce `contracts/schemas/system-design-spec.json` for machine-readable handoff when downstream roles need to consume the design
-- produce a human-readable System Design Brief using the Output Template in `system-engineer.md`
+1. **Collect Inputs**: Gather NFRs from Technical Architect/ADRs, traffic/load projections, service topology, security/residency constraints, cost envelope, AI model specs (if inference in scope).
+2. **Translate NFRs Into Measurable Targets**: For each NFR, produce specific, measurable engineering target (e.g., "High availability" → 99.9% = max 8.7h downtime/year, RTO<15min, RPO<5min). Return unmeasurable NFRs for clarification.
+3. **Design System Topology**: Specify compute (instance types, replicas, placement), network (VLAN/subnet, LB, DNS, service mesh), storage (DB type/sizing, tier hierarchy, replication), middleware (MQ topology, cache hierarchy, API gateway), AI inference layer (GPU type/count, serving stack, vector DB, embedding pipeline).
+4. **Build Capacity Model**: Produce capacity model for every primary resource (CPU, memory, storage, GPU VRAM, network) with 3mo/12mo forecasts, headroom, and action triggers via Little's Law.
+5. **Document Trade-offs**: For each significant decision, record what was chosen, alternatives rejected, and trade-off accepted.
+6. **Analyze Cross-Layer Impact**: Trace second-order effects (e.g., pool change → DB memory pressure), identify multi-layer changes, flag coordination needs with adjacent roles.
+7. **Produce IaC and Deliverable**: Author/update Terraform/Ansible/K8s manifests; produce `system-design-spec.json` for machine-readable handoff; produce human-readable System Design Brief.
 
 ## Checklist
 
@@ -158,6 +73,24 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - `contracts/schemas/system-design-spec.json` — Required fields: topology, nfr_targets, capacity_model, rollback_plan, and trade_offs. Set produced_by_role to System Engineer or Technical Architect.
 
 Skip emission for solo refactor work where no downstream handoff is expected.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
+| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
+| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
+| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
+| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+
+## Red Flags
+
+- Missing liveness/readiness probes
+- No resource requests/limits
+- Plaintext secrets in manifests
+- No automated rollback procedure
+- Missing observability stack (logs/metrics/traces)
 
 ## Failure Modes
 
