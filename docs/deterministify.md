@@ -87,7 +87,7 @@ python core/scripts/deterministify.py --self-test
 
 ## Repository Pin Constraints
 
-When using Deterministify inside `agent-skills` (version `5.12.0`), preserve the repository's pinned structural invariants:
+When using Deterministify inside `agent-skills` (version `6.0.0`), preserve the repository's pinned structural invariants:
 
 - **25 Workflows**: Do **not** add new workflow files to `core/workflows/`. Playbooks for helper tooling live under `docs/` (such as `docs/deterministify.md`).
 - **21 Registered Validators**: Do **not** append new entries to `VALIDATORS` in `core/scripts/validate-all.py`. Run `deterministify.py` standalone via `--self-test` and pytest suites.

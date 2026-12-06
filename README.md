@@ -21,7 +21,7 @@ Modern AI-assisted engineering shifts from ad-hoc prompting to **Context Enginee
 
 ## Measured Harness Proof
 
-All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **5.12.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
+All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.0.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
 
 - **21 / 21 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **195 skills** (`181` core + `14` overlay), **25 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
 - **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).

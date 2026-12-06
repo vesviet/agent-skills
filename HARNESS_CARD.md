@@ -1,4 +1,4 @@
-# Harness Card — `@vesviet/agent-skills` (`5.12.0`)
+# Harness Card — `@vesviet/agent-skills` (`6.0.0`)
 
 > **Framework**: **CAR (Control · Agency · Runtime)** × **38 HARNESS-DB Dimensions (`D1`–`D38`)**
 > **Catalog**: **40** Roles · **195** Skills (`181` Core + `14` Overlays) · **25** Workflows · **63** JSON Schema Contracts · **17** Team Packs · **21** Overlays · **21** Core Validators
@@ -54,7 +54,7 @@
 | D9 | Deterministify Rule Synthesis | Control | Converts recurring corrections/docs into 4 deterministic rule kinds | `core/scripts/deterministify.py:19` | `deterministify.py --self-test` pass |
 | D10 | AST Safety Verification of Generated Checks | Control | AST walker blocks `eval`/`exec`/`compile`/`shell=True` | `core/scripts/deterministify.py:1551` | `deterministify.py --self-test` pass |
 | D11 | Master Pack Validation Gate | Control | 21-validator suite with text/JSON/SARIF output | `core/scripts/validate-all.py:26` | `validate-all.py --parallel` (`21/21` pass) |
-| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `5.12.0` and live count pins (`40/195/25/63/21`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
+| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `6.0.0` and live count pins (`40/195/25/63/21`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
 | D13 | Index & Registry Completeness | Control | Verifies every skill/role/workflow/overlay/pack is indexed | `core/scripts/validate-indexes.py:41` | `validate-indexes.py` exit `0` |
 | D14 | Role Skill-Toolbox Lock | Agency | Restricts execution to Primary/Supporting role skills | `core/roles/role-standard.md:16` | `validate-skill-ownership.py` exit `0` |
 | D15 | OWASP ASI01–10 Agentic Threat Model | Agency | Role-standard baseline across goal hijack to rogue agents | `core/roles/role-standard.md:27` | `validate-2026-compliance.py` exit `0` |
@@ -90,11 +90,11 @@
 - **Claude Code Settings** (`adapters/claude/settings.template.json:5`): `SessionStart`, `PreToolUse`, `PostToolUse`, `Stop` (`finish-gate.py --format json`) plus allow/deny command permissions.
 - **OpenAI Codex Template** (`core/codex/config.template.toml:7`): `AGENTS.md` instructions, `approval_policy = "ask"`, `sandbox = "workspace"`, `[a2a]` discovery.
 - **Session Forensics CLI** (`core/scripts/diagnose-session.py:2`): 7-dimension forensic analyzer (`skill_timeline`, `plan_adherence`, `repeated_work`, `stumbles`, `quality_evidence`, `request_conflicts`, `cost_and_time`).
-- **CLI Preset & Target Parity** (`bin/agent-skills.mjs:618`, `package.json:4`): Synchronized `5.12.0` package (`VERSION:1`, `package.json:3`), 6 install targets (`antigravity`, `claude`, `cursor`, `codex`, `zcode`, `generic`), `--preset`, `--presets` / `--list-presets`, and `--config` / `.agent-skills.yaml`.
+- **CLI Preset & Target Parity** (`bin/agent-skills.mjs:618`, `package.json:4`): Synchronized `6.0.0` package (`VERSION:1`, `package.json:3`), 6 install targets (`antigravity`, `claude`, `cursor`, `codex`, `zcode`, `generic`), `--preset`, `--presets` / `--list-presets`, and `--config` / `.agent-skills.yaml`.
 
 ---
 
-## 5. Locally Measured Proof (`5.12.0`)
+## 5. Locally Measured Proof (`6.0.0`)
 
 All checks below were executed directly in `d:\myproject\agent-skills`:
 
@@ -108,6 +108,6 @@ All checks below were executed directly in `d:\myproject\agent-skills`:
 | `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `7` presets: `review` (`8/195`, `-95.9%`), `security-audit` (`11/195`, `-94.4%`), `debug` (`10/195`, `-94.9%`), `backend-api` (`15/195`, `-92.3%`), `frontend-ui` (`18/195`, `-90.8%`), `architect` (`14/195`, `-92.8%`), `full` (`195/195`, `0.0%`) |
 | `python core/scripts/replay-trace-gate.py --format json` | **PASS** (`exit 0`) | `traces_checked: 1`, `failed_traces: 0`, `6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans |
 | Wave 3 `--self-test` scripts (`11/11`) | **PASS** (`exit 0`) | `finish-gate.py`, `task-contract.py`, `check-policy.py`, `log-trace-span.py`, `audit-git-diff.py`, `replay-trace-gate.py`, `eval-skill-lift.py`, `profile-scope.py`, `manage-memory-vault.py`, `deterministify.py`, `sandbox-exec.py` |
-| `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/cli.test.mjs` | **PASS** (`exit 0`) | Version sync `5.12.0`, `22 / 22` npm CLI tests pass, `991` packaged files in `npm pack --dry-run` |
+| `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/cli.test.mjs` | **PASS** (`exit 0`) | Version sync `6.0.0`, `22 / 22` npm CLI tests pass, `991` packaged files in `npm pack --dry-run` |
 
 Related documentation: [`README.md`](README.md) · [`docs/agent-install.md`](docs/agent-install.md) · [`docs/git-diff-auditor.md`](docs/git-diff-auditor.md) · [`docs/deterministify.md`](docs/deterministify.md) · [`docs/github-metadata.md`](docs/github-metadata.md)
