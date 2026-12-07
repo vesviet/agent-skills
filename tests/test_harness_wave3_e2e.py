@@ -1515,7 +1515,7 @@ class TestTier1FeatureCoverage:
 
     def test_t1_f10_deterministify_preserves_25_workflows_pin(self) -> None:
         counts = compute_live_counts()
-        assert counts["workflows"] == 25
+        assert counts["workflows"] == 29
 
     def test_t1_f10_deterministify_preserves_21_validators_pin(self) -> None:
         counts = compute_live_counts()
@@ -2649,7 +2649,7 @@ class TestTier2BoundaryAndCorner:
         assert counts["core_skills"] == 185
         assert counts["overlay_skills"] == 14
         assert counts["total_skills"] == 199
-        assert counts["workflows"] == 25
+        assert counts["workflows"] == 29
         assert counts["schemas"] == 63
         assert counts["validators"] == 23
 

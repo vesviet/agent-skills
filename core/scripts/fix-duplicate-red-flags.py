@@ -30,19 +30,15 @@ def remove_duplicate_red_flags(skill_path: Path) -> bool:
     else:
         first_end = len(content)
     
-    # Build new content: everything before first Red Flags + first Red Flags section + everything after first_end
-    new_content = content[:first_end] + content[first_end:]
-    
-    # Actually we need to remove the second Red Flags section and everything between first_end and second_start
+    # Remove only the second Red Flags section while preserving intermediate sections.
     second_start = matches[1].start()
-    # Find end of second Red Flags section
     second_next = re.search(r"(?m)^## (?:Security Guardrails|Related Skills|Output Contracts|Failure Modes|Checklist)\b", content[second_start:])
     if second_next:
         second_end = second_start + second_next.start()
     else:
         second_end = len(content)
-    
-    new_content = content[:first_end] + content[second_end:]
+
+    new_content = content[:second_start] + content[second_end:]
     
     skill_path.write_text(new_content, encoding="utf-8")
     return True

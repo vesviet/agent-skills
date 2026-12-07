@@ -55,7 +55,7 @@ Use skill: `accessibility-review`
 Rank findings by real user impact and fix in priority order:
 
 - Apply Severity Triage Table (below) to all automated + manual findings.
-- Fix **BLOCKER** and **HIGH** first (Blocking/Important equivalent).
+- Fix **Blocking** (WCAG Critical/Blocker) and **Important** (WCAG High) findings first.
 - Each fix: author failing test (axe/pa11y/unit), implement, verify pass, regression test.
 - Document exceptions with `a11y-exception.json` (justification, alternative, expiry, owner).
 - Emit updated `compliance-report.json` after each severity tier cleared.
@@ -79,10 +79,9 @@ Embed accessibility gates in CI/CD to prevent regression:
 
 | **Severity** | **Criteria** | **SLA** | **Examples** |
 |--------------|--------------|---------|--------------|
-| **BLOCKER** | Prevents task completion for AT users; legal risk | Fix before merge | Keyboard trap, missing form labels, non-text content without alt, focus order broken |
-| **HIGH** | Significant barrier; workarounds difficult | Fix within 1 sprint | Contrast < 3:1, missing heading structure, ARIA misuse, live region errors |
-| **MEDIUM** | Noticeable barrier; workarounds exist | Fix within 2 sprints | Focus indicator weak, skip link missing, landmark gaps, motion not reduced |
-| **LOW** | Minor annoyance; best practice | Fix when convenient | Redundant ARIA, minor ordering, decorative image alt="" vs null |
+| **Blocking** (WCAG Critical/Blocker) | Prevents task completion for AT users; legal risk | Fix before merge | Keyboard trap, missing form labels, non-text content without alt, focus order broken |
+| **Important** (WCAG High) | Significant barrier; workarounds difficult | Fix within 1 sprint | Contrast < 3:1, missing heading structure, ARIA misuse, live region errors |
+| **Follow-Up** (WCAG Medium/Low) | Noticeable barrier with workarounds or best practice | Fix within 2 sprints / backlog | Focus indicator weak, skip link missing, landmark gaps, redundant ARIA |
 
 ### Checklist
 
@@ -90,7 +89,7 @@ Embed accessibility gates in CI/CD to prevent regression:
 - [ ] pa11y critical path scans completed, results in `pa11y-results.json`
 - [ ] Manual verification: keyboard, screen reader, contrast, motion, zoom/reflow
 - [ ] All findings triaged using Severity Triage Table
-- [ ] BLOCKER and HIGH findings fixed with test evidence
+- [ ] Blocking and Important findings fixed with test evidence
 - [ ] Exceptions documented in `a11y-exception.json` with justification
 - [ ] CI gate configured: zero new violations on PR
 - [ ] Baseline `compliance-report.json` stored and compared

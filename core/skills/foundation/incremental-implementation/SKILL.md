@@ -170,7 +170,8 @@ watch -n 10 'curl -s /health/ready | jq .flags.profile-write'
 
 ## Output Contracts
 
-- **`contracts/schemas/incremental-plan.json`** — Slices, flags, gates, rollback procedures
+- **`contracts/schemas/technical-delivery-plan.json`** — Vertical slice decomposition, feature flag rollout, and gates
+- **`contracts/schemas/implementation-result.json`** — Per-slice implementation proof, flag status, and rollback verification
 
 ## References
 

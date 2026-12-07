@@ -142,7 +142,8 @@ export async function uploadFile(formData: FormData) {
 
 ## Output Contracts
 
-- **`contracts/schemas/source-verification.json`** — Decision, sources, claims, verification status
+- **`contracts/schemas/research-report.json`** — Verified official documentation sources, pinned versions, and citations
+- **`contracts/schemas/assumptions-ledger.json`** — Tracked claims and remaining `UNVERIFIED` flags with tracking owners
 
 ## References
 

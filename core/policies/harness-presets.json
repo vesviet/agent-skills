@@ -167,7 +167,7 @@
       "hook_profile": "strict"
     },
     "full": {
-      "description": "Full engineering pack preset including all 40 roles, 195 skills (181 core + 14 overlay), and all 22 core taxonomies.",
+      "description": "Full engineering pack preset including all 40 roles, 199 skills (185 core + 14 overlay), and all 22 core taxonomies.",
       "roles": [
         "3d-graphics-engineer",
         "agent-coordinator",

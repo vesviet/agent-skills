@@ -28,8 +28,8 @@ All metrics below are measured directly by local deterministic validators, CLI t
 - **0 / 185** core skill AST/Lethal Trifecta security violations (`validate-skill-security.py`).
 - **Max pairwise cosine `0.6327 < 0.72`** across **199** skills with **1.0 Top-3 recall** on both `tune` (`12`) and `holdout` (`12`) splits (`python core/scripts/validate-routing-collisions.py`).
 - **17 / 17** golden prompt assets (**178** case pairs) and **26** behavioral pressure scenarios validated (`validate-golden-evals.py`, `run-pressure-evals.py --self-test`).
-- **90.8%–95.9%** skill-surface reduction via task-first presets (`review`: `8/199`, `-96.0%`; `security-audit`: `11/199`, `-94.5%`; `debug`: `10/199`, `-94.9%`; `backend-api`: `15/199`, `-92.5%`; `frontend-ui`: `18/199`, `-90.9%`; `architect`: `14/199`, `-93.0%`).
-- **11 / 11** Wave 3A–3C deterministic `--self-test` scripts pass, **22 / 22** npm CLI tests pass (`node --test tests/npm/cli.test.mjs`), **991** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
+- **90.8%–96.0%** skill-surface reduction via task-first presets (`review`: `8/199`, `-96.0%`; `security-audit`: `11/199`, `-94.5%`; `debug`: `10/199`, `-95.0%`; `backend-api`: `15/199`, `-92.5%`; `frontend-ui`: `18/199`, `-91.0%`; `architect`: `14/199`, `-93.0%`).
+- **11 / 11** Wave 3A–3C deterministic `--self-test` scripts pass, **25 / 25** npm CLI tests pass (`node --test tests/npm/*.test.mjs`), **1065** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
 
 ---
 
@@ -104,13 +104,13 @@ Full searchable inventory: [`core/skills/README.md`](core/skills/README.md)
 | **Product, Business & QA** | **`product`** (7), **`business`** (3), **`meetings-analysis`** (3) — continuous discovery, DEEP backlog & DoR/DoD, Monte Carlo P85, RICE/WSJF roadmaps, SaaS metrics, BABOK requirements elicitation, story mapping, panel reviews |
 | **Specialized Verticals** | **`gamedev`** (20), **`commerce`** (6), **`content`** (6), **`seo`** (2), **`mmo`** (8), **`legal-compliance`** (3), **`education`** (5), **`document`** (4), **`documentation`** (3) |
 
-### 2. Standard Workflows (25 Procedures)
+### 2. Standard Workflows (29 Procedures)
 
 Full workflow specifications: [`core/workflows/README.md`](core/workflows/README.md)
 
 | Category | Workflows |
 |---|---|
-| **Engineering Delivery** | - `/add-new-feature` · - `/feature-delivery` · - `/bug-fix` · - `/refactoring` · - `/code-review` · - `/qa-validation` · - `/dependency-upgrade` |
+| **Engineering Delivery** | - `/add-new-feature` · - `/feature-delivery` · - `/spec-driven-development` · - `/auto-delivery` · - `/browser-testing-with-devtools` · - `/accessibility-engineering` · - `/bug-fix` · - `/refactoring` · - `/code-review` · - `/qa-validation` · - `/dependency-upgrade` |
 | **Platform & Operations** | - `/setup-new-service` · - `/build-deploy` · - `/service-review-release` · - `/troubleshooting` · - `/hotfix-production` · - `/revert-deployment` · - `/security-incident-response` |
 | **Data & Architecture** | - `/agent-a2a-delegation` · - `/tech-repo-review` · - `/data-migration` · - `/data-pipeline-incident` · - `/period-end-closing` |
 | **Content, Growth & Education** | - `/content-publishing` · - `/content-audit` · - `/seo-content-lifecycle` · - `/seo-keyword-brief` · - `/mmo-campaign-lifecycle` · - `/curriculum-delivery` |
@@ -132,7 +132,7 @@ Full overlay documentation: [`overlays/README.md`](overlays/README.md)
 Run the automated validation suite after modifying rules, roles, skills, workflows, schemas, or overlays:
 
 ```bash
-# Run all 21 core pack validators (rules, skills, roles, workflows, packs, overlays, A2A, schemas, policies, indexes, discovery)
+# Run all 23 core pack validators (rules, skills, roles, workflows, packs, overlays, A2A, schemas, policies, indexes, discovery, routing, pressure evals)
 python3 core/scripts/validate-all.py
 
 # Audit Tier-1 skill routing collisions and tune/holdout triggers

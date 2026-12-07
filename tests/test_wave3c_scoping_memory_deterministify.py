@@ -963,11 +963,12 @@ class TestDeterministifyAndRepoPins(unittest.TestCase):
         self.assertIn("Deterministify", doc_text)
         self.assertNotIn("thought process", doc_text)
         self.assertNotIn("P0/P1/P2", doc_text)
+        expected_version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
         for match in re.findall(r"agent-skills[ @v]+([0-9]+\.[0-9]+\.[0-9]+)", doc_text):
-            self.assertEqual(match, "5.11.1")
+            self.assertEqual(match, expected_version)
 
         workflows = [p for p in (REPO_ROOT / "core" / "workflows").glob("*.md") if p.name != "README.md"]
-        self.assertEqual(len(workflows), 25)
+        self.assertEqual(len(workflows), 29)
 
         schemas = list((REPO_ROOT / "core" / "contracts" / "schemas").glob("*.json"))
         self.assertEqual(len(schemas), 63)

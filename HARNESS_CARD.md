@@ -1,7 +1,7 @@
 # Harness Card — `@vesviet/agent-skills` (`6.0.0`)
 
 > **Framework**: **CAR (Control · Agency · Runtime)** × **38 HARNESS-DB Dimensions (`D1`–`D38`)**
-> **Catalog**: **40** Roles · **199** Skills (`185` Core + `14` Overlays) · **25** Workflows · **63** JSON Schema Contracts · **17** Team Packs · **21** Overlays · **21** Core Validators
+> **Catalog**: **40** Roles · **199** Skills (`185` Core + `14` Overlays) · **29** Workflows · **63** JSON Schema Contracts · **17** Team Packs · **21** Overlays · **23** Core Validators
 > **Evidence Policy**: Every `path/file.ext:line` locator below resolves directly to a verified non-blank line in this repository, and every metric comes from local deterministic test/validator execution.
 
 ---
@@ -22,7 +22,7 @@
 - **Always-On Rule Hierarchy & Verification Gate**: `core/rules/code.md:9` enforces rule-check preflight, `core/rules/code.md:13` binds Policy-as-Code (`action-boundaries.yaml` + `data-classification.yaml`), and `core/rules/code.md:15` mandates local test/lint/build verification before completion claims.
 - **Externalized TaskContract & Scope Freeze**: `core/contracts/task-contract.schema.json:7` (`additionalProperties: false`) and `core/scripts/task-contract.py:88` externalize `goal`, `owns`, `forbidden_paths`, `required_checks`, `acceptance_criteria`, and `budgets` into `.agent/task-contract.json` outside chat context.
 - **Per-Repo Profile Scoping**: `core/policies/harness-presets.json:3` and `core/scripts/profile-scope.py:427` define 7 task-first presets (`review`, `security-audit`, `debug`, `backend-api`, `frontend-ui`, `architect`, `full`) and `.agent-skills.yaml` scoping (`_parse_yaml_minimal` at `core/scripts/profile-scope.py:199`), cutting active skill surface by **90.8%–95.9%**.
-- **Deterministify Pipeline**: `core/scripts/deterministify.py:19` converts recurring prose constraints/corrections into AST-checked (`core/scripts/deterministify.py:1551`) deterministic `pytest` tests and validators while preserving the `25` workflows / `21` validators / `63` schema pins ([`docs/deterministify.md`](docs/deterministify.md)).
+- **Deterministify Pipeline**: `core/scripts/deterministify.py:19` converts recurring prose constraints/corrections into AST-checked (`core/scripts/deterministify.py:1551`) deterministic `pytest` tests and validators while preserving the `29` workflows / `23` validators / `63` schema pins ([`docs/deterministify.md`](docs/deterministify.md)).
 
 ### Agency — Bounded Toolboxes, A2A Contracts, Memory Lineage & Skill Safety
 - **Skill Toolbox Lock & Least-Agency**: `core/roles/role-standard.md:16` locks each of the **40** roles to Primary/Supporting skills; `core/scripts/validate-policies.py:48` enforces `NEVER_ALLOWED` and `ALWAYS_DENIED` (`bypass_ai_guardrail`) across all **40** profiles.
@@ -53,8 +53,8 @@
 | D8 | Zero-Dependency YAML Config Parity | Control | Pure-stdlib & pure-JS `.agent-skills.yaml` parser parity | `core/scripts/profile-scope.py:199` | `profile-scope.py` + `cli.test.mjs` (`22/22`) |
 | D9 | Deterministify Rule Synthesis | Control | Converts recurring corrections/docs into 4 deterministic rule kinds | `core/scripts/deterministify.py:19` | `deterministify.py --self-test` pass |
 | D10 | AST Safety Verification of Generated Checks | Control | AST walker blocks `eval`/`exec`/`compile`/`shell=True` | `core/scripts/deterministify.py:1551` | `deterministify.py --self-test` pass |
-| D11 | Master Pack Validation Gate | Control | 21-validator suite with text/JSON/SARIF output | `core/scripts/validate-all.py:26` | `validate-all.py --parallel` (`21/21` pass) |
-| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `6.0.0` and live count pins (`40/199/25/63/21`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
+| D11 | Master Pack Validation Gate | Control | 23-validator suite with text/JSON/SARIF output | `core/scripts/validate-all.py:26` | `validate-all.py --parallel` (`23/23` pass) |
+| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `6.0.0` and live count pins (`40/199/29/63/23`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
 | D13 | Index & Registry Completeness | Control | Verifies every skill/role/workflow/overlay/pack is indexed | `core/scripts/validate-indexes.py:41` | `validate-indexes.py` exit `0` |
 | D14 | Role Skill-Toolbox Lock | Agency | Restricts execution to Primary/Supporting role skills | `core/roles/role-standard.md:16` | `validate-skill-ownership.py` exit `0` |
 | D15 | OWASP ASI01–10 Agentic Threat Model | Agency | Role-standard baseline across goal hijack to rogue agents | `core/roles/role-standard.md:27` | `validate-2026-compliance.py` exit `0` |
@@ -80,7 +80,7 @@
 | D35 | CI Trace-Replay Regression Gate | Runtime | Validates golden-trace schema, causal ordering & budgets | `core/scripts/replay-trace-gate.py:542` | Golden trace (`6` spans, `$0.133`, `0` errors) |
 | D36 | Paired Skill-Lift Evaluation Harness | Runtime | Paired `no-skill` vs `with-skill` exact sign test & Wilson CI | `core/scripts/eval-skill-lift.py:325` | `eval-skill-lift.py --self-test` pass |
 | D37 | Container & Tokenized Command Sandbox | Runtime | Rejects `shell=True`/metacharacters, isolates mounts/env | `core/scripts/sandbox-exec.py:174` | `sandbox-exec.py --self-test` (`5/5` ASI05) |
-| D38 | Cross-Platform Hook & CLI Delivery | Runtime | Cursor/Claude/Codex adapters + 6-target CLI installer | `bin/agent-skills.mjs:20` | `cli.test.mjs` (`22/22` pass; `991` pack files) |
+| D38 | Cross-Platform Hook & CLI Delivery | Runtime | Cursor/Claude/Codex adapters + 6-target CLI installer | `bin/agent-skills.mjs:20` | `tests/npm/*.test.mjs` (`25/25` pass; `1065` pack files) |
 
 ---
 
@@ -100,14 +100,14 @@ All checks below were executed directly in `d:\myproject\agent-skills`:
 
 | Check / Command | Measured Result | Scope / Key Output |
 |---|---|---|
-| `python core/scripts/validate-all.py --parallel --format json` | **PASS** (`exit 0`) | `total: 21`, `failed: 0` across `40` roles, `199` skills (`185` core + `14` overlay), `25` workflows, `63` schemas, `17` packs, `21` overlays |
+| `python core/scripts/validate-all.py --parallel --format json` | **PASS** (`exit 0`) | `total: 23`, `failed: 0` across `40` roles, `199` skills (`185` core + `14` overlay), `29` workflows, `63` schemas, `17` packs, `21` overlays |
 | `python core/scripts/validate-policies.py --strict --format json` | **PASS** (`exit 0`) | `role_profiles_checked: 40`, `error_count: 0` |
 | `python core/scripts/validate-routing-collisions.py` | **PASS** (`exit 0`) | `199` skills checked; max pairwise cosine `0.6327 < 0.72`; `tune Top-3 = 1.0`, `holdout Top-3 = 1.0` |
 | `python core/scripts/validate-skill-security.py` | **PASS** (`exit 0`) | `185` core skills scanned, `0` violations, `0` lethal trifecta |
 | `python core/scripts/validate-golden-evals.py` & `run-pressure-evals.py --self-test` | **PASS** (`exit 0`) | `17` golden assets (`178` case pairs) + `26` pressure scenarios (`11` roles, `6` axes) |
-| `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `7` presets: `review` (`8/199`, `-96.0%`), `security-audit` (`11/199`, `-94.5%`), `debug` (`10/199`, `-94.9%`), `backend-api` (`15/199`, `-92.5%`), `frontend-ui` (`18/199`, `-90.9%`), `architect` (`14/199`, `-92.8%`), `full` (`199/199`, `0.0%`) |
+| `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `7` presets: `review` (`8/199`, `-96.0%`), `security-audit` (`11/199`, `-94.5%`), `debug` (`10/199`, `-95.0%`), `backend-api` (`15/199`, `-92.5%`), `frontend-ui` (`18/199`, `-91.0%`), `architect` (`14/199`, `-93.0%`), `full` (`199/199`, `0.0%`) |
 | `python core/scripts/replay-trace-gate.py --format json` | **PASS** (`exit 0`) | `traces_checked: 1`, `failed_traces: 0`, `6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans |
 | Wave 3 `--self-test` scripts (`11/11`) | **PASS** (`exit 0`) | `finish-gate.py`, `task-contract.py`, `check-policy.py`, `log-trace-span.py`, `audit-git-diff.py`, `replay-trace-gate.py`, `eval-skill-lift.py`, `profile-scope.py`, `manage-memory-vault.py`, `deterministify.py`, `sandbox-exec.py` |
-| `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/cli.test.mjs` | **PASS** (`exit 0`) | Version sync `6.0.0`, `22 / 22` npm CLI tests pass, `991` packaged files in `npm pack --dry-run` |
+| `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/*.test.mjs` | **PASS** (`exit 0`) | Version sync `6.0.0`, `25 / 25` npm CLI tests pass, `1065` packaged files in `npm pack --dry-run` |
 
 Related documentation: [`README.md`](README.md) · [`docs/agent-install.md`](docs/agent-install.md) · [`docs/git-diff-auditor.md`](docs/git-diff-auditor.md) · [`docs/deterministify.md`](docs/deterministify.md) · [`docs/github-metadata.md`](docs/github-metadata.md)

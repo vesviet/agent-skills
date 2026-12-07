@@ -24,6 +24,6 @@ jobs:
       - name: Ensure npm >= 11.5.1 (trusted publishing CLI floor)
         run: npm install -g npm@latest
       - name: CLI tests
-        run: node --test tests/npm/cli.test.mjs
+        run: node --test tests/npm/*.test.mjs
       - name: Publish via OIDC trusted publishing
         run: npm publish --access public

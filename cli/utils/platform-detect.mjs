@@ -1,126 +1,101 @@
 import { homedir } from "os";
 import { existsSync } from "fs";
-import { join } from "path";
+import { basename, join } from "path";
 
-const PLATFORM_CONFIGS = {
-  "claude-code": {
-    configDirs: [
-      join(homedir(), ".claude"),
-      join(homedir(), ".config", "claude-code"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".claude/settings.json", ".claude/commands/"],
-  },
-  "cursor": {
-    configDirs: [
-      join(homedir(), ".cursor"),
-      join(homedir(), ".config", "cursor"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".cursor/rules/"],
-  },
-  "gemini": {
-    configDirs: [
-      join(homedir(), ".gemini"),
-      join(homedir(), ".config", "gemini"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".gemini/settings.json"],
-  },
-  "antigravity": {
-    configDirs: [
-      join(homedir(), ".antigravity"),
-      join(homedir(), ".config", "antigravity"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".antigravity/rules.md"],
-  },
-  "opencode": {
-    configDirs: [
-      join(homedir(), ".opencode"),
-      join(homedir(), ".config", "opencode"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".opencode/skills/"],
-  },
-  "windsurf": {
-    configDirs: [
-      join(homedir(), ".windsurf"),
-      join(homedir(), ".config", "windsurf"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".windsurf/rules/"],
-  },
-  "copilot": {
-    configDirs: [
-      join(homedir(), ".github", "copilot"),
-      join(homedir(), ".config", "github-copilot"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".github/copilot-instructions.md"],
-  },
-  "codex": {
-    configDirs: [
-      join(homedir(), ".codex"),
-      join(homedir(), ".config", "codex"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".codex-plugin/"],
-  },
-  "kiro": {
-    configDirs: [
-      join(homedir(), ".kiro"),
-      join(homedir(), ".config", "kiro"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".kiro/steering/"],
-  },
-  "commandcode": {
-    configDirs: [
-      join(homedir(), ".commandcode"),
-      join(homedir(), ".config", "commandcode"),
-    ],
-    skillsSubdir: "skills",
-    markerFiles: [".commandcode/skills/"],
-  },
-};
+function resolveHomeDir() {
+  return process.env.HOME?.trim() || process.env.USERPROFILE?.trim() || homedir();
+}
+
+function buildPlatformConfigs(home) {
+  return {
+    "claude-code": {
+      configDirs: [join(home, ".claude"), join(home, ".config", "claude-code")],
+      skillsSubdir: "skills",
+      markerFiles: ["settings.json", "commands"],
+    },
+    cursor: {
+      configDirs: [join(home, ".cursor"), join(home, ".config", "cursor")],
+      skillsSubdir: "skills",
+      markerFiles: ["rules", "hooks.json"],
+    },
+    gemini: {
+      configDirs: [join(home, ".gemini"), join(home, ".config", "gemini")],
+      skillsSubdir: "skills",
+      markerFiles: ["settings.json"],
+    },
+    antigravity: {
+      configDirs: [join(home, ".antigravity"), join(home, ".config", "antigravity")],
+      skillsSubdir: "skills",
+      markerFiles: ["rules.md"],
+    },
+    opencode: {
+      configDirs: [join(home, ".opencode"), join(home, ".config", "opencode")],
+      skillsSubdir: "skills",
+      markerFiles: ["skills"],
+    },
+    windsurf: {
+      configDirs: [join(home, ".windsurf"), join(home, ".config", "windsurf")],
+      skillsSubdir: "skills",
+      markerFiles: ["rules"],
+    },
+    copilot: {
+      configDirs: [join(home, ".github", "copilot"), join(home, ".config", "github-copilot")],
+      skillsSubdir: "skills",
+      markerFiles: ["copilot-instructions.md"],
+    },
+    codex: {
+      configDirs: [join(home, ".codex"), join(home, ".config", "codex")],
+      skillsSubdir: "skills",
+      markerFiles: [".codex-plugin", "config.toml"],
+    },
+    kiro: {
+      configDirs: [join(home, ".kiro"), join(home, ".config", "kiro")],
+      skillsSubdir: "skills",
+      markerFiles: ["steering"],
+    },
+    commandcode: {
+      configDirs: [join(home, ".commandcode"), join(home, ".config", "commandcode")],
+      skillsSubdir: "skills",
+      markerFiles: ["skills"],
+    },
+  };
+}
 
 export async function detectPlatform() {
+  const configs = buildPlatformConfigs(resolveHomeDir());
   const detected = [];
-  
-  for (const [platform, config] of Object.entries(PLATFORM_CONFIGS)) {
+
+  for (const [platform, config] of Object.entries(configs)) {
     for (const dir of config.configDirs) {
-      if (existsSync(dir)) {
-        // Check for marker files
-        let hasMarker = false;
-        for (const marker of config.markerFiles) {
-          if (existsSync(join(dir, marker))) {
-            hasMarker = true;
-            break;
-          }
-        }
-        if (hasMarker || config.markerFiles.length === 0) {
-          detected.push(platform);
-          break;
-        }
+      if (!existsSync(dir)) continue;
+      const dirName = basename(dir);
+      const hasMarker =
+        config.markerFiles.length === 0 ||
+        config.markerFiles.some((marker) => {
+          const trimmed = marker.startsWith(`${dirName}/`)
+            ? marker.slice(dirName.length + 1)
+            : marker;
+          return existsSync(join(dir, trimmed));
+        });
+      if (hasMarker) {
+        detected.push(platform);
+        break;
       }
     }
   }
-  
-  return detected.length > 0 ? detected : ["auto"];
+
+  return detected;
 }
 
 export function getPlatformConfigDir(platform, global = false) {
-  const config = PLATFORM_CONFIGS[platform];
+  const configs = buildPlatformConfigs(resolveHomeDir());
+  const config = configs[platform];
   if (!config) {
     throw new Error(`Unknown platform: ${platform}`);
   }
-  
-  // For global install, use the first config dir (usually ~/.config/<platform>)
-  // For local, we'd need project-specific detection which is more complex
-  return global ? config.configDirs[0] : config.configDirs[0];
+  return global ? (config.configDirs[1] ?? config.configDirs[0]) : config.configDirs[0];
 }
 
 export function listPlatforms() {
-  return Object.keys(PLATFORM_CONFIGS);
+  return Object.keys(buildPlatformConfigs(resolveHomeDir()));
 }

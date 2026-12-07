@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-skills"
-version = "5.10.0"
+version = "6.0.0"
 description = "Reusable, language-agnostic engineering skill pack for AI software delivery"
 readme = "README.md"
 requires-python = ">=3.12"

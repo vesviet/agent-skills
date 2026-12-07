@@ -13,7 +13,7 @@ Usage:
 import { Command } from "commander";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 
 import { addCommand } from "./commands/add.mjs";
 import { listCommand } from "./commands/list.mjs";
@@ -24,12 +24,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const PACKAGE_ROOT = join(__dirname, "..");
 
+const PKG_VERSION = JSON.parse(readFileSync(join(PACKAGE_ROOT, "package.json"), "utf8")).version;
+
 const program = new Command();
 
 program
   .name("@vesviet/agent-skills")
   .description("Cross-platform agent skills installer for AI coding assistants")
-  .version("6.0.0")
+  .version(PKG_VERSION)
   .helpOption("-h, --help", "Display help")
   .option("--global", "Install to user-level config (~/.config)")
   .option("--dry-run", "Show what would be done without making changes")

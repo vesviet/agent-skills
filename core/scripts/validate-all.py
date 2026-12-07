@@ -229,7 +229,7 @@ def emit_sarif(results: list[ValidatorResult]) -> None:
                     "driver": {
                         "name": TOOL_NAME,
                         "version": TOOL_VERSION,
-                        "informationUri": "https://github.com/example-org/agent-skills",
+                        "informationUri": "https://github.com/vesviet/agent-skills",
                         "rules": rules,
                     }
                 },

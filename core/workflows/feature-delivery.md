@@ -88,19 +88,19 @@ Use skill: `agent-delegation`
 
 Fan out 5 specialist reviewers in parallel. Each receives identical context (PR diff, spec, constraints, test-report.json, code-review-finding.json) and emits structured finding JSON.
 
-| Persona | Skill | Output Contract | Focus |
-|---------|-------|-----------------|-------|
-| @code-reviewer | review-code | code-review-finding.json | Logic, structure, maintainability, 5-axis review |
-| @security-auditor | security-audit | security-audit.json | OWASP Top 10, auth, secrets, boundaries |
-| @test-engineer | write-tests | test-report.json | Coverage, mutation, Prove-It pattern, test pyramid |
-| @web-performance-auditor | web-perf | performance-audit.json | Core Web Vitals, bundle, profiling |
-| @accessibility-auditor | accessibility-review | compliance-report.json | WCAG 2.2 AA, keyboard, screen reader |
+| Persona (Role Slug) | Skill | Output Contract | Focus |
+|---------------------|-------|-----------------|-------|
+| @code-reviewer (`@reviewer`) | review-code | code-review-finding.json | Logic, structure, maintainability, 5-axis review |
+| @security-auditor (`@security-engineer`) | security-audit | security-audit.json | OWASP Top 10, auth, secrets, boundaries |
+| @test-engineer (`@sdet` / `@qa-engineer`) | write-tests | test-report.json | Coverage, mutation, Prove-It pattern, test pyramid |
+| @web-performance-auditor (`@frontend-developer`) | web-perf | performance-audit.json | Core Web Vitals, bundle, profiling |
+| @accessibility-auditor (`@frontend-developer`) | accessibility-review | compliance-report.json | WCAG 2.2 AA, keyboard, screen reader |
 
 **Process:**
 1. Coordinator dispatches `a2a-task.json` to each persona with full context.
 2. Each persona runs their review skill, emits `a2a-artifact.json`.
 3. Coordinator collects all 5 artifacts, merges into go/no-go decision.
-4. If any BLOCKER finding: auto-reject, emit `coordination-plan.json` with `status=rejected`.
+4. If any Blocking finding: auto-reject, emit `coordination-plan.json` with `status=rejected`.
 5. If all PASS: emit `coordination-plan.json` with `status=approved`, proceed to merge.
 
 **Checklist additions:**

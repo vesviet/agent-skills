@@ -130,7 +130,8 @@ For each doubt:
 ## Output Contracts
 
 When doubt process completes, emit:
-- **`contracts/schemas/doubt-ledger.json`** — Claim, evidence, doubts, resolutions, final decision
+- **`contracts/schemas/assumptions-ledger.json`** — Claim, evidence, doubts, resolutions, and risk acceptance
+- **`contracts/schemas/adr-spec.json`** — Architectural decision record when doubt gates a high-stakes choice
 
 ## References
 

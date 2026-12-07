@@ -37,7 +37,7 @@ Use `--path <dir>` to override `--target` and install to any custom directory. O
 
 ## Task-First Presets (`--preset`)
 
-Presets load focused subsets from `core/policies/harness-presets.json` without copying all 195 skills into active context:
+Presets load focused subsets from `core/policies/harness-presets.json` without copying all 199 skills into active context:
 
 | Preset | Skills | Roles | Hook Profile | Purpose |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Presets load focused subsets from `core/policies/harness-presets.json` without c
 | `backend-api` | 15 | 3 | `standard` | API endpoints, migrations, auth, caching, MCP servers |
 | `frontend-ui` | 18 | 3 | `standard` | UI components, design systems, accessibility, browser tests |
 | `architect` | 14 | 4 | `strict` | System design, multi-agent decomposition, delivery plans |
-| `full` | 195 | 40 | `standard` | Complete catalog (181 core + 14 overlay skills) |
+| `full` | 199 | 40 | `standard` | Complete catalog (185 core + 14 overlay skills) |
 
 ## Per-Repository Scoping (`.agent-skills.yaml`)
 
@@ -92,6 +92,6 @@ Run the local verification suite after installation or configuration changes:
 python core/scripts/validate-all.py --parallel --format json
 python core/scripts/validate-policies.py --strict --format json
 node scripts/check-npm-version-sync.mjs
-node --test tests/npm/cli.test.mjs
+node --test tests/npm/*.test.mjs
 python -m pytest tests/ -q
 ```

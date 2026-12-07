@@ -182,7 +182,7 @@
       "type": "skill-md",
       "description": "Measure conversion rates, organic search traffic, and CPA of generated content. Use when launchin...",
       "url": "core/skills/mmo/analyze-campaign-roi/SKILL.md",
-      "digest": "sha256:8d710b5ffde6bc6f1f1bb95b412db6efc1e4c7cfbaed3344f6e0b3baa514a447"
+      "digest": "sha256:a5edf82933cb8d47fa5785b331a94db635c9d0ea9a54d4bd64743973f37742b2"
     },
     {
       "name": "analyze-data",
@@ -406,7 +406,7 @@
       "type": "skill-md",
       "description": "Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. D...",
       "url": "core/skills/foundation/constraint-driven-development/SKILL.md",
-      "digest": "sha256:5151d7da323db7ca7ba86f35b67fb79b3da9d49db59db5a84eff8787d61f449c"
+      "digest": "sha256:f69697afdf60ece739e6ae8916d89a84426ad3392bb7fc4eec564f1e96ffba08"
     },
     {
       "name": "context-optimization",
@@ -420,7 +420,7 @@
       "type": "skill-md",
       "description": "Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Ca...",
       "url": "core/skills/mmo/create-automation-script/SKILL.md",
-      "digest": "sha256:059f762abef6e0d28452c7daeb3aee86f796d5ce57a2b36a37c0d242861ba44b"
+      "digest": "sha256:ff310b11cbec9afbb140917d41387b11b0a97499bb346be0d7a27923c2562366"
     },
     {
       "name": "create-exercises",
@@ -497,14 +497,14 @@
       "type": "skill-md",
       "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepa...",
       "url": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
-      "digest": "sha256:33e3a18dcefd8848607e4f189f1d74a570935248372900e17e40e3adfd8145ab"
+      "digest": "sha256:c32049a93084d9f1179af3dbdad306903cd5b2b62cf9c59226d6790e6447b1c5"
     },
     {
       "name": "deploy-mmo-infrastructure",
       "type": "skill-md",
       "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser...",
       "url": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
-      "digest": "sha256:9d2d2adb2b7df62294cea1ba7e95186564166ca8a151a30ace1083e346eff70f"
+      "digest": "sha256:6e9f3dcd90e7da171f5c79c8bd693dc79d898494511b20cb5e49e08d6dc2237a"
     },
     {
       "name": "deploy-mobile-app",
@@ -651,7 +651,7 @@
       "type": "skill-md",
       "description": "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use...",
       "url": "core/skills/foundation/doubt-driven-development/SKILL.md",
-      "digest": "sha256:2657f4754582124e566e184c809dc6ed25148e7fee7f7153071b4435883fc3d4"
+      "digest": "sha256:d7b29fa29ecf43ca8a7e2b499319072819a43e6b8ef68e6bf84ec4b97bd12a39"
     },
     {
       "name": "draft-legal-opinion",
@@ -700,7 +700,7 @@
       "type": "skill-md",
       "description": "Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal s...",
       "url": "core/skills/mmo/generate-mmo-content/SKILL.md",
-      "digest": "sha256:edb1b20b61e933c5371fa97aec581b0ae492fef0cc6377845ad059f89a02dc9f"
+      "digest": "sha256:9b9fada803e8de6510ba01c3cdc4663690f9443b6089192f25b7d551132525d9"
     },
     {
       "name": "grade-and-review",
@@ -784,7 +784,7 @@
       "type": "skill-md",
       "description": "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical...",
       "url": "core/skills/foundation/incremental-implementation/SKILL.md",
-      "digest": "sha256:bac59e28571137638d4188b9c018660d898d9fc570946202961e98e21d2e7c65"
+      "digest": "sha256:2fb06b00732a7e1399435161bf2e3993e24ca124a091eb303c0e837224bf6d68"
     },
     {
       "name": "inspect-blender-rigs-motion",
@@ -868,7 +868,7 @@
       "type": "skill-md",
       "description": "Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using...",
       "url": "core/skills/mmo/manage-mmo-assets/SKILL.md",
-      "digest": "sha256:945ff91e4e0ee51f603972c1c148d7c0357ca309bd97ea17622625730f9ef69b"
+      "digest": "sha256:c95855e276443c8fa4c4a9ba8a81b63de8bde3434cd914f57a8b89d3dfc60d5a"
     },
     {
       "name": "manage-order-fulfillment",
@@ -1197,7 +1197,7 @@
       "type": "skill-md",
       "description": "Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v...",
       "url": "core/skills/mmo/setup-tracking-system/SKILL.md",
-      "digest": "sha256:5ca757e0a690b244e0671259789b34b76dffa66b10a8c97850e366600e556269"
+      "digest": "sha256:f6428c023615e270b6c25887e88fd8d96f3fa1304f7f27915d410092c03f9e9e"
     },
     {
       "name": "setup-visual-regression",
@@ -1218,7 +1218,7 @@
       "type": "skill-md",
       "description": "Use when selecting frameworks, implementing library integrations, or writing code against APIs. G...",
       "url": "core/skills/foundation/source-driven-development/SKILL.md",
-      "digest": "sha256:4796beccf6100f20afc55614ab7e1f7780cf9b2b9d35370ebc6116c87f4449d7"
+      "digest": "sha256:3dbdc3224a0ffa5acd8373e349f9454b6031cf26d4d9432bf71bd0b85e23ea12"
     },
     {
       "name": "supply-chain-security",

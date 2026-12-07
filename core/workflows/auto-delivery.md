@@ -92,11 +92,11 @@ On all slices GA (feature flags at 100%, mutation ≥ 75%, blast radius bounded)
 
 - Emit final `coordination-plan.json` with `status=completed`, aggregated `test-report.json`.
 - Dispatch parallel review personas via `a2a-task.json` (see `feature-delivery` Step 6):
-  - @code-reviewer → `code-review-finding.json`
-  - @security-auditor → `security-audit.json`
-  - @test-engineer → `test-report.json`
-  - @web-performance-auditor → `performance-audit.json`
-  - @accessibility-auditor → `compliance-report.json`
+  - @code-reviewer (`@reviewer`) → `code-review-finding.json`
+  - @security-auditor (`@security-engineer`) → `security-audit.json`
+  - @test-engineer (`@sdet` / `@qa-engineer`) → `test-report.json`
+  - @web-performance-auditor (`@frontend-developer`) → `performance-audit.json`
+  - @accessibility-auditor (`@frontend-developer`) → `compliance-report.json`
 - Coordinator merges findings → `coordination-plan.json` with status=approved or rejected.
 - If approved: emit `pull-request-spec.json` for merge.
 
@@ -138,7 +138,7 @@ On all slices GA (feature flags at 100%, mutation ≥ 75%, blast radius bounded)
 | **Mutation gaming** | Dummy assertions added to inflate kill rate. **Mitigation:** Gate 4 reviews surviving mutants for semantic relevance. |
 | **Blast radius underreporting** | Downstream impact not captured in slice failure domains. **Mitigation:** Automated dependency graph analysis in Gate 4. |
 | **Autonomous loop runaway** | Repeated retries without convergence. **Mitigation:** Max 2 retries per gate, then human escalation via `incident-report.json`. |
-| **Review persona deadlock** | Personas disagree without resolution path. **Mitigation:** Coordinator uses evidence-weighted merge; BLOCKER veto requires artifact proof. |
+| **Review persona deadlock** | Personas disagree without resolution path. **Mitigation:** Coordinator uses evidence-weighted merge; Blocking veto requires artifact proof. |
 
 ### Output Contracts
 

@@ -121,7 +121,7 @@ Skip emission for local scratch testing of browser selectors.
 | Rationalization | Reality |
 |---|---|
 | "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "Proxy fleet doesn't need monitoring" | Deploy-proxyware-fleet requires health checks and scaling policies. |
+| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
 | "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
 | "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
 | "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
@@ -129,7 +129,7 @@ Skip emission for local scratch testing of browser selectors.
 ## Red Flags
 
 - No REVIEW-SYSTEM LOCK enforcement
-- Missing proxy fleet health checks
+- Missing DePIN fleet health checks
 - Manual asset tracking processes
 - Unattributed campaign ROI
 - Unreviewed automation scripts

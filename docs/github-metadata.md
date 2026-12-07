@@ -1,10 +1,10 @@
 # GitHub Repository Metadata Proposal
 
-Prepared metadata values for `@vesviet/agent-skills` (`6.0.0`) aligned with live repository catalog counts (`199 skills`, `40 roles`, `25 workflows`, `63 data contracts`).
+Prepared metadata values for `@vesviet/agent-skills` (`6.0.0`) aligned with live repository catalog counts (`199 skills`, `40 roles`, `29 workflows`, `63 data contracts`).
 
 ## Recommended Description
 
-Portable AI agent harness & engineering skill pack: 199 skills, 40 roles, 25 workflows, 63 A2A/MCP JSON contracts, runtime policy/finish gates, and scoped presets for Claude Code, Antigravity, Cursor, and Codex.
+Portable AI agent harness & engineering skill pack: 199 skills, 40 roles, 29 workflows, 63 A2A/MCP JSON contracts, runtime policy/finish gates, and scoped presets for Claude Code, Antigravity, Cursor, and Codex.
 
 ## Recommended Topics
 

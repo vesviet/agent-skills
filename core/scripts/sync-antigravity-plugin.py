@@ -4,7 +4,7 @@
 Mirrors:
 - `plugin.json` metadata updated to current `VERSION` and live catalog counts
 - All 40 roles (`core/roles/*.md`) into `<target>/agents/<role>.md` with YAML frontmatter
-- All 195 skills (`core/skills/*/*/` + `overlays/*/skills/*/`) into `<target>/skills/<skill>/`
+- All 199 skills (`core/skills/*/*/` + `overlays/*/skills/*/`) into `<target>/skills/<skill>/`
 
 Supports `--check` to verify zero SHA-256 content drift (CRLF-normalized) across all skills and agents.
 """

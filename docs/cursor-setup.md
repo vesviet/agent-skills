@@ -3,50 +3,24 @@
 ## Quick Start
 
 ```bash
-# 1. Copy skills to Cursor config directory
-cp -r agent-skills/core/skills ~/.cursor/skills/
-cp -r agent-skills/overlays ~/.cursor/skills/overlays/
+# Install a scoped preset directly into ~/.cursor/skills
+npx --yes @vesviet/agent-skills@6.0.0 install --target cursor --preset review
 
-# 2. Add rules
-cp agent-skills/adapters/cursor/rules.template.mdc ~/.cursor/rules/agent-skills.mdc
-
-# 3. Restart Cursor, then run: @agent-skills sync
+# Copy global rules and runtime hooks into your repository
+cp .cursorrules /path/to/your/project/.cursorrules
+mkdir -p /path/to/your/project/.cursor
+cp adapters/cursor/hooks.template.json /path/to/your/project/.cursor/hooks.json
 ```
 
 ## Detailed Steps
 
-1. **Skills Sync**
-   - Copy `core/skills/` and `overlays/` to `~/.cursor/skills/`
-   - Or use Cursor's built-in skill manager: `@agent-skills install`
+1. **Rules Configuration**: Copy `.cursorrules` (and optionally `.cursor/rules/agent-skills.md`) into your repository root.
+2. **Skills Installation**: Install all or preset-scoped skills into `~/.cursor/skills` via `--target cursor`, or project-local `.cursor/skills` via `--path .cursor/skills`.
+3. **Runtime Hooks**: Use `adapters/cursor/hooks.template.json` (see `adapters/cursor/README.md`) to wire `sessionStart`, `preToolUse`, `postToolUse`, and `stop` gates.
 
-2. **Rules Configuration (`.cursor/rules/*.mdc`)**
-   - Copy `adapters/cursor/rules.template.mdc` to `~/.cursor/rules/agent-skills.mdc`
-   - Customize `globs` and `alwaysApply` for your project
-   - Add project-specific rules in `~/.cursor/rules/project.mdc`
+## Verification
 
-3. **Agent Personas**
-   - Define agents in `~/.cursor/agents/` as `.json` files
-   - Reference skills via `skills: ["skill-name"]` in agent definition
-
-4. **Verification**
-   - Open Cursor Chat, type `@agent-skills` — should show skill list
-   - Run `@agent-skills validate` to check configuration
-
-## Configuration
-
-- **Skills location**: `~/.cursor/skills/` (global) or `.cursor/skills/` (project)
-- **Commands/shortcuts**: `@agent-skills` prefix in Chat; `/agent-skills` in Terminal
-- **Rules integration**: `.cursor/rules/*.mdc` files auto-loaded by Cursor
-
-## Troubleshooting
-
-- **Skills not appearing**: Restart Cursor; check `~/.cursor/skills/` structure
-- **Rules not applying**: Verify `.mdc` extension and valid frontmatter
-- **Agent not found**: Check `~/.cursor/agents/` for valid JSON syntax
-
-## Advanced
-
-- **Per-agent config**: `~/.cursor/agents/<name>.json` with `model`, `tools`, `skills`
-- **Model routing**: Set `model` in agent definition; Cursor routes automatically
-- **Tool restrictions**: Use `allowedTools` array in agent definition
-- **Hooks**: Add `adapters/cursor/hooks.template.json` to `.cursor/hooks/` for auto-sync
+```bash
+node bin/agent-skills.mjs install --target cursor --preset review --json
+python core/scripts/hooks/finish-gate.py --self-test
+```

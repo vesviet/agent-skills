@@ -273,14 +273,45 @@ def validate_workspace_mount(workspace: str | None) -> Path | None:
     raw = workspace.strip()
     if not raw:
         raise SandboxViolationError("ASI05-2: Empty workspace mount path.")
-    raw_path = Path(raw).expanduser()
-    resolved = raw_path.resolve()
+
+    raw_posix = raw.replace("\\", "/")
+    if raw_posix in {"/?", "/.", "/??"} or raw_posix.startswith(("/?/", "/./", "/??/")):
+        raise SandboxViolationError(f"ASI05-2: Win32/NT namespace mount '{raw}' is forbidden.")
+    raw_stripped = _strip_win32_namespace(raw_posix)
+    raw_lower = raw_posix.lower()
+    if re.match(r"^[A-Za-z]:(?![/\\])", raw) or re.match(r"^[A-Za-z]:(?![/\\])", raw_stripped):
+        raise SandboxViolationError(f"ASI05-2: Windows drive-relative mount '{raw}' is forbidden.")
+    if raw_lower.startswith("//./"):
+        raise SandboxViolationError(f"ASI05-2: Win32 device namespace mount '{raw}' is forbidden.")
+    if raw_lower.startswith("//?/globalroot") or raw_stripped.lower().startswith("globalroot"):
+        raise SandboxViolationError(f"ASI05-2: Win32 GLOBALROOT namespace mount '{raw}' is forbidden.")
+    if (
+        raw_stripped.startswith("//")
+        or (raw_posix.startswith("//") and not raw_lower.startswith("//?/"))
+        or raw_lower in {"//?/unc", "//./unc"}
+    ):
+        raise SandboxViolationError("ASI05-2: UNC/network share mounts are forbidden.")
+
+    if raw_posix.startswith("/"):
+        raw_norm = raw_posix.rstrip("/") or "/"
+        raw_stripped_norm = raw_stripped.rstrip("/") or "/"
+        if raw_norm in FORBIDDEN_MOUNT_EXACT or raw_stripped_norm in FORBIDDEN_MOUNT_EXACT:
+            raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{raw}' is forbidden.")
+
+    try:
+        raw_path = Path(raw).expanduser()
+        resolved = raw_path.resolve()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise SandboxViolationError(f"ASI05-2: Invalid workspace mount path '{raw}': {exc}") from exc
     resolved_str = str(resolved)
 
-    # Check both the raw path and the resolved path so that macOS symlinks
-    # such as /etc -> /private/etc are caught by the exact-match list.
-    if str(raw_path) in FORBIDDEN_MOUNT_EXACT or resolved_str in FORBIDDEN_MOUNT_EXACT:
-        raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{raw_path}' is forbidden.")
+    # Check both raw_path and resolved so macOS symlinks (/etc -> /private/etc) are rejected.
+    if (
+        str(raw_path) in FORBIDDEN_MOUNT_EXACT
+        or resolved == resolved.parent
+        or resolved_str in FORBIDDEN_MOUNT_EXACT
+    ):
+        raise SandboxViolationError(f"ASI05-2: Mounting sensitive system path '{resolved_str}' is forbidden.")
 
     resolved_posix = resolved.as_posix().rstrip("/") or "/"
     stripped_posix = _strip_win32_namespace(resolved_posix).rstrip("/") or "/"

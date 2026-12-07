@@ -3,55 +3,23 @@
 ## Quick Start
 
 ```bash
-# 1. Copy skills to Kiro config
-mkdir -p ~/.kiro/skills
-cp -r agent-skills/core/skills ~/.kiro/skills/
-cp -r agent-skills/overlays ~/.kiro/skills/overlays/
+# Install scoped skills into ~/.kiro/skills (or project-local .kiro/skills)
+npx --yes @vesviet/agent-skills@6.0.0 install --path ~/.kiro/skills --preset backend-api
 
-# 2. Configure steering
-cp adapters/kiro/steering.template.md ~/.kiro/steering/agent-skills.md
-
-# 3. Define agents
-cp adapters/kiro/agents.template.json ~/.kiro/agents.json
-
-# 4. Restart Kiro
+# Copy existing Kiro steering file from this repository
+mkdir -p /path/to/your/project/.kiro/steering
+cp .kiro/steering/agent-skills.md /path/to/your/project/.kiro/steering/agent-skills.md
 ```
 
 ## Detailed Steps
 
-1. **Skills Directory (`.kiro/skills/`)**
-   - Copy `core/skills/` and `overlays/` to `~/.kiro/skills/`
-   - Kiro auto-discovers skills for agent use
+1. **Steering Rules**: Use `.kiro/steering/agent-skills.md` as the steering entrypoint for Kiro.
+2. **Skills Directory**: Install selected skills to `~/.kiro/skills` or project `.kiro/skills` using `--path`.
+3. **Hooks & Policies**: Reference `core/policies/action-boundaries.yaml` and `.kiro/hooks/` (when present in the repo) for policy enforcement.
 
-2. **Steering Configuration**
-   - Copy `adapters/kiro/steering.template.md` to `~/.kiro/steering/agent-skills.md`
-   - Steering files guide Kiro's behavior across conversations
-   - Add project-specific steering in `.kiro/steering/project.md`
+## Verification
 
-3. **Agents Definition (`agents.json`)**
-   - Copy `adapters/kiro/agents.template.json` to `~/.kiro/agents.json`
-   - Define agents with `skills`, `model`, `tools`, `persona`
-   - Agents available via `@agent-name` in Kiro chat
-
-4. **Verification**
-   - Open Kiro Chat, type `@` — should show defined agents
-   - Run `@agent-skills validate` to confirm setup
-
-## Configuration
-
-- **Skills location**: `~/.kiro/skills/` (global) or `.kiro/skills/` (project)
-- **Commands/shortcuts**: `@<agent-name>` in Kiro Chat; steering auto-applied
-- **Rules integration**: `~/.kiro/steering/*.md` files provide persistent guidance
-
-## Troubleshooting
-
-- **Agents not showing**: Restart Kiro; check `~/.kiro/agents.json` syntax
-- **Skills not found**: Verify `~/.kiro/skills/` structure matches source
-- **Steering not applied**: Ensure steering files in `~/.kiro/steering/` with `.md` extension
-
-## Advanced
-
-- **Per-agent config**: `~/.kiro/agents.json` with per-agent `skills`, `model`, `tools`
-- **Model routing**: Set `model` per agent in `agents.json`
-- **Tool restrictions**: Define `allowedTools` per agent
-- **Custom skills**: Place in `.kiro/skills/custom/` for project-local skills
+```bash
+node bin/agent-skills.mjs list --presets --json
+python core/scripts/validate-rules.py
+```

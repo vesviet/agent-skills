@@ -17,6 +17,10 @@ export async function installCommand(skillName, options) {
   let platforms = [];
   if (options.auto) {
     platforms = await detectPlatform();
+    if (platforms.length === 0) {
+      console.error("No target platform detected. Pass --target <platform>.");
+      process.exit(1);
+    }
     console.log(`Auto-detected platforms: ${platforms.join(", ")}`);
   } else if (options.target) {
     platforms = [options.target];

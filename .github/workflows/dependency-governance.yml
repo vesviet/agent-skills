@@ -7,25 +7,31 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   renovate:
     name: Renovate Dependency Updates
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+      RENOVATE_CONFIG_FILE: renovate.json
     steps:
       - uses: actions/checkout@v7
       - name: Run Renovate
+        if: ${{ env.RENOVATE_TOKEN != '' }}
         uses: renovatebot/github-action@v41
-        env:
-          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
-          RENOVATE_CONFIG_FILE: renovate.json
         with:
           configurationFile: renovate.json
 
   sbom:
     name: Generate SBOM
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v7
       - name: Generate SBOM with Syft
@@ -39,13 +45,14 @@ jobs:
           name: sbom
           path: sbom.spdx.json
       - name: Scan for vulnerabilities with Trivy
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
           format: 'sarif'
           output: 'trivy.sarif'
       - name: Upload Trivy results to Code Scanning
+        continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: trivy.sarif
@@ -54,9 +61,15 @@ jobs:
   reachability:
     name: Reachability Analysis
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ENDORLABS_API_KEY: ${{ secrets.ENDORLABS_API_KEY }}
+      ENDORLABS_NAMESPACE: ${{ secrets.ENDORLABS_NAMESPACE }}
     steps:
       - uses: actions/checkout@v7
       - name: Run Endor Labs reachability
+        if: ${{ env.ENDORLABS_API_KEY != '' && env.ENDORLABS_NAMESPACE != '' }}
         uses: endorlabs/endorctl-action@v1
         with:
           api-key: ${{ secrets.ENDORLABS_API_KEY }}

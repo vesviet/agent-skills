@@ -120,14 +120,14 @@ RATIONALIZATION_TEMPLATES = {
     "mmo": {
         "rationalizations": [
             ("\"Compliance is optional\"", "REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations."),
-            ("\"Proxy fleet doesn't need monitoring\"", "Deploy-proxyware-fleet requires health checks and scaling policies."),
+            ("\"DePIN fleet doesn't need monitoring\"", "Deploy-depin-fleet requires health checks and scaling policies."),
             ("\"Asset tracking is manual\"", "Manage-mmo-assets with automated inventory and drift detection."),
             ("\"Campaign ROI can be estimated\"", "Analyze-campaign-roi with attributed tracking and fraud detection."),
             ("\"Automation scripts don't need review\"", "Create-automation-script with REVIEW-SYSTEM LOCK enforcement."),
         ],
         "red_flags": [
             "No REVIEW-SYSTEM LOCK enforcement",
-            "Missing proxy fleet health checks",
+            "Missing DePIN fleet health checks",
             "Manual asset tracking processes",
             "Unattributed campaign ROI",
             "Unreviewed automation scripts",
@@ -388,15 +388,12 @@ def process_skill(skill_path: Path, dry_run: bool = False) -> tuple[bool, str]:
     
     new_body = insert_sections(body, *sections_to_add)
     
-    # Reconstruct frontmatter
-    fm_lines = ["---"]
-    for k, v in meta.items():
-        if isinstance(v, list):
-            fm_lines.append(f"{k}: {v}")
-        else:
-            fm_lines.append(f"{k}: {v}")
-    fm_lines.append("---")
-    new_content = "\n".join(fm_lines) + "\n" + new_body
+    # Preserve original raw frontmatter block verbatim to avoid lossy YAML reconstruction.
+    fm_match = re.match(r"^(---\r?\n.*?\r?\n---\r?\n)", content, re.S)
+    if fm_match:
+        new_content = fm_match.group(1) + new_body
+    else:
+        new_content = new_body
     
     if not dry_run:
         skill_path.write_text(new_content, encoding="utf-8")

@@ -1,9 +1,6 @@
 import { loadSkillManifest } from "../utils/skill-manifest.mjs";
 import { detectPlatform, getPlatformConfigDir } from "../utils/platform-detect.mjs";
 import { copySkillToPlatform } from "../adapters/index.mjs";
-import { glob } from "glob";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { join, dirname } from "path";
 
 export async function addCommand(source, options) {
   const verbose = options.verbose || false;
@@ -72,15 +69,18 @@ export async function addCommand(source, options) {
 async function installSkill(skill, options, globalInstall, dryRun, verbose) {
   const targetPlatform = options.target || "auto";
   const platforms = targetPlatform === "auto" ? await detectPlatform() : [targetPlatform];
-  
+
+  if (platforms.length === 0) {
+    throw new Error("No target platform detected. Pass --target <platform>.");
+  }
+
   for (const platform of platforms) {
     const configDir = getPlatformConfigDir(platform, globalInstall);
-    const skillPath = join(configDir, "skills", skill.name);
-    
+
     if (verbose) {
       console.log(`  Installing ${skill.name} to ${platform} (${configDir})`);
     }
-    
+
     if (!dryRun) {
       await copySkillToPlatform(skill, platform, configDir);
     }

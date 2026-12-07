@@ -160,7 +160,8 @@ Create `CONSTRAINTS.md` with non-negotiable rules:
 
 ## Output Contracts
 
-- **`contracts/schemas/constraints-manifest.json`** — Parsed `CONSTRAINTS.md` with check placements and thresholds
+- **`contracts/schemas/validation-result.json`** — Constraint check outcomes, pass/fail thresholds, and evasion scan results
+- **`contracts/schemas/compliance-report.json`** — Policy and quality-bar compliance posture against `CONSTRAINTS.md`
 
 ## References
 

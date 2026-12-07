@@ -6,81 +6,133 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const PACK_ROOT = resolve(__dirname, "../../");
 
+function stripWrappingQuotes(value) {
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1);
+  }
+  return value;
+}
+
+function parseListValue(raw) {
+  const value = raw.trim();
+  if (value.startsWith("[") && value.endsWith("]")) {
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value
+        .slice(1, -1)
+        .split(",")
+        .map((s) => stripWrappingQuotes(s.trim()))
+        .filter(Boolean);
+    }
+  }
+  return stripWrappingQuotes(value);
+}
+
 function parseFrontmatter(content) {
-  const lines = content.split("\n");
+  const lines = content.split(/\r?\n/);
   if (lines[0]?.trim() !== "---") return { meta: {}, body: content };
-  
+
   let i = 1;
   const meta = {};
+  let currentBlock = null;
   while (i < lines.length && lines[i]?.trim() !== "---") {
     const line = lines[i];
-    const match = line.match(/^(\w+):\s*(.*)$/);
-    if (match) {
-      let value = match[2].trim();
-      if (value.startsWith("[") && value.endsWith("]")) {
-        try {
-          value = JSON.parse(value);
-        } catch {
-          value = value.slice(1, -1).split(",").map(s => s.trim().replace(/['"]/g, ""));
-        }
-      } else if (value.startsWith('"') && value.endsWith('"')) {
-        value = value.slice(1, -1);
+    const nestedMatch = line.match(/^\s{2,}([a-zA-Z0-9_-]+):\s*(.*)$/);
+    if (nestedMatch && currentBlock) {
+      if (typeof meta[currentBlock] !== "object" || meta[currentBlock] === null || Array.isArray(meta[currentBlock])) {
+        meta[currentBlock] = {};
       }
-      meta[match[1]] = value;
+      meta[currentBlock][nestedMatch[1]] = parseListValue(nestedMatch[2]);
+      i++;
+      continue;
+    }
+
+    const match = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+    if (match) {
+      const key = match[1];
+      const rawVal = match[2].trim();
+      if (!rawVal) {
+        meta[key] = {};
+        currentBlock = key;
+      } else {
+        meta[key] = parseListValue(rawVal);
+        currentBlock = null;
+      }
+    } else {
+      currentBlock = null;
     }
     i++;
   }
-  
+
   return {
     meta,
-    body: lines.slice(i + 1).join("\n")
+    body: lines.slice(i + 1).join("\n"),
   };
 }
 
-function getSkillCategory(skillPath) {
-  const parts = skillPath.split("/");
-  const skillsIdx = parts.indexOf("skills");
-  if (skillsIdx !== -1 && skillsIdx + 1 < parts.length) {
-    return parts[skillsIdx + 1];
+function readPackVersion(packPath) {
+  const versionFile = join(packPath, "VERSION");
+  if (existsSync(versionFile)) {
+    return readFileSync(versionFile, "utf-8").trim();
   }
-  return "foundation";
+  return "6.0.0";
+}
+
+function readSkillEntry(skillPath, category, source) {
+  const skillFile = join(skillPath, "SKILL.md");
+  if (!statSync(skillPath).isDirectory() || !existsSync(skillFile)) return null;
+  const content = readFileSync(skillFile, "utf-8");
+  const { meta } = parseFrontmatter(content);
+  return {
+    name: meta.name || skillPath.split(/[\\/]/).pop(),
+    description: meta.description || "",
+    version: meta.version || "1.0.0",
+    category,
+    tags: Array.isArray(meta.tags) ? meta.tags : [],
+    allowedTools: Array.isArray(meta["allowed-tools"]) ? meta["allowed-tools"] : [],
+    owners: typeof meta.owners === "object" && meta.owners !== null ? meta.owners : {},
+    source,
+    path: skillPath,
+    skillFile,
+  };
 }
 
 export async function loadSkillManifest(packPath = PACK_ROOT) {
   const skills = [];
-  
-  // Core skills
+
   const coreSkillsDir = join(packPath, "core", "skills");
   if (await dirExists(coreSkillsDir)) {
     const coreSkills = await scanSkillsDir(coreSkillsDir, "core");
     skills.push(...coreSkills);
   }
-  
-  // Overlay skills
+
   const overlaysDir = join(packPath, "overlays");
   if (await dirExists(overlaysDir)) {
-    const overlayDirs = readdirSync(overlaysDir);
+    const overlayDirs = readdirSync(overlaysDir).sort();
     for (const overlay of overlayDirs) {
       const overlaySkillsDir = join(overlaysDir, overlay, "skills");
       if (await dirExists(overlaySkillsDir)) {
-        const overlaySkills = await scanSkillsDir(overlaySkillsDir, `overlay:${overlay}`);
+        const overlaySkills = await scanOverlaySkillsDir(overlaySkillsDir, `overlay:${overlay}`);
         skills.push(...overlaySkills);
       }
     }
   }
-  
+
   return {
     name: "agent-skills",
-    version: "6.0.0",
+    version: readPackVersion(packPath),
     skills,
-    generatedAt: new Date().toISOString()
+    generatedAt: new Date().toISOString(),
   };
 }
 
-async function dirExists(path) {
+async function dirExists(targetPath) {
   try {
-    const stat = statSync(path);
-    return stat.isDirectory();
+    return statSync(targetPath).isDirectory();
   } catch {
     return false;
   }
@@ -88,40 +140,34 @@ async function dirExists(path) {
 
 async function scanSkillsDir(skillsDir, source) {
   const skills = [];
-  const categories = readdirSync(skillsDir);
-  
-  for (const category of categories) {
+  for (const category of readdirSync(skillsDir).sort()) {
     const categoryPath = join(skillsDir, category);
     if (!statSync(categoryPath).isDirectory()) continue;
-    
-    const skillDirs = readdirSync(categoryPath);
-    for (const skillDir of skillDirs) {
+
+    for (const skillDir of readdirSync(categoryPath).sort()) {
       const skillPath = join(categoryPath, skillDir);
-      const skillFile = join(skillPath, "SKILL.md");
-      
-      if (!statSync(skillPath).isDirectory() || !existsSync(skillFile)) continue;
-      
       try {
-        const content = readFileSync(skillFile, "utf-8");
-        const { meta } = parseFrontmatter(content);
-        
-        skills.push({
-          name: meta.name || skillDir,
-          description: meta.description || "",
-          version: meta.version || "1.0.0",
-          category,
-          tags: meta.tags || [],
-          allowedTools: meta["allowed-tools"] || [],
-          owners: meta.owners || {},
-          source,
-          path: skillPath,
-          skillFile
-        });
+        const entry = readSkillEntry(skillPath, category, source);
+        if (entry) skills.push(entry);
       } catch (err) {
-        console.warn(`Failed to parse ${skillFile}: ${err.message}`);
+        console.warn(`Failed to parse ${skillPath}: ${err.message}`);
       }
     }
   }
-  
+  return skills;
+}
+
+async function scanOverlaySkillsDir(overlaySkillsDir, source) {
+  const skills = [];
+  const overlayName = source.replace(/^overlay:/, "");
+  for (const skillDir of readdirSync(overlaySkillsDir).sort()) {
+    const skillPath = join(overlaySkillsDir, skillDir);
+    try {
+      const entry = readSkillEntry(skillPath, overlayName, source);
+      if (entry) skills.push(entry);
+    } catch (err) {
+      console.warn(`Failed to parse ${skillPath}: ${err.message}`);
+    }
+  }
   return skills;
 }

@@ -66,7 +66,8 @@ jobs:
           path: agent-pack.sarif
       - name: Generated artifacts freshness gate
         run: |
-          python core/scripts/generate-index.py
+          python core/scripts/generate-index.py --check
+          python core/scripts/generate-tier1-index.py --check
           python core/scripts/generate-a2a-registry.py
           git diff --exit-code core/ adapters/
 
@@ -88,7 +89,7 @@ jobs:
       - name: Files whitelist gate (npm pack dry run)
         run: npm pack --dry-run
       - name: CLI tests
-        run: node --test tests/npm/cli.test.mjs
+        run: node --test tests/npm/*.test.mjs
 
   secrets:
     name: gitleaks secret scan
