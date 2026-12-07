@@ -33,6 +33,16 @@ Comprehensive upgrade to 199 skills (185 core + 14 overlay), 40 roles, with gove
 - Updated AGENTS.md, CLAUDE.md, .cursorrules, README.md, USER_GUIDE_v2.md, PACK_STATUS.md catalog counts
 - Regenerated INDEX.md, role-skill-index.json, INDEX_TIER1.json, A2A registry
 
+### Workflow Completion (v6.0.0 Completion Sprint)
+- **T1**: Added `spec-driven-development` workflow — scope check, human-approved SPEC.md, technical delivery plan, discrete task breakdown, incremental TDD implementation
+- **T2**: Added `auto-delivery` workflow — autonomous 4-gate execution loop per slice (Spec Freeze → Red Test → Green Impl → Mutation+Blast), failure handling, parallel review trigger at GA
+- **T3**: Added `browser-testing-with-devtools` workflow — DevTools MCP reproduction, inspection, diagnosis, fix verification, CWV regression guard with security boundaries
+- **T4**: Added `accessibility-engineering` workflow — automated axe-core/pa11y audit, manual keyboard/screen reader/contrast/motion verification, severity triage (BLOCKER/HIGH/MEDIUM/LOW), CI regression guard for WCAG 2.2 AA
+- **T5**: Enhanced `feature-delivery` workflow with Step 6 (Parallel Review Personas) — 5 specialist reviewers (@code-reviewer, @security-auditor, @test-engineer, @web-performance-auditor, @accessibility-auditor) with structured A2A contracts
+- **T6**: Created 11 platform setup guides in `docs/` (claude-code, cursor, gemini-cli, antigravity, opencode, windsurf, copilot, codex, kiro, commandcode, getting-started)
+- **T7**: Full validation suite passes — 29 workflows validated, 199 skills checked, routing collisions < 0.72, all catalog counts synchronized
+
+
 ## [5.11.1] - 2026-11-29
 
 Expanded catalog to **40 Roles | 195 Skills (181 Core + 14 Overlays) | 25 Workflows | 63 Contracts** with product/security domain suites, deterministic verification gates, harness rigor tooling, and Antigravity plugin synchronization.

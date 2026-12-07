@@ -80,7 +80,36 @@ Conduct multi-dimensional adversarial inspection of the implementation and test 
 - Perform OWASP ASI security audit: inspect for ASI01 (Goal Hijacking), ASI04 (Supply Chain / Dependency Tampering), and ASI05 (Unexpected Code Execution).
 - Emit findings into `code-review-finding.json` categorized as Blocking, Important, or Follow-Up.
 
-#### 6. HITL Approval and Delivery Gate
+#### 6. Parallel Review Personas
+
+Role: **Agent Coordinator**
+
+Use skill: `agent-delegation`
+
+Fan out 5 specialist reviewers in parallel. Each receives identical context (PR diff, spec, constraints, test-report.json, code-review-finding.json) and emits structured finding JSON.
+
+| Persona | Skill | Output Contract | Focus |
+|---------|-------|-----------------|-------|
+| @code-reviewer | review-code | code-review-finding.json | Logic, structure, maintainability, 5-axis review |
+| @security-auditor | security-audit | security-audit.json | OWASP Top 10, auth, secrets, boundaries |
+| @test-engineer | write-tests | test-report.json | Coverage, mutation, Prove-It pattern, test pyramid |
+| @web-performance-auditor | web-perf | performance-audit.json | Core Web Vitals, bundle, profiling |
+| @accessibility-auditor | accessibility-review | compliance-report.json | WCAG 2.2 AA, keyboard, screen reader |
+
+**Process:**
+1. Coordinator dispatches `a2a-task.json` to each persona with full context.
+2. Each persona runs their review skill, emits `a2a-artifact.json`.
+3. Coordinator collects all 5 artifacts, merges into go/no-go decision.
+4. If any BLOCKER finding: auto-reject, emit `coordination-plan.json` with `status=rejected`.
+5. If all PASS: emit `coordination-plan.json` with `status=approved`, proceed to merge.
+
+**Checklist additions:**
+- [ ] All 5 personas invoked with identical context package
+- [ ] Each emits valid schema contract matching table above
+- [ ] Coordinator merges findings, no single persona veto without evidence
+- [ ] Decision recorded with rationale in `coordination-plan.json`
+
+#### 7. HITL Approval and Delivery Gate
 
 Role: **Technical Lead**, **Product Manager**
 
@@ -103,6 +132,10 @@ Complete human-in-the-loop sign-off and assemble the release package:
 - [ ] Mutation kill rate meets or exceeds the 75% threshold
 - [ ] Adversarial review completed covering anti-vibe-slop and OWASP ASI guardrails
 - [ ] Code review findings classified as Blocking, Important, or Follow-Up with all Blocking items resolved
+- [ ] All 5 parallel review personas invoked with identical context package
+- [ ] Each persona emits valid schema contract matching persona table
+- [ ] Coordinator merges findings, no single persona veto without evidence
+- [ ] Decision recorded with rationale in `coordination-plan.json`
 - [ ] Human-in-the-loop architectural and product sign-off obtained
 - [ ] `pull-request-spec.json` assembled and validated with full execution proofs
 
@@ -113,6 +146,10 @@ Complete human-in-the-loop sign-off and assemble the release package:
 - [Code Review](code-review.md)
 - [Build & Deploy](build-deploy.md)
 - [Troubleshooting](troubleshooting.md)
+- [Spec-Driven Development](spec-driven-development.md)
+- [Auto-Delivery](auto-delivery.md)
+- [Browser Testing with DevTools](browser-testing-with-devtools.md)
+- [Accessibility Engineering](accessibility-engineering.md)
 
 ### Related Skills
 
@@ -122,6 +159,10 @@ Complete human-in-the-loop sign-off and assemble the release package:
 - **agent-quality-gate**: Execute test suites and mutation testing within isolated sandboxes
 - **review-code**: Adversarial multi-dimensional inspection against vibe slop and ASI vulnerabilities
 - **meeting-review**: Human-in-the-loop review and architectural sign-off
+- **agent-delegation**: Fan out parallel A2A tasks and merge structured artifacts
+- **security-audit**: OWASP Top 10, auth, secrets, boundaries security review
+- **web-perf**: Core Web Vitals, bundle analysis, profiling
+- **accessibility-review**: WCAG 2.2 AA, keyboard, screen reader accessibility audit
 
 ### Failure Modes
 
@@ -140,6 +181,10 @@ When this workflow produces structured handoffs, emit:
 - **`contracts/schemas/test-report.json`** — Execution proof, sandbox tier, and mutation test scores.
 - **`contracts/schemas/code-review-finding.json`** — Prioritized findings from adversarial code review.
 - **`contracts/schemas/pull-request-spec.json`** — Complete pull request specification and sign-off package.
+- **`contracts/schemas/coordination-plan.json`** — Parallel review coordination decision and merged findings.
+- **`contracts/schemas/security-audit.json`** — Security audit findings from @security-auditor persona.
+- **`contracts/schemas/performance-audit.json`** — Performance audit findings from @web-performance-auditor persona.
+- **`contracts/schemas/compliance-report.json`** — Accessibility compliance findings from @accessibility-auditor persona.
 
 ### Security Guardrails (OWASP ASI)
 

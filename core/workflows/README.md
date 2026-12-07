@@ -9,6 +9,10 @@ This directory contains reusable, longer-form workflows that sit above the indiv
 | [build-deploy](build-deploy.md) | Build, validate, ship, and verify a change |
 | [add-new-feature](add-new-feature.md) | End-to-end feature work across code, tests, docs, and rollout |
 | [feature-delivery](feature-delivery.md) | 2027 Agentic SWE: Spec Review -> Red-Green TDD -> Sandbox Run -> Adversarial Review -> HITL Approval |
+| [spec-driven-development](spec-driven-development.md) | Scope check, human-approved SPEC.md, technical plan, discrete tasks, incremental TDD implementation |
+| [auto-delivery](auto-delivery.md) | Autonomous spec-driven execution: 4-gate loop per slice, failure handling, parallel review at GA |
+| [browser-testing-with-devtools](browser-testing-with-devtools.md) | DevTools MCP reproduction, inspection, diagnosis, fix verification, CWV regression guard |
+| [accessibility-engineering](accessibility-engineering.md) | Automated audit, manual verification, severity triage, CI regression guard for WCAG 2.2 AA |
 | [bug-fix](bug-fix.md) | Standardized bug fix: mandatory Failing Reproduction Test (Red Gate) before any code edits |
 | [code-review](code-review.md) | Multi-dimensional review: static analysis, anti-vibe-slop inspection, OWASP ASI checks, execution proof |
 | [service-review-release](service-review-release.md) | Full readiness review before release |

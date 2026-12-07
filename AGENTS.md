@@ -1,6 +1,6 @@
 # Agent Skills — Global Engineering Pack
 
-Portable, language-agnostic engineering pack (**40 Roles** | **199 Skills** [185 Core + 14 Overlays] | **25 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50** (`AIDisclosureBanner`, C2PA), **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
+Portable, language-agnostic engineering pack (**40 Roles** | **199 Skills** [185 Core + 14 Overlays] | **29 Workflows** | **63 Data Contract Schemas** | **17 Packs** | **21 Overlays**), aligned with **OWASP ASI01–10**, **OWASP AST01–10** (lethal trifecta gate), **EU AI Act Article 50** (`AIDisclosureBanner`, C2PA), **A2A 1.0**, **MCP 2026-07-28** (stateless + OAuth 2.1 PKCE), **WCAG 2.2**, and **Core Web Vitals** (`INP < 200ms`).
 
 ## Mandatory Rules (Always-On)
 

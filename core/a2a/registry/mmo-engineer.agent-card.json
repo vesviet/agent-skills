@@ -121,7 +121,7 @@
     },
     {
       "id": "deploy-depin-fleet",
-      "name": "Deploy DePIN Fleet",
+      "name": "Deploy Depin Fleet",
       "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry.",
       "tags": [
         "operations",

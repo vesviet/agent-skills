@@ -182,7 +182,7 @@
       "type": "skill-md",
       "description": "Measure conversion rates, organic search traffic, and CPA of generated content. Use when launchin...",
       "url": "core/skills/mmo/analyze-campaign-roi/SKILL.md",
-      "digest": "sha256:d3635d7f9a3643fb16f7b245e450fafcb5db1e9dea475bd29e7761e7012b186e"
+      "digest": "sha256:8d710b5ffde6bc6f1f1bb95b412db6efc1e4c7cfbaed3344f6e0b3baa514a447"
     },
     {
       "name": "analyze-data",
@@ -493,11 +493,18 @@
       "digest": "sha256:0ea5e472bbfb8a715828fc05f266db6675d51732ea8462d22bac5ea72b638d88"
     },
     {
+      "name": "deploy-depin-fleet",
+      "type": "skill-md",
+      "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepa...",
+      "url": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
+      "digest": "sha256:33e3a18dcefd8848607e4f189f1d74a570935248372900e17e40e3adfd8145ab"
+    },
+    {
       "name": "deploy-mmo-infrastructure",
       "type": "skill-md",
       "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser...",
       "url": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
-      "digest": "sha256:293a47f9b5ae67e38c2de6364bf14858174f1e79f6005348843088e09fbe8c1e"
+      "digest": "sha256:9d2d2adb2b7df62294cea1ba7e95186564166ca8a151a30ace1083e346eff70f"
     },
     {
       "name": "deploy-mobile-app",
@@ -505,13 +512,6 @@
       "description": "Configure and execute mobile deployment pipelines using EAS Build, native code signing credential...",
       "url": "core/skills/mobile/deploy-mobile-app/SKILL.md",
       "digest": "sha256:32a10d35dca0aee7a80c862d54f5da689bea7591443daf3799131eb1282fed92"
-    },
-    {
-      "name": "deploy-depin-fleet",
-      "type": "skill-md",
-      "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepa...",
-      "url": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
-      "digest": "sha256:7e2945db6cb91e6a2b952188d619a0acbc603f981ca9ecbfdde94edbf19dccd2"
     },
     {
       "name": "deploy-vllm-inference",

@@ -5,7 +5,7 @@
   "stats": {
     "roles": 40,
     "skills": 199,
-    "workflows": 25,
+    "workflows": 29,
     "schemas": 63
   },
   "role_aliases": {
@@ -1466,7 +1466,7 @@
     "proxyware": [
       "deploy-depin-fleet"
     ],
-    "deploy_proxyware_fleet": [
+    "deploy_depin_fleet": [
       "deploy-depin-fleet"
     ],
     "deploy-depin-fleet": [
@@ -4337,19 +4337,19 @@
       "file": "core/skills/mmo/create-automation-script/SKILL.md",
       "description": "Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camoufox), and behavioral mimicry techniques. Use when deploying new MMO operations, expanding to new ad accounts, or replacing legacy spin-based automation."
     },
-    "deploy-mmo-infrastructure": {
-      "name": "deploy-mmo-infrastructure",
-      "category": "mmo",
-      "type": "core",
-      "file": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
-      "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure."
-    },
     "deploy-depin-fleet": {
       "name": "deploy-depin-fleet",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
       "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry."
+    },
+    "deploy-mmo-infrastructure": {
+      "name": "deploy-mmo-infrastructure",
+      "category": "mmo",
+      "type": "core",
+      "file": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
+      "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure."
     },
     "generate-mmo-content": {
       "name": "generate-mmo-content",
@@ -4815,6 +4815,11 @@
     }
   },
   "workflows": {
+    "accessibility-engineering": {
+      "name": "accessibility-engineering",
+      "title": "accessibility-engineering",
+      "file": "core/workflows/accessibility-engineering.md"
+    },
     "add-new-feature": {
       "name": "add-new-feature",
       "title": "add-new-feature",
@@ -4824,6 +4829,16 @@
       "name": "agent-a2a-delegation",
       "title": "agent-a2a-delegation",
       "file": "core/workflows/agent-a2a-delegation.md"
+    },
+    "auto-delivery": {
+      "name": "auto-delivery",
+      "title": "auto-delivery",
+      "file": "core/workflows/auto-delivery.md"
+    },
+    "browser-testing-with-devtools": {
+      "name": "browser-testing-with-devtools",
+      "title": "browser-testing-with-devtools",
+      "file": "core/workflows/browser-testing-with-devtools.md"
     },
     "bug-fix": {
       "name": "bug-fix",
@@ -4929,6 +4944,11 @@
       "name": "setup-new-service",
       "title": "setup-new-service",
       "file": "core/workflows/setup-new-service.md"
+    },
+    "spec-driven-development": {
+      "name": "spec-driven-development",
+      "title": "spec-driven-development",
+      "file": "core/workflows/spec-driven-development.md"
     },
     "tech-repo-review": {
       "name": "tech-repo-review",

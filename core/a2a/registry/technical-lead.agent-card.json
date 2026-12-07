@@ -177,7 +177,7 @@
     {
       "id": "source-driven-development",
       "name": "Source Driven Development",
-      "description": "Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.",
+      "description": "Use when selecting frameworks, implementing library integrations, or writing code against APIs. Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.",
       "tags": [
         "foundation",
         "pack"
@@ -198,7 +198,7 @@
     {
       "id": "incremental-implementation",
       "name": "Incremental Implementation",
-      "description": "Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.",
+      "description": "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.",
       "tags": [
         "foundation",
         "pack"
@@ -219,7 +219,7 @@
     {
       "id": "constraint-driven-development",
       "name": "Constraint Driven Development",
-      "description": "Define quality bars and constraints upfront: interview → quality bar → CONSTRAINTS.md → place checks by cost → enforce. Catches agents silencing checks, skipping tests to get green, and drifting from requirements.",
+      "description": "Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. Define quality bars and constraints upfront: interview → quality bar → CONSTRAINTS.md → place checks by cost → enforce. Catches agents silencing checks, skipping tests to get green, and drifting from requirements.",
       "tags": [
         "foundation",
         "pack"

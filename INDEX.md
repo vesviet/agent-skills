@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
 > **Location:** `core/` & `overlays/` | **Version:** `6.0.0` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **25 Workflows** | **63 Data Contracts**
+> **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -291,8 +291,8 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 |:---|:---|:---|
 | **`@analyze-campaign-roi`** | Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a... | [`core/skills/mmo/analyze-campaign-roi/SKILL.md`](./core/skills/mmo/analyze-campaign-roi/SKILL.md) |
 | **`@create-automation-script`** | Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camou... | [`core/skills/mmo/create-automation-script/SKILL.md`](./core/skills/mmo/create-automation-script/SKILL.md) |
-| **`@deploy-mmo-infrastructure`** | Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser or... | [`core/skills/mmo/deploy-mmo-infrastructure/SKILL.md`](./core/skills/mmo/deploy-mmo-infrastructure/SKILL.md) |
 | **`@deploy-depin-fleet`** | Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) ... | [`core/skills/mmo/deploy-depin-fleet/SKILL.md`](./core/skills/mmo/deploy-depin-fleet/SKILL.md) |
+| **`@deploy-mmo-infrastructure`** | Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser or... | [`core/skills/mmo/deploy-mmo-infrastructure/SKILL.md`](./core/skills/mmo/deploy-mmo-infrastructure/SKILL.md) |
 | **`@generate-mmo-content`** | Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal shor... | [`core/skills/mmo/generate-mmo-content/SKILL.md`](./core/skills/mmo/generate-mmo-content/SKILL.md) |
 | **`@manage-mmo-assets`** | Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using Ro... | [`core/skills/mmo/manage-mmo-assets/SKILL.md`](./core/skills/mmo/manage-mmo-assets/SKILL.md) |
 | **`@setup-tracking-system`** | Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v20+... | [`core/skills/mmo/setup-tracking-system/SKILL.md`](./core/skills/mmo/setup-tracking-system/SKILL.md) |
@@ -578,15 +578,15 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@depin_bandwidth`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy`** | `setup-deployment` | Active `@role` |
 | **`@deploy-aws-eks-workloads`** | `deploy-aws-eks-workloads` | Active `@role` |
+| **`@deploy-depin-fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy-mmo-infrastructure`** | `deploy-mmo-infrastructure` | Active `@role` |
 | **`@deploy-mobile-app`** | `deploy-mobile-app` | Active `@role` |
-| **`@deploy-depin-fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy-vllm`** | `deploy-vllm-inference` | Active `@role` |
 | **`@deploy_aws_eks_workloads`** | `deploy-aws-eks-workloads` | Active `@role` |
+| **`@deploy_depin_fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy_eks`** | `deploy-aws-eks-workloads` | Active `@role` |
 | **`@deploy_mmo_infrastructure`** | `deploy-mmo-infrastructure` | Active `@role` |
 | **`@deploy_mobile_app`** | `deploy-mobile-app` | Active `@role` |
-| **`@deploy_proxyware_fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy_vllm_inference`** | `deploy-vllm-inference` | Active `@role` |
 | **`@deployment`** | `setup-deployment` | Active `@role` |
 | **`@design-caching-and-locking`** | `design-caching-and-locking` | Active `@role` |
@@ -996,12 +996,15 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🔄 Workflows (25 Workflows)
+## 🔄 Workflows (29 Workflows)
 
 | Workflow | Title | File |
 |:---|:---|:---|
+| **`/accessibility-engineering`** | accessibility-engineering | [`core/workflows/accessibility-engineering.md`](./core/workflows/accessibility-engineering.md) |
 | **`/add-new-feature`** | add-new-feature | [`core/workflows/add-new-feature.md`](./core/workflows/add-new-feature.md) |
 | **`/agent-a2a-delegation`** | agent-a2a-delegation | [`core/workflows/agent-a2a-delegation.md`](./core/workflows/agent-a2a-delegation.md) |
+| **`/auto-delivery`** | auto-delivery | [`core/workflows/auto-delivery.md`](./core/workflows/auto-delivery.md) |
+| **`/browser-testing-with-devtools`** | browser-testing-with-devtools | [`core/workflows/browser-testing-with-devtools.md`](./core/workflows/browser-testing-with-devtools.md) |
 | **`/bug-fix`** | bug-fix | [`core/workflows/bug-fix.md`](./core/workflows/bug-fix.md) |
 | **`/build-deploy`** | build-deploy | [`core/workflows/build-deploy.md`](./core/workflows/build-deploy.md) |
 | **`/code-review`** | code-review | [`core/workflows/code-review.md`](./core/workflows/code-review.md) |
@@ -1023,6 +1026,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`/seo-keyword-brief`** | seo-keyword-brief | [`core/workflows/seo-keyword-brief.md`](./core/workflows/seo-keyword-brief.md) |
 | **`/service-review-release`** | service-review-release | [`core/workflows/service-review-release.md`](./core/workflows/service-review-release.md) |
 | **`/setup-new-service`** | setup-new-service | [`core/workflows/setup-new-service.md`](./core/workflows/setup-new-service.md) |
+| **`/spec-driven-development`** | spec-driven-development | [`core/workflows/spec-driven-development.md`](./core/workflows/spec-driven-development.md) |
 | **`/tech-repo-review`** | tech-repo-review | [`core/workflows/tech-repo-review.md`](./core/workflows/tech-repo-review.md) |
 | **`/troubleshooting`** | troubleshooting | [`core/workflows/troubleshooting.md`](./core/workflows/troubleshooting.md) |
 

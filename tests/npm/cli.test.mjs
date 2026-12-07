@@ -27,7 +27,7 @@ test("list --json returns the pack catalog", async () => {
   assert.ok(data.skills.some((s) => s.name === "tune-game-feel" && s.taxonomy === "gamedev"));
   assert.ok(data.skills.some((s) => s.source !== "core"), "overlay skills are listed");
   assert.equal(data.roles.length, 40);
-  assert.equal(data.workflows.length, 25);
+  assert.equal(data.workflows.length, 29);
 });
 
 test("--version prints the pack version", async () => {

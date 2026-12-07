@@ -2,7 +2,7 @@
 
 **Version 6.0.0** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
 
-> **Catalog**: **40 Roles** · **199 Skills** (185 Core + 14 Overlays) · **25 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
+> **Catalog**: **40 Roles** · **199 Skills** (185 Core + 14 Overlays) · **29 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
 > **Standards**: OWASP ASI01-10 · OWASP AST01-10 · EU AI Act Article 50 · A2A 1.0 · MCP 2026-07-28 · WCAG 2.2 · Core Web Vitals INP  
 > **Navigation**: [Master Index (`INDEX.md`)](INDEX.md) · [Machine Registry (`role-skill-index.json`)](core/a2a/.well-known/role-skill-index.json) · [Contributing Guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
@@ -23,7 +23,7 @@ Modern AI-assisted engineering shifts from ad-hoc prompting to **Context Enginee
 
 All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.0.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
 
-- **23 / 23 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **199 skills** (`185` core + `14` overlay), **25 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
+- **23 / 23 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **199 skills** (`185` core + `14` overlay), **29 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
 - **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).
 - **0 / 185** core skill AST/Lethal Trifecta security violations (`validate-skill-security.py`).
 - **Max pairwise cosine `0.6327 < 0.72`** across **199** skills with **1.0 Top-3 recall** on both `tune` (`12`) and `holdout` (`12`) splits (`python core/scripts/validate-routing-collisions.py`).
@@ -78,7 +78,9 @@ git submodule add <repo-url> agent-skills
 | [`core/rules/`](core/rules/README.md) | Always-on engineering rules, code standards, and commit/release safety gates | [Rules Guide](core/rules/README.md) |
 | [`core/roles/`](core/roles/README.md) | 40 principal-level role definitions and 40 dedicated review checklists | [Roles Catalog](core/roles/README.md) |
 | [`core/skills/`](core/skills/README.md) | 185 portable core skills organized across 22 engineering & domain categories | [Skills Inventory](core/skills/README.md) |
-| [`core/workflows/`](core/workflows/README.md) | 25 multi-step, role-tagged standard operating procedures | [Workflows Index](core/workflows/README.md) |
+| [`core/workflows/`](core/workflows/README.md) | 29 multi-step, role-tagged standard operating procedures | [Workflows Index](core/workflows/README.md) |
+
+**New in v6.0.0**: `spec-driven-development`, `auto-delivery`, `browser-testing-with-devtools`, `accessibility-engineering`
 | [`core/contracts/`](core/contracts/README.md) | 63 JSON Schema (Draft 2020-12) specifications for structured agent outputs | [Contracts Catalog](core/contracts/README.md) |
 | [`core/policies/`](core/policies/README.md) | Zero-trust action boundaries, data classification, and execution sandbox specs | [Policies Guide](core/policies/README.md) |
 | [`core/a2a/`](core/a2a/README.md) | A2A 1.0 JSON-RPC/SSE protocol specs, `.well-known` discovery, and 40 Agent Cards | [A2A Architecture](core/a2a/README.md) |
