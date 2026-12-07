@@ -131,7 +131,7 @@ MMO/growth-ops skills with compliance notices; each maps to `REVIEW-SYSTEM LOCK`
 - `generate-mmo-content`
 - `analyze-campaign-roi`
 - `deploy-mmo-infrastructure`
-- `deploy-proxyware-fleet`
+- `deploy-depin-fleet`
 - `create-automation-script`
 - `manage-mmo-assets`
 - `setup-tracking-system`

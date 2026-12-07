@@ -1,11 +1,11 @@
 ---
-name: deploy-proxyware-fleet
+name: deploy-depin-fleet
 description: Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
 
-# Deploy Proxyware Fleet
+# Deploy DePIN Fleet
 
 Use this skill to containerize, orchestrate, and monitor modern Decentralized Physical Infrastructure Network (DePIN) bandwidth monetization nodes (Grass, Dawn, Nodepay), ensuring cryptographic security, strict resource limits, and high uptime yield.
 

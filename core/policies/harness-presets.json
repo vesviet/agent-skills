@@ -283,7 +283,7 @@
         "deploy-aws-eks-workloads",
         "deploy-mmo-infrastructure",
         "deploy-mobile-app",
-        "deploy-proxyware-fleet",
+        "deploy-depin-fleet",
         "deploy-vllm-inference",
         "design-caching-and-locking",
         "design-content-strategy",

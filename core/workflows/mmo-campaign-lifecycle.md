@@ -101,7 +101,7 @@ Use skill: `analyze-data`
 - **create-automation-script**: Build CDP stealth automation scripts with WebGPU/Canvas fingerprint consistency
 - **deploy-mmo-infrastructure**: Orchestrate dynamic proxy networks and automated warmup state machines
 - **manage-mmo-assets**: Maintain isolated ad accounts, VCC payment allocations, and 2FA/TOTP credentials
-- **deploy-proxyware-fleet**: Operate decentralized bandwidth monetization nodes (DePIN) with resource boundaries
+- **deploy-depin-fleet**: Operate decentralized bandwidth monetization nodes (DePIN) with resource boundaries
 - **generate-mmo-content**: Produce programmatic SEO landing pages, CRO advertorials, and video hooks
 - **analyze-campaign-roi**: Calculate True ROI, Blended ROAS, customer LTV, and multi-tier payout models
 - **conduct-research**: Investigate competitor ad creative intelligence and affiliate offer metrics

@@ -141,7 +141,7 @@ This role's mission spans techniques that range from routine (isolating ad accou
 - `setup-tracking-system`
 - `create-automation-script`
 - `manage-mmo-assets`
-- `deploy-proxyware-fleet`
+- `deploy-depin-fleet`
 - `generate-mmo-content`
 - `analyze-campaign-roi`
 

@@ -507,10 +507,10 @@
       "digest": "sha256:32a10d35dca0aee7a80c862d54f5da689bea7591443daf3799131eb1282fed92"
     },
     {
-      "name": "deploy-proxyware-fleet",
+      "name": "deploy-depin-fleet",
       "type": "skill-md",
       "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepa...",
-      "url": "core/skills/mmo/deploy-proxyware-fleet/SKILL.md",
+      "url": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
       "digest": "sha256:7e2945db6cb91e6a2b952188d619a0acbc603f981ca9ecbfdde94edbf19dccd2"
     },
     {

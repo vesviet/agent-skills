@@ -292,7 +292,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@analyze-campaign-roi`** | Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a... | [`core/skills/mmo/analyze-campaign-roi/SKILL.md`](./core/skills/mmo/analyze-campaign-roi/SKILL.md) |
 | **`@create-automation-script`** | Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camou... | [`core/skills/mmo/create-automation-script/SKILL.md`](./core/skills/mmo/create-automation-script/SKILL.md) |
 | **`@deploy-mmo-infrastructure`** | Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser or... | [`core/skills/mmo/deploy-mmo-infrastructure/SKILL.md`](./core/skills/mmo/deploy-mmo-infrastructure/SKILL.md) |
-| **`@deploy-proxyware-fleet`** | Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) ... | [`core/skills/mmo/deploy-proxyware-fleet/SKILL.md`](./core/skills/mmo/deploy-proxyware-fleet/SKILL.md) |
+| **`@deploy-depin-fleet`** | Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) ... | [`core/skills/mmo/deploy-depin-fleet/SKILL.md`](./core/skills/mmo/deploy-depin-fleet/SKILL.md) |
 | **`@generate-mmo-content`** | Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal shor... | [`core/skills/mmo/generate-mmo-content/SKILL.md`](./core/skills/mmo/generate-mmo-content/SKILL.md) |
 | **`@manage-mmo-assets`** | Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using Ro... | [`core/skills/mmo/manage-mmo-assets/SKILL.md`](./core/skills/mmo/manage-mmo-assets/SKILL.md) |
 | **`@setup-tracking-system`** | Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v20+... | [`core/skills/mmo/setup-tracking-system/SKILL.md`](./core/skills/mmo/setup-tracking-system/SKILL.md) |
@@ -510,7 +510,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@ba`** | `analyze-business-requirements`, `elicit-requirements` | Active `@role` |
 | **`@babok`** | `elicit-requirements`, `trace-requirements-impact` | Active `@role` |
 | **`@backlog_refinement`** | `manage-product-backlog` | Active `@role` |
-| **`@bandwidth_monetization`** | `deploy-proxyware-fleet` | Active `@role` |
+| **`@bandwidth_monetization`** | `deploy-depin-fleet` | Active `@role` |
 | **`@blended_roas`** | `analyze-campaign-roi` | Active `@role` |
 | **`@blender-rigs`** | `inspect-blender-rigs-motion` | Active `@role` |
 | **`@blender_rigs`** | `inspect-blender-rigs-motion` | Active `@role` |
@@ -575,18 +575,18 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@decompose_agentic_system`** | `decompose-agentic-system` | Active `@role` |
 | **`@deep_research`** | `conduct-research` | Active `@role` |
 | **`@delegation`** | `agent-delegation` | Active `@role` |
-| **`@depin_bandwidth`** | `deploy-proxyware-fleet` | Active `@role` |
+| **`@depin_bandwidth`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy`** | `setup-deployment` | Active `@role` |
 | **`@deploy-aws-eks-workloads`** | `deploy-aws-eks-workloads` | Active `@role` |
 | **`@deploy-mmo-infrastructure`** | `deploy-mmo-infrastructure` | Active `@role` |
 | **`@deploy-mobile-app`** | `deploy-mobile-app` | Active `@role` |
-| **`@deploy-proxyware-fleet`** | `deploy-proxyware-fleet` | Active `@role` |
+| **`@deploy-depin-fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy-vllm`** | `deploy-vllm-inference` | Active `@role` |
 | **`@deploy_aws_eks_workloads`** | `deploy-aws-eks-workloads` | Active `@role` |
 | **`@deploy_eks`** | `deploy-aws-eks-workloads` | Active `@role` |
 | **`@deploy_mmo_infrastructure`** | `deploy-mmo-infrastructure` | Active `@role` |
 | **`@deploy_mobile_app`** | `deploy-mobile-app` | Active `@role` |
-| **`@deploy_proxyware_fleet`** | `deploy-proxyware-fleet` | Active `@role` |
+| **`@deploy_proxyware_fleet`** | `deploy-depin-fleet` | Active `@role` |
 | **`@deploy_vllm_inference`** | `deploy-vllm-inference` | Active `@role` |
 | **`@deployment`** | `setup-deployment` | Active `@role` |
 | **`@design-caching-and-locking`** | `design-caching-and-locking` | Active `@role` |
@@ -798,9 +798,9 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@project_delivery`** | `manage-project-delivery` | Active `@role` |
 | **`@property_ledger`** | `verify-formal-properties` | Active `@role` |
 | **`@prove_it`** | `verify-formal-properties` | Active `@role` |
-| **`@proxy-fleet`** | `deploy-proxyware-fleet` | Active `@role` |
-| **`@proxy_fleet`** | `deploy-proxyware-fleet` | Active `@role` |
-| **`@proxyware`** | `deploy-proxyware-fleet` | Active `@role` |
+| **`@proxy-fleet`** | `deploy-depin-fleet` | Active `@role` |
+| **`@proxy_fleet`** | `deploy-depin-fleet` | Active `@role` |
+| **`@proxyware`** | `deploy-depin-fleet` | Active `@role` |
 | **`@prune_memory`** | `memory-hygiene` | Active `@role` |
 | **`@pseo_landing`** | `generate-mmo-content` | Active `@role` |
 | **`@quality_gate`** | `agent-quality-gate` | Active `@role` |

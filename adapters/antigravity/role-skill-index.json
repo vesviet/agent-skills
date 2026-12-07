@@ -1458,25 +1458,25 @@
       "deploy-mmo-infrastructure"
     ],
     "proxy_fleet": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
     "proxy-fleet": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
     "proxyware": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
     "deploy_proxyware_fleet": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
-    "deploy-proxyware-fleet": [
-      "deploy-proxyware-fleet"
+    "deploy-depin-fleet": [
+      "deploy-depin-fleet"
     ],
     "depin_bandwidth": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
     "bandwidth_monetization": [
-      "deploy-proxyware-fleet"
+      "deploy-depin-fleet"
     ],
     "mmo_content": [
       "generate-mmo-content"
@@ -2434,7 +2434,7 @@
         "setup-tracking-system",
         "create-automation-script",
         "manage-mmo-assets",
-        "deploy-proxyware-fleet",
+        "deploy-depin-fleet",
         "generate-mmo-content",
         "analyze-campaign-roi",
         "write-tests",
@@ -2446,7 +2446,7 @@
         "setup-tracking-system",
         "create-automation-script",
         "manage-mmo-assets",
-        "deploy-proxyware-fleet",
+        "deploy-depin-fleet",
         "generate-mmo-content",
         "analyze-campaign-roi"
       ],
@@ -4344,11 +4344,11 @@
       "file": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
       "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure."
     },
-    "deploy-proxyware-fleet": {
-      "name": "deploy-proxyware-fleet",
+    "deploy-depin-fleet": {
+      "name": "deploy-depin-fleet",
       "category": "mmo",
       "type": "core",
-      "file": "core/skills/mmo/deploy-proxyware-fleet/SKILL.md",
+      "file": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
       "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry."
     },
     "generate-mmo-content": {

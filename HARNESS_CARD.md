@@ -1,7 +1,7 @@
 # Harness Card — `@vesviet/agent-skills` (`6.0.0`)
 
 > **Framework**: **CAR (Control · Agency · Runtime)** × **38 HARNESS-DB Dimensions (`D1`–`D38`)**
-> **Catalog**: **40** Roles · **195** Skills (`181` Core + `14` Overlays) · **25** Workflows · **63** JSON Schema Contracts · **17** Team Packs · **21** Overlays · **21** Core Validators
+> **Catalog**: **40** Roles · **199** Skills (`185` Core + `14` Overlays) · **25** Workflows · **63** JSON Schema Contracts · **17** Team Packs · **21** Overlays · **21** Core Validators
 > **Evidence Policy**: Every `path/file.ext:line` locator below resolves directly to a verified non-blank line in this repository, and every metric comes from local deterministic test/validator execution.
 
 ---
@@ -26,7 +26,7 @@
 
 ### Agency — Bounded Toolboxes, A2A Contracts, Memory Lineage & Skill Safety
 - **Skill Toolbox Lock & Least-Agency**: `core/roles/role-standard.md:16` locks each of the **40** roles to Primary/Supporting skills; `core/scripts/validate-policies.py:48` enforces `NEVER_ALLOWED` and `ALWAYS_DENIED` (`bypass_ai_guardrail`) across all **40** profiles.
-- **OWASP ASI01–10 & AST01–10 Governance**: `core/roles/role-standard.md:27` and `core/roles/role-standard.md:41` codify agentic & skill security tiers; `core/scripts/validate-skill-security.py:149` detects Lethal Trifecta combinations (`D_priv AND C_untrusted AND E_net AND NOT S_box`) across all **181** core skills.
+- **OWASP ASI01–10 & AST01–10 Governance**: `core/roles/role-standard.md:27` and `core/roles/role-standard.md:41` codify agentic & skill security tiers; `core/scripts/validate-skill-security.py:149` detects Lethal Trifecta combinations (`D_priv AND C_untrusted AND E_net AND NOT S_box`) across all **185** core skills.
 - **Memory Vault Lineage & Anti-Poisoning**: `core/scripts/manage-memory-vault.py:186` validates `source_refs` (`path#lines@commit`) against traversal/injection, and `core/scripts/manage-memory-vault.py:788` (`doctor --check-staleness`) audits `valid_until` expiry and git line-range drift.
 - **Context Compaction & Two-Tier JIT Discovery**: `adapters/antigravity/ANTIGRAVITY.md:30` keeps startup metadata `< 5 KB` with SHA-256 verification; `core/scripts/compact-context.py:21` and `core/scripts/hooks/suggest-compact.py:110` manage 20/80 Head-Tail truncation and phase-boundary compaction advisories.
 
@@ -54,12 +54,12 @@
 | D9 | Deterministify Rule Synthesis | Control | Converts recurring corrections/docs into 4 deterministic rule kinds | `core/scripts/deterministify.py:19` | `deterministify.py --self-test` pass |
 | D10 | AST Safety Verification of Generated Checks | Control | AST walker blocks `eval`/`exec`/`compile`/`shell=True` | `core/scripts/deterministify.py:1551` | `deterministify.py --self-test` pass |
 | D11 | Master Pack Validation Gate | Control | 21-validator suite with text/JSON/SARIF output | `core/scripts/validate-all.py:26` | `validate-all.py --parallel` (`21/21` pass) |
-| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `6.0.0` and live count pins (`40/195/25/63/21`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
+| D12 | Version & Catalog Pin Synchronization | Control | Cross-file `6.0.0` and live count pins (`40/199/25/63/21`) | `core/scripts/validate-version-sync.py:56` | `validate-version-sync.py` + `check-npm-version-sync.mjs` |
 | D13 | Index & Registry Completeness | Control | Verifies every skill/role/workflow/overlay/pack is indexed | `core/scripts/validate-indexes.py:41` | `validate-indexes.py` exit `0` |
 | D14 | Role Skill-Toolbox Lock | Agency | Restricts execution to Primary/Supporting role skills | `core/roles/role-standard.md:16` | `validate-skill-ownership.py` exit `0` |
 | D15 | OWASP ASI01–10 Agentic Threat Model | Agency | Role-standard baseline across goal hijack to rogue agents | `core/roles/role-standard.md:27` | `validate-2026-compliance.py` exit `0` |
 | D16 | OWASP AST01–10 Skill Supply-Chain Controls | Agency | Skill provenance, isolation, and anti-tampering posture | `core/roles/role-standard.md:41` | `validate-skill-security.py` (`0` violations) |
-| D17 | Lethal Trifecta AST Scanner | Agency | Detects `D_priv AND C_untrusted AND E_net AND NOT S_box` | `core/scripts/validate-skill-security.py:149` | `181/181` core skills clean (`0` lethal) |
+| D17 | Lethal Trifecta AST Scanner | Agency | Detects `D_priv AND C_untrusted AND E_net AND NOT S_box` | `core/scripts/validate-skill-security.py:149` | `185/185` core skills clean (`0` lethal) |
 | D18 | Skill Trigger Routing Collision Audit | Agency | TF-IDF cosine `< 0.72` & Top-3 trigger recall `>= 0.85` | `core/scripts/validate-routing-collisions.py:125` | Max cosine `0.6327`, `1.0` Top-3 recall |
 | D19 | Two-Tier JIT Skill Discovery | Agency | `< 5 KB` Tier-1 metadata index + SHA-256 Tier-2 verification | `adapters/antigravity/ANTIGRAVITY.md:30` | `validate-discovery-manifests.py` exit `0` |
 | D20 | Memory Vault Source Lineage | Agency | Validated `source_refs` (`path#lines@commit`) against traversal | `core/scripts/manage-memory-vault.py:186` | `manage-memory-vault.py --self-test` pass |
@@ -100,12 +100,12 @@ All checks below were executed directly in `d:\myproject\agent-skills`:
 
 | Check / Command | Measured Result | Scope / Key Output |
 |---|---|---|
-| `python core/scripts/validate-all.py --parallel --format json` | **PASS** (`exit 0`) | `total: 21`, `failed: 0` across `40` roles, `195` skills (`181` core + `14` overlay), `25` workflows, `63` schemas, `17` packs, `21` overlays |
+| `python core/scripts/validate-all.py --parallel --format json` | **PASS** (`exit 0`) | `total: 21`, `failed: 0` across `40` roles, `199` skills (`185` core + `14` overlay), `25` workflows, `63` schemas, `17` packs, `21` overlays |
 | `python core/scripts/validate-policies.py --strict --format json` | **PASS** (`exit 0`) | `role_profiles_checked: 40`, `error_count: 0` |
-| `python core/scripts/validate-routing-collisions.py` | **PASS** (`exit 0`) | `195` skills checked; max pairwise cosine `0.6327 < 0.72`; `tune Top-3 = 1.0`, `holdout Top-3 = 1.0` |
-| `python core/scripts/validate-skill-security.py` | **PASS** (`exit 0`) | `181` core skills scanned, `0` violations, `0` lethal trifecta |
+| `python core/scripts/validate-routing-collisions.py` | **PASS** (`exit 0`) | `199` skills checked; max pairwise cosine `0.6327 < 0.72`; `tune Top-3 = 1.0`, `holdout Top-3 = 1.0` |
+| `python core/scripts/validate-skill-security.py` | **PASS** (`exit 0`) | `185` core skills scanned, `0` violations, `0` lethal trifecta |
 | `python core/scripts/validate-golden-evals.py` & `run-pressure-evals.py --self-test` | **PASS** (`exit 0`) | `17` golden assets (`178` case pairs) + `26` pressure scenarios (`11` roles, `6` axes) |
-| `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `7` presets: `review` (`8/195`, `-95.9%`), `security-audit` (`11/195`, `-94.4%`), `debug` (`10/195`, `-94.9%`), `backend-api` (`15/195`, `-92.3%`), `frontend-ui` (`18/195`, `-90.8%`), `architect` (`14/195`, `-92.8%`), `full` (`195/195`, `0.0%`) |
+| `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `7` presets: `review` (`8/199`, `-96.0%`), `security-audit` (`11/199`, `-94.5%`), `debug` (`10/199`, `-94.9%`), `backend-api` (`15/199`, `-92.5%`), `frontend-ui` (`18/199`, `-90.9%`), `architect` (`14/199`, `-92.8%`), `full` (`199/199`, `0.0%`) |
 | `python core/scripts/replay-trace-gate.py --format json` | **PASS** (`exit 0`) | `traces_checked: 1`, `failed_traces: 0`, `6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans |
 | Wave 3 `--self-test` scripts (`11/11`) | **PASS** (`exit 0`) | `finish-gate.py`, `task-contract.py`, `check-policy.py`, `log-trace-span.py`, `audit-git-diff.py`, `replay-trace-gate.py`, `eval-skill-lift.py`, `profile-scope.py`, `manage-memory-vault.py`, `deterministify.py`, `sandbox-exec.py` |
 | `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/cli.test.mjs` | **PASS** (`exit 0`) | Version sync `6.0.0`, `22 / 22` npm CLI tests pass, `991` packaged files in `npm pack --dry-run` |

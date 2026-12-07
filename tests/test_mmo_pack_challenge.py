@@ -154,7 +154,7 @@ class TestMMOSkillsModernizationAndLineLimits(unittest.TestCase):
             "create-automation-script",
             "deploy-mmo-infrastructure",
             "manage-mmo-assets",
-            "deploy-proxyware-fleet",
+            "deploy-depin-fleet",
             "generate-mmo-content",
             "analyze-campaign-roi",
         ]

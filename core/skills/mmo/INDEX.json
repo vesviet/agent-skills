@@ -21,7 +21,7 @@
       "version": "3.8"
     },
     {
-      "name": "deploy-proxyware-fleet",
+      "name": "deploy-depin-fleet",
       "description": "Orchestrate decentralized bandwidth monetization nodes on provisioned network infrastructure. Use when deploying bandwidth sharing applications (Honeygain, EarnApp, Pawns.app) at scale, implementing complex network routing (WireGuard, proxy-chains), and configuring hardware/OS fingerprint normalization.",
       "allowed-tools": [
         "read_file",
