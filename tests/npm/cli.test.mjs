@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -193,7 +193,7 @@ test("install supports all 6 --target destinations", async (t) => {
       { cwd: cwdDir, env }
     );
     const data = JSON.parse(stdout);
-    assert.equal(path.resolve(data.target), path.resolve(expectedDir));
+    assert.equal(await realpath(data.target), await realpath(expectedDir));
     const skillMd = await readFile(path.join(expectedDir, "write-tests", "SKILL.md"), "utf8");
     assert.match(skillMd, /^---$/m);
   }
@@ -252,7 +252,7 @@ test("install --preset installs exact preset skills for review, security-audit, 
 test("list --list-presets, list --presets, and list --preset return expected preset catalog", async () => {
   const { stdout: listOut } = await run(["list", "--list-presets", "--json"]);
   const listData = JSON.parse(listOut);
-  assert.equal(listData.total_catalog_skills, 195);
+  assert.equal(listData.total_catalog_skills, 199);
   assert.ok(listData.presets.some((p) => p.name === "review" && p.skill_count === 8));
   assert.ok(listData.presets.some((p) => p.name === "security-audit" && p.skill_count === 11));
 
@@ -492,7 +492,7 @@ test("malformed quoted YAML scalars and flow lists exit 2 while valid quoted YAM
   );
 });
 
-test("comments-only .agent-skills.yaml resolves full preset (195 skills)", async (t) => {
+test("comments-only .agent-skills.yaml resolves full preset (199 skills)", async (t) => {
   const base = await mkdtemp(path.join(tmpdir(), "agent-skills-empty-cfg-"));
   t.after(() => rm(base, { recursive: true, force: true }));
 
@@ -502,14 +502,14 @@ test("comments-only .agent-skills.yaml resolves full preset (195 skills)", async
   const { stdout: listOut } = await run(["list", "--config", cfgPath, "--json"]);
   const listData = JSON.parse(listOut);
   assert.equal(listData.preset, "full");
-  assert.equal(listData.skills.length, 195);
+  assert.equal(listData.skills.length, 199);
   assert.equal(listData.roles.length, 40);
 
   const dest = path.join(base, "installed");
   const { stdout: installOut } = await run(["install", "--path", dest, "--config", cfgPath, "--json"]);
   const installData = JSON.parse(installOut);
   assert.equal(installData.preset, "full");
-  assert.equal(installData.installed.length, 195);
+  assert.equal(installData.installed.length, 199);
 });
 
 test("empty hook_profile or target in YAML fails exit 1 while empty preset falls back to profile", async (t) => {

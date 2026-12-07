@@ -804,7 +804,7 @@ class TestWave3BAuditAndReplay(unittest.TestCase):
                 for target in node.targets:
                     if isinstance(target, ast.Name) and target.id == "VALIDATORS" and isinstance(node.value, (ast.Tuple, ast.List)):
                         val_count = len(node.value.elts)
-        self.assertEqual(val_count, 21)
+        self.assertEqual(val_count, 23)
         self.assertEqual(len(list((REPO_ROOT / "core" / "contracts" / "schemas").glob("*.json"))), 63)
 
     def test_f5_parse_iso_ts_naive_utc_and_secret_identifier_specificity(self) -> None:

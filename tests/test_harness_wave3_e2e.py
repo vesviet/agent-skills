@@ -1519,7 +1519,7 @@ class TestTier1FeatureCoverage:
 
     def test_t1_f10_deterministify_preserves_21_validators_pin(self) -> None:
         counts = compute_live_counts()
-        assert counts["validators"] == 21
+        assert counts["validators"] == 23
 
     # --- F11: package.json Metadata Sync ---
 
@@ -1641,7 +1641,7 @@ class TestTier1FeatureCoverage:
         version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
         assert f"**Version {version}**" in text
         assert "40 Roles" in text
-        assert "195 Skills" in text
+        assert "199 Skills" in text
 
     # --- F14: Local GitHub Topics & Description ---
 
@@ -2646,12 +2646,12 @@ class TestTier2BoundaryAndCorner:
     def test_t2_f11_live_catalog_counts_exact_pins(self) -> None:
         counts = compute_live_counts()
         assert counts["roles"] == 40
-        assert counts["core_skills"] == 181
+        assert counts["core_skills"] == 185
         assert counts["overlay_skills"] == 14
-        assert counts["total_skills"] == 195
+        assert counts["total_skills"] == 199
         assert counts["workflows"] == 25
         assert counts["schemas"] == 63
-        assert counts["validators"] == 21
+        assert counts["validators"] == 23
 
     # --- F12 Boundary & Corner ---
 
@@ -3150,7 +3150,7 @@ class TestTier3CrossFeatureCombinations:
         val = run_py(SCRIPTS_DIR / "validate-all.py", ["--parallel", "--format", "json"], cwd=REPO_ROOT, env=clean_env())
         assert val.returncode == 0, val.stderr
         val_data = parse_json_output(val.stdout)
-        assert val_data.get("passed") is True and val_data.get("total") == 21 and val_data.get("failed") == 0
+        assert val_data.get("passed") is True and val_data.get("total") == 23 and val_data.get("failed") == 0
 
     def test_t3_task_contract_stdin_json_mode_across_check_policy_and_finish_gate(self, tmp_path: Path) -> None:
         repo_dir, env = make_isolated_pack_repo(tmp_path)

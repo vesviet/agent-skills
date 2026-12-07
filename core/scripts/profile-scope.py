@@ -594,12 +594,12 @@ def run_self_test(repo_root: Path, presets_path: Path) -> int:
     presets = load_presets(presets_path)
     assert set(REQUIRED_PRESETS).issubset(presets.keys()), "Missing required preset(s)"
     assert len(catalog["roles"]) == 40, f"Expected 40 roles, got {len(catalog['roles'])}"
-    assert len(catalog["skills"]) == 195, f"Expected 195 skills, got {len(catalog['skills'])}"
+    assert len(catalog["skills"]) == 199, f"Expected 199 skills, got {len(catalog['skills'])}"
     assert len(catalog["taxonomies"]) == 22, f"Expected 22 taxonomies, got {len(catalog['taxonomies'])}"
 
     full_res = resolve_scope(repo_root=repo_root, presets_path=presets_path, preset="full")
     assert full_res["counts"]["scoped_roles"] == 40
-    assert full_res["counts"]["scoped_skills"] == 195
+    assert full_res["counts"]["scoped_skills"] == 199
     assert full_res["counts"]["scoped_taxonomies"] == 22
     assert full_res["counts"]["reduction_pct"] == 0.0
 
