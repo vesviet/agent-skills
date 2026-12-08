@@ -1,6 +1,6 @@
 {
   "name": "@vesviet/agent-skills",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "description": "Engineering skill pack for AI-assisted delivery: 199 skills, 40 roles, 29 workflows, 63 data contracts, with a cross-platform CLI to install skills into your agent platform.",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,16 +20,27 @@
     "core/policies/",
     "core/contracts/",
     "core/references/",
+    "core/a2a/",
+    "core/codex/",
     "adapters/",
     "overlays/",
     "packs/",
+    ".claude-plugin/",
+    ".cursor-plugin/",
+    ".codex-plugin/",
+    ".antigravity-plugin/",
+    "plugin.json",
+    "gemini-extension.json",
+    "AGENTS.md",
     "INDEX.md",
     "README.md",
     "LICENSE",
-    "VERSION"
+    "VERSION",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
   ],
   "scripts": {
-    "test": "node --test tests/npm/*.test.mjs",
+    "test": "node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs",
     "prepack": "node scripts/check-npm-version-sync.mjs",
     "prepublishOnly": "node scripts/check-npm-version-sync.mjs",
     "cli": "node cli/index.mjs"

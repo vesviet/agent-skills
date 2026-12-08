@@ -88,12 +88,12 @@ Answer before building:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Skip HMAC verification in dev/staging webhooks to move faster." | Unsigned handlers ship to prod and allow spoofed `payment_succeeded` events. | Verify raw-body HMAC with constant-time compare and `< 300s` replay window. |
-| "Process fulfillment synchronously inside the webhook HTTP handler." | Gateway timeouts (`> 500ms`) trigger retry storms and duplicate order states. | Persist raw event idempotently, return `200 OK` within `500ms`, offload to queue. |
-| "Retry POST capture automatically without an idempotency key." | Duplicate network attempts double-charge customers during transient blips. | Attach UUID idempotency keys per transaction attempt and DB unique guards. |
-| "Store full PAN temporarily in Redis to help retry flows." | Immediately expands PCI DSS CDE scope and leaks `restricted` cardholder data. | Use hosted SDK tokenization / EMVCo Network Tokens; never touch PAN/CVV. |
+
+- **Skip HMAC verification in dev/staging webhooks to move faster** — Unsigned handlers ship to prod and allow spoofed `payment_succeeded` events
+- **Process fulfillment synchronously inside the webhook HTTP handler** — Gateway timeouts (`> 500ms`) trigger retry storms and duplicate order states
+- **Retry POST capture automatically without an idempotency key** — Duplicate network attempts double-charge customers during transient blips
+- **Store full PAN temporarily in Redis to help retry flows** — Immediately expands PCI DSS CDE scope and leaks `restricted` cardholder data
+
 
 ## Checklist
 
@@ -105,10 +105,14 @@ Answer before building:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
-| "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |
+| "Skip HMAC verification in dev/staging webhooks to move faster." | Unsigned handlers ship to prod and allow spoofed `payment_succeeded` events. |
+| "Process fulfillment synchronously inside the webhook HTTP handler." | Gateway timeouts (`> 500ms`) trigger retry storms and duplicate order states. |
+| "Retry POST capture automatically without an idempotency key." | Duplicate network attempts double-charge customers during transient blips. |
+| "Store full PAN temporarily in Redis to help retry flows." | Immediately expands PCI DSS CDE scope and leaks `restricted` cardholder data. |
+
 
 ## Failure Modes
 

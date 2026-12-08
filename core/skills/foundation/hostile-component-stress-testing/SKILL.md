@@ -116,7 +116,7 @@ Subject UI components to hostile boundary inputs and destructive environmental c
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
 | "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |

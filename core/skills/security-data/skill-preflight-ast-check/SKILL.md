@@ -101,13 +101,14 @@ When completing AST security preflight analysis, emit `contracts/schemas/securit
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Execute the third-party skill once in a quick local Python script to see what it does." | Violates zero-execution static preflight (`AST08`); parse solely via `ast.parse()` before running untrusted code inside Tier 2/3 sandboxes. |
+| "Allow `eval` or unpinned `@main` / `^1.0` imports since the GitHub repo looks popular." | Floating refs enable rug pulls (`AST02`) and dynamic builtins violate `AST01`; require immutable 40-char commit SHAs and reject forbidden builtins. |
+| "Ignore outbound webhook permissions — the skill only reads local files + RSS feeds." | Private data + untrusted ingestion + network egress = Lethal Trifecta (`AST03`); reject fail-closed or lock runtime to `--network=none`. |
+| "Trust cached publisher verification after a community skill updates minor versions." | Update drift (`AST07`) introduces new tools/permissions; re-run static AST preflight and digest pin checks on every version update. |
+
 
 ## Failure Modes
 
@@ -118,12 +119,12 @@ When completing AST security preflight analysis, emit `contracts/schemas/securit
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Execute the third-party skill once in a quick local Python script to see what it does." | Violates zero-execution static preflight (`AST08`); parse solely via `ast.parse()` before running untrusted code inside Tier 2/3 sandboxes. |
-| "Allow `eval` or unpinned `@main` / `^1.0` imports since the GitHub repo looks popular." | Floating refs enable rug pulls (`AST02`) and dynamic builtins violate `AST01`; require immutable 40-char commit SHAs and reject forbidden builtins. |
-| "Ignore outbound webhook permissions — the skill only reads local files + RSS feeds." | Private data + untrusted ingestion + network egress = Lethal Trifecta (`AST03`); reject fail-closed or lock runtime to `--network=none`. |
-| "Trust cached publisher verification after a community skill updates minor versions." | Update drift (`AST07`) introduces new tools/permissions; re-run static AST preflight and digest pin checks on every version update. |
+
+- **Execute the third-party skill once in a quick local Python script to see what it does** — Violates zero-execution static preflight (`AST08`)
+- **Allow `eval` or unpinned `@main` / `^1.0` imports since the GitHub repo looks popular** — Floating refs enable rug pulls (`AST02`) and dynamic builtins violate `AST01`
+- **Ignore outbound webhook permissions — the skill only reads local files + RSS feeds** — Private data + untrusted ingestion + network egress = Lethal Trifecta (`AST03`)
+- **Trust cached publisher verification after a community skill updates minor versions** — Update drift (`AST07`) introduces new tools/permissions
+
 
 ## Checklist
 

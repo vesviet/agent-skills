@@ -2,7 +2,7 @@
 name: design-review
 description: Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs and user goals. Use when validating ui-component-spec or ux-flow-spec before implementation, or critiquing marketing/product UI without reviewing application code.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Design Review
@@ -132,21 +132,22 @@ Skip emission for a single-screen review consumed by the same author.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Approve a visually pretty mockup that violates keyboard focus or contrast rules." | Visual craft requires functional WCAG 2.2 AA / APCA contrast and clear interaction states. |
+| "Critique subjective style preferences instead of tying findings to user goals and specs." | Ground every finding in `ux-flow-spec` criteria, hierarchy, and error recovery. |
+| "Skip responsive mobile/narrow-viewport and long-text stress checks during review." | Unchecked wrapping and overflow break real production layouts immediately. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Review based on taste instead of `ux-flow-spec` goals and heuristic criteria
+- Failing to flag missing error/empty states or low-contrast interactive elements
+- Desktop-only visual approval ignoring mobile breakpoints and text truncation
+- Signing off UI changes without verifying preserved flows
+
 
 ## Failure Modes
 

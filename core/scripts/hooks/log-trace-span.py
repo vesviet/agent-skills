@@ -95,7 +95,7 @@ def get_pack_version() -> str:
     v_file = pack_root() / "VERSION"
     if v_file.is_file():
         return v_file.read_text(encoding="utf-8").strip()
-    return "6.0.0"
+    return "6.3.0"
 
 
 def is_disabled() -> bool:

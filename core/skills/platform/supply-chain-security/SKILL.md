@@ -1,6 +1,6 @@
 ---
 name: supply-chain-security
-description: Implement software supply chain security by generating SBOMs (CycloneDX/SPDX), enforcing SLSA build provenance levels, integrating artifact signing (Sigstore), and maintaining VEX context for vulnerability management. Use when hardening CI/CD pipelines, generating per-build inventory, achieving SLSA Level 2 or 3 compliance, or auditing third-party dependencies including MCP server registries.
+description: Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -50,12 +50,12 @@ Gate Kyverno / admission policies fail-closed on verified Cosign signatures, SLS
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Pin GitHub Actions with `@v4` — SHA hashes are annoying to read." | Mutable tags allow silent supply-chain hijack (SLSA L3 breach); pin every CI action strictly to its 40-char commit SHA. |
-| "Mark transitive Critical CVEs as `not_affected` in VEX so the release pipeline turns green." | Unverified VEX rubber-stamping hides live exploit paths (`ASI09`); require AST call-graph unreachability evidence (`govulncheck`/`osv-scanner`). |
-| "Ship the image without Cosign signature or SBOM now and attach them after deploy." | Violates `UNSIGNED-UNDEPLOYABLE` and build-time integrity; fail-closed admission blocks unsigned or unattested artifacts. |
-| "Skip pinning and SBOM checks for internal MCP servers or AI-generated helper packages." | Unpinned MCP dependencies invite rug pulls (`MCP04` / `ASI04`); catalog every MCP & model artifact in CycloneDX 1.6. |
+
+- **Pin GitHub Actions with `@v4` — SHA hashes are annoying to read** — Mutable tags allow silent supply-chain hijack (SLSA L3 breach)
+- **Mark transitive Critical CVEs as `not_affected` in VEX so the release pipeline turns green** — Unverified VEX rubber-stamping hides live exploit paths (`ASI09`)
+- **Ship the image without Cosign signature or SBOM now and attach them after deploy** — Violates `UNSIGNED-UNDEPLOYABLE` and build-time integrity
+- **Skip pinning and SBOM checks for internal MCP servers or AI-generated helper packages** — Unpinned MCP dependencies invite rug pulls (`MCP04` / `ASI04`)
+
 
 ## Checklist
 
@@ -74,13 +74,14 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Pin GitHub Actions with `@v4` — SHA hashes are annoying to read." | Mutable tags allow silent supply-chain hijack (SLSA L3 breach); pin every CI action strictly to its 40-char commit SHA. |
+| "Mark transitive Critical CVEs as `not_affected` in VEX so the release pipeline turns green." | Unverified VEX rubber-stamping hides live exploit paths (`ASI09`); require AST call-graph unreachability evidence (`govulncheck`/`osv-scanner`). |
+| "Ship the image without Cosign signature or SBOM now and attach them after deploy." | Violates `UNSIGNED-UNDEPLOYABLE` and build-time integrity; fail-closed admission blocks unsigned or unattested artifacts. |
+| "Skip pinning and SBOM checks for internal MCP servers or AI-generated helper packages." | Unpinned MCP dependencies invite rug pulls (`MCP04` / `ASI04`); catalog every MCP & model artifact in CycloneDX 1.6. |
+
 
 ## Failure Modes
 

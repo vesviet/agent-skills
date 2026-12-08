@@ -1,6 +1,6 @@
 ---
 name: durable-objects
-description: Create and review Cloudflare Durable Objects. Use when building stateful coordination (chat rooms, multiplayer games, booking systems), implementing RPC methods, SQLite storage, alarms, WebSockets, or reviewing DO code for best practices. Covers Workers integration, wrangler config, and testing with Vitest. Biases towards retrieval from Cloudflare docs over pre-trained knowledge.
+description: Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, WebSockets, and constructor locking. Use when building single-writer coordination atoms on Workers.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
@@ -93,21 +93,22 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Route unrelated users into one single global Durable Object 'singleton'." | Global DOs become throughput bottlenecks; shard around fine-grained coordination atoms via `getByName()`. |
+| "Await external network I/O before finishing storage consistency or ignore input gates." | Model single-writer storage semantics carefully and initialize critical state in `blockConcurrencyWhile`. |
+| "Stick with legacy KV transactional workarounds when SQLite storage fits cleanly." | Use DO SQLite storage (`ctx.storage.sql`) and alarms for ordered durable state. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Coarse-grained global DO singletons causing request serialization bottlenecks
+- Missing `blockConcurrencyWhile` / race-safe initialization in DO constructor
+- Unbounded alarm retries or missing idempotency on scheduled wakeup handlers
+- Oversized blobs stored inside single 128KB DO key entries
+
 
 ## Failure Modes
 
@@ -131,3 +132,4 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **agents-sdk**: Build stateful AI agents and durable workflows atop Durable Objects SQLite.
 - **workers-best-practices**: Review async execution patterns, memory hygiene, and observability.
 - **debug-workers-edge**: Troubleshoot execution at the edge and inspect live tail logs.
+- Companion references: `references/code-patterns.md` · `references/rules.md` · `references/testing.md` · `references/workers.md`

@@ -1,8 +1,8 @@
 ---
 name: write-use-cases
-description: Scope, structure, and document production-grade Use Cases using Karl Wiegers 13-field template, Alistair Cockburn goal levels and scoping tests, and 20-point quality validation. Use when detailing user interactions, specifying normal and alternative courses, defining system boundaries, or converting high-level business goals into engineering specifications.
+description: Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit exception guarantees, and 20-point scoring. Use when detailing normal/alternative flows for engineering specs.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Write Use Cases
@@ -62,12 +62,12 @@ Evaluate the completed specification against the 20-point quality checklist. Ver
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Just put 'User' as the Primary Actor and describe button clicks." | Generic actors hide role-based authorization rules, and GUI verbs lock brittle UI layouts; name exact domain roles and semantic actions. |
-| "Embed `if/else` branches inside the Normal Course so everything sits in one numbered list." | Nested branches make happy paths unreadable; isolate them into numbered Alternative and Exception courses anchored to step IDs. |
-| "Skip Postconditions on exception paths — developers already know how to throw errors." | Missing Minimal/Failure Guarantees leave partial writes, held inventory locks, or unbalanced ledgers; define failure state explicitly. |
-| "Ship it quickly at 14/20 on the quality rubric." | Incomplete use cases trigger rework in QA and dev; gate engineering handover strictly at $\ge 18/20$. |
+
+- **Just put 'User' as the Primary Actor and describe button clicks** — Generic actors hide role-based authorization rules, and GUI verbs lock brittle UI layouts
+- **Embed `if/else` branches inside the Normal Course so everything sits in one numbered list** — Nested branches make happy paths unreadable
+- **Skip Postconditions on exception paths — developers already know how to throw errors** — Missing Minimal/Failure Guarantees leave partial writes, held inventory locks, or unbalanced ledgers
+- **Ship it quickly at 14/20 on the quality rubric** — Incomplete use cases trigger rework in QA and dev
+
 
 ## Checklist
 
@@ -82,19 +82,23 @@ Evaluate the completed specification against the 20-point quality checklist. Ver
 
 ## Output Contracts
 
-No dedicated use-case schema exists; specify the deliverable inline when handing off:
+When handing off to engineering or QA, emit the primary parent ticket contract backed by inline use-case specs:
 
-- **use-case-spec** (markdown or JSON, one artifact per use case) — all 13 Wiegers fields: use_case_id (UC-XXX-NNN), title (Active Verb + Noun), scope and goal_level, primary_actor (explicit business role), secondary_actors, preconditions, trigger, normal_course (4–9 numbered atomic steps), alternative_courses, exception_courses, postconditions (success and minimal guarantees), business_rules (referenced IDs only), assumptions and open questions.
-- **validation-scorecard** (inline deliverable) — the 20-point quality checklist result per use case; handover requires >= 18/20 with failed items named.
+- **`contracts/schemas/feature-ticket.json`** — Parent feature/epic handoff contract referencing each verified use case and its minimal/success postconditions.
+- **use-case-spec** (inline markdown or JSON per use case) — all 13 Wiegers fields (`use_case_id`, `title`, `scope`, `goal_level`, `primary_actor`, `secondary_actors`, `preconditions`, `trigger`, `normal_course` 4–9 steps, `alternative_courses`, `exception_courses`, `postconditions`, `business_rules`, assumptions) + 20-point validation scorecard ($\ge 18/20$).
 
 Skip emission for early sketching where no engineering or QA consumer exists.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Just put 'User' as the Primary Actor and describe button clicks." | Generic actors hide role-based authorization rules, and GUI verbs lock brittle UI layouts; name exact domain roles and semantic actions. |
+| "Embed `if/else` branches inside the Normal Course so everything sits in one numbered list." | Nested branches make happy paths unreadable; isolate them into numbered Alternative and Exception courses anchored to step IDs. |
+| "Skip Postconditions on exception paths — developers already know how to throw errors." | Missing Minimal/Failure Guarantees leave partial writes, held inventory locks, or unbalanced ledgers; define failure state explicitly. |
+| "Ship it quickly at 14/20 on the quality rubric." | Incomplete use cases trigger rework in QA and dev; gate engineering handover strictly at $\ge 18/20$. |
+
 
 ## Failure Modes
 

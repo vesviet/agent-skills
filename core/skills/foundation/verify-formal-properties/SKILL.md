@@ -63,22 +63,23 @@ When completing formal property verification or closing a verification gate, emi
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
+
+- **Tests are green, so skipping the planted-bug red proof saves time** — Reject `unproven` rows
+- **Bounded search reached 10k states cleanly, so liveness is proven** — Report `bounded` and mark liveness `not_decided`
+- **I only tweaked a helper line in the covered file; no need to re-sync the ledger** — Run `audit-ledger` to recompute SHA-256 `covers_hash`
+- **Our property model is 1-threaded, so concurrent webhook races are fine** — Disclose omitted concurrency in model assumptions and escalate distributed interleavings to TLA+/TLC or Alloy
+
+
+## Common Rationalizations
+
+
+| Rationalization Thought | Reality |
 |---|---|
 | "Tests are green, so skipping the planted-bug red proof saves time." | Reject `unproven` rows; inject a real mutant defect first and record its `FAIL` proof before marking `holds`. |
 | "Bounded search reached 10k states cleanly, so liveness is proven." | Report `bounded` and mark liveness `not_decided`; only an `exhaustive` state-space pass decides liveness under stated fairness. |
 | "I only tweaked a helper line in the covered file; no need to re-sync the ledger." | Run `audit-ledger` to recompute SHA-256 `covers_hash`; any covered byte change flags `stale` until re-run and synced. |
 | "Our property model is 1-threaded, so concurrent webhook races are fine." | Disclose omitted concurrency in model assumptions and escalate distributed interleavings to TLA+/TLC or Alloy. |
 
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
 
 ## Failure Modes
 
@@ -99,5 +100,6 @@ When completing formal property verification or closing a verification gate, emi
 - **review-code**: Require triaged resolution for any broken or unwaived ledger gap found during code review.
 - **combinatorial-testing**: Pairwise input matrix reduction for action parameter spaces.
 - **write-tests**: Translate minimal counterexample traces from property failures into permanent regression tests.
+- Companion example: `examples/order-workflow-property-ledger.md`
 
 Last updated: 2026-11-29

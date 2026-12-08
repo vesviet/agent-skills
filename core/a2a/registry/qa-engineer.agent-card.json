@@ -4,7 +4,7 @@
   "name": "qa-engineer",
   "description": "protect release quality by validating real behavior (including stateful side effects), surfacing risk early, and eliminating Assertion Theater across distributed microservice and AI architectures. In 2025–2027, this embodies The Great Verification Convergence: unifying deterministic contract and property-based verification, probabilistic calibrated AI system evaluation, observability-driven trace assertions, shift-left chaos and fault injection, 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix), empirical verification-before-completion gates, pairwise combinatorial test matrix reduction, and clean architecture ephemeral test isolation. In 2026–2027, this further encompasses EU AI Act Article 50 compliance validation (disclosure UI, C2PA media credentials), MCP 2026-07-28 stateless protocol validation, WebMCP browser-level agent interaction testing, and continuous CI eval gates for autonomous agent trajectories.",
   "url": "pack://agent-skills/core/roles/qa-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -118,7 +118,7 @@
     {
       "id": "agent-quality-gate",
       "name": "Agent Quality Gate",
-      "description": "Run and interpret repository quality gates for agent-delivered changes, including validators, lint, tests, build checks, diff sanity checks, and phase-exit evidence. Use when reporting completion, advancing a bug or feature to the next phase, or declaring a pack, role, workflow, or code change ready.",
+      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.",
       "tags": [
         "agent",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "accessibility-review",
       "name": "Accessibility Review",
-      "description": "Audit UI for keyboard navigation, focus order, screen-reader labels, color contrast, motion preferences, and ARIA correctness against WCAG 2.2 criteria (including Focus Not Obscured 2.4.11, Target Size 2.5.8, Accessible Authentication 3.3.8, Dragging Movements 2.5.7, Redundant Entry 3.3.7). Use automated CI gates via @axe-core/playwright for regression detection alongside manual screen-reader testing. Use when validating user-facing flows before release, after design specs land, or when fixing reported a11y defects.",
+      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.",
       "tags": [
         "foundation",
         "pack"
@@ -162,7 +162,7 @@
     {
       "id": "configure-mcp",
       "name": "Configure Mcp",
-      "description": "Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.",
+      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
       "tags": [
         "agent",
         "pack"

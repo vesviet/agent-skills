@@ -1,8 +1,8 @@
 ---
 name: conduct-product-discovery
-description: Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usability, Feasibility, Viability), Teresa Torres Opportunity Solution Trees (OST), automated signal mining, prototype-led validation, model interviewing, and pre-committed kill criteria. Use when validating unverified initiatives before engineering commitment or stress-testing AI product hypotheses.
+description: Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), signal mining, and pre-committed kill criteria. Use when validating risky initiatives before build.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Conduct Product Discovery
@@ -43,12 +43,12 @@ Promote validated opportunities into `contracts/schemas/solution-brief.json` and
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Stakeholders already approved the roadmap item, so discovery will only slow us down." | Executive approval is an **unverified assumption**, not evidence; run `score_assumptions.py` and test high-risk bets first. |
-| "We'll figure out whether users want the AI assistant after MVP ships." | Cheap AI coding still amplifies waste if nobody adopts it; run prototype-led Value/Usability discovery before sprint lock. |
-| "Everyone in the interview said they'd use it, so demand is proven." | Hypothetical future promises fail The Mom Test; demand past behavior, workflow cost, or fake-door conversion data. |
-| "Let's tune the prompt in production instead of testing model capability now." | Unverified Feasibility causes launch failure or runaway $CPVO$; interview models against 20–30 real failure inputs during discovery. |
+
+- **Stakeholders already approved the roadmap item, so discovery will only slow us down** — Executive approval is an **unverified assumption**, not evidence
+- **We'll figure out whether users want the AI assistant after MVP ships** — Cheap AI coding still amplifies waste if nobody adopts it
+- **Everyone in the interview said they'd use it, so demand is proven** — Hypothetical future promises fail The Mom Test
+- **Let's tune the prompt in production instead of testing model capability now** — Unverified Feasibility causes launch failure or runaway $CPVO$
+
 
 ## Checklist
 
@@ -66,10 +66,14 @@ Promote validated opportunities into `contracts/schemas/solution-brief.json` and
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "Stakeholders already approved the roadmap item, so discovery will only slow us down." | Executive approval is an **unverified assumption**, not evidence; run `score_assumptions.py` and test high-risk bets first. |
+| "We'll figure out whether users want the AI assistant after MVP ships." | Cheap AI coding still amplifies waste if nobody adopts it; run prototype-led Value/Usability discovery before sprint lock. |
+| "Everyone in the interview said they'd use it, so demand is proven." | Hypothetical future promises fail The Mom Test; demand past behavior, workflow cost, or fake-door conversion data. |
+| "Let's tune the prompt in production instead of testing model capability now." | Unverified Feasibility causes launch failure or runaway $CPVO$; interview models against 20–30 real failure inputs during discovery. |
+
 
 ## Failure Modes
 

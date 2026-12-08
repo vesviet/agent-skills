@@ -2,7 +2,7 @@
 name: plan-technical-delivery
 description: Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quality gates, impact radius, and rollout notes. Use when Technical Lead breaks down implementation work for developers, QA, and release.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Plan Technical Delivery
@@ -103,7 +103,7 @@ When the plan is consumed by an infra agent, release manager, or coordinating ro
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
 | "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |

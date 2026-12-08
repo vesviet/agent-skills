@@ -1,8 +1,8 @@
 ---
 name: model-saas-metrics
-description: Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and AI Total Cost of Ownership (TCO). Use when calculating CAC, LTV, Magic Number, Rule of 40, Burn Multiple, Net Revenue Retention, analyzing pricing tiers and willingness-to-pay, or budgeting AI inference and orchestration costs per verified outcome.
+description: Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pricing, and AI TCO per verified outcome. Use when evaluating pricing tiers or SaaS financials.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Model SaaS Metrics
@@ -62,12 +62,12 @@ Produce a standardized metrics dashboard highlighting unit economic health, expa
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Budget the AI feature using OpenAI/Anthropic token prices — orchestration and evals are negligible." | Raw inference is only ~20% of AI TCO; model the full 80/20 Cost-per-Verified-Outcome ($CPVO$) including evals, guardrails, and HITL review. |
-| "Omit Gross Margin in LTV and exclude S&M salaries from CAC so payback looks under 6 months." | Inflated LTV/CAC tricks leadership into scaling unprofitable spend; enforce margin-adjusted LTV and fully loaded CAC. |
-| "Mix different churn cohorts across LTV and NRR or cherry-pick whichever Rule-of-40 margin passes." | Inconsistent definitions break executive trust; pin one cohort and FCF/EBITDA basis across every period. |
-| "Cite industry benchmark numbers where internal telemetry isn't ready yet." | External benchmarks are not company measurements; label estimates vs verified data cleanly and flag low confidence. |
+
+- **Budget the AI feature using OpenAI/Anthropic token prices — orchestration and evals are negligible** — Raw inference is only ~20% of AI TCO
+- **Omit Gross Margin in LTV and exclude S&M salaries from CAC so payback looks under 6 months** — Inflated LTV/CAC tricks leadership into scaling unprofitable spend
+- **Mix different churn cohorts across LTV and NRR or cherry-pick whichever Rule-of-40 margin passes** — Inconsistent definitions break executive trust
+- **Cite industry benchmark numbers where internal telemetry isn't ready yet** — External benchmarks are not company measurements
+
 
 ## Checklist
 
@@ -90,10 +90,14 @@ Skip emission for quick solo sanity checks with no stakeholder handoff.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "Budget the AI feature using OpenAI/Anthropic token prices — orchestration and evals are negligible." | Raw inference is only ~20% of AI TCO; model the full 80/20 Cost-per-Verified-Outcome ($CPVO$) including evals, guardrails, and HITL review. |
+| "Omit Gross Margin in LTV and exclude S&M salaries from CAC so payback looks under 6 months." | Inflated LTV/CAC tricks leadership into scaling unprofitable spend; enforce margin-adjusted LTV and fully loaded CAC. |
+| "Mix different churn cohorts across LTV and NRR or cherry-pick whichever Rule-of-40 margin passes." | Inconsistent definitions break executive trust; pin one cohort and FCF/EBITDA basis across every period. |
+| "Cite industry benchmark numbers where internal telemetry isn't ready yet." | External benchmarks are not company measurements; label estimates vs verified data cleanly and flag low confidence. |
+
 
 ## Failure Modes
 

@@ -1,8 +1,8 @@
 ---
 name: workers-best-practices
-description: Reviews and authors Cloudflare Workers code against production best practices — covering async patterns, global state isolation, secret handling, compatibility flags, and TypeScript bindings. Use when writing new Workers, reviewing existing code for production readiness, or correcting violations of Cloudflare's canonical Workers patterns.
+description: Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), pinned compatibility dates, and secrets hygiene. Use when hardening Worker code for production.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 
 # Workers Best Practices
@@ -70,21 +70,22 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Buffer entire multi-MB upstream responses into Worker memory before streaming." | Always pipe `TransformStream` / `Response` bodies so Worker 128MB RAM limit never OOMs. |
+| "Reuse request-scoped state or secrets inside top-level module variables across tenants." | Ensure strict per-request state isolation and pass `ctx.waitUntil()` for background telemetry. |
+| "Deploy Workers without setting compatibility dates and observability flags." | Pin `compatibility_date` and enable structured logs/traces in `wrangler.jsonc`. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Full-body buffering instead of streaming large payloads on edge runtime
+- Shared mutable module globals leaking request state across invocations
+- Fire-and-forget async promises missing `ctx.waitUntil()` registration
+- Unpinned `compatibility_date` or disabled Workers observability config
+
 
 ## Failure Modes
 
@@ -110,3 +111,4 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 - **agents-sdk**: Build stateful AI agents and durable workflows on Workers and Durable Objects.
 - **debug-workers-edge**: Resolve edge execution errors and trace subrequests.
 - **web-perf**: Optimize edge response streaming and Core Web Vitals.
+- Companion references: `references/review.md` · `references/rules.md`

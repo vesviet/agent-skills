@@ -26,6 +26,7 @@ Resolution order:
 from __future__ import annotations
 
 import argparse
+import copy
 import importlib.util
 import json
 import os
@@ -124,11 +125,22 @@ def _parse_yaml_minimal(text: str) -> dict:
     return parsed if isinstance(parsed, dict) else {}
 
 
+_POLICY_CACHE: dict[str, tuple[int, dict]] = {}
+
+
 def load_yaml(path: Path) -> dict:
+    key = str(path.resolve())
+    try:
+        mtime_ns = path.stat().st_mtime_ns
+    except OSError:
+        mtime_ns = -1
+    cached = _POLICY_CACHE.get(key)
+    if cached is not None and cached[0] == mtime_ns:
+        return copy.deepcopy(cached[1])
     text = path.read_text(encoding="utf-8")
-    if yaml:
-        return yaml.safe_load(text) or {}
-    return _parse_yaml_minimal(text)
+    parsed = (yaml.safe_load(text) or {}) if yaml else _parse_yaml_minimal(text)
+    _POLICY_CACHE[key] = (mtime_ns, parsed)
+    return copy.deepcopy(parsed)
 
 
 def load_boundaries(root: Path) -> dict:
@@ -146,6 +158,32 @@ def load_mcp_tool_map(root: Path) -> dict:
     return load_yaml(path)
 
 
+DESTRUCTIVE_COMMAND_REGEXES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?:^|[;&|]\s*)rm\b(?=[^\n;|&]*(?:\s-(?:[a-zA-Z]*[rR][a-zA-Z]*|-recursive)\b))"), "delete_file"),
+    (re.compile(r"\b(?:remove-item|ri)\b(?=[^\n;|&]*(?:\s-(?:recurse|force|r|fo)\b))", re.IGNORECASE), "delete_file"),
+    (re.compile(r"\bchmod\b(?:\s+-[A-Za-z]+)*\s+0?777\b"), "modify_environment_config"),
+    (re.compile(r"\bshutil\.rmtree\s*\("), "delete_file"),
+    (re.compile(r"\bfind\b[^\n;|&]*\s-delete\b"), "delete_file"),
+    (re.compile(r"\bdocker\s+(?:system|volume)\s+prune\b", re.IGNORECASE), "drop_storage_volume"),
+    (
+        re.compile(
+            r"\bcurl\b[^\n;|&]*(?:\s-X\s*DELETE\b|\s(?:-d|--data|--data-binary|--data-raw)\s+@|\s(?:-T|--upload-file)\b|\s-F\s+\S*@)",
+            re.IGNORECASE,
+        ),
+        "export_data_egress",
+    ),
+)
+
+
+def _is_simple_echo(command: str) -> bool:
+    """Return True for pure output echo commands with zero shell chaining or substitution."""
+    stripped = (command or "").strip()
+    low = stripped.lower()
+    if not (low.startswith("echo ") or low.startswith("write-output ")):
+        return False
+    return not any(tok in stripped for tok in ("|", "&&", "||", ";", ">", "`", "$("))
+
+
 def map_tool_to_action(
     tool_name: str,
     command: str,
@@ -155,41 +193,50 @@ def map_tool_to_action(
     """Resolve tool name + command to a policy action ID.
 
     Order:
-      1. destructive_patterns (command substring match — highest priority)
+      1. destructive_patterns & regex matchers (highest priority unless simple echo)
       2. tool_actions lookup by tool_name
       3. Dynamic regex patterns in mcp_tool_routing.prefix_patterns
       4. Generic remote MCP call fallback
       5. Keyword fallback heuristics
       6. Fail-closed default action (mcp_tool_routing.default_action or 'requires_approval')
     """
-    cmd_lower = (command or "").strip().lower()
+    cmd_raw = command or ""
+    cmd_lower = cmd_raw.strip().lower()
     tool_lower = (tool_name or "").strip().lower()
     dis = disabled_hooks or set()
 
-    # 1. Check destructive patterns in command line (highest priority)
-    if any(p in cmd_lower for p in ("rm -rf", "rm -r", "rmdir", "del /f", "del /s")):
-        return "delete_file"
+    if not _is_simple_echo(cmd_raw):
+        # 1. Check destructive patterns in command line (highest priority)
+        if any(p in cmd_lower for p in ("rm -rf", "rm -r", "rmdir", "del /f", "del /s")):
+            return "delete_file"
 
-    # Highest priority: check git hook bypass flags before standard actions
-    if not is_hook_disabled("block-no-verify", dis) and not is_hook_disabled("no-verify", dis):
-        if check_git_hook_bypass(command):
-            return "bypass_ai_guardrail"
+        # Highest priority: check git hook bypass flags before standard actions
+        if not is_hook_disabled("block-no-verify", dis) and not is_hook_disabled("no-verify", dis):
+            if check_git_hook_bypass(command):
+                return "bypass_ai_guardrail"
 
-    for entry in mcp_map.get("destructive_patterns", []):
-        pattern = entry.get("pattern", "").lower()
-        if pattern and pattern in cmd_lower:
-            # Skip hook bypass patterns if block-no-verify is explicitly disabled
-            if entry.get("action") == "bypass_ai_guardrail" and (
-                is_hook_disabled("block-no-verify", dis) or is_hook_disabled("no-verify", dis)
-            ):
-                continue
-            # If the pattern is coarse "git push", but the tool is an explicit git_push prefix tool
-            # and not a force push, defer to the prefix pattern action (git_push)
-            if pattern == "git push" and tool_lower.startswith("git_push_") and not any(
-                p in cmd_lower for p in ("--force", "-f", ":main", ":master")
-            ):
-                continue
-            return entry.get("action", "run_build")
+        for regex, action_id in DESTRUCTIVE_COMMAND_REGEXES:
+            if regex.search(cmd_raw):
+                return action_id
+
+        for entry in mcp_map.get("destructive_patterns", []):
+            raw_pat = entry.get("pattern", "")
+            pattern = raw_pat.lower()
+            if pattern and pattern in cmd_lower:
+                if raw_pat == "git branch -D" and "git branch -D" not in cmd_raw:
+                    continue
+                # Skip hook bypass patterns if block-no-verify is explicitly disabled
+                if entry.get("action") == "bypass_ai_guardrail" and (
+                    is_hook_disabled("block-no-verify", dis) or is_hook_disabled("no-verify", dis)
+                ):
+                    continue
+                # If the pattern is coarse "git push", but the tool is an explicit git_push prefix tool
+                # and not a force push, defer to the prefix pattern action (git_push)
+                if pattern == "git push" and tool_lower.startswith("git_push_") and not any(
+                    p in cmd_lower for p in ("--force", "-f", ":main", ":master")
+                ):
+                    continue
+                return entry.get("action", "run_build")
 
     # 2. Direct tool_actions lookup
     tool_actions = mcp_map.get("tool_actions", {})

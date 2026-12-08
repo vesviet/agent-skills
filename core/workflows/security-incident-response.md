@@ -58,11 +58,12 @@ Do not wait for root cause analysis before containment.
 
 #### 3. Scope The Impact
 
-Role: **Security Engineer**, **Backend Developer**
+Role: **Security Engineer**, **Backend Developer**, **Reverse Engineer**
 
 Answer:
 
 - what data was accessible during the exposure window?
+- which suspicious binaries, compiled extensions, or obfuscated bundles require static/behavioral deconstruction (**Reverse Engineer**)?
 - which users, tenants, or environments are affected?
 - is the data classified as confidential or restricted per `core/policies/data-classification.yaml`?
 - is there evidence of exfiltration?

@@ -269,6 +269,19 @@ def audit_workbook_errors(
     }
 
 
+def _self_test() -> int:
+    assert "#REF!" in EXCEL_ERROR_TOKENS and "#DIV/0!" in EXCEL_ERROR_TOKENS
+    lo = find_libreoffice_binary()
+    assert lo is None or isinstance(lo, str)
+    with tempfile.TemporaryDirectory() as tmp:
+        wb = Path(tmp) / "clean.xlsx"
+        with zipfile.ZipFile(wb, "w") as zf:
+            zf.writestr("[Content_Types].xml", "<Types/>")
+        assert external_links_at_risk(wb) == []
+    print("recalc.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Audit Excel workbook for formula errors (BF-12 / LMO-5547).",
@@ -282,8 +295,11 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Output results as JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose logging")
     parser.add_argument("--zero-error-fail", action="store_true", help="Explicitly assert zero formula error invariant (always enforced)")
+    parser.add_argument("--self-test", action="store_true", help="Run offline self-test and exit 0")
 
     args = parser.parse_args()
+    if args.self_test:
+        return _self_test()
 
     target_path = args.file or args.workbook
     if not target_path:

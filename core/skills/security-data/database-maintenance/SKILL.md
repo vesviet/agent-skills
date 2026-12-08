@@ -1,6 +1,6 @@
 ---
 name: database-maintenance
-description: Plan and execute operational data store and modern lakehouse maintenance, including Apache Iceberg/Delta 256MB bin-pack compaction merging Deletion Vectors, manifest rewriting, snapshot expiration, 72h orphan vacuuming, and FinOps cost attribution. Use when performing cleanup, compaction, repair, index reindexing, or operational performance tuning.
+description: Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifest consolidation, 72h orphan vacuuming, and FinOps tags. Use when running compaction, vacuuming, or repair.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---
@@ -88,7 +88,7 @@ When maintenance operations are coordinated with SRE, release managers, or audit
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
 | "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |

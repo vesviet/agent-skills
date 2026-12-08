@@ -1,6 +1,6 @@
 ---
 name: author-game-ai
-description: Authors modular game AI architectures using Behavior Trees (BT), shared and local blackboards, Utility AI response curves, local steering behaviors, and time-sliced NavMesh or A* pathfinding budgets. Use when implementing NPC decision-making, combat squad tactics, crowd steering, or pathfinding agents.
+description: Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, local steering, and time-sliced NavMesh/A* budgets. Use when implementing NPC tactics, crowds, or pathfinding.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---
@@ -46,7 +46,7 @@ When completing game AI implementation, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
 | "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |

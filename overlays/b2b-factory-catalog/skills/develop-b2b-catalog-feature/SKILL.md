@@ -29,15 +29,22 @@ Use this skill when building or modifying features in the B2B factory direct cor
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Store product specs as loose JSON instead of content schemas." | Unvalidated catalog payloads silently break spec tables and RFQ forms. |
+| "Reference R2 bucket keys or secrets directly in client bundles." | Secrets and privileged bindings stay strictly server-side in Workers/Functions. |
+| "Skip contact/RFQ form Turnstile or server validation for fast launch." | Unprotected B2B inquiry endpoints invite spam and SSRF/injection bugs. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Catalog entries bypassing Astro v5 Content Collection schemas
+- Client-side exposure of R2 secrets or internal API tokens
+- RFQ/contact forms missing server validation or bot protection
+- New product pages shipped without SEO metadata or `astro check`
+
 
 ## Failure Modes
 

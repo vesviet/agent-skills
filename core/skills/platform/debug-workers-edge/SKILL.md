@@ -88,7 +88,7 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |

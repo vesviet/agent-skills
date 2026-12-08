@@ -2,7 +2,7 @@
 name: anti-ui-slop-finish-gate
 description: Use when conducting pre-staging UI finish reviews, enforcing 100% interaction state coverage, and applying the 13 universal escalation triggers.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 
 # Anti UI Slop Finish Gate
@@ -102,13 +102,14 @@ When completing an anti-UI-slop review, emit `contracts/schemas/ui-component-spe
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Visual layout looks clean, so copy placeholders can wait." | Run `lint_copy_slop.py` and fail `Block` on any `Lorem ipsum`, `TBD`, or `UNREVIEWED` string before staging. |
+| "Friendly exclamation points make errors feel warmer." | Replace `"Oops!..."` with factual diagnosis + recovery action button and `aria-live="polite"`. |
+| "Mobile 375px looks fine; skip 320px and 200% zoom." | Test 320px width and 200% browser zoom; trigger #5 blocks immediately on clipped or overlapping controls. |
+| "Do another 4 polish passes just in case." | Cap self-QA revisions at 2 passes and evaluate objectively against all 6 states and 13 triggers. |
+
 
 ## Failure Modes
 
@@ -117,6 +118,15 @@ When completing an anti-UI-slop review, emit `contracts/schemas/ui-component-spe
 - **Exclamation Point Error Spam**: Dialog displays "Oops! Something went wrong!". Mitigation: rewrite to factual diagnosis with concrete recovery button ("Unable to save changes. Check connection and retry.").
 - **Layout Shift on Skeleton Loading**: Skeleton dimensions differ from final card, causing CLS. Mitigation: match skeleton heights and grid dimensions exactly to hydrated state.
 - **Synthetic Slop Ingestion**: PR introduces generic abstract SVG graphics. Mitigation: reject fabricated logos; require production SVGs or typography.
+
+## Design Critique Vocabulary & Visual Loop
+
+Invoke structured critique actions before issuing sign-off:
+
+- **`polish`**: Tighten optical spacing, alignment, micro-typography, and interaction state feedback without altering information architecture.
+- **`bolder`**: Increase visual hierarchy contrast, focal weight, and surface separation when hierarchy looks flat or generic.
+- **`critique`**: Audit layout rhythm, APCA contrast, 320px/200% zoom resilience, and generic template tells across before/after screenshots.
+- **`audit`**: Run full 13-trigger escalation check + Playwright visual diff (`screenshot-before.png` vs `screenshot-after.png`) capping self-QA passes at 2.
 
 ## Checklist
 
@@ -134,12 +144,12 @@ When completing an anti-UI-slop review, emit `contracts/schemas/ui-component-spe
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "Visual layout looks clean, so copy placeholders can wait." | Run `lint_copy_slop.py` and fail `Block` on any `Lorem ipsum`, `TBD`, or `UNREVIEWED` string before staging. |
-| "Friendly exclamation points make errors feel warmer." | Replace `"Oops!..."` with factual diagnosis + recovery action button and `aria-live="polite"`. |
-| "Mobile 375px looks fine; skip 320px and 200% zoom." | Test 320px width and 200% browser zoom; trigger #5 blocks immediately on clipped or overlapping controls. |
-| "Do another 4 polish passes just in case." | Cap self-QA revisions at 2 passes and evaluate objectively against all 6 states and 13 triggers. |
+
+- **Visual layout looks clean, so copy placeholders can wait** — Run `lint_copy_slop
+- **Friendly exclamation points make errors feel warmer** — Replace `"Oops!
+- **Mobile 375px looks fine; skip 320px and 200% zoom** — Test 320px width and 200% browser zoom
+- **Do another 4 polish passes just in case** — Cap self-QA revisions at 2 passes and evaluate objectively against all 6 states and 13 triggers
+
 
 ## Security Guardrails (OWASP ASI)
 

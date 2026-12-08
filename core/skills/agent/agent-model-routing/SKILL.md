@@ -48,13 +48,11 @@ Skip explicit routing when the task is a **single-phase** handoff to one special
 
 ## Routing Strategies (2026)
 
+See [`references/routing-strategies-guide.md`](references/routing-strategies-guide.md) for extended speculative, KV-prefix affinity, and cascade cost controls.
+
 ### Model-Provenance Receipts & Evidence Sealing
 
-- Always verify `actual_model == requested_model` and `actual_context_window <= max_context_window` with `scripts/seal_evidence_receipt.py` (exit `3` on silent harness downgrade or unrequested MAX-mode escalation), and seal machine reports (`validation-result.json`, `agent-eval-report.json`) with HMAC-SHA256 before handoff.
-
-### Rule-Based Routing
-
-Assign model tier based on the task type or risk tier:
+- Verify `actual_model == requested_model` and `actual_context_window <= max_context_window` with `scripts/seal_evidence_receipt.py` (exit `3` on silent downgrade or unrequested MAX-mode escalation), and seal machine reports (`validation-result.json`, `agent-eval-report.json`) with HMAC-SHA256 before handoff.
 
 | Risk Tier | Default Model Tier | Escalation Trigger |
 |:----------|:-------------------|:-------------------|
@@ -62,67 +60,13 @@ Assign model tier based on the task type or risk tier:
 | Agentic | Mid-Tier | Complex reasoning required |
 | Engineering | Premium | Always (safety-critical) |
 
-### Speculative Routing (Draft & Verify)
-
-Deploy lightweight draft models to generate candidate plans or structured diffs, followed by a single verification pass from a frontier reasoning model.
-
-### Prefix-Cache Affinity Routing
-
-Hash static system instructions and tool definitions; route prompts with identical prefixes to the same gateway cluster to maximize prompt cache hits.
-
-### Cascade Routing
-
-Start with a cheaper model. Escalate (max depth 2) only if:
-
-- the output fails schema validation
-- the output fails quality checks
-- the task requires reasoning beyond the model's capability
-- confidence scores are below threshold ($\tau < 0.85$)
-
-### Cost-Aware Planning
-
-Before starting a multi-step workflow:
-
-- estimate total token budget
-- assign model tiers to each step
-- reserve premium budget for the most critical steps
-- track actual usage against budget
+- **Speculative / Prefix-Cache / Cascade Routing**: use lightweight drafts verified by frontier passes, pin identical static prompt prefixes to warm clusters, and cascade (max depth 2) only on schema failure, check failure, or confidence $\tau < 0.85$.
 
 ## Suggested Process
 
-### 1. Classify The Task
-
-Determine:
-
-- task type (implementation, review, debugging, documentation, etc.)
-- risk tier (vibe, agentic, engineering)
-- expected output complexity
-- whether structured output is required
-
-### 2. Select The Model Tier
-
-Apply the routing strategy:
-
-- match risk tier to default model tier
-- check budget constraints
-- consider cascade routing for uncertain complexity
-
-### 3. Execute And Monitor
-
-During execution:
-
-- track tokens consumed per step
-- monitor output quality
-- escalate to a higher tier if quality is insufficient
-
-### 4. Report Costs
-
-After completion:
-
-- report tokens used per model tier
-- compare actual cost to budget
-- flag steps where escalation occurred
-- identify opportunities for future cost optimization
+1. **Classify Task & Budget**: map task type, risk tier (`vibe`/`agentic`/`engineering`), structured output needs, and reserve premium token budget for critical steps.
+2. **Select & Execute Tier**: apply rule/cascade routing while monitoring per-step token burn and quality signals.
+3. **Report Provenance & Costs**: publish tokens per tier, budget variance, escalation triggers, and sealed provenance receipts.
 
 ## Checklist
 
@@ -137,12 +81,12 @@ After completion:
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "The harness silently routed to a faster cheap model; close enough." | Verify `actual_model == requested_model` via `seal_evidence_receipt.py` and fail closed (exit `3`) on mismatch. |
-| "Security or architecture is minor; downgrade to lightweight tier." | Reserve Premium reasoning for security audits, architecture, and production incidents per Risk Tier policy. |
-| "Run the full task in default 1M MAX context mode without caps." | Enforce explicit context window caps and inspect KV-cache affinity before dispatching helpers. |
-| "Skip sealing eval/validation artifacts; notes are sufficient." | Sign quantitative evidence with HMAC-SHA256 seals so post-run tampering is immediately detectable. |
+
+- **The harness silently routed to a faster cheap model; close enough** — Verify `actual_model == requested_model` via `seal_evidence_receipt
+- **Security or architecture is minor; downgrade to lightweight tier** — Reserve Premium reasoning for security audits, architecture, and production incidents per Risk Tier policy
+- **Run the full task in default 1M MAX context mode without caps** — Enforce explicit context window caps and inspect KV-cache affinity before dispatching helpers
+- **Skip sealing eval/validation artifacts; notes are sufficient** — Sign quantitative evidence with HMAC-SHA256 seals so post-run tampering is immediately detectable
+
 
 ## Security Guardrails (OWASP ASI)
 
@@ -154,13 +98,14 @@ After completion:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "The harness silently routed to a faster cheap model; close enough." | Verify `actual_model == requested_model` via `seal_evidence_receipt.py` and fail closed (exit `3`) on mismatch. |
+| "Security or architecture is minor; downgrade to lightweight tier." | Reserve Premium reasoning for security audits, architecture, and production incidents per Risk Tier policy. |
+| "Run the full task in default 1M MAX context mode without caps." | Enforce explicit context window caps and inspect KV-cache affinity before dispatching helpers. |
+| "Skip sealing eval/validation artifacts; notes are sufficient." | Sign quantitative evidence with HMAC-SHA256 seals so post-run tampering is immediately detectable. |
+
 
 ## Failure Modes
 

@@ -53,7 +53,7 @@ Draft a prioritized remedial implementation roadmap and assemble the opinion pac
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
 | "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
@@ -96,3 +96,4 @@ Draft a prioritized remedial implementation roadmap and assemble the opinion pac
 - **manage-vietnam-legal**: General Vietnamese statutory framework governance, corporate law, and commercial contracts.
 - **conduct-research**: Research primary gazette publications, statutory history, and judicial precedents.
 - **audit-ai-compliance**: Audit specialized AI systems and agent workflows against Law 134/2025/QH15.
+- Companion reference: `references/legal-opinion-guide.md`

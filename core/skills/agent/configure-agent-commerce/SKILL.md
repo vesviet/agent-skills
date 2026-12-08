@@ -1,6 +1,6 @@
 ---
 name: configure-agent-commerce
-description: Implements agentic commerce standards — x402 and Stripe's Machine Payments Protocol (MPP) for HTTP 402 machine payments, the Universal Commerce Protocol (UCP) for agent checkout, the Agentic Commerce Protocol (ACP), and Google's Agent Payments Protocol (AP2) for delegated purchase authorization — to make a service billable and discoverable by AI agents. Use when adding agent-to-agent payment, delegated purchase authorization, or agentic commerce directory registration to a web service.
+description: Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated purchase authorization. Use when adding agent-to-agent payments or commerce discovery to a web service.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 version: 1.0.0
 ---
@@ -92,7 +92,7 @@ Skip structured emission for small repos where the same author both writes and c
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

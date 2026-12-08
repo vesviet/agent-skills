@@ -1,6 +1,6 @@
 ---
 name: turnstile-spin
-description: Implements end-to-end Cloudflare Turnstile CAPTCHA protection — widget creation, managed siteverify Worker deployment, and frontend integration — turning a "set up Turnstile" request into a validated, working integration. Use when adding bot protection to forms or gated flows in vanilla HTML, Next.js, Astro, SvelteKit, or Hugo projects.
+description: Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, token replay defense, and scoped CSP headers. Use when protecting forms across HTML, Next.js, Astro, or Hugo.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
@@ -95,21 +95,22 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Validate Turnstile only on the frontend widget — backend `siteverify` is extra work." | Client-only checks are trivially bypassed; enforce Worker `siteverify` on every protected POST. |
+| "Accept reused or missing `cf-turnstile-response` tokens without remoteip/hostname checks." | Bind server verification to expected hostname, action, and one-time token replay guards. |
+| "Inline permissive `unsafe-inline` CSP rules instead of scoping Turnstile origins cleanly." | Allowlist exact `challenges.cloudflare.com` script/frame origins in CSP headers. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Missing server-side `/siteverify` check before executing protected form actions
+- Skipping hostname, action, or duplicate token replay validation on backend
+- Hardcoded Turnstile secret keys instead of Wrangler secrets
+- Missing `challenges.cloudflare.com` CSP entries causing widget block in prod
+
 
 ## Failure Modes
 
@@ -134,3 +135,5 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 ## Related Skills
 - **wrangler**: Manage deployment environments and bindings.
 - **debug-workers-edge**: Troubleshoot execution at the edge.
+- Companion references: `references/astro.md` · `references/hugo.md` · `references/nextjs-app.md` · `references/nextjs-pages.md` · `references/sveltekit.md` · `references/vanilla-html.md`
+- Companion scripts: `scripts/auth-probe.sh` · `scripts/fetch-secret.sh` · `scripts/persist-skill.sh` · `scripts/validate.sh` · `scripts/widget-create.sh` · `scripts/worker-deploy.sh`

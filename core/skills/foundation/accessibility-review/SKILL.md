@@ -1,8 +1,8 @@
 ---
 name: accessibility-review
-description: Audit UI for keyboard navigation, focus order, screen-reader labels, color contrast, motion preferences, and ARIA correctness against WCAG 2.2 criteria (including Focus Not Obscured 2.4.11, Target Size 2.5.8, Accessible Authentication 3.3.8, Dragging Movements 2.5.7, Redundant Entry 3.3.7). Use automated CI gates via @axe-core/playwright for regression detection alongside manual screen-reader testing. Use when validating user-facing flows before release, after design specs land, or when fixing reported a11y defects.
+description: Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Accessibility Review
@@ -132,21 +132,22 @@ WAI-ARIA 1.3 is a Working Draft and these annotation roles are still marked prop
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Rely solely on an automated Lighthouse/axe score to declare WCAG AA compliance." | Automated scanners catch <40% of issues; verify keyboard trap, focus order, and ARIA live announcements. |
+| "Suggest `outline: none` without a high-contrast `:focus-visible` indicator." | Never suppress visible focus rings; WCAG 2.2 Focus Not Obscured is non-negotiable. |
+| "Treat screen-reader labels and reduced-motion preferences as post-launch polish." | Verify semantic landmarks, `aria-*` states, and `prefers-reduced-motion` before sign-off. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Missing full keyboard-only Tab/Shift-Tab/Enter/Escape traversal verification
+- Disabled or low-contrast focus indicators failing WCAG 2.2 AA / APCA contrast
+- Div-soup click handlers lacking semantic roles, names, or `aria-live` state feedback
+- Mandatory verification substituted with automated linter scores alone
+
 
 ## Failure Modes
 

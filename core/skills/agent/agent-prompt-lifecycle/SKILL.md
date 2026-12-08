@@ -1,7 +1,7 @@
 ---
 name: agent-prompt-lifecycle
-description: Manage prompt assets through their full lifecycle including versioning, evaluation against golden datasets, drift detection, and controlled promotion across environments. Use when creating, updating, reviewing, or auditing prompt definitions in roles, skills, workflows, or system instructions to ensure measurable quality and safe deployment.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+description: Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -64,7 +64,7 @@ See `references/prompt-lifecycle-patterns.md` for extended concepts, 2026 patter
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

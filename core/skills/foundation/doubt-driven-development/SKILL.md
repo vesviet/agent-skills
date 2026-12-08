@@ -2,7 +2,7 @@
 name: doubt-driven-development
 description: "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix."
 version: "1.0.0"
-allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, execute_command]
+allowed-tools: [read_file, search_code, run_tests]
 owners:
   primary: [security-engineer, reviewer]
   supporting: [technical-lead, backend-developer, frontend-developer]
@@ -92,7 +92,7 @@ For each doubt:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "This is standard practice, no need to doubt" | Standard practices cause incidents when context differs; verify for your stack |
 | "We'll catch issues in staging" | Staging rarely mirrors prod traffic/entropy; doubt before deploy |

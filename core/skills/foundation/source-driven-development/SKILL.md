@@ -105,7 +105,7 @@ export async function uploadFile(formData: FormData) {
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I know this library well enough" | Memory is fallible; versions change; verify every time |
 | "The blog post says it works" | Blogs are often outdated; only official docs are authoritative |

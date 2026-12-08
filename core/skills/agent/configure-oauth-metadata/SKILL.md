@@ -1,7 +1,7 @@
 ---
 name: configure-oauth-metadata
-description: Configures well-known OAuth 2.0 and OpenID Connect discovery endpoints (`oauth-protected-resource`, `oauth-authorization-server`, `openid-configuration`) including the `agent_auth` block required for agentic registration flows. Use when setting up or correcting OAuth metadata for AI agent authentication, WorkOS agentic registration, or any service that exposes agent-accessible authorization endpoints.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests', 'execute_command']
+description: Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server, openid-configuration) with agent_auth blocks. Use when enabling WorkOS or agentic OAuth registration.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
 version: 1.0.0
 ---
 
@@ -93,12 +93,12 @@ Prefer **Client ID Metadata Documents (CIMD)** so client agents identify via HTT
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Keep `plain` PKCE or legacy `identity_endpoint` names so older test scripts keep passing." | Weak PKCE downgrades expose codes and legacy field names fail scanners; mandate `["S256"]`, `register_uri`, and `claim_uri`. |
-| "Put placeholder `example.com` or unproxied subdomains in `authorization_servers` temporarily." | Non-resolving endpoints cause `530 Origin DNS Error` scanner failures; deploy live DNS-verified HTTPS endpoints only. |
-| "Dump `credential_types_supported` at `agent_auth` root instead of inside credential blocks." | Mis-nested schema breaks WorkOS/agent readiness discovery; nest strictly inside `anonymous` / `identity_assertion`. |
-| "Prefer static OAuth DCR over Client ID Metadata Documents (CIMD) and skip `azp`/DID binding." | DCR faces deprecation ahead of CIMD and unbound tokens enable replay; enable CIMD + bind JWTs to `azp` & agent DID. |
+
+- **Keep `plain` PKCE or legacy `identity_endpoint` names so older test scripts keep passing** — Weak PKCE downgrades expose codes and legacy field names fail scanners
+- **Put placeholder `example.com` or unproxied subdomains in `authorization_servers` temporarily** — Non-resolving endpoints cause `530 Origin DNS Error` scanner failures
+- **Dump `credential_types_supported` at `agent_auth` root instead of inside credential blocks** — Mis-nested schema breaks WorkOS/agent readiness discovery
+- **Prefer static OAuth DCR over Client ID Metadata Documents (CIMD) and skip `azp`/DID binding** — DCR faces deprecation ahead of CIMD and unbound tokens enable replay
+
 
 ## Checklist
 
@@ -134,13 +134,14 @@ Skip emission for ad-hoc local edits.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Keep `plain` PKCE or legacy `identity_endpoint` names so older test scripts keep passing." | Weak PKCE downgrades expose codes and legacy field names fail scanners; mandate `["S256"]`, `register_uri`, and `claim_uri`. |
+| "Put placeholder `example.com` or unproxied subdomains in `authorization_servers` temporarily." | Non-resolving endpoints cause `530 Origin DNS Error` scanner failures; deploy live DNS-verified HTTPS endpoints only. |
+| "Dump `credential_types_supported` at `agent_auth` root instead of inside credential blocks." | Mis-nested schema breaks WorkOS/agent readiness discovery; nest strictly inside `anonymous` / `identity_assertion`. |
+| "Prefer static OAuth DCR over Client ID Metadata Documents (CIMD) and skip `azp`/DID binding." | DCR faces deprecation ahead of CIMD and unbound tokens enable replay; enable CIMD + bind JWTs to `azp` & agent DID. |
+
 
 ## Failure Modes
 

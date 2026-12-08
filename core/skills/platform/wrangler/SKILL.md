@@ -1,6 +1,6 @@
 ---
 name: wrangler
-description: Deploys, develops, and manages Cloudflare Workers and their bindings — KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets — via the Wrangler CLI. Use when setting up a new Worker project, deploying to staging or production, managing secrets, generating TypeScript types, or configuring environment-specific settings.
+description: Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues, Workflows, Secrets). Use when managing Worker projects, types, or deploys.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
@@ -68,21 +68,22 @@ When this skill is invoked to plan or execute a deploy handoff, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Put API tokens or DB URLs in `[vars]` inside `wrangler.jsonc` just for staging." | Secrets belong strictly in `wrangler secret put` or `.dev.vars` (gitignored), never `wrangler.jsonc`. |
+| "Edit dashboard bindings manually without syncing `wrangler.jsonc` and `wrangler types`." | Keep `wrangler.jsonc` and generated `worker-configuration.d.ts` as single source of truth. |
+| "Deploy production Workers without matching compatibility date and environment targets." | Always specify explicit `--env` and verify tail logs + health probes post-deploy. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Secrets or credentials placed in committed `wrangler.jsonc` `[vars]`
+- Dashboard-only binding edits drifting from source `wrangler.jsonc` & `wrangler types`
+- Deploying with default un-targeted `--env` or stale `compatibility_date`
+- Skipping `wrangler tail` / error-rate verification after deployment
+
 
 ## Failure Modes
 

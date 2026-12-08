@@ -1,7 +1,7 @@
 ---
 name: agent-evaluation
 description: Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 2.0.0
 ---
 
@@ -75,10 +75,14 @@ When completing an evaluation benchmark, emit `contracts/schemas/agent-eval-repo
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Agent evaluation is optional" | Agent-evaluation with golden benchmarks and blind bakeoff required. |
-| "Context optimization is premature" | Context-optimization and memory-hygiene prevent token bloat. |
+| "5 out of 5 wins looks decisive enough to claim improvement." | Require $\ge 6$ decisive pairs ($5/5$ gives $p = 0.0625 \ge 0.05$); emit `"not shown"` and Wilson 95% CI when underpowered. |
+| "Single-order judging is half the tokens; skip reversing A/B." | Run both A/B and B/A orders on every pair and downgrade position-biased flips to ties. |
+| "Exclude only the bad pairs or change the scoring rule post-hoc." | Freeze protocol hash pre-run; exclude all leaked/contaminated pairs symmetrically and log any post-start rule change as an exploratory amendment. |
+| "pass^1 looks great, so skip k-run reliability and control checks." | Report `pass^k`, enforce `planted_control` + `identical_control`, and verify actual model execution receipts. |
+
 
 ## Failure Modes
 
@@ -102,12 +106,12 @@ When completing an evaluation benchmark, emit `contracts/schemas/agent-eval-repo
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "5 out of 5 wins looks decisive enough to claim improvement." | Require $\ge 6$ decisive pairs ($5/5$ gives $p = 0.0625 \ge 0.05$); emit `"not shown"` and Wilson 95% CI when underpowered. |
-| "Single-order judging is half the tokens; skip reversing A/B." | Run both A/B and B/A orders on every pair and downgrade position-biased flips to ties. |
-| "Exclude only the bad pairs or change the scoring rule post-hoc." | Freeze protocol hash pre-run; exclude all leaked/contaminated pairs symmetrically and log any post-start rule change as an exploratory amendment. |
-| "pass^1 looks great, so skip k-run reliability and control checks." | Report `pass^k`, enforce `planted_control` + `identical_control`, and verify actual model execution receipts. |
+
+- **5 out of 5 wins looks decisive enough to claim improvement** — Require $\ge 6$ decisive pairs ($5/5$ gives $p = 0
+- **Single-order judging is half the tokens; skip reversing A/B** — Run both A/B and B/A orders on every pair and downgrade position-biased flips to ties
+- **Exclude only the bad pairs or change the scoring rule post-hoc** — Freeze protocol hash pre-run
+- **pass^1 looks great, so skip k-run reliability and control checks** — Report `pass^k`, enforce `planted_control` + `identical_control`, and verify actual model execution receipts
+
 
 ## Security Guardrails (OWASP ASI)
 
@@ -125,3 +129,4 @@ When completing an evaluation benchmark, emit `contracts/schemas/agent-eval-repo
 - **context-optimization**: Optimizing prompt contexts to maximize evaluation benchmark scores.
 - **prompt-injection-defense**: Verifying agent resilience against adversarial prompt injection attacks.
 - **combinatorial-testing**: Generating combinatorial input matrices for exhaustive test coverage.
+- Companion script: `scripts/run-eval-benchmark.py`

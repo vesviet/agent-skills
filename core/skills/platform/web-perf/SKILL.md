@@ -1,8 +1,8 @@
 ---
 name: web-perf
-description: Analyzes web page performance using Chrome DevTools MCP — measuring Core Web Vitals (LCP, INP, CLS), identifying render-blocking resources, network dependency chains, and caching issues to produce specific, actionable optimization recommendations. Use when auditing Lighthouse scores, debugging slow page loads, profiling Core Web Vitals regressions, or validating performance improvements before release.
+description: Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring LCP 4-part waterfalls, INP, LoAF scripts, and CLS. Use when debugging slow loads or CWV regressions.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---
 
 # Web Perf
@@ -127,21 +127,22 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Report a single local Lighthouse score as proof that real-user INP/LCP improved." | Always separate lab traces (DevTools/Lighthouse) from field RUM/CrUX percentiles. |
+| "Optimize secondary CSS bytes while ignoring a 400ms Long Animation Frame blocking INP." | Target the actual bottleneck: LCP 4-part breakdown (TTFB, resource load/delay, render) and LoAF scripts. |
+| "Apply `loading=lazy` to the above-the-fold LCP hero image." | Never lazy-load the LCP element; preload hero media with `fetchpriority="high"`. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Conflating synthetic Lighthouse scores with real-user CrUX field metrics
+- Missing LCP 4-part waterfall or Long Animation Frame (LoAF) main-thread attribution
+- Lazy-loading or un-preloaded hero images inflating LCP render delay
+- Layout shifts (`CLS > 0.1`) caused by unsized media or injected banners
+
 
 ## Failure Modes
 

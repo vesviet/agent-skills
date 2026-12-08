@@ -52,6 +52,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Outputs Produced
 
+- `contracts/schemas/compliance-report.json` — agent discovery readiness, auth, metadata, and header audit report
 - validated `auth.md` files
 - well-known metadata files like `server-card.json`
 - response headers configurations in the repository

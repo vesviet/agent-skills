@@ -4,7 +4,7 @@
   "name": "mobile-engineer",
   "description": "deliver correct, performant, and accessible mobile experiences on iOS and Android by owning native app logic, platform integration, offline behavior, and release readiness without hiding device, OS version, or distribution risk. In 2025–2026, this extends to governing AI-generated mobile code with tiered trust validation (parallel to Frontend Developer standards), complying with App Store AI policies (Apple 4.3(b), Google Play AI disclosure), designing hybrid on-device/cloud LLM hosting architecture, and applying privacy-preserving ML patterns (federated learning + differential privacy) for on-device personalization.",
   "url": "pack://agent-skills/core/roles/mobile-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "develop-mobile-app",
       "name": "Develop Mobile App",
-      "description": "Architect high-performance mobile applications using React Native New Architecture, Hermes bytecode engine, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and offline-first state persistence with MMKV and WatermelonDB. Use when building or optimizing React Native apps, virtualizing heavy lists, creating 60/120 FPS UI animations, or designing offline-first mobile sync architectures.",
+      "description": "Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and MMKV/WatermelonDB offline sync. Use when building high-FPS mobile features.",
       "tags": [
         "mobile",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "deploy-mobile-app",
       "name": "Deploy Mobile App",
-      "description": "Configure and execute mobile deployment pipelines using EAS Build, native code signing credentials, OTA updates via EAS Update, App Store and Google Play compliance, AI content disclosures, and crash symbolication. Use when configuring EAS build profiles, publishing OTA updates, preparing store releases, or validating Apple 4.3(b) and Google Play AI compliance.",
+      "description": "Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolication, and App Store/Google Play AI compliance. Use when shipping mobile binaries or OTA updates.",
       "tags": [
         "mobile",
         "pack"
@@ -143,28 +143,6 @@
       "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence.",
       "tags": [
         "frontend",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "edge-deployment-spec.json",
-        "implementation-result.json"
-      ]
-    },
-    {
-      "id": "security-audit",
-      "name": "Security Audit",
-      "description": "Review code, configuration, and service behavior for security risks by checking trust boundaries, secret handling, auth, validation, and operational exposure, applying OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting focused security reviews of changes, pre-deployment audits, or full-service risk assessments.",
-      "tags": [
-        "security",
         "pack"
       ],
       "inputModes": [

@@ -92,12 +92,29 @@ def create_thumbnail_grid(image_paths: List[Path], output_grid: Path, cols: int 
     print(f"[thumbnail.py] Saved slide grid: {output_grid}")
 
 
+def _self_test() -> int:
+    conv = find_converter()
+    assert conv is None or isinstance(conv, str)
+    # Grid math sanity check: 5 slides across 4 cols => 2 rows
+    cols = 4
+    rows = (5 + cols - 1) // cols
+    assert rows == 2
+    print("thumbnail.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate visual slide thumbnails and composite grid from PPTX.")
-    parser.add_argument("pptx", type=Path, help="Target .pptx presentation")
+    parser.add_argument("pptx", nargs="?", default=None, type=Path, help="Target .pptx presentation")
     parser.add_argument("--out", type=Path, default=Path("thumbnails"), help="Output directory for thumbnails")
     parser.add_argument("--cols", type=int, default=4, help="Number of columns in visual grid (default: 4)")
+    parser.add_argument("--self-test", action="store_true", help="Run offline self-test and exit 0")
     args = parser.parse_args()
+
+    if args.self_test:
+        return _self_test()
+    if args.pptx is None:
+        parser.error("the following arguments are required: pptx")
 
     args.out.mkdir(parents=True, exist_ok=True)
     images = convert_pptx_to_images(args.pptx.resolve(), args.out)

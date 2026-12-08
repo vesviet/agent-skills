@@ -1,8 +1,8 @@
 ---
 name: manage-agent-identity
-description: Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provisioning scoped credentials, enforcing just-in-time access, behavioral baseline monitoring, and secure offboarding. Use when onboarding a new agent role to production, rotating agent credentials, auditing active agent sessions, or responding to anomalous agent behavior.
+description: Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Manage Agent Identity
@@ -32,7 +32,7 @@ Aligned with **IMDA Model AI Governance Framework for Agentic AI (2026)**, **NIS
 ## Suggested Process
 
 ### 1. Register NHI Identity & Human Owner
-Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "6.0.0"`, and `policy_profile` (`action-boundaries.yaml`).
+Record role slug (`agent-registry.json`), `session_type: task_scoped`, accountable human owner, `pack_version: "6.3.0"`, and `policy_profile` (`action-boundaries.yaml`).
 
 ### 2. Provision Just-In-Time Attenuated Tokens
 Mint short-lived SVID/RFC 8693 tokens scoped solely to declared endpoints/files; inject via secret manager at runtime (never in committed files or agent cards).
@@ -51,12 +51,12 @@ Track tool invocations against baseline continuously; upon completion or anomaly
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Issue one long-lived service API key to our agent swarm so tasks don't fail on token expiry." | Standing keys create catastrophic blast radius (`ASI03`); enforce ephemeral JIT SPIFFE/RFC 8693 tokens (`TTL <= 60m`). |
-| "Pass the user's full OAuth bearer token down to every sub-agent automatically." | Violates attenuated delegation; sub-agents inheriting caller admin scopes turn prompt injections into full account takeover. |
-| "Let an existing dev agent run in production without NHI registration for a week." | Unregistered shadow agents evade monitoring and kill-switches; block production execution without formal NHI registration. |
-| "Keep the agent token active overnight after completion for faster retries tomorrow." | Zombie credentials violate atomic offboarding; revoke tokens and clear session state immediately at task exit. |
+
+- **Issue one long-lived service API key to our agent swarm so tasks don't fail on token expiry** — Standing keys create catastrophic blast radius (`ASI03`)
+- **Pass the user's full OAuth bearer token down to every sub-agent automatically** — Violates attenuated delegation
+- **Let an existing dev agent run in production without NHI registration for a week** — Unregistered shadow agents evade monitoring and kill-switches
+- **Keep the agent token active overnight after completion for faster retries tomorrow** — Zombie credentials violate atomic offboarding
+
 
 ## Checklist
 
@@ -74,13 +74,14 @@ Track tool invocations against baseline continuously; upon completion or anomaly
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Issue one long-lived service API key to our agent swarm so tasks don't fail on token expiry." | Standing keys create catastrophic blast radius (`ASI03`); enforce ephemeral JIT SPIFFE/RFC 8693 tokens (`TTL <= 60m`). |
+| "Pass the user's full OAuth bearer token down to every sub-agent automatically." | Violates attenuated delegation; sub-agents inheriting caller admin scopes turn prompt injections into full account takeover. |
+| "Let an existing dev agent run in production without NHI registration for a week." | Unregistered shadow agents evade monitoring and kill-switches; block production execution without formal NHI registration. |
+| "Keep the agent token active overnight after completion for faster retries tomorrow." | Zombie credentials violate atomic offboarding; revoke tokens and clear session state immediately at task exit. |
+
 
 ## Failure Modes
 

@@ -31,15 +31,22 @@ Use this skill when building or modifying features in the OBJ 3D Product Configu
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Store customizer assets as uncompressed OBJ/MTL instead of compressed GLTF/GLB." | OBJ/MTL bloats load times and loses PBR material consistency; normalize to GLB + Draco/KTX2. |
+| "Rebuild `DecalGeometry` or raycast intersections inside `useFrame` every frame." | Continuous geometry allocation stalls WebGL GC; mutate transforms cleanly on interaction end. |
+| "Skip `.dispose()` on dynamically swapped textures, materials, and geometries." | GPU VRAM leaks crash configurator tabs after a few colorway switches. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Regressing asset pipeline back to raw OBJ/MTL instead of GLTF/GLB
+- Allocating `DecalGeometry` or `Vector3` inside per-frame render loops
+- Missing `.dispose()` cleanup on component unmount or decal replacement
+- Flooding Zustand/Redux persistence state on continuous mouse drag events
+
 
 ## Failure Modes
 

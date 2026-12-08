@@ -50,7 +50,7 @@ Track statutory transition grace periods (18 months for Healthcare/Education/Fin
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
 | "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
@@ -92,3 +92,4 @@ Track statutory transition grace periods (18 months for Healthcare/Education/Fin
 - **manage-vietnam-legal**: General Vietnamese statutory framework governance, corporate law, and commercial contracts.
 - **conduct-research**: Research primary gazette publications, MoST implementing circulars, and technical AI standards.
 - **security-audit**: Review technical AI model safety, prompt injection defenses, and data encryption controls.
+- Companion reference: `references/ai-law-compliance-guide.md`

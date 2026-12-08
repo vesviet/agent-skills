@@ -301,7 +301,7 @@ For exhaustive 2026–2027 SOTA verification criteria across all 16 architectura
 - [ ] AWS Config conformance packs (CIS AWS Foundations Benchmark) active; CloudWatch composite alarms configured with SNS routing
 - [ ] `contracts/schemas/aws-infra-spec.json` machine contract emitted and validated for downstream DevOps Engineer consumption
 
-### Failure Modes & Mitigations
+## Failure Modes
 
 - **Plaintext State Exposure in S3**: IaC state file stored unencrypted in remote S3 bucket, leaking secrets and credentials. **Mitigation:** Enforce `OPENTOFU-KMS-LOCK`. Configure OpenTofu v1.13+ client-side state encryption with `enforced = true` on state and plan files. Enforce S3 bucket policy denying unencrypted uploads.
 - **Unreconciled Cloud Drift & Composition Breakage**: Cloud infrastructure drifts out of band, or complex YAML patch compositions fail silently. **Mitigation:** Enforce `CROSSPLANE-COMPOSITION-LOCK`. Deploy Crossplane v2.4+ Compositions using compiled Go functions ("function-go-templating") providing compile-time type validation and continuous closed-loop reconciliation.

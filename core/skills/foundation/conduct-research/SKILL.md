@@ -1,7 +1,7 @@
 ---
 name: conduct-research
-description: Execute iterative, deeply-verified research to discover, validate, and synthesize complex information applying AI-era source discipline, Citation DAG topology, and Chain-of-Verification. Use when conducting deep (10+ round) or scoped (3+ round with waiver) investigations before architecture, product, or content decisions. Primary skill for the Researcher role.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+description: Execute multi-round, primary-source research using Citation DAG topology and Chain-of-Verification emitting research-report.json. Use when deep technical, vendor, or regulatory verification precedes decisions.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 2.0.0
 taxonomy: foundation
 tags: ['research', 'deep-research', 'cove', 'citation-dag', 'information-gain']
@@ -114,21 +114,22 @@ Skip emission for quick single-lookup factual searches that require no cross-rol
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Synthesize conclusions from stale training memory instead of primary docs/live files." | Every claim must cite verified primary documentation, changelogs, or repo file paths. |
+| "Accept a single blog post as proof for architectural or regulatory decisions." | Triangulate across >= 2 independent authoritative sources and surface conflicts explicitly. |
+| "Skip version pinning and publication dates when citing rapidly changing APIs." | Record exact SDK/spec version dates and emit `contracts/schemas/research-report.json`. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Claims asserted from memory without verified primary URLs or file paths
+- Single-source conclusions without triangulation or contradiction checks
+- Unversioned API recommendations mixing deprecated and current major lines
+- Omitting confidence levels or open unknowns in `research-report.json`
+
 
 ## Failure Modes
 

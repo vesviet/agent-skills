@@ -83,6 +83,7 @@ Synthesize findings, communicate actionable feedback, and assign review verdict:
   - **Follow-Up**: non-blocking technical debt or minor suggestions tracked in follow-up tickets.
 - Avoid non-standard numeric priority tags.
 - Emit structured review findings in `code-review-finding.json`.
+- **Optional Cross-Model 2nd-Opinion Review** (recommended for high-risk, security, or core harness changes): run a second independent model family review (using an alternate configured model or reviewer session) over the diff + `build-pr-evidence.py` bundle and reconcile any divergent Blocking findings before sign-off.
 - Set pull request review status in `pull-request-spec.json`: `APPROVED`, `CHANGES_REQUESTED`, or `ESCALATE_HITL`.
 
 ### Checklist

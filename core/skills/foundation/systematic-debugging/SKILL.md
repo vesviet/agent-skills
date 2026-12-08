@@ -67,57 +67,14 @@ Use this skill to investigate, isolate, and remediate defects using 4-Phase Syst
 
 ## Suggested Process
 
-### Step 1: Observation & Defect Characterization (Phase 1)
-1. Collect verbatim error output, stack traces, system logs, and telemetry spans without mutation.
-2. Determine environment variables, runtime versions, configuration flags, and active dependencies.
-3. Define the precise expected invariant versus observed anomalous behavior.
-4. Check recent git commit history and deployment logs to identify candidate regression windows.
-5. Record reproduction preconditions including database states, network topology, and active tenancy context.
-6. Correlate distributed trace spans to isolate the exact microservice boundary where divergence begins.
-7. Confirm whether the defect occurs deterministically under single-threaded execution or requires concurrency.
+Follow the unabridged 6-step diagnostic protocol in [`references/debugging-6step-protocol.md`](references/debugging-6step-protocol.md):
 
-### Step 2: Falsifiable Hypothesis Formulation (Phase 2)
-1. Trace the execution call stack backward from failure point to source inputs.
-2. Formulate explicit hypotheses explaining the mechanistic cause of the state or invariant divergence.
-3. Prioritize hypotheses by empirical probability; document what specific observation would disprove each.
-4. Eliminate superficial explanations until a concrete, reproducible code path mechanism remains.
-5. Identify the exact architectural boundary or invariant that failed to protect system state.
-6. Frame each hypothesis as a causal prediction: "If input X occurs under state Y, component Z violates invariant W because of mechanism M."
-7. Cross-reference the suspected component with architectural specifications to confirm designed behavior.
-
-### Step 3: Minimal Deterministic Reproduction (Phase 3: Red Phase)
-1. Author the smallest possible automated unit, integration, or contract test reproducing the failure.
-2. Run the test against the unmodified codebase inside an isolated Level 0 sandbox.
-3. Confirm deterministic failure matching the exact production symptom, error signature, and stack frame.
-4. Verify the test fails due to the hypothesized defect rather than environment or setup discrepancies.
-5. Ensure the reproduction test is self-contained and free of external network or timing dependencies.
-6. Verify failure determinism across consecutive runs to rule out test harness flakiness.
-7. Confirm that mocks or test doubles do not stub out the suspect code path under evaluation.
-
-### Step 4: Surgical Root-Cause Remediation (Phase 4: Green Phase)
-1. Implement the minimal code change addressing the proven root cause directly.
-2. Run the reproduction test; confirm it transitions from Red to Green cleanly.
-3. Inspect the diff to ensure zero unnecessary edits, leaked debug code, or scope creep.
-4. Preserve the reproduction test as a permanent automated regression test in the repository.
-5. Reinforce invariants with type constraints, schema validation, or domain assertions to prevent recurrence.
-6. Verify that clean architectural layer separation is maintained without cross-layer leakage.
-
-### Step 5: Verification-Before-Completion Gate Sweep
-1. **IDENTIFY**: pinpoint the test runner invocation, target file, and specific test case name.
-2. **RUN**: invoke the test command in a clean terminal session without cached artifacts.
-3. **READ**: inspect raw terminal stdout/stderr, verify exit code 0, and confirm assertions executed.
-4. **VERIFY**: verify that the modified code path was traversed and negative cases fail on error.
-5. Run full package and dependent test suites to confirm zero regressions across adjacent features.
-6. Verify linter, typechecker, and build pass cleanly with exit code 0.
-7. Confirm stateful persistence, message queues, and cache layers reflect correct side effects.
-8. Assert that no newly added tests are tautological or skipped by the test framework runner.
-
-### Step 6: Artifact Emission & Delivery
-1. Record defect etiology, reproduction steps, fix diff, and verification logs.
-2. Emit machine-readable validation artifacts for Coordinator and Reviewer sign-off.
-3. Document any residual risk or operational monitoring recommendations for deployment.
-4. Update post-incident knowledge base or test checklists with the discovered failure pattern.
-5. Confirm that the test suite executes deterministically in continuous integration pipelines.
+1. **Step 1 — Observation & Characterization**: capture verbatim stderr/logs/traces, env versions, recent commits, DB/tenancy state, and distributed trace divergence boundaries without mutating code.
+2. **Step 2 — Falsifiable Hypothesis Formulation**: trace backward to root inputs and write a causal prediction ("If X under state Y, component Z violates W via M") plus disproof criteria.
+3. **Step 3 — Minimal Reproduction (Red Phase)**: write the smallest isolated reproduction test inside a Level 0 sandbox and verify deterministic failure due to the hypothesized bug (no suspect stubbing).
+4. **Step 4 — Surgical Fix (Green Phase)**: implement the minimal root-cause fix inside clean architecture boundaries, transition Red -> Green cleanly, and retain the regression test + type/schema invariants.
+5. **Step 5 — Verification-Before-Completion Gate Sweep**: IDENTIFY -> RUN clean -> READ full output/exit 0 -> VERIFY path & negative cases -> run full dependent suite, linters, builds, and persistence side-effect checks.
+6. **Step 6 — Artifact Emission**: log etiology, repro steps, verification evidence, and emit machine-readable validation artifacts.
 
 ## Checklist
 
@@ -137,12 +94,12 @@ Use this skill to investigate, isolate, and remediate defects using 4-Phase Syst
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "This bug is obvious; I can patch it right away." | Write and run the failing Red reproduction test first to prove the causal mechanism. |
-| "It should work now — small one-line fix." | Execute `IDENTIFY -> RUN -> READ -> VERIFY -> REPORT` and quote fresh exit-code-0 output. |
-| "Tests passed in an earlier turn." | Re-run the exact test command against the current working tree before reporting success. |
-| "Let me add a defensive null check / try-catch to silence it." | Trace backward to the invariant violation and fix the source instead of masking symptoms. |
+
+- **This bug is obvious; I can patch it right away** — Write and run the failing Red reproduction test first to prove the causal mechanism
+- **It should work now — small one-line fix** — Execute `IDENTIFY -> RUN -> READ -> VERIFY -> REPORT` and quote fresh exit-code-0 output
+- **Tests passed in an earlier turn** — Re-run the exact test command against the current working tree before reporting success
+- **Let me add a defensive null check / try-catch to silence it** — Trace backward to the invariant violation and fix the source instead of masking symptoms
+
 
 ## Output Contracts
 
@@ -153,13 +110,14 @@ When completing defect investigations and applying verified fixes, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Positive Corrective Action |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "This bug is obvious; I can patch it right away." | Write and run the failing Red reproduction test first to prove the causal mechanism. |
+| "It should work now — small one-line fix." | Execute `IDENTIFY -> RUN -> READ -> VERIFY -> REPORT` and quote fresh exit-code-0 output. |
+| "Tests passed in an earlier turn." | Re-run the exact test command against the current working tree before reporting success. |
+| "Let me add a defensive null check / try-catch to silence it." | Trace backward to the invariant violation and fix the source instead of masking symptoms. |
+
 
 ## Failure Modes
 

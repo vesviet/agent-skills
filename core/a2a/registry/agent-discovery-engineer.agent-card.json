@@ -4,7 +4,7 @@
   "name": "agent-discovery-engineer",
   "description": "Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 190+ pack skills under agentskills.io 0.2.0 while enforcing a $\\le 5\\text{ KB}$ active startup prompt slice).",
   "url": "pack://agent-skills/core/roles/agent-discovery-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -44,12 +44,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "configure-oauth-metadata",
       "name": "Configure Oauth Metadata",
-      "description": "Configures well-known OAuth 2.0 and OpenID Connect discovery endpoints (`oauth-protected-resource`, `oauth-authorization-server`, `openid-configuration`) including the `agent_auth` block required for agentic registration flows. Use when setting up or correcting OAuth metadata for AI agent authentication, WorkOS agentic registration, or any service that exposes agent-accessible authorization endpoints.",
+      "description": "Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server, openid-configuration) with agent_auth blocks. Use when enabling WorkOS or agentic OAuth registration.",
       "tags": [
         "agent",
         "pack"
@@ -63,12 +65,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "debug-identity-provider",
       "name": "Debug Identity Provider",
-      "description": "Diagnoses and resolves failures reported by WorkOS Agentic Registration scanners, `isitagentready.com`, and SSO/Directory Sync validators — including DNS errors, malformed `agent_auth` schemas, incorrect `auth.md` markers, and non-resolving endpoint URLs. Use when a WorkOS or agentic readiness scanner rejects metadata, returns a 530 error, or reports specific rule violations in OAuth or auth.md configuration.",
+      "description": "Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS errors, agent_auth schemas, auth.md markers, and 530 errors. Use when OAuth or auth.md discovery checks fail.",
       "tags": [
         "agent",
         "pack"
@@ -82,12 +86,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "configure-mcp",
       "name": "Configure Mcp",
-      "description": "Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.",
+      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
       "tags": [
         "agent",
         "pack"
@@ -101,12 +107,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "configure-agent-headers",
       "name": "Configure Agent Headers",
-      "description": "Exposes well-known agentic endpoints via RFC 8288 HTTP Link headers and optional DNS-AID SVCB records, making a web service natively discoverable by AI agents without requiring dedicated well-known endpoint scans. Use when declaring agent-readiness (MCP server, API catalog, OAuth metadata, agent skills) on a Cloudflare Pages or Workers site without changing application routing.",
+      "description": "Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when declaring MCP, API catalog, OAuth metadata, or agent-skills discovery on Cloudflare Pages/Workers.",
       "tags": [
         "agent",
         "pack"
@@ -120,7 +128,9 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "manage-api-catalog",
@@ -139,12 +149,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "configure-agent-skills",
       "name": "Configure Agent Skills",
-      "description": "Creates and manages the agentskills.io manifest index at `/.well-known/agent-skills/index.json`, exposing structured API capabilities for agent orchestrators and capability-routing infrastructure to auto-discover and invoke. Use when registering, updating, or validating the skill manifest after adding or deprecating API endpoints on a service.",
+      "description": "Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SHA-256 digests. Use when registering or updating discoverable API skills for automated agent orchestrators.",
       "tags": [
         "agent",
         "pack"
@@ -158,12 +170,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     },
     {
       "id": "manage-agent-identity",
       "name": "Manage Agent Identity",
-      "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provisioning scoped credentials, enforcing just-in-time access, behavioral baseline monitoring, and secure offboarding. Use when onboarding a new agent role to production, rotating agent credentials, auditing active agent sessions, or responding to anomalous agent behavior.",
+      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.",
       "tags": [
         "agent",
         "pack"
@@ -177,10 +191,14 @@
         "json",
         "text"
       ],
-      "output_schema_refs": []
+      "output_schema_refs": [
+        "compliance-report.json"
+      ]
     }
   ],
-  "defaultOutputSchemas": [],
+  "defaultOutputSchemas": [
+    "compliance-report.json"
+  ],
   "role_file": "core/roles/agent-discovery-engineer.md",
   "policy_profile": "agent-discovery-engineer"
 }

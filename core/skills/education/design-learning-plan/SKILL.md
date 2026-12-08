@@ -75,7 +75,7 @@ When the learning plan is handed off to an educator, automated tutor, or LMS, em
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
 

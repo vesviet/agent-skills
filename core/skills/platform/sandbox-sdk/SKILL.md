@@ -1,6 +1,6 @@
 ---
 name: sandbox-sdk
-description: Builds secure, isolated code execution environments on Cloudflare Workers using the Cloudflare Sandbox SDK — enabling AI code interpreters, interactive dev environments, and sandboxed application runtimes. Use when implementing LLM-generated code execution, user-submitted script running, or any scenario requiring isolated compute with file system access on the Cloudflare edge.
+description: Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and filesystem quotas. Use when executing user or LLM scripts on the edge.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
@@ -48,21 +48,22 @@ See `references/sandbox-sdk-patterns.md` for quick reference, core patterns, ret
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Execute untrusted user/AI code inside the main Worker isolate via `eval` or `Function`." | Untrusted code must run inside isolated Sandbox SDK containers with strict resource/network quotas. |
+| "Grant unrestricted egress internet access to code-execution sandboxes by default." | Default-deny outbound network policy prevents SSRF, metadata theft, and C2 callbacks. |
+| "Skip command timeouts, disk caps, and output size limits on sandbox runs." | Unbounded stdout/CPU loops exhaust container pools rapidly. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Executing untrusted snippets outside isolated Sandbox SDK containers
+- Sandbox containers deployed with unrestricted outbound network egress
+- Missing CPU timeout, memory ceiling, or stdout byte truncation guards
+- Direct filesystem or secret env injection into user-controlled sandboxes
+
 
 ## Failure Modes
 
@@ -90,3 +91,4 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 - **wrangler**: Deploy containers bindings and monitor edge variables.
 - **debug-workers-edge**: Diagnose runtime execution issues on Cloudflare.
+- Companion references: `references/api-quick-ref.md` · `references/examples.md`

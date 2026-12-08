@@ -1,6 +1,6 @@
 ---
 name: develop-laravel-feature
-description: Develop features in a Laravel 13 + Filament v4 + Livewire 3 monolith. Use when adding admin resources, Blade pages, Livewire components, Actions, Services, or database migrations in this stack.
+description: Build Laravel 13 + Filament v4 admin panel resources, Livewire 3 form/table islands, Service/Action domain classes, and schema migrations. Use when developing back-office CRUD, policies, and monolith modules.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'php_artisan_test', 'php_artisan_lint', 'php_artisan_serve', 'run_tests']
 ---
@@ -97,15 +97,22 @@ Before writing code, open 1–2 existing files in the same layer to match:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Put multi-model business logic directly inside Eloquent observers or fat controllers." | Use explicit Action/Service classes wrapped in `DB::transaction()` for multi-step mutations. |
+| "Load unconstrained relationships in Filament tables without eager loading or pagination." | Unbounded queries and missing authorization Policies cause DoS and IDOR vulnerabilities. |
+| "Mutate state globally via Livewire public properties without validation rules." | Every interactive Livewire island must lock server-side validation and Policy checks. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Business workflows scattered across fat controllers instead of Actions/Services
+- Missing Filament Resource `Policy` authorization or mass-assignment `$fillable` guards
+- Multi-table writes missing `DB::transaction()` or soft-delete cascade handling
+- Unconstrained Eloquent queries producing N+1 bottlenecks in Livewire tables
+
 
 ## Failure Modes
 

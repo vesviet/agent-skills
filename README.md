@@ -1,6 +1,6 @@
 # Agent Skills — Engineering & Multi-Agent Pack
 
-**Version 6.0.0** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
+**Version 6.3.0** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
 
 > **Catalog**: **40 Roles** · **199 Skills** (185 Core + 14 Overlays) · **29 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
 > **Standards**: OWASP ASI01-10 · OWASP AST01-10 · EU AI Act Article 50 · A2A 1.0 · MCP 2026-07-28 · WCAG 2.2 · Core Web Vitals INP  
@@ -21,15 +21,15 @@ Modern AI-assisted engineering shifts from ad-hoc prompting to **Context Enginee
 
 ## Measured Harness Proof
 
-All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.0.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
+All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.3.0** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
 
 - **23 / 23 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **199 skills** (`185` core + `14` overlay), **29 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
 - **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).
 - **0 / 185** core skill AST/Lethal Trifecta security violations (`validate-skill-security.py`).
-- **Max pairwise cosine `0.6327 < 0.72`** across **199** skills with **1.0 Top-3 recall** on both `tune` (`12`) and `holdout` (`12`) splits (`python core/scripts/validate-routing-collisions.py`).
-- **17 / 17** golden prompt assets (**178** case pairs) and **26** behavioral pressure scenarios validated (`validate-golden-evals.py`, `run-pressure-evals.py --self-test`).
+- **Max pairwise cosine `0.5493 < 0.72`** across **199** skills with **1.0 Top-3 recall** on both `tune` (`12`) and `holdout` (`12`) splits (`python core/scripts/validate-routing-collisions.py`).
+- **17 / 17** golden prompt assets (**178** case pairs) and **35** behavioral pressure scenarios validated (`validate-golden-evals.py`, `run-pressure-evals.py --self-test`).
 - **90.8%–96.0%** skill-surface reduction via task-first presets (`review`: `8/199`, `-96.0%`; `security-audit`: `11/199`, `-94.5%`; `debug`: `10/199`, `-95.0%`; `backend-api`: `15/199`, `-92.5%`; `frontend-ui`: `18/199`, `-91.0%`; `architect`: `14/199`, `-93.0%`).
-- **11 / 11** Wave 3A–3C deterministic `--self-test` scripts pass, **25 / 25** npm CLI tests pass (`node --test tests/npm/*.test.mjs`), **1065** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
+- **17 / 17** deterministic `--self-test` scripts pass, **25 / 25** npm CLI tests pass (`node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs`), **1132** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
 
 ---
 
@@ -80,7 +80,7 @@ git submodule add <repo-url> agent-skills
 | [`core/skills/`](core/skills/README.md) | 185 portable core skills organized across 22 engineering & domain categories | [Skills Inventory](core/skills/README.md) |
 | [`core/workflows/`](core/workflows/README.md) | 29 multi-step, role-tagged standard operating procedures | [Workflows Index](core/workflows/README.md) |
 
-**New in v6.0.0**: `spec-driven-development`, `auto-delivery`, `browser-testing-with-devtools`, `accessibility-engineering`
+**New in v6.3.0**: 7 native IDE plugin manifests, `core-10` & `frontier-minimal` presets, 7 ergonomic slash commands, `build-pr-evidence.py`, `compress-tool-output.py`, `bench-policy-guard.py`, `evolve-harness.py`, `rig-runner.py` (SQLite multi-harness rig)
 | [`core/contracts/`](core/contracts/README.md) | 63 JSON Schema (Draft 2020-12) specifications for structured agent outputs | [Contracts Catalog](core/contracts/README.md) |
 | [`core/policies/`](core/policies/README.md) | Zero-trust action boundaries, data classification, and execution sandbox specs | [Policies Guide](core/policies/README.md) |
 | [`core/a2a/`](core/a2a/README.md) | A2A 1.0 JSON-RPC/SSE protocol specs, `.well-known` discovery, and 40 Agent Cards | [A2A Architecture](core/a2a/README.md) |

@@ -1,6 +1,6 @@
 ---
 name: agent-semantic-memory
-description: Read from and write to persistent memory stores so agents retain codebase patterns, past fixes, and architectural facts across conversations. Use when starting work in a known repo, after fixing a non-obvious bug, after discovering a codebase convention, or when the same mistake has occurred more than once.
+description: Read and write persistent memory stores so agents retain repo conventions, past fixes, and architectural facts across sessions. Use when onboarding to a repo or recording validated non-obvious lessons.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---
@@ -149,7 +149,7 @@ Skip emission for trivial in-session memory lookups that do not cross a role bou
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

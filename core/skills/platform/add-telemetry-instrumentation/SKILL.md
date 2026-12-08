@@ -1,6 +1,6 @@
 ---
 name: add-telemetry-instrumentation
-description: Add or update logging, metrics, and tracing by following the repo's observability patterns and OpenTelemetry (OTel) GenAI Semantic Conventions. Use when a service, feature, endpoint, job, or integration needs operational visibility — including AI/LLM features requiring token-level tracing (gen_ai.usage.tokens, gen_ai.response.model, TTFT), kernel-level eBPF socket telemetry, and MWMBR SLI recording rules.
+description: Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -65,7 +65,7 @@ Confirm that logs, metric labels, and span attributes do not expose secrets, cre
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |

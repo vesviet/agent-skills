@@ -118,7 +118,7 @@ Skip emission for local scratch testing of browser selectors.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
 | "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |

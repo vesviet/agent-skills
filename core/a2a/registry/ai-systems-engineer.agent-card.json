@@ -4,7 +4,7 @@
   "name": "ai-systems-engineer",
   "description": "architect, deploy, evaluate, and optimize production-grade AI and LLM systems — bridging machine learning models with resilient backend serving infrastructure, intelligent LLM gateways, structured output enforcement, and empirical evaluation frameworks while enforcing GPU FinOps, hardware-partitioned accelerator orchestration, knowledge distillation from frontier models to Small Language Models (SLMs), defense-in-depth against prompt injection and model drift, and context engineering (compaction, just-in-time retrieval, durable agent memory) for long-running agents.",
   "url": "pack://agent-skills/core/roles/ai-systems-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "deploy-vllm-inference",
       "name": "Deploy Vllm Inference",
-      "description": "Deploy, configure, scale, and optimize high-throughput LLM inference workloads using the vLLM V1 engine (default since 2025, current v0.32+). Use when serving self-hosted open-weight models (GLM-5, DeepSeek-V4, Qwen3.8, Kimi K2/K3, gpt-oss) on Kubernetes with Dynamic Resource Allocation (DRA), NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and multi-tier KV cache offloading.",
+      "description": "Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and KV offloading. Use when serving open-weight models like DeepSeek-V4 or Qwen3.8.",
       "tags": [
         "ai",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "openrouter-task",
       "name": "Openrouter Task",
-      "description": "Offload lightweight tasks, boilerplate code generation, unit tests, summarization, and data transformations to OpenRouter FREE LLMs pool (:free) using the local environment key configured via OPENROUTER_ENV_FILE (or local .env) to preserve Google Gemini quota. Use when running secondary, repetitive, or lightweight coding and data transformation tasks via free model rotation.",
+      "description": "Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTER_ENV_FILE while preserving Gemini quota. Use when offloading repetitive boilerplate cleanly.",
       "tags": [
         "ai",
         "pack"

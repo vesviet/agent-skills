@@ -139,6 +139,7 @@ test("npm pack excludes reports directory and scratch artifacts", async () => {
   const files = packInfo.files.map((f) => f.path);
   assert.ok(!files.some((f) => f.startsWith("reports/")), "reports/ must be cleanly excluded from npm package");
   assert.ok(!files.some((f) => f.startsWith("tests/")), "tests/ must be cleanly excluded from npm package");
+  assert.ok(!files.some((f) => f.includes("__pycache__") || f.endsWith(".pyc")), "__pycache__ and .pyc files must be excluded from npm package");
 });
 
 const runIn = (args, { cwd = ROOT, env = process.env } = {}) =>

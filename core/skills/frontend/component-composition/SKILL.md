@@ -82,13 +82,14 @@ Use skill: `frontend-testing`. Assert subcomponents render correctly across arbi
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Just add one more `isCompactWithHeaderIcon` boolean prop — faster than refactoring." | Boolean explosion (`> 2` layout flags) creates contradictory render branches. |
+| "`forwardRef` + `useContext` matches older tutorials, so let's keep it." | React 19 flags redundant `forwardRef` wrappers and drifts from repo standards. |
+| "Passing child `onClick` directly into `asChild` works fine." | Overwrites internal accessibility/toggle handlers silently. |
+| "I'll bind Zustand directly inside the button subcomponent." | Couples reusable primitives to global stores and breaks isolated testing. |
+
 
 ## Failure Modes
 
@@ -118,12 +119,12 @@ When this skill is invoked as part of a coordinated frontend slice, emit:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Just add one more `isCompactWithHeaderIcon` boolean prop — faster than refactoring." | Boolean explosion (`> 2` layout flags) creates contradictory render branches. | Decompose into compound parts (`Root`, `Trigger`, `Content`) and context slots. |
-| "`forwardRef` + `useContext` matches older tutorials, so let's keep it." | React 19 flags redundant `forwardRef` wrappers and drifts from repo standards. | Pass `ref` directly as a prop, consume with `use(Context)`, use `FieldGroup`. |
-| "Passing child `onClick` directly into `asChild` works fine." | Overwrites internal accessibility/toggle handlers silently. | Merge callbacks via `composeEventHandlers` and refs via `composeRefs`. |
-| "I'll bind Zustand directly inside the button subcomponent." | Couples reusable primitives to global stores and breaks isolated testing. | Inject `{ state, actions, meta }` solely through the compound provider boundary. |
+
+- **Just add one more `isCompactWithHeaderIcon` boolean prop — faster than refactoring** — Boolean explosion (`> 2` layout flags) creates contradictory render branches
+- **`forwardRef` + `useContext` matches older tutorials, so let's keep it** — React 19 flags redundant `forwardRef` wrappers and drifts from repo standards
+- **Passing child `onClick` directly into `asChild` works fine** — Overwrites internal accessibility/toggle handlers silently
+- **I'll bind Zustand directly inside the button subcomponent** — Couples reusable primitives to global stores and breaks isolated testing
+
 
 ## Related Skills
 

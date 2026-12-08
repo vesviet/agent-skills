@@ -82,12 +82,12 @@ Define the full funnel before building:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Client cart payload already contains discounted total; re-querying is duplicate work." | Trivial request tampering enables \$0.01 purchases by humans or compromised agents. | Recalculate prices, taxes, coupons, and shipping strictly server-side before charge. |
-| "Skip address validation for fast digital/quick-buy paths." | Wrong tax jurisdiction calculation, carrier surcharge fees, and failed deliveries. | Run mandatory address validation before any tax/shipping API call on physical orders. |
-| "Decrement stock at add-to-cart or ignore race locks on coupon usage." | Denial-of-inventory attacks and `SELECT`-then-`UPDATE` coupon over-redemption races. | Use TTL reservations and transactional `SELECT ... FOR UPDATE` / Redis Lua fencing. |
-| "Skip SRI hashes on payment scripts because CSP is already configured." | Violates PCI DSS v4.0.1 Req 6.4.3 / 11.6.1 against Magecart script injection. | Enforce SRI hashes, strict CSP nonces, and automated tamper detection monitoring. |
+
+- **Client cart payload already contains discounted total; re-querying is duplicate work** — Trivial request tampering enables \$0
+- **Skip address validation for fast digital/quick-buy paths** — Wrong tax jurisdiction calculation, carrier surcharge fees, and failed deliveries
+- **Decrement stock at add-to-cart or ignore race locks on coupon usage** — Denial-of-inventory attacks and `SELECT`-then-`UPDATE` coupon over-redemption races
+- **Skip SRI hashes on payment scripts because CSP is already configured** — Violates PCI DSS v4
+
 
 ## Checklist
 
@@ -101,10 +101,14 @@ Define the full funnel before building:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
-| "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |
+| "Client cart payload already contains discounted total; re-querying is duplicate work." | Trivial request tampering enables \$0.01 purchases by humans or compromised agents. |
+| "Skip address validation for fast digital/quick-buy paths." | Wrong tax jurisdiction calculation, carrier surcharge fees, and failed deliveries. |
+| "Decrement stock at add-to-cart or ignore race locks on coupon usage." | Denial-of-inventory attacks and `SELECT`-then-`UPDATE` coupon over-redemption races. |
+| "Skip SRI hashes on payment scripts because CSP is already configured." | Violates PCI DSS v4.0.1 Req 6.4.3 / 11.6.1 against Magecart script injection. |
+
 
 ## Failure Modes
 

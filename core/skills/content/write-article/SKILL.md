@@ -1,6 +1,6 @@
 ---
 name: write-article
-description: Plan, research, outline, and draft long-form articles and blog posts with explicit evidence discipline, answer-first structure, GEO/AEO execution, non-commodity quality gates, E-E-A-T experience signals, and SEO-brief alignment. Use when writing narrative long-form content, guides, reviews, or announcements—not for API runbooks or pure technical reference docs.
+description: Research, outline, and draft long-form articles with evidence discipline, <=60-word answer-first BLUF, GEO/AEO structure, and E-E-A-T proof. Use when authoring guides or posts—not API runbooks.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
@@ -78,59 +78,15 @@ When AI support is used anywhere in drafting, apply three disciplines — full t
 
 ## Checklist
 
-### Research & Evidence
-- [ ] audience, goal, and format explicit
-- [ ] research depth appropriate (3–4 passes, Researcher, or supplied-only documented)
-- [ ] SEO brief consumed when required
-
-### AI-Assisted Outline (when applicable)
-- [ ] outline prompt included all five components (role, brief, constraints, SERP reference, output format)
-- [ ] SERP top-10 grounding pass documented
-- [ ] heading hygiene audit passed (one H1, intent-distinct H2s, real sub-question H3s)
-- [ ] outline iterated until depth; iteration count captured in handoff
-- [ ] non-commodity sections identified before drafting
-
-### AI Image Generation (when applicable)
-- [ ] each AI image has a structured brief (subject, composition, style, context, technical)
-- [ ] alt-text drafted with keyword, 80–125 chars
-- [ ] filename is kebab-case and descriptive
-- [ ] image_provenance recorded for each asset
-- [ ] provenance label set when YMYL-adjacent
-
-### Information Gain & Originality
-- [ ] non-commodity element documented: the unique POV / first-hand evidence this content adds beyond top SERP results
-- [ ] non-commodity type specified (original_data, firsthand_account, local_insight, etc.)
-- [ ] shallow synthesis check passed: firsthand engineering commentary or telemetry present
-- [ ] AI-generated sections supplemented with unique human insight or original data
-- [ ] fan-out sub-questions covered on this page (never one page per query variant — spam-policy risk)
-
-### Anti-AI Style & GEO / AEO Execution
-- [ ] answer-first BLUF block (≤60 words) after each H2
-- [ ] Anti-AI scan passed: 0 banned clichés from anti-ai-style-guide.md
-- [ ] burstiness verified (20/60/20 distribution, cadence std dev ≥6.5)
-- [ ] active voice mandate verified (≥85% active voice)
-- [ ] authentic source matrix applied (Tier 1/2 primary sources verified)
-- [ ] query fan-out sub-questions from brief addressed in body
-- [ ] answer formats applied per section (definition, steps, table, bullets)
-- [ ] fact density met (≥3 verifiable data points per 500 words)
-- [ ] FAQ block present when brief/SERP requires it
-- [ ] heading hierarchy clean: H1 → H2 (query intent) → H3 (sub-questions)
-
-### Scanability & E-E-A-T
-- [ ] sentences mostly ≤20 words; paragraphs 2–4 lines
-- [ ] bullets/numbered lists used for list-worthy content
-- [ ] experience proof signal implemented when brief specifies it
-- [ ] trust signals present (source citations, verifiable claims)
-- [ ] overlay schema and paths validated against peers
-
-### Handoff
-- [ ] facts vs judgment separated
-- [ ] content-handoff.json complete with GEO/AEO and non-commodity fields
-- [ ] SEO audit requested before publish when required
+- [ ] **Research & Outline**: audience/goal/format explicit, research depth matches topic, 5-component SERP top-10 outline iterated until depth, clean H1 -> H2 (intent) -> H3 hierarchy
+- [ ] **AI Image Briefs (when used)**: structured brief per visual (subject/composition/style/context/technical), kebab-case filename, 80–125 char alt-text with keyword, `image_provenance` & YMYL disclosure recorded
+- [ ] **Non-Commodity Value**: explicit `non_commodity` POV/original evidence documented beyond top-10 SERP, plus query fan-out sub-questions answered on-page (zero page-per-variant spam)
+- [ ] **Anti-AI Style & GEO/AEO**: `≤60`-word answer-first BLUF after each H2, 0 banned clichés (`anti-ai-style-guide.md`), 20/60/20 burstiness (`std dev >= 6.5`), `>= 85%` active voice, Tier 1/2 citations, `>= 3` verified facts/500w, FAQ block when needed
+- [ ] **Scanability, E-E-A-T & Handoff**: `<= 20`-word sentences / 2–4 line paragraphs, experience proof & trust signals present, facts separated from judgment, `content-handoff.json` complete, SEO audit requested before publish when required
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
 | "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |

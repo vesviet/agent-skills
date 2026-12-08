@@ -111,14 +111,27 @@ def fill_pdf_form(
     }
 
 
+def _self_test() -> int:
+    assert normalize_value("2026\u201112\u201108") == "2026-12-08"
+    assert normalize_value(42) == 42
+    print("fill_fillable_fields.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Populate AcroForm fields from JSON payload.")
-    parser.add_argument("input_pdf", type=Path, help="Path to input fillable PDF")
-    parser.add_argument("values_json", type=Path, help="Path to JSON values payload")
-    parser.add_argument("output_pdf", type=Path, help="Path where filled PDF is written")
+    parser.add_argument("input_pdf", nargs="?", default=None, type=Path, help="Path to input fillable PDF")
+    parser.add_argument("values_json", nargs="?", default=None, type=Path, help="Path to JSON values payload")
+    parser.add_argument("output_pdf", nargs="?", default=None, type=Path, help="Path where filled PDF is written")
     parser.add_argument("--flatten", action="store_true", help="Flatten form fields into static text")
     parser.add_argument("--strict", action="store_true", help="Fail if payload contains unknown keys")
+    parser.add_argument("--self-test", action="store_true", help="Run offline self-test and exit 0")
     args = parser.parse_args()
+
+    if args.self_test:
+        return _self_test()
+    if args.input_pdf is None or args.values_json is None or args.output_pdf is None:
+        parser.error("the following arguments are required: input_pdf, values_json, output_pdf")
 
     try:
         result = fill_pdf_form(

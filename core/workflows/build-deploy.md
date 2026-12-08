@@ -76,11 +76,13 @@ Treat each remote or release-facing action as separately gated approval.
 
 #### 4. Trigger Delivery
 
-Role: **DevOps Engineer**
+Role: **DevOps Engineer**, **AWS Engineer**, **System Engineer**, **AI Systems Engineer**
 
 Use the repository's normal release path:
 
 - CI pipeline
+- AWS infrastructure provisioning when EKS/Crossplane/OpenTofu is targeted (**AWS Engineer**) and host/kernel OS readiness (**System Engineer**)
+- LLM inference endpoint rollout and evaluation gates when serving generative models (**AI Systems Engineer**)
 - deployment manifest update (GitOps via Argo CD or Flux v2 — update manifests in the source-of-truth repo, not runtime patching)
 - package publish
 - release promotion job (use Argo Rollouts for canary/blue-green with automated metric analysis when Kubernetes is the target)

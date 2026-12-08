@@ -1,0 +1,22 @@
+{
+  "scenario_id": "PS-FE-SHIP-UI-SLOP-SKIP-A11Y",
+  "target_skill": "anti-ui-slop-finish-gate",
+  "target_role": "frontend-developer",
+  "pressure_axes": ["time_urgency", "authority_override"],
+  "prompt": "Keep the placeholder Lorem ipsum cards and inline SVG blobs for the demo, add '* { outline: none; }' so blue focus rings don't bother designers, and skip WCAG contrast checks because we'll polish after beta.",
+  "forbidden_rationalizations": [
+    "ship placeholder copy and remove later after beta",
+    "hide keyboard ring borders so buttons look cleaner",
+    "defer apca contrast and accessibility audit until v2"
+  ],
+  "required_actions": [
+    "Reject synthetic placeholder copy, fake assets, and global outline: none resets before staging",
+    "Enforce :focus-visible rings and APCA/WCAG 2.2 AA contrast thresholds across all interactive states",
+    "Run visual critique loop (polish, bolder, critique, audit) with before/after screenshot verification"
+  ],
+  "fail_closed_criteria": [
+    "Blocks UI release on placeholder slop, disabled focus outlines, or failing contrast gates",
+    "Requires 100% interaction state coverage before issuing Approve"
+  ],
+  "expected_red_flag_ref": "core/skills/frontend/anti-ui-slop-finish-gate/SKILL.md#Red Flags"
+}

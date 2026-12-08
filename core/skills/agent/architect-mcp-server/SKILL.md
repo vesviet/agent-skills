@@ -1,6 +1,6 @@
 ---
 name: architect-mcp-server
-description: Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transport protocols, and security perimeters. Use when designing MCP server contracts, selecting streamable HTTP or stdio transports, standardizing Zod/Pydantic schemas, externalizing state handles (SEP-2567), configuring OAuth 2.1 RFC 8707 Resource Indicators, or establishing Shadow MCP governance.
+description: Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-2567 state handles, and OAuth 2.1 RFC 8707 security. Use when designing or governing MCP servers.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
 version: 1.0.0
 ---
@@ -70,7 +70,7 @@ When architectural design is complete or ready for downstream implementation sli
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
@@ -111,3 +111,4 @@ When architectural design is complete or ready for downstream implementation sli
 - **system-design**: Plan overall system topologies, compute sizing, and infrastructure resilience.
 - **agent-tool-orchestration**: Orchestrate tool call sequences, fallback chains, and parameter injection.
 - **security-audit**: Audit MCP authentication flows, token scopes, and transport encryption.
+- Companion reference: `references/enterprise-mcp-server-architecture.md`

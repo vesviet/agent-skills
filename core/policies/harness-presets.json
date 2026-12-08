@@ -436,6 +436,54 @@
         "seo"
       ],
       "hook_profile": "standard"
+    },
+    "core-10": {
+      "description": "Lean 10-skill core lifecycle preset covering spec, design, TDD, debugging, review, security, docs, and clean ship.",
+      "roles": [
+        "backend-developer",
+        "frontend-developer",
+        "qa-engineer",
+        "reviewer",
+        "security-engineer"
+      ],
+      "skills": [
+        "analyze-business-requirements",
+        "system-design",
+        "plan-technical-delivery",
+        "write-tests",
+        "systematic-debugging",
+        "review-code",
+        "security-audit",
+        "agent-quality-gate",
+        "write-documentation",
+        "commit-code"
+      ],
+      "taxonomies": [
+        "foundation",
+        "repo-ops",
+        "security-data"
+      ],
+      "hook_profile": "standard"
+    },
+    "frontier-minimal": {
+      "description": "Minimal 5-skill guardrail preset for frontier coding models that require lean context with strict TDD and security verification.",
+      "roles": [
+        "backend-developer",
+        "qa-engineer",
+        "reviewer"
+      ],
+      "skills": [
+        "analyze-business-requirements",
+        "write-tests",
+        "systematic-debugging",
+        "review-code",
+        "security-audit"
+      ],
+      "taxonomies": [
+        "foundation",
+        "repo-ops"
+      ],
+      "hook_profile": "minimal"
     }
   }
 }

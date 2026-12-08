@@ -4,7 +4,7 @@
   "name": "technical-architect",
   "description": "shape system structure and technical direction so the product can evolve safely, coherently, and at the right cost without hiding migration, compatibility, or operational risk. In 2025–2026, this extends to architecting AI-native systems (LLM pipelines, agentic boundaries, probabilistic design), enforcing evolutionary architecture through automated fitness functions, and embedding privacy and compliance as structural constraints — not post-deployment layers.",
   "url": "pack://agent-skills/core/roles/technical-architect.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "system-design",
       "name": "System Design",
-      "description": "Design, specify, and document complex system architectures covering compute, network, storage, middleware, and AI inference layers. Translate NFRs into measurable infrastructure targets and produce capacity models. Use when designing or reviewing system topology, sizing infrastructure, planning capacity, or specifying AI infrastructure (GPU, inference servers, vector databases).",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.",
       "tags": [
         "platform",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "meeting-review",
       "name": "Meeting Review",
-      "description": "Run a structured multi-perspective review of a topic, proposal, code area, bug, feature, or risky change by producing a decision-ready artifact with trade-offs, preserved behavior, impact radius, and next actions. Use when a user wants cross-functional review signal before deciding, building, shipping, or changing course.",
+      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.",
       "tags": [
         "analysis",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "architect-mcp-server",
       "name": "Architect Mcp Server",
-      "description": "Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transport protocols, and security perimeters. Use when designing MCP server contracts, selecting streamable HTTP or stdio transports, standardizing Zod/Pydantic schemas, externalizing state handles (SEP-2567), configuring OAuth 2.1 RFC 8707 Resource Indicators, or establishing Shadow MCP governance.",
+      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-2567 state handles, and OAuth 2.1 RFC 8707 security. Use when designing or governing MCP servers.",
       "tags": [
         "agent",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "decompose-agentic-system",
       "name": "Decompose Agentic System",
-      "description": "Architect recursive system and task decomposition for large-scale multi-agent architectures (100+ files, 50K+ tokens), DAG dependency trees, disk-backed persistent planning (planning-with-files), anti-context-rot mechanisms, NHI autonomy-tier classification, and policy-as-code fitness functions. Use when scoping complex multi-agent workflows, establishing durable markdown planning, isolating agent blast radiuses, or preventing LLM context rot.",
+      "description": "Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent planning-with-files, NHI tiers, and policy fitness functions. Use when preventing context rot or scoping swarm blasts.",
       "tags": [
         "agent",
         "pack"

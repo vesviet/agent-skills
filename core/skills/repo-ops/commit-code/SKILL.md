@@ -47,7 +47,7 @@ Skip emission for single-commit local changes that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
 | "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
@@ -109,3 +109,4 @@ Skip emission for single-commit local changes that do not cross a role boundary.
 - **review-service**: Confirm release readiness for broad changes
 - **setup-deployment**: Validate deployment source-of-truth changes
 - **manage-secrets**: Keep sensitive values out of committed artifacts
+- Companion reference: `references/multi-repo-and-deployment.md`

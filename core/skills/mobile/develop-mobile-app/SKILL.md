@@ -1,6 +1,6 @@
 ---
 name: develop-mobile-app
-description: Architect high-performance mobile applications using React Native New Architecture, Hermes bytecode engine, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and offline-first state persistence with MMKV and WatermelonDB. Use when building or optimizing React Native apps, virtualizing heavy lists, creating 60/120 FPS UI animations, or designing offline-first mobile sync architectures.
+description: Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and MMKV/WatermelonDB offline sync. Use when building high-FPS mobile features.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -89,7 +89,7 @@ Measure TTI (< 1.5s cold start), JS thread frame drop rate (< 1%), and memory fo
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Mobile deploy is same as web" | Deploy-mobile-app requires code signing, store compliance, OTA strategy. |
 | "Cross-platform means no testing" | Develop-mobile-app with platform-specific test matrices. |

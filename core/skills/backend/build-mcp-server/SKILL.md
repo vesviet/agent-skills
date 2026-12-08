@@ -63,7 +63,7 @@ Use skill: `write-tests`
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
 | "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |

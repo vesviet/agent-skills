@@ -115,21 +115,22 @@ Diagnose, classify, and resolve Playwright end-to-end and component test failure
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Patch flaky selectors or increase `waitForTimeout(5000)` blindly on CI failure." | Diagnose tripartite evidence (screenshot, DOM snapshot, console/network logs) to classify root cause first. |
+| "Label a genuine race condition or 500 response as 'test flake' and retry." | Never mask application defects via retries; trace console/network errors to source. |
+| "Approve selector updates without verifying user-visible ARIA role/text behavior." | Prefer resilient `getByRole`/`getByLabel` locators aligned with accessibility. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Diagnosing failures without inspecting screenshot + DOM snapshot + console logs together
+- Masking flaky timing or backend errors using arbitrary `sleep`/`waitForTimeout`
+- Classifying real app/API defects as selector drift or test flake
+- Introducing brittle CSS/XPath selectors instead of accessible role locators
+
 
 ## Failure Modes
 

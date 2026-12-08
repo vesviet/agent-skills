@@ -1,7 +1,7 @@
 ---
 name: analyze-campaign-roi
 description: Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a new campaign, migrating from pixel-only to server-side tracking, or diagnosing attribution gaps.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -114,7 +114,7 @@ Skip emission for single-campaign one-off queries that do not cross role boundar
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
 | "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |

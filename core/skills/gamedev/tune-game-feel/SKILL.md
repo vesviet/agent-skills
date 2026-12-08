@@ -53,7 +53,7 @@ When completing game feel tuning, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
 | "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |

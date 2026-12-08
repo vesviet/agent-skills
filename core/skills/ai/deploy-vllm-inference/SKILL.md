@@ -1,6 +1,6 @@
 ---
 name: deploy-vllm-inference
-description: Deploy, configure, scale, and optimize high-throughput LLM inference workloads using the vLLM V1 engine (default since 2025, current v0.32+). Use when serving self-hosted open-weight models (GLM-5, DeepSeek-V4, Qwen3.8, Kimi K2/K3, gpt-oss) on Kubernetes with Dynamic Resource Allocation (DRA), NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and multi-tier KV cache offloading.
+description: Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and KV offloading. Use when serving open-weight models like DeepSeek-V4 or Qwen3.8.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 2.0.0
 ---
@@ -137,7 +137,7 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Model routing is automatic" | Agent-model-routing with explicit tier selection and cost tracking. |
 | "vLLM deploy is set-and-forget" | Deploy-vllm-inference requires probes, scaling, and GPU optimization. |

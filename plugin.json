@@ -1,0 +1,14 @@
+{
+  "name": "@vesviet/agent-skills",
+  "version": "6.3.0",
+  "description": "Portable engineering standards, 40 principal roles, 199 skills, 29 workflows, and 63 data contracts for AI coding harnesses.",
+  "homepage": "https://github.com/vesviet/agent-skills",
+  "repository": "https://github.com/vesviet/agent-skills",
+  "license": "MIT",
+  "skills": "./core/skills",
+  "commands": "./adapters/claude/commands",
+  "agents": "./core/roles",
+  "workflows": "./core/workflows",
+  "contracts": "./core/contracts/schemas",
+  "entry": "./INDEX.md"
+}

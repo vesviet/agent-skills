@@ -53,15 +53,22 @@ limitations under the License.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Use default 4:3 layouts or cram dense 12-bullet paragraphs onto slides." | Mandate 16:9 widescreen hierarchy with scannable layout budgets and whitespace. |
+| "Duplicate slides or edit XML without updating `[Content_Types].xml` and slide `.rels`." | Orphaned relationships corrupt PowerPoint decks; run `clean.py` and `add_slide.py`. |
+| "Skip visual thumbnail inspection after generating slides with scripts." | Always render `thumbnail.py` contact sheets to catch text clipping and overlap. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Text overlapping, clipping, or dense walls of text visible on thumbnails
+- Non-16:9 aspect ratio drift or broken `.rels` relationships after XML edits
+- Raw script edits done without `add_slide.py` / `clean.py` bookkeeping
+- Visual slide slop (unaligned boxes, illegible contrast, missing hierarchy)
+
 
 ## Failure Modes
 

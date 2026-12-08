@@ -1,6 +1,6 @@
 ---
 name: direct-camera-systems
-description: Directs 2D and 3D virtual camera systems including frame-rate independent smooth dampening, deadzone framing, velocity look-ahead lead targeting, confinement bounds, room transitions, and multi-target zoom framing. Use when implementing follow cameras, cinematic transitions, lock-on targeting, or 3D spring arms.
+description: Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity look-ahead, bounds confinement, and target lock-on. Use when tuning camera rails, transitions, or spring arms.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---
@@ -48,7 +48,7 @@ When completing camera system implementation, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
 | "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |

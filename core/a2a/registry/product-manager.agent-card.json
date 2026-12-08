@@ -4,7 +4,7 @@
   "name": "product-manager",
   "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
   "url": "pack://agent-skills/core/roles/product-manager.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "conduct-product-discovery",
       "name": "Conduct Product Discovery",
-      "description": "Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usability, Feasibility, Viability), Teresa Torres Opportunity Solution Trees (OST), automated signal mining, prototype-led validation, model interviewing, and pre-committed kill criteria. Use when validating unverified initiatives before engineering commitment or stress-testing AI product hypotheses.",
+      "description": "Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), signal mining, and pre-committed kill criteria. Use when validating risky initiatives before build.",
       "tags": [
         "pack",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "define-product-strategy",
       "name": "Define Product Strategy",
-      "description": "Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamilton Helmer 7 Powers moat analysis, Teresa Torres Opportunity Solution Trees (OST), and Rob Fitzpatrick The Mom Test problem validation. Use when shaping new product initiatives, framing strategic bets, analyzing competitive defensibility, validating customer demand without leading bias, or activating the Framing Gate to push back on underspecified requirements.",
+      "description": "Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom Test validation. Use when framing new initiatives or gating underspecified requirements.",
       "tags": [
         "pack",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "prioritize-roadmap",
       "name": "Prioritize Roadmap",
-      "description": "Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano classification, weighted scoring decision matrices, and capacity timeboxing. Use when resolving competing feature requests, evaluating build vs. buy decisions, prioritizing quarterly roadmaps, conducting vendor evaluations, or enforcing the Kill-Early protocol on underperforming bets.",
+      "description": "Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted decision matrices, capacity timeboxing, and Kill-Early triggers. Use when prioritizing bets or build/buy.",
       "tags": [
         "pack",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "model-saas-metrics",
       "name": "Model Saas Metrics",
-      "description": "Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and AI Total Cost of Ownership (TCO). Use when calculating CAC, LTV, Magic Number, Rule of 40, Burn Multiple, Net Revenue Retention, analyzing pricing tiers and willingness-to-pay, or budgeting AI inference and orchestration costs per verified outcome.",
+      "description": "Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pricing, and AI TCO per verified outcome. Use when evaluating pricing tiers or SaaS financials.",
       "tags": [
         "pack",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "build-story-map",
       "name": "Build Story Map",
-      "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency scheduling. Use when organizing features into Epic-to-Story hierarchies, defining MVP walking skeletons, slicing releases, calculating float time on critical path tasks, or handing off scoped initiatives to engineering.",
+      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.",
       "tags": [
         "pack",
         "pack"

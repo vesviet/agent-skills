@@ -62,9 +62,6 @@ constraints the main file keeps in scope:
 - Use feature flags for dual-read / shadow-read validation and instant rollback.
 - Keep schema changes, backfills, and cleanup in separate releases when that reduces risk.
 
-
-
-
 ## Safety Guidelines
 
 - prefer additive changes over destructive changes
@@ -135,13 +132,14 @@ backfill, and the data classification of any new column.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Just rename/drop the column directly in one migration — the table is small today." | Running old app pods crash during rolling deploys on missing columns. |
+| "`CREATE INDEX` without `CONCURRENTLY` is fine for a quick fix." | Acquires write-blocking locks and stalls production traffic behind DDL wait queues. |
+| "I'll backfill all rows in one `UPDATE` query." | Massive WAL bloat, replication lag, and long-held row locks crash replicas. |
+| "Rollback isn't needed if forward migration looks clean." | Partial failures leave unrecoverable corrupt production schemas. |
+
 
 ## Failure Modes
 
@@ -155,12 +153,12 @@ backfill, and the data classification of any new column.
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Just rename/drop the column directly in one migration — the table is small today." | Running old app pods crash during rolling deploys on missing columns. | Use 3-phase Expand-Contract across separate safe deployments. |
-| "`CREATE INDEX` without `CONCURRENTLY` is fine for a quick fix." | Acquires write-blocking locks and stalls production traffic behind DDL wait queues. | Declare `SET lock_timeout = '2s';` and build indexes `CONCURRENTLY`. |
-| "I'll backfill all rows in one `UPDATE` query." | Massive WAL bloat, replication lag, and long-held row locks crash replicas. | Batch backfills in `500–2000` keyset rows with throttling pauses. |
-| "Rollback isn't needed if forward migration looks clean." | Partial failures leave unrecoverable corrupt production schemas. | Author explicit down-scripts or document partial-rollback limits honestly. |
+
+- **Just rename/drop the column directly in one migration — the table is small today** — Running old app pods crash during rolling deploys on missing columns
+- **`CREATE INDEX` without `CONCURRENTLY` is fine for a quick fix** — Acquires write-blocking locks and stalls production traffic behind DDL wait queues
+- **I'll backfill all rows in one `UPDATE` query** — Massive WAL bloat, replication lag, and long-held row locks crash replicas
+- **Rollback isn't needed if forward migration looks clean** — Partial failures leave unrecoverable corrupt production schemas
+
 
 ## Security Guardrails (OWASP ASI)
 

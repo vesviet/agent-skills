@@ -1,6 +1,6 @@
 ---
 name: agent-tool-orchestration
-description: Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path prefixes (scope freeze), stopping repeated failed retry loops with 3-strikes circuit-breakers, and parallelizing reads. Use when a task requires multiple searches, file edits, bug-fix guardrails, commands, or external checks.
+description: Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-strikes circuit-breakers, and parallel reads. Use when tasks span searches, file edits, bug fixes, or commands.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---
@@ -67,41 +67,9 @@ When orchestrating MCP-aware or manual tool servers:
 
 ## Suggested Process
 
-### 1. Classify The Work And Phase
-Decide work type (bug/feature/review/validation/docs), active phase (intake/triage/implementation/validation/review/handoff), and phase-exit evidence before mutating state.
-
-### 2. Choose The Smallest Reliable Tool For The Phase
-Prefer `read_file` for known files, `search_code` for discovery, targeted edits over full rewrites, and shell execution only for validation, build, test, and git checks (see [`references/2026-patterns.md`](references/2026-patterns.md)).
-
-### 3. Batch Independent Work
-
-Run independent reads, globs, searches, or lints in parallel when they do not depend on each other.
-
-### 4. Sequence Risky Actions And Phase Gates
-
-Before commands that create files, run builds, or change state:
-
-- verify the working directory
-- check relevant parent paths
-- avoid duplicating long-running processes
-- confirm permissions or user approval when required
-- confirm the current phase has enough evidence to justify the next action
-
-### 5. Reopen Earlier Phases When Needed
-
-If new evidence appears:
-
-- reopen triage when reproduction or expected behavior changes
-- reopen implementation when validation exposes a deeper cause
-- reopen review when a late risk invalidates the previous recommendation
-
-### 6. Validate The Result
-
-After edits:
-
-- run targeted validators or lints
-- inspect failures before changing more code
-- rerun the smallest check that proves the fix
+1. **Classify & Choose Smallest Reliable Tool**: determine work type (`bug`/`feature`/`review`/`validation`/`docs`) and phase; use `read_file` for known files, `search_code` for discovery, targeted edits over full rewrites, and batch independent read-only calls in parallel ([`references/2026-patterns.md`](references/2026-patterns.md)).
+2. **Sequence Risky Actions & Enforce Gates**: verify cwd, parent paths, approvals, and existing background tasks before mutating state or running builds; never proceed past 3 consecutive failures on the same target.
+3. **Reopen & Verify**: reopen triage/implementation when evidence changes; run targeted checks after edits and confirm fixes cleanly before closing.
 
 ## Output Format
 
@@ -127,12 +95,12 @@ tools, and evidence requirements visible across turns.
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "While I'm here, I'll refactor that unrelated module too." | Enforce Scope Freeze (`check_scope_freeze.py`); reject out-of-scope edits outside the active diff budget. |
-| "Retry the same failing command a 5th time with tiny tweaks." | Trigger the 3-strikes circuit-breaker: halt, simplify or reopen triage, and report root cause. |
-| "Tool response didn't match schema, but the text looks right." | Fail closed on schema drift (OWASP ASI04); validate contracts before passing payloads downstream. |
-| "Run destructive cleanup directly without checking policy." | Check `action-boundaries.yaml` and require explicit human approval for irreversible actions. |
+
+- **While I'm here, I'll refactor that unrelated module too** — Enforce Scope Freeze (`check_scope_freeze
+- **Retry the same failing command a 5th time with tiny tweaks** — Trigger the 3-strikes circuit-breaker: halt, simplify or reopen triage, and report root cause
+- **Tool response didn't match schema, but the text looks right** — Fail closed on schema drift (OWASP ASI04)
+- **Run destructive cleanup directly without checking policy** — Check `action-boundaries
+
 
 ## Related Skills
 
@@ -159,13 +127,14 @@ Skip structured emission for read-only triage that does not cross a role boundar
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "While I'm here, I'll refactor that unrelated module too." | Enforce Scope Freeze (`check_scope_freeze.py`); reject out-of-scope edits outside the active diff budget. |
+| "Retry the same failing command a 5th time with tiny tweaks." | Trigger the 3-strikes circuit-breaker: halt, simplify or reopen triage, and report root cause. |
+| "Tool response didn't match schema, but the text looks right." | Fail closed on schema drift (OWASP ASI04); validate contracts before passing payloads downstream. |
+| "Run destructive cleanup directly without checking policy." | Check `action-boundaries.yaml` and require explicit human approval for irreversible actions. |
+
 
 ## Failure Modes
 

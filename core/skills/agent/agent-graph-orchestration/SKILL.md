@@ -59,77 +59,16 @@ Phases in the same parallel group:
 
 ## Suggested Process
 
-### 1. Frame The Work Graph
+See [`references/graph-orchestration-patterns.md`](references/graph-orchestration-patterns.md) for full LangGraph, OASF, and `/teamwork` phase-ledger specifications.
 
-Classify `work_type` (bug, feature, refactor, hotfix, review) and `risk_tier` (vibe, agentic, engineering).
-
-Draft minimum phases for engineering-tier work:
-
-1. intake / triage
-2. analysis or design (BA, architect, or lead)
-3. implementation (dev roles)
-4. validation (QA, quality gate)
-5. review (reviewer, security when needed)
-6. handoff (implementation-result, docs, deployment plan when needed)
-
-### 2. Publish coordination-plan.json
-
-Use schema: `contracts/schemas/coordination-plan.json`
-
-Set `current_phase_id` to the active node. Keep `blockers` and `residual_risks` current.
-
-### 3. Delegate Phase Nodes
-
-For each active phase, compose `contracts/schemas/a2a-task.json` with:
-
-- self-contained `task_description` and `input_data`
-- `assignee_role` matching the phase owner
-- `output_schema_ref` matching the phase deliverable
-- `success_criteria` mirroring exit criteria
-
-### 4. Merge Parallel Branches
-
-When a parallel group completes:
-
-- validate each `a2a-artifact.json`
-- resolve conflicts in findings or implementation scope before downstream phases start
-- document merge decisions in the coordination plan
-
-### 5. Close The Graph
-
-Final phase produces:
-
-- `implementation-result.json` when code changed
-- `validation-result.json` when validation is material
-- markdown summary for the user when human-readable closure is required
+1. **Frame & Publish Plan (`contracts/schemas/coordination-plan.json`)**: classify `work_type` and `risk_tier`; map engineering phases (`intake` -> `design` -> `implementation` -> `validation` -> `review` -> `handoff`) with `current_phase_id`, `blockers`, and `residual_risks`.
+2. **Delegate & Merge Branches**: compose `contracts/schemas/a2a-task.json` per node (`assignee_role`, `output_schema_ref`, `success_criteria`), validate every `a2a-artifact.json`, resolve parallel conflicts before join gates advance, and close with `implementation-result.json` / `validation-result.json`.
 
 ## 2026 Graph Orchestration Patterns
 
-### 2026: LangGraph 1.2.x Durable Execution
-
-LangGraph 1.2.x enables stateful, fault-tolerant agent graphs that survive restarts and support human-in-the-loop interaction:
-- **Checkpoint Persistence**: Utilize `SqliteSaver` (for local development) or `RedisSaver` (for distributed production environments) to persist graph state automatically after each node execution.
-- **Interrupts**: Pause graph execution using the `interrupt()` function to request human feedback or external tool approvals.
-- **Resume Flow**: Resume execution by sending a resume command via `Command(resume=...)`, passing the validated response back to the paused node.
-
-### 2026: OASF Formalization
-
-Graphs must align with the Open Agent Schema Framework (OASF) to ensure interoperability and structured data exchange:
-- **Message Schemas**: Standardize node inputs and outputs using OASF compliant structures (e.g., matching the A2A task and artifact definitions).
-- **Metadata Registry**: Register all graph metadata, state variables, and execution traces against OASF schema specifications.
-- **State Validation**: Run schema validators at every transition boundary to verify that the active state remains OASF-compliant.
-
-### 2026: Parallel Branch Execution and Reducers
-
-Dynamic routing and parallel operations require robust fan-out and merge controls:
-- **Send API**: Use the LangGraph `Send` API to map tasks to parallel execution branches dynamically based on graph state (dynamic fan-out).
-- **Reducer Functions**: Define reducer functions on state keys (e.g., combining lists of messages or merging dictionary attributes) to ensure parallel updates to the graph state do not overwrite each other.
-- **Join Gates**: Block downstream nodes until all parallel branch tasks complete and their results are consolidated via state reducers.
-
-### Antigravity Swarm & `/teamwork` Graph Mapping
-
-- **Swarm Channels & Worktrees**: Spawn parallel authoring nodes with `workspace:"share"` (or `"branch"`) and read-only/verifier nodes with `workspace:"inherit"` at 1 Verifier : 2–4 Authors; split graphs with $> 8$ workers into area `#channels`, coordinate cross-area asks via `@#channel`, and land/merge every `share`/`branch` change to root before `kill`.
-- **Dual-Ledger & `/teamwork` Phases**: Pair an Outer Task Ledger (`coordination-plan.json` / `compact-context.py --merge`) with an Inner Progress Tick checking `#seq` board progress; map `/teamwork` explorations sequentially through `explorer`/`spec_miner` (read-only) $\rightarrow$ `worker` (authoring) $\rightarrow$ `reviewer`/`challenger` (adversarial critique) $\rightarrow$ `auditor` (final verification).
+- **LangGraph 1.2.x Durable Execution**: checkpoint nodes via `SqliteSaver`/`RedisSaver` and gate HITL approvals via `interrupt()` / `Command(resume=...)`.
+- **OASF & Parallel Branch Reducers**: validate node/state schemas against Open Agent Schema Framework (OASF) boundaries; fan out via `Send` API with deterministic state reducers and join gates.
+- **Antigravity Swarm & `/teamwork` Graph Mapping**: run writers in `workspace:"share"`/`"branch"` and verifiers in `"inherit"` (`1:2–4`), shard `>8` workers into `#channels`, pair `coordination-plan.json` / `compact-context.py --merge` with `#seq` board progress, and step cleanly through `explorer` -> `worker` -> `reviewer` -> `auditor`.
 
 ## Checklist
 
@@ -162,7 +101,7 @@ Skip emission for single-agent direct executions with no delegation graph.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

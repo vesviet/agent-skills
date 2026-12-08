@@ -4,7 +4,7 @@
   "name": "business-analyst",
   "description": "turn ambiguous business needs into clear, testable, and implementation-ready requirements without losing business rules, edge cases, downstream impact, or architectural invariants. In 2025–2027, this extends to mastering Domain-Driven Design (DDD) Event Storming discovery, authoring Behavioral Acceptance Criteria (BDD / Gherkin) with stateful conservation invariants, specifying probabilistic requirements and Human-in-the-Loop (HITL) escalation protocols for AI/LLM features, governing autonomous agent swarms and Model Context Protocol (MCP) tool access boundaries, and maintaining a living assumption register and bidirectional Requirements Traceability Matrix (RTM) that eliminates risk before engineering builds.",
   "url": "pack://agent-skills/core/roles/business-analyst.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -51,7 +51,7 @@
     {
       "id": "elicit-requirements",
       "name": "Elicit Requirements",
-      "description": "Elicit business requirements from stakeholders using Funnel Questioning (Open, Probing, Closed), the Colombo Method, and the 9 BABOK v3 requirement quality criteria. Use when scoping ambiguous business needs, conducting stakeholder interviews, uncovering tacit domain knowledge, or validating requirement quality before architecture handoff.",
+      "description": "Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 quality criteria. Use when scoping ambiguous business needs or uncovering tacit rules before architecture handoff.",
       "tags": [
         "pack",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "write-use-cases",
       "name": "Write Use Cases",
-      "description": "Scope, structure, and document production-grade Use Cases using Karl Wiegers 13-field template, Alistair Cockburn goal levels and scoping tests, and 20-point quality validation. Use when detailing user interactions, specifying normal and alternative courses, defining system boundaries, or converting high-level business goals into engineering specifications.",
+      "description": "Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit exception guarantees, and 20-point scoring. Use when detailing normal/alternative flows for engineering specs.",
       "tags": [
         "pack",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "trace-requirements-impact",
       "name": "Trace Requirements Impact",
-      "description": "Build Requirements Traceability Matrices (RTM), run BFS change-request impact analysis across requirements to test cases, and prioritize backlogs using BABOK v3 models (MoSCoW, WSJF, Impact/Effort, Timeboxing). Use when assessing change requests, evaluating regression blast radiuses, prioritizing sprint scope, or maintaining end-to-end compliance audit trails.",
+      "description": "Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3 prioritization (MoSCoW, WSJF). Use when assessing change-request blast radius or audit traceability.",
       "tags": [
         "pack",
         "pack"
@@ -114,7 +114,7 @@
     {
       "id": "ai-risk-assessment",
       "name": "Ai Risk Assessment",
-      "description": "Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 GenAI Profile (12 risk categories), classify EU AI Act risk tiers, and produce an AI risk register covering hallucination thresholds, model degradation signals, bias exposure, and compliance drift. Use when onboarding a new AI feature, scoping an AI system for delivery, or conducting a periodic AI governance audit.",
+      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.",
       "tags": [
         "foundation",
         "pack"
@@ -135,7 +135,7 @@
     {
       "id": "build-story-map",
       "name": "Build Story Map",
-      "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency scheduling. Use when organizing features into Epic-to-Story hierarchies, defining MVP walking skeletons, slicing releases, calculating float time on critical path tasks, or handing off scoped initiatives to engineering.",
+      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.",
       "tags": [
         "pack",
         "pack"

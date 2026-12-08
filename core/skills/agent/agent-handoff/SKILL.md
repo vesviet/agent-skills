@@ -1,6 +1,6 @@
 ---
 name: agent-handoff
-description: Produce concise agent handoffs, status updates, and completion summaries that preserve phase state, decisions, changed files, validation evidence, blockers, and next actions. Use when pausing, resuming, handing work to another session, or reporting completed engineering work across bug or feature control flows.
+description: Produce concise agent handoffs and status summaries preserving phase state, decisions, changed files, verification evidence, blockers, and next actions. Use when pausing, resuming, or reporting completed work.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---
@@ -141,7 +141,7 @@ Skip structured emission for human-only summaries that do not cross a role bound
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

@@ -95,6 +95,44 @@ def check_package_json(version: str) -> list[str]:
     return []
 
 
+PLUGIN_MANIFESTS = [
+    "plugin.json",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".cursor-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    ".antigravity-plugin/plugin.json",
+    "gemini-extension.json",
+]
+
+
+def check_plugin_manifests(version: str) -> list[str]:
+    """Validate that native plugin/extension manifests exist and match VERSION."""
+    errors: list[str] = []
+    for rel in PLUGIN_MANIFESTS:
+        path = ROOT / rel
+        if not path.is_file():
+            errors.append(f"{rel}: missing native plugin manifest")
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{rel}: invalid JSON ({exc})")
+            continue
+        got = data.get("version")
+        if got != version:
+            errors.append(f"{rel}: version {got!r} != VERSION {version!r}")
+        if rel == ".claude-plugin/marketplace.json":
+            meta_ver = (data.get("metadata") or {}).get("version")
+            if meta_ver != version:
+                errors.append(f"{rel}: metadata.version {meta_ver!r} != VERSION {version!r}")
+            for idx, entry in enumerate(data.get("plugins") or []):
+                pver = entry.get("version")
+                if pver != version:
+                    errors.append(f"{rel}: plugins[{idx}].version {pver!r} != VERSION {version!r}")
+    return errors
+
+
 def check_changelog(version: str) -> list[str]:
     path = ROOT / "CHANGELOG.md"
     text = path.read_text(encoding="utf-8")
@@ -113,7 +151,7 @@ def check_no_stray_versions(version: str) -> list[str]:
     context that reads like the pack's own version."""
     errors: list[str] = []
     pattern = re.compile(r"agent-skills[ @v]+([0-9]+\.[0-9]+\.[0-9]+)")
-    skip_parts = {".git", "__pycache__", "node_modules", ".agents"}
+    skip_parts = {".git", "__pycache__", "node_modules", ".agents", "reports"}
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or set(path.parts) & skip_parts:
             continue
@@ -292,6 +330,7 @@ def main() -> int:
     errors += check_agent_cards(version)
     errors += check_pinned(version)
     errors += check_package_json(version)
+    errors += check_plugin_manifests(version)
     errors += check_changelog(version)
     errors += check_no_stray_versions(version)
     errors += check_catalog_counts()

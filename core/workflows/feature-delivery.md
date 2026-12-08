@@ -17,11 +17,11 @@ Use this workflow for end-to-end engineering of new features or non-trivial enha
 
 #### 1. Spec Review and Contract Freeze
 
-Role: **Solution Architect**, **Technical Lead**
+Role: **Solution Architect**, **Technical Lead**, **Product Owner**, **UI/UX Designer**
 
 Use skill: `plan-technical-delivery`
 
-Review and freeze the functional specifications and interface boundaries before authoring any code:
+Review and freeze the functional specifications, backlog acceptance criteria (`manage-product-backlog`), UX interaction states (`design-ux-flow` when UI applies), and interface boundaries before authoring any code:
 
 - Validate acceptance criteria in `feature-ticket.json` for deterministic testability.
 - If API endpoints, event schemas, or database schemas are altered, define and freeze `api-contract-spec.json` and `schema-migration.json`.
@@ -101,7 +101,8 @@ Fan out 5 specialist reviewers in parallel. Each receives identical context (PR 
 2. Each persona runs their review skill, emits `a2a-artifact.json`.
 3. Coordinator collects all 5 artifacts, merges into go/no-go decision.
 4. If any Blocking finding: auto-reject, emit `coordination-plan.json` with `status=rejected`.
-5. If all PASS: emit `coordination-plan.json` with `status=approved`, proceed to merge.
+5. **Optional Cross-Model 2nd-Opinion Review**: for architectural or security-sensitive changes, run an independent model-family reviewer over the diff and `core/scripts/build-pr-evidence.py` output to counter blind spots.
+6. If all PASS: emit `coordination-plan.json` with `status=approved`, proceed to merge.
 
 **Checklist additions:**
 - [ ] All 5 personas invoked with identical context package

@@ -2,7 +2,7 @@
 name: write-product-brief
 description: Write or refine a product brief that makes user value, business outcome, preserved behavior, affected users, acceptance boundaries, and trade-offs explicit. Use when a feature, bug fix, workaround, rollback, or scope decision needs a product-facing decision artifact before implementation or release.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Write Product Brief
@@ -123,12 +123,12 @@ Skip emission for purely editorial marketing briefs (copy / campaign releases) �
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Start with the UI buttons and schema changes — stakeholders already agree on the UX." | Feature Factory briefs without a validated Jobs-to-be-Done problem invite wasted engineering; frame outcome and non-goals first. |
-| "Skip Non-Goals and Accepted Degradation — nobody wants to read caveats." | Unstated non-goals invite scope creep and silent regressions; list explicit non-goals and preserved behaviors before handoff. |
-| "Down-classify the AI feature as Minimal Risk so we don't have to specify HITL." | Misclassifying High-Risk AI violates EU AI Act gates and liability rules; classify upfront and require deterministic fallback. |
-| "Just send Markdown to the Architect without `solution-brief.json`." | Prose-only handoffs break structured downstream validation; emit the `contracts/schemas/solution-brief.json` twin cleanly. |
+
+- **Start with the UI buttons and schema changes — stakeholders already agree on the UX** — Feature Factory briefs without a validated Jobs-to-be-Done problem invite wasted engineering
+- **Skip Non-Goals and Accepted Degradation — nobody wants to read caveats** — Unstated non-goals invite scope creep and silent regressions
+- **Down-classify the AI feature as Minimal Risk so we don't have to specify HITL** — Misclassifying High-Risk AI violates EU AI Act gates and liability rules
+- **Just send Markdown to the Architect without `solution-brief.json`** — Prose-only handoffs break structured downstream validation
+
 
 ## Checklist
 
@@ -146,13 +146,14 @@ Skip emission for purely editorial marketing briefs (copy / campaign releases) �
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Start with the UI buttons and schema changes — stakeholders already agree on the UX." | Feature Factory briefs without a validated Jobs-to-be-Done problem invite wasted engineering; frame outcome and non-goals first. |
+| "Skip Non-Goals and Accepted Degradation — nobody wants to read caveats." | Unstated non-goals invite scope creep and silent regressions; list explicit non-goals and preserved behaviors before handoff. |
+| "Down-classify the AI feature as Minimal Risk so we don't have to specify HITL." | Misclassifying High-Risk AI violates EU AI Act gates and liability rules; classify upfront and require deterministic fallback. |
+| "Just send Markdown to the Architect without `solution-brief.json`." | Prose-only handoffs break structured downstream validation; emit the `contracts/schemas/solution-brief.json` twin cleanly. |
+
 
 ## Failure Modes
 

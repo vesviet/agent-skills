@@ -96,10 +96,28 @@ def scan_directory(target_dir: Path) -> tuple[int, list[str]]:
     return scanned_count, all_violations
 
 
+def _self_test() -> int:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        clean_py = root / "clean.py"
+        clean_py.write_text("import json\nprint(json.dumps({'ok': True}))\n", encoding="utf-8")
+        assert scan_python_code(clean_py) == []
+        bad_py = root / "bad.py"
+        bad_py.write_text("x = eval('1 + 1')\n", encoding="utf-8")
+        assert len(scan_python_code(bad_py)) >= 1
+    print("scan-skill-ast.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Zero-execution static AST security scanner for agent skills.")
     parser.add_argument("target", nargs="?", default=".", help="Target file or directory to analyze (default: current dir)")
+    parser.add_argument("--self-test", action="store_true", help="Run offline AST self-test and exit 0")
     args = parser.parse_args()
+
+    if args.self_test:
+        return _self_test()
 
     target_path = Path(args.target).resolve()
     if not target_path.exists():

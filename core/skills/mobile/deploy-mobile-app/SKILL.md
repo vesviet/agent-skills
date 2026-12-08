@@ -1,6 +1,6 @@
 ---
 name: deploy-mobile-app
-description: Configure and execute mobile deployment pipelines using EAS Build, native code signing credentials, OTA updates via EAS Update, App Store and Google Play compliance, AI content disclosures, and crash symbolication. Use when configuring EAS build profiles, publishing OTA updates, preparing store releases, or validating Apple 4.3(b) and Google Play AI compliance.
+description: Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolication, and App Store/Google Play AI compliance. Use when shipping mobile binaries or OTA updates.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -94,7 +94,7 @@ Trigger release build via `eas build --platform all --profile production`. Ensur
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Mobile deploy is same as web" | Deploy-mobile-app requires code signing, store compliance, OTA strategy. |
 | "Cross-platform means no testing" | Develop-mobile-app with platform-specific test matrices. |

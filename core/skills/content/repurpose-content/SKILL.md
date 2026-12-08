@@ -103,7 +103,7 @@ Skip emission for trivial single-channel variants that do not cross a role bound
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
 | "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |

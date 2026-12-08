@@ -1,7 +1,7 @@
 ---
 name: debug-identity-provider
-description: Diagnoses and resolves failures reported by WorkOS Agentic Registration scanners, `isitagentready.com`, and SSO/Directory Sync validators — including DNS errors, malformed `agent_auth` schemas, incorrect `auth.md` markers, and non-resolving endpoint URLs. Use when a WorkOS or agentic readiness scanner rejects metadata, returns a 530 error, or reports specific rule violations in OAuth or auth.md configuration.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+description: Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS errors, agent_auth schemas, auth.md markers, and 530 errors. Use when OAuth or auth.md discovery checks fail.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -66,12 +66,12 @@ Use this skill to diagnose failures when `isitagentready.com` or another WorkOS 
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Rewrite `oauth-authorization-server` JSON first even though the scanner threw a `530 Origin DNS Error`." | A `530` is DNS/routing unreachability, not bad JSON; fix live DNS resolution (`dig` / Cloudflare route) before touching schema fields. |
-| "Guess missing metadata fields or combine multiple fixes before re-scanning." | Spec guessing compounds schema drift and edge cache staleness; read exact scanner diagnostic, fix one category, purge cache, and re-scan. |
-| "Paste raw internal callback hostnames and diagnostic headers straight into public issue threads." | Exposes internal topology and discovery surfaces (`ASI03`/`ASI09`); redact internal identifiers cleanly before sharing. |
-| "Declare the scanner fixed after correcting `auth.md` without testing `POST` liveness." | Unreachable `register_uri`/`claim_uri` endpoints fail end-to-end agent claim flows; verify HTTP 200 responses and re-run full scanner. |
+
+- **Rewrite `oauth-authorization-server` JSON first even though the scanner threw a `530 Origin DNS Error`** — A `530` is DNS/routing unreachability, not bad JSON
+- **Guess missing metadata fields or combine multiple fixes before re-scanning** — Spec guessing compounds schema drift and edge cache staleness
+- **Paste raw internal callback hostnames and diagnostic headers straight into public issue threads** — Exposes internal topology and discovery surfaces (`ASI03`/`ASI09`)
+- **Declare the scanner fixed after correcting `auth.md` without testing `POST` liveness** — Unreachable `register_uri`/`claim_uri` endpoints fail end-to-end agent claim flows
+
 
 ## Checklist
 
@@ -103,13 +103,14 @@ Skip emission for a single-rule failure that is fixed and re-verified in the sam
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Rewrite `oauth-authorization-server` JSON first even though the scanner threw a `530 Origin DNS Error`." | A `530` is DNS/routing unreachability, not bad JSON; fix live DNS resolution (`dig` / Cloudflare route) before touching schema fields. |
+| "Guess missing metadata fields or combine multiple fixes before re-scanning." | Spec guessing compounds schema drift and edge cache staleness; read exact scanner diagnostic, fix one category, purge cache, and re-scan. |
+| "Paste raw internal callback hostnames and diagnostic headers straight into public issue threads." | Exposes internal topology and discovery surfaces (`ASI03`/`ASI09`); redact internal identifiers cleanly before sharing. |
+| "Declare the scanner fixed after correcting `auth.md` without testing `POST` liveness." | Unreachable `register_uri`/`claim_uri` endpoints fail end-to-end agent claim flows; verify HTTP 200 responses and re-run full scanner. |
+
 
 ## Failure Modes
 

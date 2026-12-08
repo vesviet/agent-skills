@@ -63,11 +63,14 @@ Focus on:
 
 #### 4. Check Cross-Service Impact
 
-Role: **Technical Architect**, **Security Engineer**
+Role: **Technical Architect**, **Security Engineer**, **Agent Discovery Engineer**, **Vietnam Legal Counsel**, **Ecommerce Engineer**
 
 Review:
 
 - consumers of the service's public APIs or events
+- discovery endpoints (`/auth.md`, `/.well-known/api-catalog`, server cards) when exposed to agents (**Agent Discovery Engineer**)
+- checkout/payment/fulfillment invariants when commerce flows change (**Ecommerce Engineer**)
+- Vietnam statutory / PDPL / AI Law risk screening when Vietnamese regulated data is processed (**Vietnam Legal Counsel**)
 - shared library version drift
 - config or environment changes needed by adjacent systems
 - migration or rollout ordering constraints

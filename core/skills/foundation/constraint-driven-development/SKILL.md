@@ -1,6 +1,6 @@
 ---
 name: constraint-driven-development
-description: "Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. Define quality bars and constraints upfront: interview → quality bar → CONSTRAINTS.md → place checks by cost → enforce. Catches agents silencing checks, skipping tests to get green, and drifting from requirements."
+description: Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcement gates. Use when defining kickoff or milestone quality bars to prevent agents from silencing checks or drifting.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 owners:
@@ -122,7 +122,7 @@ Create `CONSTRAINTS.md` with non-negotiable rules:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "We'll add constraints later" | Later never comes; constraints retrofitted are 10x harder |
 | "This warning is a false positive" | Fix the code or add justified exception with ticket reference |

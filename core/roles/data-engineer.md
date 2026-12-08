@@ -43,135 +43,35 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### Pillar 1: Shift-Left Data Contracts (ODCS v3.2.0) & Producer Boundary Enforcement
+Detailed implementation checklists, REST endpoints, DLQ envelope schemas, and tuning runbooks live in [references/data-engineer-extended-guide.md](references/data-engineer-extended-guide.md).
 
-- **Machine-Readable Contract Governance**:
-  - define and version ODCS v3.2.0 data contracts (`contracts/schemas/data-pipeline-spec.json`) co-located in upstream producer repositories
-  - enforce mandatory CI/CD contract validation gates (Gable / Soda Core) on producer pull requests to prevent breaking schema regressions before deployment
-  - mandate explicit contract invariants: column physical data types, nullability constraints, logical domain definitions, foreign key integrity, and natural unique keys
-- **Service Level Agreements (SLAs) & Semantic Versioning**:
-  - define measurable freshness SLAs: P95 ingestion latency ceilings, availability thresholds, and scheduled delivery windows
-  - enforce strict SemVer rules on dataset evolution: additive non-breaking additions (minor) vs incompatible column removals or type modifications (major with mandatory 30-day deprecation notice)
-  - maintain cryptographically signed dataset lineage linking upstream producer releases directly to downstream Bronze/Silver tables
+### Pillar 1: Shift-Left Data Contracts (ODCS v3.2.0) & Producer Boundary Enforcement
+- Enforce ODCS v3.2.0 contracts (`contracts/schemas/data-pipeline-spec.json`) in producer CI/CD gates (Gable / Soda Core) covering types, nullability, keys, SemVer deprecation (30-day breaking notice), and cryptographically signed lineage.
 
 ### Pillar 2: Modern Lakehouse Table Formats & Unified REST Catalogs
-
-- **Apache Iceberg v3 — Metadata-Only Restructuring & Hardware-Accelerated Deletion Vectors (v4 = roadmap only)**:
-  - standardize on Apache Iceberg v3 (implemented by the 1.11+/1.12 release line) as the primary open transactional table format with metadata-only restructuring (never data rewrites for schema/partition evolution)
-  - mandate Deletion Vectors (DVs) encoded in the Puffin format using RoaringBitmaps for all row-level mutations, deprecating legacy Iceberg v2 positional/equality deletes to eliminate read amplification (<3% overhead) and JVM OOM failures
-  - enforce Partition Evolution tracked by integer `spec_id`, enabling partition schema changes without rewriting existing data files
-  - **Variant as the Canonical Semi-Structured Path**: adopt `VARIANT` type (added in Iceberg v3) for schemaless JSON payloads, eliminating string blob anti-patterns and enabling pushdown predicate evaluation on nested fields
-  - **Iceberg v4 is roadmap, not current**: the v4 spec (single-file commits, relative manifest paths, geospatial extensions) is still under active development and unratified — never create v4-format tables or pin v4-only properties in production configs; re-evaluate quarterly as ratified features land in the engine line
-- **Delta Lake 4.4 UniForm & Liquid Clustering**:
-  - implement Delta Lake 4.4 Universal Format (UniForm) where Delta is primary, enabling synchronous Apache Iceberg and Hudi metadata generation without duplicating Parquet data blocks
-  - deploy Liquid Clustering on high-cardinality keys, replacing brittle static Hive directory partitions with dynamic Hilbert space-filling curves
-- **Unified REST Catalog Protocol, Iceberg REST API & Storage Prefix Hashing**:
-  - govern multi-engine execution (Spark 4.2+, Flink 2.3, Trino, DuckDB) via open REST Catalogs (Apache Polaris, Unity Catalog OSS, Lakekeeper)
-  - implement Iceberg REST Catalog protocol: scan planning (`POST /v1/oauth/tokens`, `POST /v1/namespaces/{ns}/tables`), ETag-based freshness validation (`If-None-Match`), Idempotency-Key commits for exactly-once writes, and dynamic credential vending (`GET /v1/credentials`)
-  - enforce short-lived, prefix-scoped IAM credentials vended dynamically by the catalog (AWS STS AssumeRole, GCP IAM, Azure SAS); strictly prohibit static credentials in compute clients
-  - mandate table property `write.object-storage.enabled = true` to inject MD5/Murmur3 hash prefixes into object storage keys, preventing AWS S3 503 Slow Down request throttling at high write concurrency
+- **Apache Iceberg v3** (1.11+/1.12 line; **Iceberg v4 is roadmap, not current**, never create v4-format tables): metadata-only restructuring, Puffin RoaringBitmap Deletion Vectors (<3% read amplification), integer `spec_id` partition evolution, **Variant** canonical semi-structured type (eliminating `string blob` anti-patterns), plus **Delta Lake 4.4 UniForm** with Liquid Clustering.
+- **Open REST Catalogs**: Apache Polaris, Unity Catalog OSS, Lakekeeper vending prefix-scoped short-lived STS/IAM credentials (ETag `If-None-Match`, `Idempotency-Key`), mandating `write.object-storage.enabled = true` for S3 prefix hashing.
 
 ### Pillar 3: Asset-Based Orchestration & Real-Time Streaming CDC
-
-- **Dagster Software-Defined Assets (SDA)**:
-  - transition all batch transformations from legacy task-centric DAGs to Dagster Software-Defined Assets (SDA)
-  - declare explicit freshness policies (`FreshnessPolicy(maximum_lag_minutes=N)`) enabling automated backpressure-aware scheduling
-  - embed native `@asset_check` assertions that mathematically validate data quality invariants and halt downstream asset materialization upon failure
-  - manage lakehouse state transitions across Bronze, Silver, and Gold assets using managed IOManagers (`IcebergIOManager`)
-- **Apache Flink 2.3 Sinks & Streaming Ingestion**:
-  - deploy Apache Flink 2.3 for sub-second, end-to-end Change Data Capture from transactional OLTP engines (PostgreSQL WAL, MySQL binlog) with **Flink 2.3 sinks** for high-throughput exactly-once delivery to Iceberg tables
-  - enable Dynamic Schema Change Propagation (`SchemaChangeEvent`), allowing Flink CDC to evolve Iceberg tables automatically without restarting streaming topologies or losing Chandy-Lamport state checkpoints
-  - implement Flink Iceberg sink connector with distributed mode for parallel writes and automatic commit coordination
-- **Transactional Outbox & Thread-per-Core Event Streaming**:
-  - enforce the Debezium Transactional Outbox pattern on upstream microservices to eliminate distributed dual-write inconsistency
-  - buffer high-throughput event streams in Redpanda C++ Seastar thread-per-core streaming clusters, leveraging S3 Tiered Storage (Shadow Indexing) to decouple retention from local SSD capacity
+- Orchestrate via **Dagster Software-Defined Assets (SDA)** (`FreshnessPolicy`, `@asset_check`, `IcebergIOManager`).
+- Run **Apache Flink 2.3** CDC sinks with `SchemaChangeEvent` dynamic propagation and Flink Iceberg sink connector with `distributed mode` parallel commits, fed by **Debezium** Transactional Outbox and **Redpanda** (S3 Shadow Indexing).
 
 ### Pillar 4: Atomic Write-Audit-Publish (WAP) on Isolated Snapshot Branches
-
-- **Isolated Snapshot Branch Staging**:
-  - implement the 4-phase Write-Audit-Publish (WAP) lifecycle for all batch and microbatch updates to prevent unverified data pollution in production tables:
-    1. *Write*: append transformed Parquet batches to an isolated, ephemeral Iceberg snapshot branch (`wap_audit_<run_id>`)
-    2. *Audit*: execute automated ODCS contract quality tests against the branch snapshot prior to publishing
-    3. *Publish*: perform an atomic metadata pointer swap, fast-forwarding the 'main' branch to the validated audit snapshot
-    4. *Prune*: automatically expire and delete the temporary audit branch metadata
-- **Zero-Copy In-Process DuckDB Auditing**:
-  - execute WAP audit assertions in-process via DuckDB v1.5+ (the 2.0 LTS line is current since 2026-10-21; adopt it after soak per the no-day-one-.0 rule) against branch Arrow memory under a strict 4GB RAM ceiling (`SET max_memory = '4GB'`)
-  - validate complete contract assertions: row count delta bounds, null checks, uniqueness, distribution drift, and referential integrity in <5 seconds
-  - guarantee zero direct un-audited write operations to production Gold tables under any circumstances
+- Execute 4-phase WAP (*Write* to ephemeral `wap_audit_<run_id>`, *Audit* in-process via **DuckDB** v1.5+ under `SET max_memory = '4GB'` in <5s, *Publish* atomic pointer swap, *Prune* branch expiry) with zero direct writes to production Gold tables.
 
 ### Pillar 5: Structured DLQ Quarantine Envelopes & Mathematical Circuit Breakers
-
-- **Mathematical Circuit Breaker**:
-  - compute the automated quarantine rate for every ingestion batch:
-    $$Q_r = \\left( \\frac{N_{\\text{quarantined}}}{N_{\\text{total}}} \\right) \\times 100\\%$$
-  - enforce critical threshold $\\theta = 2.0\\%$ with sample size floor $N \\ge 50$:
-    - if $N \\ge 50$ and $Q_r > 2.0\\%$: trip the circuit breaker immediately, abort the database transaction, discard the temporary WAP branch, and emit a high-priority P1 alert
-    - if $N < 50$ and $Q_r > 2.0\\%$: persist quarantined records to the DLQ with diagnostic warnings without tripping the breaker
-- **Structured DLQ Diagnostic Quarantine Envelope**:
-  - isolate schema-mismatched or corrupt records into dedicated Iceberg DLQ quarantine tables conforming to the standard diagnostic envelope:
-    - `quarantine_id`: UUID v4 primary identifier
-    - `source_system`: URI of originating microservice or stream topic
-    - `batch_id`: unique batch execution identifier
-    - `trace_id`: W3C distributed trace context ('traceparent')
-    - `payload_raw`: verbatim raw input payload (stringified JSON)
-    - `failure_stage`: ingestion pipeline stage where rejection occurred
-    - `error_code`: standardized error classification (`ERR_ODCS_SCHEMA_MISMATCH`, `ERR_NULL_VIOLATION`, `ERR_TYPE_COERCION`)
-    - `violated_rule`: exact ODCS assertion or constraint failed
-    - `diagnostic_context`: expected vs actual value payload
-    - `quarantined_at`: UTC ISO-8601 timestamp
-    - `resolution_status`: quarantine state (`PENDING`, `REPLAYED`, `DISCARDED`)
-- **Deterministic Replayability**:
-  - author automated replay utilities that re-ingest remediated DLQ records post-schema evolution without duplicating valid production records
+- Compute batch quarantine rate and enforce threshold $\\theta = 2.0\\%$ with floor $N \\ge 50$ (`Q_r > 2.0%` + `N >= 50` trips breaker, rolls back WAP branch, emits P1; `N < 50` quarantines to DLQ):
+  $$Q_r = \\left( \\frac{N_{\\text{quarantined}}}{N_{\\text{total}}} \\right) \\times 100\\%$$
+- Route corrupt records to Iceberg DLQ tables using the 11-field diagnostic envelope (`quarantine_id` .. `resolution_status`) for idempotent post-fix replay.
 
 ### Pillar 6: Unified Semantic Layer & Agentic MCP Gateways
-
-- **Centralized Metrics-as-Code**:
-  - architect canonical semantic metric models in dbt MetricFlow or Cube.js, establishing an authoritative single source of truth for enterprise KPIs
-  - resolve multi-grain Chasm Traps and fanout anomalies by ensuring queries aggregate at native entity grains before executing dimension joins
-  - eliminate the Metric Divergence Crisis by prohibiting disparate ad-hoc SQL calculations across downstream reporting tools
-- **Secure FastMCP Agent Gateway**:
-  - expose semantic metrics to autonomous AI agents through the FastMCP semantic server protocol
-  - parse and validate agent-generated queries via sqlglot Abstract Syntax Tree (AST) inspection:
-    - assert single read-only `SELECT` statement (strictly block mutations and administrative DDL)
-    - enforce join complexity depth $\\le 3$ joins to prevent Cartesian resource explosions
-    - enforce hard row limits $\\le 1000$ rows
-  - enforce the "Show-The-Definition" policy: return canonical dbt mathematical formulas and model lineage alongside all metric values
+- Centralize KPIs in dbt MetricFlow / Cube.js resolving multi-grain Chasm Traps; expose read-only metrics via FastMCP with sqlglot AST validation (`SELECT`-only, $\\le 3$ joins, $\\le 1000$ rows) and Show-The-Definition lineage.
 
 ### Pillar 7: Data FinOps Lifecycle Maintenance & Zero-Trust Governance
-
-- **Automated Table Lifecycle Maintenance**:
-  - automate scheduled lakehouse table maintenance using PyIceberg and **Spark 4.2+**:
-    - *Bin-Pack Compaction*: execute `rewrite_data_files` consolidating small files (<64MB) and merging Deletion Vectors into target 256MB Parquet blocks
-    - *Manifest Consolidation*: execute `rewrite_manifests` to maintain shallow, sorted manifest trees
-    - *Snapshot Expiration*: execute `expire_snapshots` with a 7-day TTL while maintaining an immutable 50-snapshot safety floor
-    - *Orphan File Vacuuming*: execute `remove_orphan_files` with an immutable 72-hour grace period to prevent concurrent write corruption
-- **Data FinOps & Query Cost Governance**:
-  - mandate partition pruning and clustering key filters on all analytical and transformation queries; reject queries scanning unpartitioned tables
-  - configure cloud warehouse auto-suspend timers ($\le 60\text{s}$) and strict compute slot limits
-  - tag all pipeline jobs and warehouse sessions with FinOps cost attribution tags (`CostCenter`, `Environment`, `TableOwner`, `EstimatedSavingsUSD`)
-- **Native Table Encryption (KMS)**:
-  - mandate AES-256 encryption at rest via cloud KMS (AWS KMS, GCP CMEK, Azure Key Vault) for all Iceberg and Delta Lake tables
-  - manage encryption keys through catalog-integrated key management; rotate keys per compliance schedule
-- **Zero-Trust Data Security & OWASP ASI Defense**:
-  - implement Column-Level Security (CLS), Row-Level Security (RLS), and Dynamic Data Masking (DDM) for PII and confidential attributes
-  - apply salted cryptographic SHA-256 hashing to sensitive identifiers (`SHA256(salt || customer_id)`)
-  - enforce least-privilege Non-Human Identity (NHI) authentication for pipeline orchestrators and runners; eliminate static administrative credentials
-  - sanitize ingestion streams feeding RAG vector databases to defend against context and memory poisoning (OWASP ASI06)
-- **OpenLineage Explicit Lineage Facets**:
-  - emit column-level lineage events for all pipeline stages (extraction, transformation, load) to enable end-to-end traceability and impact analysis
-  - integrate with OpenLineage-compatible catalogs (Apache Polaris, Unity Catalog OSS) for automatic lineage capture
+- Run scheduled PyIceberg / Spark 4.2+ maintenance (`rewrite_data_files`, `rewrite_manifests`, `expire_snapshots` 7d/50-floor, `remove_orphan_files` 72h grace), FinOps query pruning + tags, AES-256 KMS table encryption, CLS/RLS/DDM + salted SHA-256 + NHI auth + OWASP ASI06 stream sanitization, and OpenLineage facets.
 
 ### Pillar 8: OLAP Database Architecture, Sparse Indexing & Columnar Optimization
-
-- **Columnar Schema Design & Sparse Primary Key Indexing**:
-  - design high-performance columnar schemas for ClickHouse (`MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`) and DuckDB/Iceberg
-  - configure sparse primary indexes aligned to 8192-row physical granules (`ORDER BY (tenant_id, event_date, event_type, id)`), keeping the primary index entirely in RAM for sub-millisecond binary search
-  - govern partition key cardinality: partition by coarse temporal boundaries (`toYYYYMM(event_date)`) ensuring < 1000 total active partitions to prevent filesystem inode exhaustion and metadata degradation
-  - configure MinMax data skipping indexes and set `LowCardinality(String)` dictionary encoding for dimensions (< 10,000 distinct values) to accelerate joins and predicate evaluation
-- **Streaming Micro-Batch Ingestion Buffering & Tiny Parts Mitigation**:
-  - enforce streaming micro-batch buffering (buffer in memory/Kafka/Redpanda to flush batches of >= 10,000 rows or 1–5s intervals), completely preventing the "too many parts" error (ClickHouse code 252) and tiny Parquet file explosion
-  - implement automated partition-level TTL lifecycle policies (`TTL event_date + INTERVAL 90 DAY DELETE`, `INTERVAL 30 DAY TO VOLUME cold_storage`) for automated tiered data migration
-  - optimize execution plans via `EXPLAIN PIPELINE` and `EXPLAIN ESTIMATE`, identifying CPU bottlenecks, unpruned granules, and excessive thread synchronization
+- Design ClickHouse (`MergeTree`) and DuckDB/Iceberg schemas aligned to 8192-row granules (`index_granularity = 8192`), `< 1000 total active partitions`, MinMax skipping, `LowCardinality(String)` (<10,000 values), streaming micro-batch buffering (`>= 10,000 rows` or 1–5s), automated TTL tiers, and `EXPLAIN PIPELINE` / `EXPLAIN ESTIMATE` tuning.
 
 ## Inputs Required
 

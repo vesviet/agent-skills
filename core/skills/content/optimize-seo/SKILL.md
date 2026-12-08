@@ -1,6 +1,6 @@
 ---
 name: optimize-seo
-description: Research search intent, define keywords, produce SEO content briefs, audit on-page elements, optimize for AI search visibility (GEO/AEO), specify structured data, enforce E-E-A-T quality gates, and deliver metadata and recommendations without owning full article drafting or technical deployment. Use when planning publishable content, reviewing drafts before release, mapping internal links, interpreting Search Console signals, or ensuring AI citation readiness.
+description: Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T and Schema rules. Use when planning articles, auditing drafts, or interpreting Search Console.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
@@ -11,82 +11,22 @@ Use this skill for **search and content-structure** work — not for writing lon
 
 ## Core Rules
 
-### Traditional SEO Foundations
+See [`references/process-and-checklist.md`](references/process-and-checklist.md), [`references/geo-ai-citation-playbook.md`](references/geo-ai-citation-playbook.md), and [`references/entity-salience-and-schema.md`](references/entity-salience-and-schema.md) for unabridged workflows and schema templates.
 
-- define **search intent** and **primary keyword** before recommending titles or outlines
-- classify intent explicitly: informational, commercial, navigational, or transactional
-- separate **evidence** (SERP snippets, GSC exports, crawlable page facts) from **recommendations**
-- document **internal link targets** with anchor rationale and destination paths
-- enforce on-page limits: title tag ≤ 60 chars, meta description ≤ 160 chars unless repo rules differ
-- check **keyword cannibalization** against recent publishes on the same site (default: 7-day window when a topic board exists); when overlap is confirmed, name the resolution tactic explicitly — consolidate into one authoritative page, differentiate search intent, canonical to the primary URL, 301-redirect the weaker page, and clean up competing anchors
-- prevent cannibalization recurrence with **keyword-to-page mapping**: exactly one primary keyword per page plus a pre-publish overlap check against the site inventory
-- track **Share of Model (SoM)** alongside traditional CTR — measure how often and how accurately the brand/content is cited in Google AI Overviews, Perplexity, and ChatGPT Search using AI visibility tooling (Otterly, RankScale, or manual spot-checks)
-- mandate a **30–60 day rolling freshness review** for core commercial and informational pillar pages — AI search engines heavily weight recently-updated content when retrieving citations; queue pages by decay signal first: rankings dropped >3 positions, statistics older than 2 years, or declining high-traffic URLs. On refresh, update modified/publish dates in schema, replace outdated stats and examples, and re-check internal links pointing at changed sections
-- do not guarantee rankings or AI citation placement; recommend changes tied to observable gaps
-- perform deep crawlability diagnostics via **audit-technical-seo** and author connected Schema.org @graph JSON-LD via **implement-schema-markup**; escalate web server redirects and CDN edge routing to Frontend or DevOps with clear engineering briefs
-- use repo overlays under overlays/real-estate-content and overlays/hugo-authority-content when site-specific slug or frontmatter rules apply
-- use overlays/seo-publishing for dual-site Real Estate + HVAC sprint boards under plan/baiviet
+### Traditional SEO Foundations
+- Define **search intent** (informational, commercial, navigational, transactional) and **one primary keyword per page**; separate SERP/GSC evidence from recommendations.
+- Enforce on-page limits (title $\le 60$ chars, meta $\le 160$ chars), explicit internal link targets, **keyword cannibalization** checks (7-day window; consolidate, differentiate, canonical, or 301-redirect overlaps), and **30–60 day rolling freshness reviews** (updating schema dates and stats when rankings slip $>3$ positions or stats age $>2$ years).
+- Track **Share of Model (SoM)** in Google AI Overviews/Perplexity/ChatGPT Search alongside CTR; never guarantee rankings. Route deep crawl audits to `audit-technical-seo`, JSON-LD `@graph` to `implement-schema-markup`, and site-specific rules to `overlays/real-estate-content`, `overlays/hugo-authority-content`, and `overlays/seo-publishing`.
 
 ### GEO / AEO — AI-Surface SEO (2027 reframe)
+Per Google's AI optimization guidance: optimizing for generative AI surfaces is optimizing for search experience—zero AI chunking hacks, zero synthetic AI schema, and zero `llms.txt` ranking reliance. Target **SEO** (keywords/on-page), **AEO** (answer-first BLUF $\le 60$ words per H2, FAQs, steps), and **GEO** (fact density $\ge 3$ data points/500 words, tables, entity salience, first-hand POV):
+- Pass the **non-commodity gate** (name unique first-hand evidence/POV) and **query fan-out coverage** (3–5 sub-questions on one page; never page-per-variant spam); reject Counter-GEO fact distortion.
+- Verify AI crawler access in `robots.txt` (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`, `BingBot`), Search Console Generative AI reporting, multi-run per-engine citation logging, and consistent brand entities.
 
-This is the canonical AI-surface standard for the pack — `write-article` implements these same rules during drafting and must stay in sync with this section.
-
-**Position (per Google's official AI optimization guidance, May 2026):** "optimizing for generative AI search is optimizing for the search experience, and thus still SEO." There is no separate AI-ranking regime: no content chunking, no rewriting "just for AI," no inauthentic mention-chasing, no AI-specific schema, and no llms.txt effect on Google. What Google actually rewards on AI surfaces: unique point of view, non-commodity content, first-hand experience, good heading structure, images/video, and crawlability.
-
-Optimize for three search discovery layers simultaneously:
-
-| Layer | Goal | Key tactic |
-| ----- | ---- | ---------- |
-| **SEO** (blue links) | Organic traffic | Keywords, backlinks, on-page quality |
-| **AEO** (Answer Engine Optimization) | Featured snippets, direct answers | Answer-first format, FAQ blocks, step lists |
-| **GEO** (Generative Engine Optimization) | AI citations (Google AI Overviews, AI Mode, Perplexity, ChatGPT) | Fact density, entity clarity, non-commodity POV, source credibility |
-
-Rules for GEO/AEO:
-
-- mandate **answer-first BLUF structure**: open each H2 section with an atomic direct answer (≤60 words) before narrative elaboration
-- apply **engine-specific citation playbooks** per [`references/geo-ai-citation-playbook.md`](references/geo-ai-citation-playbook.md): optimize for Perplexity (opening sentence data, bracketed citations `[1][2]`), ChatGPT Search (conversational entity fidelity, concise summaries), and Google AI Overviews (passage-level BLUF, ordered procedural steps)
-- **non-commodity gate (replaces "information gain" phrasing)**: before publishing, the brief must name the unique POV / first-hand evidence element — commodity content ("7 Tips for...") adds little; non-commodity content ("why we did X and what it cost us") is what AI surfaces cite; do not recycle what a generative model could easily produce
-- format with **structured comparison tables & quantitative lists**: markdown comparison tables and dense quantitative data points (≥3 verifiable data points per 500 words) to maximize RAG passage extraction
-- include **query fan-out coverage** in one comprehensive page: cover the 3–5 implicit sub-questions of a topic on the page — do NOT spin one page per query variant (scaled page-per-variant proliferation is a spam-policy violation)
-- **GEO over-optimization guard**: information-distorting rewrites (over-claiming, distorting facts to sound citable) are now a *detection* target for engines (Counter-GEO-Bench line of research) — keep fact density honest; a distorted quotable sentence is a suppression risk, not a win
-- verify **AI bot crawlability**: robots.txt must allow OAI-SearchBot, PerplexityBot, ClaudeBot, Applebot-Extended, and BingBot — flag blocks in audits
-- verify the site is **included in "Search generative AI features"** in Search Console — a new opt-in eligibility gate for AI Overviews/AI Mode display
-- measure citations **per engine, not in aggregate** — and measure **repeatedly**: LLM brand recommendations are unstable across repeated queries; never conclude citation presence/absence from a single run; log multiple runs across different dates
-- track **Gen AI performance in Search Console** (Generative AI report: impressions/pages/countries/devices) as a first-class weekly KPI alongside classic Performance and Discover
-- treat **entity consistency** as a GEO lever: identical brand facts across channels consolidate knowledge graph recognition
-- do not claim AI citation placement as guaranteed — present GEO/AEO as structural best practices; be skeptical of third-party tools claiming "internal" Google metrics (none have access)
-
-### Topical Authority & Entity Salience
-
-- enforce **Entity-First SEO and Entity Salience** per [`references/entity-salience-and-schema.md`](references/entity-salience-and-schema.md): map core concepts to canonical Wikidata QIDs, structure semantic triples, and eliminate ambiguous pronouns
-- mandate connected **Schema.org JSON-LD `@graph`**: include `TechArticle`, `Person` (with E-E-A-T `sameAs` links), and `FAQPage`
-- **no AI-specific schema exists** — do not let briefs or audits recommend "AI schema" markup; keep standard Article/Organization/LocalBusiness/Product schema matched to visible text; drop speakable and FAQ-rich-result expectations (FAQ rich results largely retired since 2023)
-- assign each article to a **pillar–cluster position**: pillar, supporting, or supplementary, linked to pillar URL
-- document **non-commodity element**: the unique POV, first-hand evidence, or original analysis this content adds beyond top 10 SERP results
-- specify **content freshness type**: new_topic, evergreen_refresh, data_update, or experience_addition
-
-### Internal Linking Discipline
-
-Adapted from the SEO-AEO engine skills in the agentic-awesome-skills catalog:
-
-- label every recommended link with its **type**: cluster → pillar (consolidates authority upward), pillar → cluster (distributes authority downward), cluster → cluster (builds semantic depth), or contextual boost (concentrates equity on one focus page)
-- require **at least one cluster → pillar link per cluster article**
-- detect **orphan pages** (zero incoming internal links) first and queue fixes before recommending new links
-- write the **context sentence** for each suggested anchor — anchor text must sit naturally in surrounding prose, never forced
-- enforce **anchor-text hygiene**: never reuse the same exact-match anchor for the same target across pages — switch to partial-match or branded anchors on later links; generic anchors ("click here", "read more", "learn more") are banned
-- cap outgoing internal links at roughly 100 per page
-
-### E-E-A-T Quality Gates
-
-- require **experience proof signals**: original photos, firsthand accounts, documented tests/comparisons, expert interviews, or case studies
-- **authorship requirements (Who)**: byline + author page with Person schema, credentials, and relevant publications wherever readers would expect attribution — stated authorship is now a review factor under Google's site-reputation policy (Aug 2026)
-- **process transparency (How)**: briefs must include a "How" statement — research passes, sources used, and AI-assistance disclosure when substantial ("when it would be reasonably expected")
-- **audience-first check (Why)**: confirm people-first intent vs search-engine-first framing before publish
-- flag **YMYL-adjacent content** (financial, health, safety, legal) for elevated research depth and human review
-- mandate **trust signals**: source citations with links, contact information, policy pages, verifiable claims
-- enforce **claim policy**: every major factual claim must have a credible source or specific data point
-- **spam-policy risk rules (2026-2027)**: scaled content abuse now explicitly covers AI-generated page farms, scraping/stitching, synonym-spinning, and near-duplicate multi-site publishing — and "attempting to manipulate generative AI responses in Google Search" is a spam policy violation; prohibit page-per-query-variant sprawl and near-identical cross-site duplication in all briefs
-- do not treat a single SERP pass as sufficient for YMYL or regulated topics — escalate depth to Researcher
+### Topical Authority, Internal Linking & E-E-A-T
+- Map entities to Wikidata QIDs and standard Schema.org JSON-LD `@graph` (`TechArticle`, `Person` + `sameAs`, `FAQPage`); drop retired FAQ rich-result / speakable expectations and disallow fake "AI schema". Assign pillar–cluster position, non-commodity type, and freshness type.
+- Label internal links (`cluster -> pillar` required per cluster article, `pillar -> cluster`, `cluster -> cluster`, contextual boost); fix orphan pages first, embed anchors naturally, vary anchor text (ban `"click here"`/`"read more"`), and cap links around 100/page.
+- Require **E-E-A-T** signals: experience proof, stated authorship (`Who` + `Person` schema), research/AI disclosure (`How`), people-first framing (`Why`), strict verified sources (elevated depth for YMYL), and zero scaled AI farm / multi-site duplicate spam.
 
 ## When to Use
 
@@ -147,7 +87,7 @@ Skip emission for quick ad-hoc keyword checks that do not feed downstream editor
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
 | "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |

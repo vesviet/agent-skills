@@ -1,6 +1,6 @@
 ---
 name: develop-laravel-ecommerce-feature
-description: Develop features for Laravel 13 + Filament v4 e-commerce. Use when adding Filament admin resources, Blade pages, Livewire components, or e-commerce logic (cart, checkout, orders) in this project.
+description: Build transactional Laravel storefront checkout—shopping cart state, server-side SKU pricing, coupon rules, tax/shipping, order fulfillment, and payment webhooks. Use when implementing storefront commerce workflows.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
@@ -79,15 +79,22 @@ Use this skill when building or modifying features in the Laravel e-commerce pla
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Update cart totals or order status directly inside a Blade/Livewire view without transactions." | Financial checkout and stock mutations require atomic DB transactions and idempotency keys. |
+| "Trust client-submitted line-item prices or coupon discounts at checkout." | Recompute SKU prices, tax, and coupon rules strictly server-side from catalog state. |
+| "Bypass Filament Resource policies or webhook HMAC verification for speed." | Every payment callback and admin resource mutation must enforce authz and signature checks. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Cart, stock, or order state transitions outside database transactions
+- Client-supplied prices/totals trusted in checkout payloads
+- Payment gateway webhooks lacking signature verification or idempotency guards
+- N+1 queries or fat controllers bypassing Service/Action boundaries
+
 
 ## Failure Modes
 

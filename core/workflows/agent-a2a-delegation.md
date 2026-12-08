@@ -40,9 +40,9 @@ Use skill: `agent-graph-orchestration`
 
 #### 3. Compose And Submit A2A Task
 
-Role: **Agent Coordinator** (or delegating role)
+Role: **Agent Coordinator**, **Prompt Engineer**, **Agent Discovery Engineer**
 
-Create `a2a-task.json` with:
+Create `a2a-task.json` (verifying agent identity metadata with **Agent Discovery Engineer** and prompt/context token budget with **Prompt Engineer**) with:
 
 - UUID v4 task_id (required for Antigravity AgentKit)
 - state submitted

@@ -1,6 +1,6 @@
 ---
 name: configure-agent-headers
-description: Exposes well-known agentic endpoints via RFC 8288 HTTP Link headers and optional DNS-AID SVCB records, making a web service natively discoverable by AI agents without requiring dedicated well-known endpoint scans. Use when declaring agent-readiness (MCP server, API catalog, OAuth metadata, agent skills) on a Cloudflare Pages or Workers site without changing application routing.
+description: Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when declaring MCP, API catalog, OAuth metadata, or agent-skills discovery on Cloudflare Pages/Workers.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 version: 1.0.0
 ---
@@ -90,7 +90,7 @@ Skip emission for ad-hoc local edits.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |

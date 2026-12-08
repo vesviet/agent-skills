@@ -1,8 +1,8 @@
 ---
 name: query-analytical-engine
-description: Execute in-process analytical SQL with chDB and DuckDB v1.5+, orchestrate multi-step stateful pipelines via chdb.session, federate queries across S3 Parquet, PostgreSQL, MySQL, and Iceberg without heavy ETL, leverage Apache Arrow C Data Interface, and enforce safe read-only AST validation. Use when conducting fast in-process analytical queries, cross-source federation, or ad-hoc OLAP exploration.
+description: Run fast in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, PostgreSQL, and Arrow zero-copy buffers under read-only AST guards. Use when querying federated datasets without heavy ETL.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests]
 ---
 
 # Query Analytical Engine
@@ -78,7 +78,7 @@ When emitting analytical query findings and execution plans, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
 | "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |

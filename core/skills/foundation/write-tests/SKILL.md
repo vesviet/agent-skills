@@ -76,47 +76,12 @@ Use this skill to author independent, property-verified, contract-driven, and fa
 
 ## Suggested Process
 
-### Step 1: Contract Review & Test Scoping
+See [`references/contract-and-chaos-testing.md`](references/contract-and-chaos-testing.md), [`examples/anti-tautological-tdd-walkthrough.md`](examples/anti-tautological-tdd-walkthrough.md), and [`examples/testcontainers-kratos-integration-test.md`](examples/testcontainers-kratos-integration-test.md) for detailed walkthroughs:
 
-1. Read the target specification (OpenAPI 3.1, Protobuf, Pact contract, or issue description).
-2. Select test scope using the Testing Trophy (unit for pure biz logic, integration for persistence/queries, contract for API boundaries).
-3. Confirm whether upstream dependencies provide existing contract definitions or require consumer-driven pact authoring.
-
-### Step 2: Anti-Tautological Test Authoring & Red Phase Verification
-
-1. Author deterministic tests based solely on the specification before modifying implementation code.
-2. Run the test suite against the baseline codebase to confirm all new assertions fail deterministically (Red phase).
-3. Verify failure output pinpoints missing business functionality rather than compilation, syntax, or environmental issues.
-
-### Step 3: Property Invariants & Ephemeral Container Setup
-
-1. Formulate property-based invariants (round-trip serialization, idempotency, state transitions) using `Hypothesis` or `fast-check`.
-2. Configure automated shrinking to ensure failing executions yield minimal reproduction inputs.
-3. For Go Kratos data-layer tests, bootstrap an ephemeral PostgreSQL 18 Testcontainer and configure Wire DI test providers (`TestProviderSet`).
-
-### Step 4: In-Test Chaos Fault Injection & Resilience Probing
-
-1. For downstream client integrations, configure Toxiproxy proxies between client and mock/stub services.
-2. Inject network latency, jitter, or connection resets (`reset_peer`) to verify circuit breaker trip to OPEN.
-3. Confirm fallback response handling and verify single-canary probe recovery to CLOSED upon toxic removal.
-
-### Step 5: Clean Architecture Implementation & Green Phase Verification
-
-1. Author the minimal production code satisfying the specifications according to clean architecture layer rules.
-2. Execute the test suite inside the Level 0 sandbox (`--network=none`).
-3. Verify all tests pass cleanly without environment contamination or uncommitted state.
-
-### Step 6: Concurrency Safety & Schema Wire Compatibility Verification
-
-1. Run `go test -race` to verify thread safety and race freedom across concurrent flows.
-2. Check for goroutine leaks in background worker pools using `uber-go/goleak`.
-3. Execute `buf breaking --against` with `WIRE_JSON` and `oasdiff` to verify backward compatibility of API contracts.
-
-### Step 7: Mutation Testing, Coverage Audit & Report Emission
-
-1. Run mutation testing (Stryker / mutmut / cargo-mutants) to verify mutation score ≥75–80%.
-2. Eliminate surviving non-equivalent mutants by tightening assertions and covering boundary branches.
-3. Emit `test-report.json` with execution details, pass/fail status, coverage, and mutation kill evidence.
+1. **Contract Review & Anti-Tautological Red Phase**: read OpenAPI 3.1/Protobuf/Pact specs, pick Testing Trophy scope, author spec-derived tests first, and verify baseline failure for missing business behavior (never syntax/env errors).
+2. **Property Invariants & Ephemeral Containers**: verify round-trip/idempotency/state invariants with `Hypothesis`/`fast-check` shrinking plus ephemeral **PostgreSQL 18** Testcontainers and Wire `TestProviderSet` for Go Kratos data layers.
+3. **Chaos Fault Injection & Green Phase**: inject Toxiproxy latency/resets to validate OPEN/HALF-OPEN/CLOSED circuit breakers, implement minimal clean code, and verify inside a Level 0 (`--network=none`) sandbox.
+4. **Concurrency, Wire Compatibility & Mutation Audit**: run `go test -race` + `uber-go/goleak`, `buf breaking --against` (`WIRE_JSON`) / `oasdiff`, achieve `>= 75–80%` mutation score (Stryker/mutmut/cargo-mutants), and emit `test-report.json`.
 
 ## Checklist
 
@@ -138,12 +103,12 @@ Use this skill to author independent, property-verified, contract-driven, and fa
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "Too simple to need a Red-phase test first." | Author the spec-derived test first and watch it fail on baseline before editing production code. |
-| "I'll write the tests after the implementation works." | Tests written after mirror code bugs; derive assertions from the contract first. |
-| "100% line coverage proves assertions are strong." | Run mutation testing or verify negative paths actually fail when invariants break. |
-| "Mocking the core service makes this test faster." | Keep mocks strictly at external I/O boundaries; exercise real business logic and state mutations. |
+
+- **Too simple to need a Red-phase test first** — Author the spec-derived test first and watch it fail on baseline before editing production code
+- **I'll write the tests after the implementation works** — Tests written after mirror code bugs
+- **100% line coverage proves assertions are strong** — Run mutation testing or verify negative paths actually fail when invariants break
+- **Mocking the core service makes this test faster** — Keep mocks strictly at external I/O boundaries
+
 
 ## Output Contracts
 
@@ -155,13 +120,14 @@ Skip emission for rapid local test iterations during interactive development.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Positive Corrective Action |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Too simple to need a Red-phase test first." | Author the spec-derived test first and watch it fail on baseline before editing production code. |
+| "I'll write the tests after the implementation works." | Tests written after mirror code bugs; derive assertions from the contract first. |
+| "100% line coverage proves assertions are strong." | Run mutation testing or verify negative paths actually fail when invariants break. |
+| "Mocking the core service makes this test faster." | Keep mocks strictly at external I/O boundaries; exercise real business logic and state mutations. |
+
 
 ## Failure Modes
 
@@ -191,3 +157,4 @@ Skip emission for rapid local test iterations during interactive development.
 - **navigate-service**: Understand the target flow before adding tests
 - **systematic-debugging**: Formulate root-cause hypotheses and author deterministic reproduction tests
 - **combinatorial-testing**: Generate pairwise covering arrays to optimize multi-parameter test matrices
+- Companion detail: `references/contract-and-chaos-testing.md` · `examples/anti-tautological-tdd-walkthrough.md` · `examples/testcontainers-kratos-integration-test.md`

@@ -51,15 +51,22 @@ limitations under the License.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Specify table widths solely as percentages without explicit DXA `w:tblGrid`." | Word and LibreOffice collapse/skew columns unless dual DXA widths match cleanly. |
+| "Overwrite rich template `.docx` files via naive from-scratch generation." | Unzipping and patching OOXML (`word/document.xml`) preserves headers, styles, and numbering. |
+| "Declare a document clean without extracting text back and inspecting rendered pages." | Dual-pass markdown extraction and visual inspection catch corrupted XML runs. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Tables missing explicit DXA `w:gridCol` and cell width parity
+- Destroying template styles/headers by regenerating OOXML instead of patching
+- Broken relationships/media references after editing unzipped `.docx` XML
+- Shipping without dual-pass readback and visual page rendering verification
+
 
 ## Failure Modes
 

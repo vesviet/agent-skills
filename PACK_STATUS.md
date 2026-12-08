@@ -1,4 +1,4 @@
-# Pack Status (post-6.0.0 comprehensive upgrade)
+# Pack Status (post-6.3.0 comprehensive upgrade)
 
 > **Authoritative Reference:** See [`HARNESS_CARD.md`](HARNESS_CARD.md) for the authoritative CAR + 38-dimension matrix and verified `file:line` locators.
 
@@ -30,11 +30,11 @@ Grounded in five-track deep research (sources through October 2026):
 | `core/adapter-parity.md` + `packs/README.md` | 100% Tier A upgraded |
 | `core/*` READMEs (14) | 100% have Standard 2026 footer |
 | `.cursorrules` | 100% has Standard 2026 footer |
-| VERSION | `6.0.0` consistent across registry, cards, adapters, changelog |
-| CHANGELOG | `[6.0.0]` entry complete |
+| VERSION | `6.3.0` consistent across registry, cards, adapters, changelog |
+| CHANGELOG | `[6.3.0]` entry complete |
 | 17 pack manifests | All have version, schema_version, governance, includes, capabilities (incl. affiliate-cashback-team) |
-| 40 agent cards | All regenerated, version 6.0.0, A2A 1.0 |
-| A2A registry, ai-catalog, agent-card.json | All 6.0.0 / 1.1 |
+| 40 agent cards | All regenerated, version 6.3.0, A2A 1.0 |
+| A2A registry, ai-catalog, agent-card.json | All 6.3.0 / 1.1 |
 | Generated artifacts (INDEX, role-skill-index × 2, INDEX_TIER1, capability-map) | All consistent |
 
 *Active packs inventory (17):* `affiliate-cashback-team`, `b2b-catalog-team`, `b2b-golf-team`, `b2b-sport-team`, `content-sprint-team`, `data-analyst-team`, `data-warehouse`, `ecommerce-team`, `global-engineering`, `hugo-authority-team`, `hvac-content-team`, `landing-pages-team`, `laravel-ecommerce-team`, `livestream-team`, `mmo-growth-team`, `obj-team`, `real-estate-team`.
@@ -45,7 +45,7 @@ Grounded in five-track deep research (sources through October 2026):
 
 | # | Item | Effort | Why optional |
 |---|---|---|---|
-| 1 | Extract long role files (frontend-developer 630, business-analyst 621, qa-engineer 521, backend-developer 520, content-manager 520) | 1-2h | Not required by validator; the dense bullet format is appropriate for role files; references/ extraction is a known-quality improvement, not a Standard 2026 gap |
+| 1 | Extracted oversized role guides (`devops-engineer`, `qa-engineer`, `data-engineer`, `solution-architect`) into `core/roles/references/*-extended-guide.md` (`0` roles `> 50 KB`) | Done | Further extraction on mid-sized roles remains optional quality polish |
 | 2 | Extract `Detailed Schema Descriptions` (404 lines) from `core/contracts/schemas/INDEX.md` | 30m | Same as above — currently a single source of truth; per-schema files would be a search improvement |
 | 3 | Add OWASP ASI section to `core/observability/otel-genai.md` | 15m | Currently the OTel GenAI guide references ASI indirectly; explicit section would be consistency |
 

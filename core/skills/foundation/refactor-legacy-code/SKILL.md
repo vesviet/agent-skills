@@ -49,12 +49,12 @@ Move extracted units cleanly, run full unit/contract tests + `check_refactor_bla
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "I noticed a small logic bug mid-refactor — let me fix it in the same commit." | Masks behavior regressions and makes bisecting/reverting impossible. | Preserve exact legacy behavior now; log and fix the bug in its own slice. |
-| "This function is obvious, no need for characterization tests first." | Subtle caller-dependent edge cases break silently when moving branches. | Write characterization tests locking current outputs before moving code. |
-| "Refactor the whole 15-file subsystem at once so types line up." | Unreviewable mega-diff introduces hidden N+1 queries or race regressions. | Work in small single-responsibility slices, testing after every move. |
-| "Delete legacy wrappers immediately before checking dynamic callers." | Breaks reflection, webhook routes, or external consumers still calling old path. | Search callers + runtime metrics and retire shims in a clean final commit. |
+
+- **I noticed a small logic bug mid-refactor — let me fix it in the same commit** — Masks behavior regressions and makes bisecting/reverting impossible
+- **This function is obvious, no need for characterization tests first** — Subtle caller-dependent edge cases break silently when moving branches
+- **Refactor the whole 15-file subsystem at once so types line up** — Unreviewable mega-diff introduces hidden N+1 queries or race regressions
+- **Delete legacy wrappers immediately before checking dynamic callers** — Breaks reflection, webhook routes, or external consumers still calling old path
+
 
 ## Output Contracts
 
@@ -64,13 +64,14 @@ When refactoring spans multiple slices or cross-role boundaries, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "I noticed a small logic bug mid-refactor — let me fix it in the same commit." | Masks behavior regressions and makes bisecting/reverting impossible. |
+| "This function is obvious, no need for characterization tests first." | Subtle caller-dependent edge cases break silently when moving branches. |
+| "Refactor the whole 15-file subsystem at once so types line up." | Unreviewable mega-diff introduces hidden N+1 queries or race regressions. |
+| "Delete legacy wrappers immediately before checking dynamic callers." | Breaks reflection, webhook routes, or external consumers still calling old path. |
+
 
 ## Failure Modes
 

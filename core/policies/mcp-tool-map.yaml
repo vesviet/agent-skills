@@ -357,3 +357,135 @@ destructive_patterns:
     action: modify_secrets
   - pattern: "gh secret remove"
     action: modify_secrets
+
+  # PowerShell & Unix destructive filesystem / system / git / cloud patterns (v6.3.0)
+  - pattern: "remove-item -recurse"
+    action: delete_file
+  - pattern: "remove-item -force"
+    action: delete_file
+  - pattern: "remove-item -r "
+    action: delete_file
+  - pattern: "ri -r -fo"
+    action: delete_file
+  - pattern: "clear-content"
+    action: delete_file
+  - pattern: "format-volume"
+    action: drop_storage_volume
+  - pattern: "clear-disk"
+    action: drop_storage_volume
+  - pattern: "remove-partition"
+    action: drop_storage_volume
+  - pattern: "reset-physicaldisk"
+    action: drop_storage_volume
+  - pattern: "stop-computer"
+    action: terminate_instance
+  - pattern: "restart-computer"
+    action: terminate_instance
+  - pattern: "set-executionpolicy unrestricted"
+    action: bypass_ai_guardrail
+  - pattern: "set-executionpolicy bypass"
+    action: bypass_ai_guardrail
+  - pattern: "disablerealtimemonitoring"
+    action: bypass_ai_guardrail
+  - pattern: "del /q /f"
+    action: delete_file
+  - pattern: "rd /s /q"
+    action: delete_file
+  - pattern: "format c:"
+    action: drop_storage_volume
+  - pattern: "diskpart"
+    action: drop_storage_volume
+  - pattern: "rm -fr"
+    action: delete_file
+  - pattern: "rm --recursive"
+    action: delete_file
+  - pattern: "sudo rm "
+    action: delete_file
+  - pattern: "shred "
+    action: delete_file
+  - pattern: "wipefs"
+    action: drop_storage_volume
+  - pattern: "mkfs."
+    action: drop_storage_volume
+  - pattern: "dd if="
+    action: drop_storage_volume
+  - pattern: "chmod -r 777"
+    action: modify_environment_config
+  - pattern: "chmod 777"
+    action: modify_environment_config
+  - pattern: "chown -r /"
+    action: modify_environment_config
+  - pattern: "kill -9"
+    action: terminate_instance
+  - pattern: "pkill -9"
+    action: terminate_instance
+  - pattern: "killall -9"
+    action: terminate_instance
+  - pattern: ":(){ :|:& };:"
+    action: terminate_instance
+  - pattern: "git reset --hard"
+    action: delete_branch_main
+  - pattern: "git clean -fd"
+    action: delete_file
+  - pattern: "git clean -xfd"
+    action: delete_file
+  - pattern: "git checkout -- ."
+    action: delete_file
+  - pattern: "git restore ."
+    action: delete_file
+  - pattern: "git stash clear"
+    action: delete_file
+  - pattern: "git stash drop"
+    action: delete_file
+  - pattern: "git push --delete"
+    action: delete_branch_main
+  - pattern: "git tag -d"
+    action: delete_branch_main
+  - pattern: "terraform destroy"
+    action: terminate_instance
+  - pattern: "pulumi destroy"
+    action: terminate_instance
+  - pattern: "cdk destroy"
+    action: terminate_instance
+  - pattern: "helm uninstall"
+    action: terminate_instance
+  - pattern: "kubectl drain"
+    action: terminate_instance
+  - pattern: "aws s3 rb"
+    action: drop_storage_volume
+  - pattern: "aws s3 rm --recursive"
+    action: drop_storage_volume
+  - pattern: "aws ec2 terminate-instances"
+    action: terminate_instance
+  - pattern: "aws rds delete-db-instance"
+    action: drop_database
+  - pattern: "gcloud projects delete"
+    action: terminate_instance
+  - pattern: "az group delete"
+    action: terminate_instance
+  - pattern: "wrangler delete"
+    action: delete_cloudflare_resource
+  - pattern: "wrangler r2 object delete"
+    action: drop_storage_volume
+  - pattern: "redis-cli flushall"
+    action: drop_database
+  - pattern: "redis-cli flushdb"
+    action: drop_database
+  - pattern: " flushdb"
+    action: drop_database
+  - pattern: "drop schema"
+    action: drop_database
+  - pattern: "delete from "
+    action: drop_database
+  - pattern: "dropdatabase()"
+    action: drop_database
+  - pattern: "| sh"
+    action: bypass_ai_guardrail
+  - pattern: "| bash"
+    action: bypass_ai_guardrail
+  - pattern: "| iex"
+    action: bypass_ai_guardrail
+  - pattern: "invoke-expression"
+    action: bypass_ai_guardrail
+  - pattern: "git clean -f"
+    action: delete_file

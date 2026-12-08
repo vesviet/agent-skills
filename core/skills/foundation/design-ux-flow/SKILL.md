@@ -2,7 +2,7 @@
 name: design-ux-flow
 description: Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction rules, edge cases, and adjacent flow impact. Use when a feature, bug fix, or behavior change needs a UX/UI brief that frontend and QA can implement and validate reliably.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Design UX Flow
@@ -48,65 +48,17 @@ Use this skill with the **UI/UX Designer** role when user-facing behavior must b
 
 ## Suggested Process
 
-### 1. Consume Requirements
+See [`references/agentic-ux-patterns.md`](references/agentic-ux-patterns.md) for Figma variables, progressive disclosure, dual-mode governance, and Domain Archetype calibration.
 
-- feature-ticket.json from Business Analyst (actors, rules, AC, preserved/changed)
-- research-report.json or data-analysis-report.json when supplied
-- project design overlay tokens (ui-design-system + brand overlay)
-
-### 2. Define The User Journey
-
-Clarify user, goal, entry/exit, and behavior change type (fix vs new capability).
-
-### 3. Map States And Transitions
-
-Build screens[] and transitions[] for ux-flow-spec.json.
-
-### 4. Specify Components
-
-For each surface, write ui-component-spec.json: props, states, events, copy_per_state, api_fields, accessibility.
-
-### 5. Check Impact Radius
-
-Document adjacent flows, permissions, analytics_events, and api_needs.
-
-### 6. Package Handoff
-
-Publish UX handoff manifest (flow path + component paths) for Frontend and QA.
+1. **Consume Inputs**: ingest `feature-ticket.json`, `research-report.json` / `data-analysis-report.json`, and project design overlay tokens.
+2. **Define Journey & Map States**: lock goal, entry/exit, behavior-change type, and populate `screens[]` / `transitions[]` in `ux-flow-spec.json`.
+3. **Specify Components & Impact Radius**: author `ui-component-spec.json` (`props`, `states`, `events`, `copy_per_state`, `api_fields`, `accessibility`), map adjacent flows/permissions, and publish the UX handoff manifest.
 
 ## 2026 Agentic UX Patterns
 
-### 2026: Agent UX Flow Patterns
-
-- Design clear confirmation screens when delegating high-impact tasks to background agents.
-- Include persistent progress indicators showing current agent sub-task status and elapsed time.
-- Provide recoverable interrupt states, allowing users to pause, edit context, or stop the agent at any point.
-
-### 2026: Figma Variables for Flow Prototyping
-
-- Use Figma variables to simulate dynamic data inputs and switch between real-data edge cases.
-- Create prototypes representing long names, empty states, and validation error messages before engineering handoff.
-- Link state transitions to interactive component parameters to test UX responsiveness.
-
-### 2026: Agents-as-Users (Dual-Audience Operability)
-
-- Treat AI agents as a second user class when they operate the product UI: every agent-operable action needs a semantic label, an ARIA role, and a machine-actionable endpoint (WebMCP where applicable).
-- Declare `agent_operability.agent_entry_points` in ux-flow-spec.json so Frontend and QA can test both audiences.
-- Specify agent courtesy rules (rate limits, idempotency keys, feedback surfaces) so agent traffic never degrades human UX.
-- Keep approval gates and undo for agent-initiated state changes; agents act on behalf of users, they do not inherit blanket consent.
-
-### 2026: Progressive Disclosure UX Design
-
-- Keep the initial view clean by showing only the obvious primary action.
-- Disclose advanced options, settings, and complex configuration contextually after the primary action is selected.
-- Avoid cognitive overload by grouping advanced settings into collapsible panels or secondary screens.
-
-### 2026: Domain-Grounded Aesthetic Direction & Dual-Mode Flow Governance
-
-- Select the **Domain Archetype** (`Fintech`, `Healthcare`, `B2B Ops`, `DevTool`, `Editorial`, `Luxury`, `E-Commerce`, `AI Workspace`, `Public Sector`, `General SaaS`) from `core/roles/references/ui-ux-designer-anti-slop-standards.md` and emit a 1-line Design Read committing to a distinct aesthetic pole (avoiding both legacy purple-glow slop and unprompted Linear-dark-Geist-Emerald cloning).
-- Calibrate the Three Dials (`DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY`) from the Domain Archetype Matrix.
-- **Mode A (In-App Product UI)**: define navigation topology, URL-persisted state, surface selection (Inline/Popover/Drawer/Modal/Route), destructive action tiers (Undo Toast vs Named Confirm vs Typed Confirm), and `tabular-nums` for numeric columns.
-- **Mode B (Landing & Showcase)**: enforce hero viewport containment (`min-h-[100dvh]`, headline `<= 2` lines, subtext `<= 20` words, primary CTA above fold, `pt-24` max top padding), `<= 1` eyebrow per 3 sections, `>= 4` layout families per 8 sections, and unified CTA labels per intent.
+- **Agent Progress & Recovery**: gate background high-impact agent tasks behind confirmation dialogs with persistent elapsed-time/status indicators and pause/edit/stop interrupt states.
+- **Agents-as-Users & Dual-Audience Operability**: declare semantic labels, ARIA roles, WebMCP entry points (`agent_operability.agent_entry_points` in `ux-flow-spec.json`), rate/idempotency courtesy rules, and explicit approval/undo gates.
+- **Domain-Grounded Aesthetic Direction & Dual-Mode Governance**: select Domain Archetype from `core/roles/references/ui-ux-designer-anti-slop-standards.md`, calibrate `DESIGN_VARIANCE`/`MOTION_INTENSITY`/`VISUAL_DENSITY`, enforce **Mode A (In-App Product UI)** topology/URL-state/`tabular-nums`/destructive confirm tiers and **Mode B (Landing/Showcase)** `100dvh` hero & `>= 4` layout families per 8 sections.
 
 ## Output Format
 
@@ -130,21 +82,22 @@ Markdown brief (see `core/roles/ui-ux-designer.md` template) **plus** JSON contr
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Sketch only the happy path — edge cases and empty states can be sorted out in dev." | Every screen requires explicit loading, empty, partial, error, and permission states. |
+| "Change adjacent navigation or shared component patterns silently." | Document preserved behavior and impact radius on sibling flows before handoff. |
+| "Treat multi-step agentic confirmations as regular synchronous forms." | Specify clear HITL approval, undo/recovery, and streaming progress states. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Happy-path-only UX flow missing empty, loading, error, and offline/retry states
+- Implicit regressions to existing preserved user behaviors or keyboard navigation
+- Destructive or high-stakes actions lacking confirmation or recovery paths
+- Missing `contracts/schemas/ux-flow-spec.json` handoff for frontend and QA
+
 
 ## Failure Modes
 

@@ -2,7 +2,7 @@
 name: navigate-service
 description: Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'run_dev_server', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_dev_server]
 ---
 
 # Navigate Service
@@ -70,7 +70,7 @@ Structure service overviews as: 1) Service purpose, 2) Entrypoints & primary flo
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
 | "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |

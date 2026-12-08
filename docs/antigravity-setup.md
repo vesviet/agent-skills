@@ -13,7 +13,7 @@ python core/scripts/sync-antigravity-plugin.py
 python core/scripts/sync-antigravity-plugin.py --check
 
 # Or install a scoped preset via npm CLI:
-npx --yes @vesviet/agent-skills@6.0.0 install --target antigravity --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.0 install --target antigravity --preset backend-api
 ```
 
 ## Detailed Steps

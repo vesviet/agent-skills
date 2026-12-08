@@ -4,7 +4,7 @@
   "name": "security-engineer",
   "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.",
   "url": "pack://agent-skills/core/roles/security-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "security-audit",
       "name": "Security Audit",
-      "description": "Review code, configuration, and service behavior for security risks by checking trust boundaries, secret handling, auth, validation, and operational exposure, applying OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting focused security reviews of changes, pre-deployment audits, or full-service risk assessments.",
+      "description": "Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting security audits or pre-release checks.",
       "tags": [
         "security",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "threat-model-system",
       "name": "Threat Model System",
-      "description": "Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7-Layer Agentic Threat Modeling, OWASP MCP Top 10 (MCP01-MCP10) audits, blast-radius quantification, and CBOM/PQC FIPS 203-205 readiness checks. Use when designing new services, reviewing AI/agentic architectures, onboarding MCP servers, or signing off pre-build security models.",
+      "description": "Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP Top 10 (MCP01-MCP10), blast-radius math, and PQC/CBOM readiness. Use when modeling trust boundaries.",
       "tags": [
         "security",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "red-team-ai-system",
       "name": "Red Team Ai System",
-      "description": "Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with OWASP GenAI Red Teaming Manual v1.0, MITRE ATLAS, OWASP LLM Top 10:2025, OWASP ASI01-ASI10, and EU AI Act Article 15 resilience gates. Use when stress-testing prompt injection, EchoLeak exfiltration, tool abuse, or promoting AI features to production.",
+      "description": "Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01-ASI10, EU AI Act Article 15) measuring ASR, canary leaks, and injection. Use when probing AI safety.",
       "tags": [
         "security",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "respond-security-incident",
       "name": "Respond Security Incident",
-      "description": "Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containment-First authority, SPIFFE/SVID & Cilium eBPF microsegmentation, CVSS 4.0 x EPSS x CISA KEV SLA triage, CycloneDX 1.6 SBOM/VEX/CBOM blast-radius analysis, and EU CRA 24h ENISA/CSIRT reporting. Use when active exploitation, credential leaks, or critical CVEs occur.",
+      "description": "Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revocation, Cilium eBPF isolation, CVSS 4.0 x EPSS x KEV SLAs, VEX/SBOM/CBOM, and EU CRA 24h reports. Use when breached.",
       "tags": [
         "security",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "supply-chain-security",
       "name": "Supply Chain Security",
-      "description": "Implement software supply chain security by generating SBOMs (CycloneDX/SPDX), enforcing SLSA build provenance levels, integrating artifact signing (Sigstore), and maintaining VEX context for vulnerability management. Use when hardening CI/CD pipelines, generating per-build inventory, achieving SLSA Level 2 or 3 compliance, or auditing third-party dependencies including MCP server registries.",
+      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.",
       "tags": [
         "platform",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "ai-risk-assessment",
       "name": "Ai Risk Assessment",
-      "description": "Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 GenAI Profile (12 risk categories), classify EU AI Act risk tiers, and produce an AI risk register covering hallucination thresholds, model degradation signals, bias exposure, and compliance drift. Use when onboarding a new AI feature, scoping an AI system for delivery, or conducting a periodic AI governance audit.",
+      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.",
       "tags": [
         "foundation",
         "pack"
@@ -191,7 +191,7 @@
     {
       "id": "manage-agent-identity",
       "name": "Manage Agent Identity",
-      "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provisioning scoped credentials, enforcing just-in-time access, behavioral baseline monitoring, and secure offboarding. Use when onboarding a new agent role to production, rotating agent credentials, auditing active agent sessions, or responding to anomalous agent behavior.",
+      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.",
       "tags": [
         "agent",
         "pack"

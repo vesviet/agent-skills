@@ -106,18 +106,31 @@ def wait_for_servers_ready(
     return False
 
 
+def _self_test() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(1)
+        port = srv.getsockname()[1]
+        assert is_port_in_use(port, host="127.0.0.1") is True
+    print("with_server.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Run test suite wrapped with managed background servers.",
-        usage="%(prog)s [--server 'cmd' --port PORT]... [--host HOST] [--timeout SEC] -- <test_command> [args...]",
+        usage="%(prog)s [--server 'cmd' --port PORT]... [--host HOST] [--timeout SEC] [--self-test] -- <test_command> [args...]",
     )
     parser.add_argument("--server", action="append", dest="servers", default=[], help="Server command to execute in background")
     parser.add_argument("--port", action="append", dest="ports", type=int, default=[], help="Port to poll for readiness")
     parser.add_argument("--host", default="127.0.0.1", help="Host address to poll (default: 127.0.0.1)")
     parser.add_argument("--timeout", type=float, default=30.0, help="Maximum port readiness wait time in seconds (default: 30)")
+    parser.add_argument("--self-test", action="store_true", help="Run offline port-probe self-test and exit 0")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="Test command to run after servers are ready (prefix with --)")
 
     args = parser.parse_args()
+    if args.self_test:
+        return _self_test()
 
     servers = args.servers or []
     ports = args.ports or []

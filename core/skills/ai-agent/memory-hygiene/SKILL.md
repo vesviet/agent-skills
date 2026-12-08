@@ -1,6 +1,6 @@
 ---
 name: memory-hygiene
-description: Use when auditing, triaging, compacting, and archiving agent persistent memory stores (MEMORY.md, .cursor/rules, AGENTS.md), ingesting compact-working-state checkpoints, verifying Single-Source-of-Truth references against live repository files, enforcing strict token budgets, and preventing OWASP ASI06 memory and context poisoning.
+description: Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), verifying SSoT line refs, enforcing token budgets, and blocking OWASP ASI06 memory poisoning.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 version: 2.0.0
 taxonomy: ai-agent
@@ -91,7 +91,7 @@ When auditing or pruning memory stores, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Agent evaluation is optional" | Agent-evaluation with golden benchmarks and blind bakeoff required. |
 | "Context optimization is premature" | Context-optimization and memory-hygiene prevent token bloat. |

@@ -154,12 +154,13 @@ See [`references/mobile-engineer-responsibilities.md`](references/mobile-enginee
 - `integrate-api-client`
 - `write-tests`
 - `frontend-testing`
-- `security-audit`
 - `commit-code`
 - `navigate-service`
 - `systematic-debugging`
 
 ### Supporting Skills (use when collaborating)
+
+- `security-audit`
 
 - `accessibility-review`
 - `performance-profiling`

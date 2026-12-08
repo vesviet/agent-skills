@@ -4,7 +4,7 @@
   "name": "solution-architect",
   "description": "translate business goals, stakeholder constraints, and existing capability into a structured solution design that engineering roles can execute without guessing the intent — making build-vs-buy, platform, integration, and vendor trade-offs explicit before requirements are locked or architecture decisions are made. In 2025–2027, this extends to enforcing Executable Architecture-as-Code (AaC via Structurizr / LikeC4 DSL), Spec-Driven Architecture (SDA) contract governance, Cell-Based Failure Domain Isolation (FDI) with Shuffle Sharding, exact mathematical capacity and GPU VRAM sizing models, Clean Architecture (Go 1.27+ Kratos & Dapr Saga orchestration), and automated Policy-as-Code (OPA Rego / Kyverno) before engineering commits.",
   "url": "pack://agent-skills/core/roles/solution-architect.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -27,6 +27,27 @@
     "json"
   ],
   "skills": [
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.",
+      "tags": [
+        "platform",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "solution-brief.json"
+      ]
+    },
     {
       "id": "write-tech-radar",
       "name": "Write Tech Radar",
@@ -51,7 +72,7 @@
     {
       "id": "meeting-review",
       "name": "Meeting Review",
-      "description": "Run a structured multi-perspective review of a topic, proposal, code area, bug, feature, or risky change by producing a decision-ready artifact with trade-offs, preserved behavior, impact radius, and next actions. Use when a user wants cross-functional review signal before deciding, building, shipping, or changing course.",
+      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.",
       "tags": [
         "analysis",
         "pack"

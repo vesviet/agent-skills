@@ -1,8 +1,8 @@
 ---
 name: manage-product-backlog
-description: Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and Definition of Done (DoD) gates, SPIDR vertical slicing, Evals Triad probabilistic story acceptance, graceful degradation, and 70/30 prompt-context debt triage. Use when grooming sprint backlogs, enforcing DoR/DoD, slicing stories, or accepting AI increments.
+description: Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slicing, Evals Triad acceptance, and 70/30 debt allocation. Use when grooming sprints or accepting AI stories.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Manage Product Backlog
@@ -44,12 +44,12 @@ At Sprint Review, verify CI tests, $\ge 75\%$ mutation score, Evals Triad benchm
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "The developer already knows what we meant, so skip DoR acceptance criteria." | Unready tickets breed rework and hidden regressions; block sprint entry via `audit_backlog_readiness.py` until DoR passes 10/10. |
-| "Let's split it into 'Backend API story' and 'Frontend UI story' to look busy." | Horizontal slicing delays real feedback and hides integration risk; split vertically along SPIDR axes into testable increments. |
-| "Tests are mostly green and evals almost passed — count this AI story as Done." | Waiving DoD creates silent hallucination and regression debt; keep unfinished slices in the Product Backlog transparently. |
-| "No need for fallback specs — the flagship model rarely times out." | Providers throttle and models drift; block AI story sign-off unless fail-closed fallback and HITL bounds are specified and tested. |
+
+- **The developer already knows what we meant, so skip DoR acceptance criteria** — Unready tickets breed rework and hidden regressions
+- **Let's split it into 'Backend API story' and 'Frontend UI story' to look busy** — Horizontal slicing delays real feedback and hides integration risk
+- **Tests are mostly green and evals almost passed — count this AI story as Done** — Waiving DoD creates silent hallucination and regression debt
+- **No need for fallback specs — the flagship model rarely times out** — Providers throttle and models drift
+
 
 ## Checklist
 
@@ -68,10 +68,14 @@ At Sprint Review, verify CI tests, $\ge 75\%$ mutation score, Evals Triad benchm
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "The developer already knows what we meant, so skip DoR acceptance criteria." | Unready tickets breed rework and hidden regressions; block sprint entry via `audit_backlog_readiness.py` until DoR passes 10/10. |
+| "Let's split it into 'Backend API story' and 'Frontend UI story' to look busy." | Horizontal slicing delays real feedback and hides integration risk; split vertically along SPIDR axes into testable increments. |
+| "Tests are mostly green and evals almost passed — count this AI story as Done." | Waiving DoD creates silent hallucination and regression debt; keep unfinished slices in the Product Backlog transparently. |
+| "No need for fallback specs — the flagship model rarely times out." | Providers throttle and models drift; block AI story sign-off unless fail-closed fallback and HITL bounds are specified and tested. |
+
 
 ## Failure Modes
 

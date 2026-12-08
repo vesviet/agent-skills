@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: Design, specify, and document complex system architectures covering compute, network, storage, middleware, and AI inference layers. Translate NFRs into measurable infrastructure targets and produce capacity models. Use when designing or reviewing system topology, sizing infrastructure, planning capacity, or specifying AI infrastructure (GPU, inference servers, vector databases).
+description: Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -76,7 +76,7 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
@@ -122,3 +122,4 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **database-maintenance**: Database-level investigation when storage design choices are being validated
 - **architect-mcp-server**: Architect enterprise MCP tool surfaces, streamable HTTP transport, and externalized state
 - **decompose-agentic-system**: Decompose massive multi-file systems into hierarchical DAG sub-agent execution scopes
+- Companion reference: `references/cellular-topology-and-capacity-sizing.md`

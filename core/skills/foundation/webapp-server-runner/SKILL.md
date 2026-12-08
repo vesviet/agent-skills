@@ -39,7 +39,7 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
 | "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |

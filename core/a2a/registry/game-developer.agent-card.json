@@ -4,7 +4,7 @@
   "name": "game-developer",
   "description": "architect, implement, optimize, and maintain real-time interactive game systems, character controllers, mechanics, physics simulations, and engine pipelines across target platforms, ensuring rock-solid frame rate determinism, low-latency responsiveness, and zero memory leaks. In 2026–2027, this includes orchestrating cross-engine architecture (Godot, Unity, Unreal, Web Engines), enforcing automated headless test harnesses, integrating deterministic asset pipelines, and balancing tactile \"game feel\" with disciplined memory and frame budgets.",
   "url": "pack://agent-skills/core/roles/game-developer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -162,7 +162,7 @@
     {
       "id": "configure-physics-collision",
       "name": "Configure Physics Collision",
-      "description": "Configures deterministic fixed timestep tuning, Continuous Collision Detection (CCD), spatial query layers, kinematic substepping, raycasting, and contact normal stabilization. Use when tuning physics engines, resolving fast-mover tunneling, setting collision matrices, or stabilizing character ground contacts.",
+      "description": "Configure fixed-timestep simulation, Continuous Collision Detection (CCD), spatial query layers, kinematic substeps, and ground contact stability. Use when tuning physics or fixing fast-mover tunneling.",
       "tags": [
         "gamedev",
         "pack"
@@ -206,7 +206,7 @@
     {
       "id": "direct-camera-systems",
       "name": "Direct Camera Systems",
-      "description": "Directs 2D and 3D virtual camera systems including frame-rate independent smooth dampening, deadzone framing, velocity look-ahead lead targeting, confinement bounds, room transitions, and multi-target zoom framing. Use when implementing follow cameras, cinematic transitions, lock-on targeting, or 3D spring arms.",
+      "description": "Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity look-ahead, bounds confinement, and target lock-on. Use when tuning camera rails, transitions, or spring arms.",
       "tags": [
         "gamedev",
         "pack"
@@ -228,7 +228,7 @@
     {
       "id": "author-game-ai",
       "name": "Author Game Ai",
-      "description": "Authors modular game AI architectures using Behavior Trees (BT), shared and local blackboards, Utility AI response curves, local steering behaviors, and time-sliced NavMesh or A* pathfinding budgets. Use when implementing NPC decision-making, combat squad tactics, crowd steering, or pathfinding agents.",
+      "description": "Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, local steering, and time-sliced NavMesh/A* budgets. Use when implementing NPC tactics, crowds, or pathfinding.",
       "tags": [
         "gamedev",
         "pack"
@@ -250,7 +250,7 @@
     {
       "id": "design-procedural-generation",
       "name": "Design Procedural Generation",
-      "description": "Designs deterministic procedural content generation (PCG) pipelines using seeded PRNG streams, multi-octave Perlin and Simplex noise, cellular automata cave shaping, and graph-based dungeon room layouts. Use when generating procedural levels, terrain heightmaps, roguelike dungeons, or seeded loot tables.",
+      "description": "Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Perlin/Simplex noise, cellular automata, and connected dungeon graphs. Use when generating levels, terrain, or seeded loot.",
       "tags": [
         "gamedev",
         "pack"
@@ -272,7 +272,7 @@
     {
       "id": "build-game-ui-ux",
       "name": "Build Game Ui Ux",
-      "description": "Builds responsive game UI and HUD architectures featuring multi-resolution canvas scaling, 9-slice anchors, mobile and ultrawide safe-area margins, gamepad and keyboard focus navigation, and reactive dialogue or HUD overlays. Use when implementing game menus, HUD widgets, inventory grids, or controller-navigable interfaces.",
+      "description": "Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobile safe areas, and gamepad focus navigation. Use when implementing menus, HUD widgets, or controller UI.",
       "tags": [
         "gamedev",
         "pack"

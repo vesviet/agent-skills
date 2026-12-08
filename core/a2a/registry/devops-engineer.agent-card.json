@@ -4,7 +4,7 @@
   "name": "devops-engineer",
   "description": "make delivery repeatable, observable, and low-friction from source control to runtime environment while protecting rollout safety, configuration integrity, and recovery paths. In 2025–2027, this extends to operating as an internal platform product team (Platform Engineering / IDP), governing AI/ML and LLM model deployment pipelines with the same rigor as application deployments, enforcing GitOps-first infrastructure with automated drift detection and universal control planes (ArgoCD v2.12+, Crossplane, OpenTofu v1.8+), orchestrating progressive delivery (Argo Rollouts with automated metric analysis) and sidecarless service mesh (Cilium / Istio Ambient), harnessing deep eBPF observability and kernel security (Tetragon, Hubble, OpenTelemetry Collector tail-sampling), applying SLSA Level 3+ supply chain security (Cosign keyless signing, Syft SBOM, Kyverno fail-closed admission), managing AI inference cost and GPU slicing on Kubernetes (KubeRay, vLLM, DRA, MIG, OpenCost DCGM FinOps), and enforcing rigorous Kubernetes Dev Debugging standards (dev context isolation, collision-free port-forwarding, structured JSON logging with OpenTelemetry trace_id, ephemeral debug containers, and pprof profiling) per Senior Team Lead standards.",
   "url": "pack://agent-skills/core/roles/devops-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -51,7 +51,7 @@
     {
       "id": "deploy-aws-eks-workloads",
       "name": "Deploy Aws Eks Workloads",
-      "description": "Deploy, scale, and govern cloud-native application workloads on Amazon EKS using SOTA 2026-2027 AWS standards. Use when configuring Karpenter v1.0+ declarative NodePools, EKS Pod Identity associations, AWS VPC Lattice Gateway API routes, ADOT telemetry pipelines, ECR image verification, and GitOps delivery pipelines on AWS.",
+      "description": "Deploy Amazon EKS workloads with Karpenter v1.0+ NodePools, EKS Pod Identity, VPC Lattice Gateway API routes, ADOT telemetry, ECR scanning, and ArgoCD GitOps. Use when shipping production EKS services.",
       "tags": [
         "platform",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "add-telemetry-instrumentation",
       "name": "Add Telemetry Instrumentation",
-      "description": "Add or update logging, metrics, and tracing by following the repo's observability patterns and OpenTelemetry (OTel) GenAI Semantic Conventions. Use when a service, feature, endpoint, job, or integration needs operational visibility — including AI/LLM features requiring token-level tracing (gen_ai.usage.tokens, gen_ai.response.model, TTFT), kernel-level eBPF socket telemetry, and MWMBR SLI recording rules.",
+      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability.",
       "tags": [
         "platform",
         "pack"
@@ -135,7 +135,7 @@
     {
       "id": "configure-mcp",
       "name": "Configure Mcp",
-      "description": "Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.",
+      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
       "tags": [
         "agent",
         "pack"
@@ -177,7 +177,7 @@
     {
       "id": "supply-chain-security",
       "name": "Supply Chain Security",
-      "description": "Implement software supply chain security by generating SBOMs (CycloneDX/SPDX), enforcing SLSA build provenance levels, integrating artifact signing (Sigstore), and maintaining VEX context for vulnerability management. Use when hardening CI/CD pipelines, generating per-build inventory, achieving SLSA Level 2 or 3 compliance, or auditing third-party dependencies including MCP server registries.",
+      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.",
       "tags": [
         "platform",
         "pack"

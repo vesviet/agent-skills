@@ -1,6 +1,6 @@
 ---
 name: reverse-engineer-binary
-description: Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandboxes to recover logic, discover vulnerabilities, and produce verifiable REA evidence ledgers. Use when analyzing untrusted binaries, auditing closed-source dependencies, inspecting firmware, or reverse engineering protocols.
+description: Deconstruct compiled binaries, protocols, and bytecode inside air-gapped sandboxes to recover logic, trace vulnerabilities, and build REA evidence ledgers. Use when auditing closed-source binaries.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'create_file', 'search_code', 'execute_command', 'run_tests', 'run_linter']
 ---
@@ -92,13 +92,14 @@ Format results into a structured Reverse Engineering Artifact (REA) ledger:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Run the suspect binary quickly on host with `--network=host` because we're behind a firewall." | Host execution & network access invite immediate breakout/beaconing; isolate strictly inside `--network=none --read-only CAP_DROP=ALL` Tier 2/3 sandboxes. |
+| "Decompile the compiled binary even though readable source code exists in the repo." | Violates Source Code Presence Guard; audit readable source directly instead of wasting cycles on disassembly. |
+| "Include a working exploit script / keygen POC so the dev team understands severity." | Authoring weaponized exploit payloads or DRM bypasses violates Defensive Ethics; demonstrate defects via offsets, traces, and root cause only. |
+| "Skip virtual addresses and disassembly snippets — summarize the bug from AI decompiler intuition." | Unverified speculative assertions fail REA ledger rigor; verify calling conventions, exact virtual offsets, and raw assembly semantics. |
+
 
 ## Failure Modes
 
@@ -123,12 +124,12 @@ When completing binary analysis or protocol reverse engineering, emit:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Run the suspect binary quickly on host with `--network=host` because we're behind a firewall." | Host execution & network access invite immediate breakout/beaconing; isolate strictly inside `--network=none --read-only CAP_DROP=ALL` Tier 2/3 sandboxes. |
-| "Decompile the compiled binary even though readable source code exists in the repo." | Violates Source Code Presence Guard; audit readable source directly instead of wasting cycles on disassembly. |
-| "Include a working exploit script / keygen POC so the dev team understands severity." | Authoring weaponized exploit payloads or DRM bypasses violates Defensive Ethics; demonstrate defects via offsets, traces, and root cause only. |
-| "Skip virtual addresses and disassembly snippets — summarize the bug from AI decompiler intuition." | Unverified speculative assertions fail REA ledger rigor; verify calling conventions, exact virtual offsets, and raw assembly semantics. |
+
+- **Run the suspect binary quickly on host with `--network=host` because we're behind a firewall** — Host execution & network access invite immediate breakout/beaconing
+- **Decompile the compiled binary even though readable source code exists in the repo** — Violates Source Code Presence Guard
+- **Include a working exploit script / keygen POC so the dev team understands severity** — Authoring weaponized exploit payloads or DRM bypasses violates Defensive Ethics
+- **Skip virtual addresses and disassembly snippets — summarize the bug from AI decompiler intuition** — Unverified speculative assertions fail REA ledger rigor
+
 
 ## Checklist
 

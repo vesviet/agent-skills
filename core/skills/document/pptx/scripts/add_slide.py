@@ -76,12 +76,43 @@ def duplicate_slide(unpacked_dir: Path, source_slide_num: int, target_slide_num:
     print(f"[add_slide.py] Successfully created slide{target_slide_num}.xml (Id: {new_slide_id}, rId: {new_rid})")
 
 
+def _self_test() -> int:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        slides = root / "ppt" / "slides"
+        (slides / "_rels").mkdir(parents=True)
+        (root / "ppt" / "_rels").mkdir(parents=True)
+        (slides / "slide1.xml").write_text("<p:sld/>", encoding="utf-8")
+        (slides / "_rels" / "slide1.xml.rels").write_text("<Relationships/>", encoding="utf-8")
+        (root / "[Content_Types].xml").write_text("<Types></Types>", encoding="utf-8")
+        (root / "ppt" / "_rels" / "presentation.xml.rels").write_text(
+            '<Relationships><Relationship Id="rId1" Target="slides/slide1.xml"/></Relationships>',
+            encoding="utf-8",
+        )
+        (root / "ppt" / "presentation.xml").write_text(
+            '<p:presentation><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst></p:presentation>',
+            encoding="utf-8",
+        )
+        duplicate_slide(root, 1, 2)
+        assert (slides / "slide2.xml").is_file()
+        assert "slide2.xml" in (root / "[Content_Types].xml").read_text(encoding="utf-8")
+    print("add_slide.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Duplicate a slide layout inside an unpacked PPTX directory.")
-    parser.add_argument("unpacked_dir", type=Path, help="Root path of unpacked PPTX directory")
-    parser.add_argument("--from-slide", type=int, required=True, help="Source slide number to clone")
-    parser.add_argument("--to-slide", type=int, required=True, help="New target slide number")
+    parser.add_argument("unpacked_dir", nargs="?", default=None, type=Path, help="Root path of unpacked PPTX directory")
+    parser.add_argument("--from-slide", type=int, default=None, help="Source slide number to clone")
+    parser.add_argument("--to-slide", type=int, default=None, help="New target slide number")
+    parser.add_argument("--self-test", action="store_true", help="Run offline self-test and exit 0")
     args = parser.parse_args()
+
+    if args.self_test:
+        return _self_test()
+    if args.unpacked_dir is None or args.from_slide is None or args.to_slide is None:
+        parser.error("unpacked_dir, --from-slide, and --to-slide are required")
 
     duplicate_slide(args.unpacked_dir.resolve(), args.from_slide, args.to_slide)
     return 0

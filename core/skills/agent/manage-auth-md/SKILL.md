@@ -1,7 +1,7 @@
 ---
 name: manage-auth-md
 description: Use when creating, updating, or auditing the /auth.md file at the repository or domain root to ensure agentic registration discovery compliance with WorkOS and isitagentready.com standards.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -92,27 +92,29 @@ on-call engineer, emit:
 
 - **`contracts/schemas/edge-deployment-spec.json`** listing the served path (`/auth.md`), the content type, and the list of registration endpoints declared.
 - **`contracts/schemas/api-contract-spec.json`** describing each registration endpoint (HTTP method, path, expected payload) so the deployment agent can validate before serving.
+- **`contracts/schemas/compliance-report.json`** recording `isitagentready.com` discovery readiness score, failing metadata checks, and remediation verification.
 - For human-readable reports, a markdown diff of the file with the previous version is sufficient.
 
 Skip emission for trivial typo fixes that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Summarize auth verbally in README instead of hosting exact `/auth.md` discovery fields." | WorkOS/isitagentready.com compliance requires exact markdown headings and registration contract at `/auth.md`. |
+| "List manual human support emails as the agent onboarding flow instead of OAuth/DCR URLs." | Machine clients need explicit token, authorization, JWKS, and dynamic client registration endpoints. |
+| "Document scopes in `/auth.md` that mismatch live OAuth server metadata." | Cross-verify `/auth.md` against `/.well-known/oauth-authorization-server` (`compliance-report.json`). |
+
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+
+- Missing `/auth.md` root route or non-compliant heading/registration phrase
+- Incomplete OAuth2 PKCE / DCR / JWKS endpoints forcing manual human intervention
+- Scope or grant-type mismatch between `/auth.md` and live IdP metadata
+- Missing `contracts/schemas/compliance-report.json` verification proof
+
 
 ## Failure Modes
 

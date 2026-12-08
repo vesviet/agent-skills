@@ -2,7 +2,7 @@
 name: review-service
 description: Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---
 
 # Review Service
@@ -52,17 +52,22 @@ See `references/review-service-patterns.md` for review artifact, output format, 
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
-| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+| "Mark the service release-ready because unit tests pass — SLOs can wait." | Service review audits runtime readiness: SLO error budgets, migrations, dependencies, SBOM, and rollback. |
+| "Approve cross-service schema/contract changes without backward-compatibility checks." | Verify forward/backward compatibility, N-1 deploy tolerance, and feature-flag kill switches. |
+| "Ignore resilience or failure-injection readiness before high-risk launches." | Confirm chaos/failover posture, secret rotation boundaries, and alert runbooks. |
+
 
 ## Red Flags
 
-- Rubber-stamp code reviews
-- Non-conventional commit messages
-- Missing service navigation context
-- No troubleshooting runbooks
+
+- Approving release readiness on unit-test pass without SLO/observability checks
+- Forward-incompatible DB migrations or contract changes without rollback plan
+- Missing SBOM / vulnerability / secret-exposure posture for production deploy
+- Single-point dependencies lacking circuit breakers or graceful degradation
+
 
 ## Failure Modes
 

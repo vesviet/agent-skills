@@ -1,6 +1,6 @@
 ---
 name: manage-mmo-assets
-description: Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using Role-Based Access Control (RBAC), RFC 6238 2FA/TOTP programmatic generation, Vault secret storage, and VCC isolation with BIN diversity. Use when onboarding new ad accounts, sharing BMs with team members, auditing asset health, or recovering from a cascading ban incident.
+description: Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automation, Vault secrets, and isolated BINs. Use when onboarding ad accounts or isolating cascading ban risk.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---
@@ -114,7 +114,7 @@ Skip emission for local asset lookups that do not cross role boundaries.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
 | "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |

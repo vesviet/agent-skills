@@ -1,7 +1,7 @@
 ---
 name: manage-api-catalog
 description: Use when publishing and maintaining RFC 9727 API Catalog registries for automated API discovery by agents, developer tools, and client SDKs.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch', 'http_get', 'http_post', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, fetch, http_get, http_post]
 version: 1.0.0
 ---
 
@@ -97,21 +97,22 @@ Skip emission for routine single-entry additions that do not cross a role bounda
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Return plain JSON arrays at `/.well-known/api-catalog` instead of RFC 9727 Linkset." | RFC 9727 requires `application/linkset+json` with standard `service-desc` / `service-doc` relations. |
+| "Point `service-desc` links at stale v1 drafts or HTML marketing pages." | Every `service-desc` URI must resolve to a valid machine-readable OpenAPI/AsyncAPI document. |
+| "Omit HTTP `Link` discovery headers or wrong `Content-Type` profile parameters." | Verify exact RFC 9727 headers and live URL resolution before shipping. |
+
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+
+- Serving non-standard JSON instead of RFC 9727 `application/linkset+json`
+- Dead, redirecting-to-login, or HTML-only `service-desc` specification targets
+- Missing `rel="api-catalog"` HTTP Link discovery advertisement
+- Unvalidated catalog links against live deployed OpenAPI/AsyncAPI specs
+
 
 ## Failure Modes
 

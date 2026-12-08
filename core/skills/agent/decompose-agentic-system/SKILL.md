@@ -1,6 +1,6 @@
 ---
 name: decompose-agentic-system
-description: Architect recursive system and task decomposition for large-scale multi-agent architectures (100+ files, 50K+ tokens), DAG dependency trees, disk-backed persistent planning (planning-with-files), anti-context-rot mechanisms, NHI autonomy-tier classification, and policy-as-code fitness functions. Use when scoping complex multi-agent workflows, establishing durable markdown planning, isolating agent blast radiuses, or preventing LLM context rot.
+description: Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent planning-with-files, NHI tiers, and policy fitness functions. Use when preventing context rot or scoping swarm blasts.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
 version: 1.0.0
 ---
@@ -61,7 +61,7 @@ When decomposition and planning architecture is established:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
@@ -104,3 +104,4 @@ When decomposition and planning architecture is established:
 - **agent-panel-meeting**: Convene multi-agent expert panels to debate high-stakes architectural options
 - **ai-risk-assessment**: Assess safety, compliance, and failure risks of autonomous agent systems
 - **plan-technical-delivery**: Translate architectural DAGs into sprint implementation milestones
+- Companion reference: `references/recursive-decomposition-and-persistent-planning.md`

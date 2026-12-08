@@ -51,15 +51,22 @@ limitations under the License.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Hardcode calculated totals as static values instead of Excel formulas." | Zero hardcoded outputs: every summary, ratio, and subtotal must be a live formula. |
+| "Assume generated formulas evaluate cleanly without running LibreOffice `recalc.py`." | Always run `recalc.py` to enforce the Zero Formula Error invariant (`#REF!`, `#NAME?`, `#VALUE!`). |
+| "Load 100MB workbooks fully in memory instead of streaming `read_only`/`write_only`." | Two-pass inspection and streaming openpyxl prevent OOM crashes on large workbooks. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Static hardcoded numbers where dynamic Excel formulas are required
+- Workbook containing `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, or `#N/A` errors
+- Skipping `recalc.py` verification after injecting formulas
+- Unformatted currencies/percentages or truncated column widths hiding values (`###`)
+
 
 ## Failure Modes
 

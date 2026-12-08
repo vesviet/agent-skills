@@ -7,1393 +7,1393 @@
       "type": "skill-md",
       "description": "Abstracts hardware-agnostic input action mappings, chorded and buffered inputs, radial analog dea...",
       "url": "core/skills/gamedev/abstract-input-actions/SKILL.md",
-      "digest": "sha256:3e5aad9e5a63fd972ed444a2db32aaf4b2615f2199b38183ba2c6a6d32afe857"
+      "digest": "sha256:b02ea856b3179c919e9405188335a4c2bb4dca502101df1b3285e9397b570291"
     },
     {
       "name": "accessibility-review",
       "type": "skill-md",
-      "description": "Audit UI for keyboard navigation, focus order, screen-reader labels, color contrast, motion prefe...",
+      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and...",
       "url": "core/skills/foundation/accessibility-review/SKILL.md",
-      "digest": "sha256:4be7943a56f4dad29847f732b8ffd7560c62bde63f0a6bdab01715899cdd1a3b"
+      "digest": "sha256:f81e58440419a12a053e3fb3ca446d40e049c8962692d5b3a393d5ec849a7ab2"
     },
     {
       "name": "add-api-endpoint",
       "type": "skill-md",
       "description": "Add or modify a service endpoint by updating the local API contract, boundary validation, handler...",
       "url": "core/skills/backend/add-api-endpoint/SKILL.md",
-      "digest": "sha256:7c47bd460ef7e8de44f929c433a0ec28afe5495b896d3db5a096f22e4a85cec2"
+      "digest": "sha256:572b90950916079a9109a746c27967c12e9d507c2598e2143fac8e31afd4bcfc"
     },
     {
       "name": "add-event-handler",
       "type": "skill-md",
-      "description": "Add or modify event publishers, consumers, or subscriber flows by following the repo's event cont...",
+      "description": "Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and deliver...",
       "url": "core/skills/backend/add-event-handler/SKILL.md",
-      "digest": "sha256:004aa15cbf738fa307854aeb809a15a8353b37ff69dee1dae9f6a7ca9c6834ae"
+      "digest": "sha256:cbc92322f4f14a3023d5f743d42c2b78a86bec12388a8083c2b3f0aa64dfe106"
     },
     {
       "name": "add-page-route",
       "type": "skill-md",
       "description": "Add or modify a page, screen, or route by following the repo's navigation, data-loading, layout,...",
       "url": "core/skills/frontend/add-page-route/SKILL.md",
-      "digest": "sha256:07e73d145518e7f51f75cf5a70b3d35289f723871148a3d66aee9feaae00b951"
+      "digest": "sha256:f3d4cffb7331a702f9b47f29bc8d2a471e3f64e25c154598f4d59530cf1948fd"
     },
     {
       "name": "add-service-client",
       "type": "skill-md",
       "description": "Add or modify a service-to-service client or downstream integration by following the repo's trans...",
       "url": "core/skills/backend/add-service-client/SKILL.md",
-      "digest": "sha256:5581333b6df6a5ba9fb8d8249004fbe0277c03c05d8a29578fc48ce50c67ee63"
+      "digest": "sha256:0235ce70c5e18268eb2efbde82e2eebafdb72954adbdd9df3817c94c523c1302"
     },
     {
       "name": "add-telemetry-instrumentation",
       "type": "skill-md",
-      "description": "Add or update logging, metrics, and tracing by following the repo's observability patterns and Op...",
+      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI convent...",
       "url": "core/skills/platform/add-telemetry-instrumentation/SKILL.md",
-      "digest": "sha256:b3bb37e8d9082fb2619acd5d8a441d02d8a40fa74b1513fd6fcd14260ccc0c8f"
+      "digest": "sha256:bdcd77b979a0cbde4eba51e3a5d99a759cd209aa2ac240dc57b196cbe8edacaa"
     },
     {
       "name": "add-ui-component",
       "type": "skill-md",
       "description": "Add or evolve a reusable UI component by following the repo's design system, composition patterns...",
       "url": "core/skills/frontend/add-ui-component/SKILL.md",
-      "digest": "sha256:14843fa1efb36b594dc019663db02ef34c8e8f7c6aa64dcf517f62ff033674a2"
+      "digest": "sha256:92b6ebbe5c068c04322107d511f623ec82630e75775ef21c135540a76d053053"
     },
     {
       "name": "agent-a2a-protocol",
       "type": "skill-md",
-      "description": "Implement the full A2A 1.0 task lifecycle including Agent Card discovery, JSON-RPC invoke/stream,...",
+      "description": "Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progre...",
       "url": "core/skills/agent/agent-a2a-protocol/SKILL.md",
-      "digest": "sha256:594a99d15e19a27d58cab14e4408a3f3eca3a229dd679ed373c4d3408aa703bf"
+      "digest": "sha256:c64d893f8d9786a5c844f79db251bd86915eb9a2465d527681e30580da85e24d"
     },
     {
       "name": "agent-context-management",
       "type": "skill-md",
       "description": "Manage working context across long or multi-step agent tasks by tracking user intent, current pha...",
       "url": "core/skills/agent/agent-context-management/SKILL.md",
-      "digest": "sha256:aad4be37293f79c119906066c1a819262d3d45da3eff37fc2deac784348b3452"
+      "digest": "sha256:cb319672b83fb39aa7467b6c9397735e815b48ec0041be941d236d9811f1ecc3"
     },
     {
       "name": "agent-delegation",
       "type": "skill-md",
-      "description": "Delegate scoped sub-tasks from a supervisor agent to specialist worker agents using structured A2...",
+      "description": "Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against...",
       "url": "core/skills/agent/agent-delegation/SKILL.md",
-      "digest": "sha256:6988ba06c1b85c08e1300d28318a2d65ddc29310eaeff9a13ae79cfa95284579"
+      "digest": "sha256:ebeb024a2429c03ec3b3d573ce8ba3133390e5efcdc337a99ee91fb32cf88f50"
     },
     {
       "name": "agent-evaluation",
       "type": "skill-md",
       "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics...",
       "url": "core/skills/ai-agent/agent-evaluation/SKILL.md",
-      "digest": "sha256:3658503f263c92939b54578a812d9f4c270c33538cac2b57165aba3b5b273c2c"
+      "digest": "sha256:dbe3add171fb650c98bf607890a4a5abe8bbead9bef71431b6a443a7fea80c8a"
     },
     {
       "name": "agent-graph-orchestration",
       "type": "skill-md",
       "description": "Model multi-phase delivery as a directed graph with parallel branches, phase gates, and A2A deleg...",
       "url": "core/skills/agent/agent-graph-orchestration/SKILL.md",
-      "digest": "sha256:061a8f979ec784121d3a3796ac83813b730cee20b4cfe0e9c50115f3010f4cce"
+      "digest": "sha256:709ca6dc894195774227e75ee3a8e23ebe940295b001b5ade7f237b1fd936a9f"
     },
     {
       "name": "agent-handoff",
       "type": "skill-md",
-      "description": "Produce concise agent handoffs, status updates, and completion summaries that preserve phase stat...",
+      "description": "Produce concise agent handoffs and status summaries preserving phase state, decisions, changed fi...",
       "url": "core/skills/agent/agent-handoff/SKILL.md",
-      "digest": "sha256:4d405fefd15864d88022f9b69df5c430c7d39e24f1828b33d02b2fa089c6eca8"
+      "digest": "sha256:d89edf363090bb931be1185c346b3e12098a703a05c2fbd1d9623aeda8687201"
     },
     {
       "name": "agent-memory-compaction",
       "type": "skill-md",
       "description": "Use when compacting long-running agent conversation context into an anchored 10-slot working stat...",
       "url": "core/skills/agent/agent-memory-compaction/SKILL.md",
-      "digest": "sha256:db7780369620ace4548f4a8b7a42e85d0e8a83ce954327e29d553a4cf6ee82a0"
+      "digest": "sha256:bf22bcaf7c83b4bd9345caf4a0bc749d122e36e22fe2276064ebf64bf7f62c33"
     },
     {
       "name": "agent-model-routing",
       "type": "skill-md",
       "description": "Select the most cost-effective model for each task or sub-task based on complexity, risk tier, an...",
       "url": "core/skills/agent/agent-model-routing/SKILL.md",
-      "digest": "sha256:5021d7a0704cee370358d35f373843a531779ae1f854d49a4979e510c8fcb5ca"
+      "digest": "sha256:3fa3a1f6b0ab5fb7c3dbef149ee330719a2f91cce35acd3c6795e3be942e8e12"
     },
     {
       "name": "agent-observability",
       "type": "skill-md",
-      "description": "Trace agent reasoning chains, tool call sequences, context injections, and token costs to enable...",
+      "description": "Trace agent reasoning chains, tool calls, context injections, and token costs for debugging and a...",
       "url": "core/skills/agent/agent-observability/SKILL.md",
-      "digest": "sha256:97ca6e6d0de990bac5e7a49d7a168a36429e4d10a66b22a4160cd8afa5e5b32e"
+      "digest": "sha256:4286e34a20386c892224c1a721a5d0da72f291ba84c173a739ca8c725d757dde"
     },
     {
       "name": "agent-panel-meeting",
       "type": "skill-md",
       "description": "Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, o...",
       "url": "core/skills/agent/agent-panel-meeting/SKILL.md",
-      "digest": "sha256:47b12d327308bcea9157bd36033e3d3d4f6bdf81bd29a913959b1a6b92b4167e"
+      "digest": "sha256:7ad798877493513b76743f47f3c71a3d7ae97ca9f52fc34da3d5dc9dc4ccb935"
     },
     {
       "name": "agent-prompt-lifecycle",
       "type": "skill-md",
-      "description": "Manage prompt assets through their full lifecycle including versioning, evaluation against golden...",
+      "description": "Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout acro...",
       "url": "core/skills/agent/agent-prompt-lifecycle/SKILL.md",
-      "digest": "sha256:68257ffe3ae0ff73efef5781f37a6f8a4766814bb3a74282ade4d309e316357a"
+      "digest": "sha256:6b67934dc7ed53f91acbcb42dded4b8d92a491875ad0f45c15772b0024527fbb"
     },
     {
       "name": "agent-quality-gate",
       "type": "skill-md",
-      "description": "Run and interpret repository quality gates for agent-delivered changes, including validators, lin...",
+      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spa...",
       "url": "core/skills/agent/agent-quality-gate/SKILL.md",
-      "digest": "sha256:f8f814f52b69a0a3fe8c31d2db69cd9f38c2e0e5e24e8eb33f0d65a1a439a481"
+      "digest": "sha256:c87a4d0de1a9294fa7d365647962b1d11318a50c72cdfe09209e0cd136b75907"
     },
     {
       "name": "agent-semantic-memory",
       "type": "skill-md",
-      "description": "Read from and write to persistent memory stores so agents retain codebase patterns, past fixes, a...",
+      "description": "Read and write persistent memory stores so agents retain repo conventions, past fixes, and archit...",
       "url": "core/skills/agent/agent-semantic-memory/SKILL.md",
-      "digest": "sha256:2ece107e7275e3123eef52763751b228bffac7abb34772bf414561eae652c071"
+      "digest": "sha256:427c4b61a2c66e882771c1537cc9a94e4b0ee504c9f06b8f3d378eb6f728b44d"
     },
     {
       "name": "agent-tool-orchestration",
       "type": "skill-md",
-      "description": "Plan and sequence agent tool use by enforcing action-boundaries policies, freezing writable path...",
+      "description": "Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-stri...",
       "url": "core/skills/agent/agent-tool-orchestration/SKILL.md",
-      "digest": "sha256:00c4f41c1129ed8ec96fb7709685820db37251d3606cae3ac8e2c08158ce9bdc"
+      "digest": "sha256:90414948d24fc35be1fd5f763221e59c9866ef73a00df84b0a4c4db9f9f40291"
     },
     {
       "name": "agents-sdk",
       "type": "skill-md",
-      "description": "Builds, deploys, and maintains stateful AI agents on Cloudflare Workers and Durable Objects using...",
+      "description": "Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC,...",
       "url": "core/skills/platform/agents-sdk/SKILL.md",
-      "digest": "sha256:72142c428a19780e68b65fc32fff868ef9a05162ea51d9a70800d6aa2eae37d6"
+      "digest": "sha256:bbc6fe7972bf2d5f6f9bda59bf9d82e46d9458f74a4c8fe725aab1a88c207bde"
     },
     {
       "name": "ai-risk-assessment",
       "type": "skill-md",
-      "description": "Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 Gen...",
+      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and...",
       "url": "core/skills/foundation/ai-risk-assessment/SKILL.md",
-      "digest": "sha256:58476bad8069594a75eefd18f4e90300594cb01661a7f6ab3c04b0387c41eb1d"
+      "digest": "sha256:8ba6f4fd33262dbe331c921b2d503313a229b2438b7cd0b48c7d90b7b5743ced"
     },
     {
       "name": "analyze-business-requirements",
       "type": "skill-md",
       "description": "Analyze and write business requirements by making actors, business rules, state transitions, exce...",
       "url": "core/skills/meetings-analysis/analyze-business-requirements/SKILL.md",
-      "digest": "sha256:0d34c71aa3b93f8cfcbf2ac027ec1624d52856c2d9ec624c9439ec67771a21a5"
+      "digest": "sha256:5fe8067812aaa9c86018a8f53673402de9b299b65abc124c6f7f394ce3ed8a3d"
     },
     {
       "name": "analyze-campaign-roi",
       "type": "skill-md",
       "description": "Measure conversion rates, organic search traffic, and CPA of generated content. Use when launchin...",
       "url": "core/skills/mmo/analyze-campaign-roi/SKILL.md",
-      "digest": "sha256:a5edf82933cb8d47fa5785b331a94db635c9d0ea9a54d4bd64743973f37742b2"
+      "digest": "sha256:4d23fccde8973c9812529a1c02df15f9e58b012b54e55b9f81bbd48f2a3f536c"
     },
     {
       "name": "analyze-data",
       "type": "skill-md",
-      "description": "Explore analytical datasets using DuckDB/Polars, query canonical Semantic Metric Catalogs (dbt Me...",
+      "description": "Analyze datasets with DuckDB/Polars and canonical Metric Catalogs (MetricFlow/Ossie), detect drif...",
       "url": "core/skills/meetings-analysis/analyze-data/SKILL.md",
-      "digest": "sha256:98aff93438dcb4d37fd7884f01ef34b7e7b83942b85c8ac332ac478f2a181ff4"
+      "digest": "sha256:388f2fe0081bcdb06344bbfd8fdb8268cc7af92877b527209143312fc27de752"
     },
     {
       "name": "anti-ui-slop-finish-gate",
       "type": "skill-md",
       "description": "Use when conducting pre-staging UI finish reviews, enforcing 100% interaction state coverage, and...",
       "url": "core/skills/frontend/anti-ui-slop-finish-gate/SKILL.md",
-      "digest": "sha256:16baeae994855ec2078d8729a30e9f89d7fbb042003b7a6526a9544b6b2c78a6"
+      "digest": "sha256:06b978daaba154b1f45c046359804f1aaf5f272c68b97de652c3df43b02ff832"
     },
     {
       "name": "architect-ecs-systems",
       "type": "skill-md",
       "description": "Architect data-oriented Entity Component System (ECS) architectures, archetype storages, and cach...",
       "url": "core/skills/gamedev/architect-ecs-systems/SKILL.md",
-      "digest": "sha256:8ca5fb9f82996cfadee3b06741d64c4e07954fb87fc50c99c37ff16f0a42abb4"
+      "digest": "sha256:0b8a613e78a358d39b53ac88cf295f974eac24fbf3cb72ddc0b3f7421bb38570"
     },
     {
       "name": "architect-mcp-server",
       "type": "skill-md",
-      "description": "Architect enterprise-grade Model Context Protocol (MCP) servers, tool surfaces, schemas, transpor...",
+      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP...",
       "url": "core/skills/agent/architect-mcp-server/SKILL.md",
-      "digest": "sha256:ec7e26dca1387cfb86f32d02a61251aceddd4ffcabadf978f217e175307f2787"
+      "digest": "sha256:9b8605d3f67af0573c44697a2ff8459f8e23e3759319567a2f251d5d5d4cd3bb"
     },
     {
       "name": "audit-ai-compliance",
       "type": "skill-md",
       "description": "Use when auditing AI systems, agentic workflows, or automated decision engines for compliance wit...",
       "url": "core/skills/legal-compliance/audit-ai-compliance/SKILL.md",
-      "digest": "sha256:87307201c6baad81c45ef0f6199227edc48e131a0d8ac90a35d7932590967f12"
+      "digest": "sha256:eb69f2b79bd9316c6a88fff8fec007b018632090edffb4a38b9330fe9e2e6f11"
     },
     {
       "name": "audit-content",
       "type": "skill-md",
-      "description": "Run a structured content refresh cycle on an existing published piece — audit current performance...",
+      "description": "Run structured refreshes on published articles—audit decay metrics, research current primary sour...",
       "url": "core/skills/content/audit-content/SKILL.md",
-      "digest": "sha256:949bcc8029d1b644d6a32b84127d05753f9df13c09fe7261e9b3223c508405bd"
+      "digest": "sha256:c42c4ea47aa014e9a7579d5cf07317dc49a98ba7d2d1615e6300ad62a3697e5a"
     },
     {
       "name": "audit-technical-article",
       "type": "skill-md",
-      "description": "Audit a technical article or series part on authority-blog/learn against the 7 Technical Content...",
+      "description": "Audit authority-blog/learn technical posts against all 7 Technical Content Gates 2027 (answer-fir...",
       "url": "overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md",
-      "digest": "sha256:628c11824c9afc5a77fd60fb78b994e45e141c78d060f93daa43e9b794418756"
+      "digest": "sha256:325d406611131805658b6ea885a38f94707ff981996cf7ba2979d42969fd1d23"
     },
     {
       "name": "audit-technical-seo",
       "type": "skill-md",
-      "description": "Audit crawl budgets, search and AI bot access in robots.txt (Googlebot, Bingbot, OAI-SearchBot, P...",
+      "description": "Audit site crawlability—robots.txt AI crawlers (OAI-SearchBot, PerplexityBot), XML sitemaps, cano...",
       "url": "core/skills/seo/audit-technical-seo/SKILL.md",
-      "digest": "sha256:8a168cdc3196db4747fe27f8e29cb2dd7d3caeac0e436fd8e1e74c3829fb3580"
+      "digest": "sha256:d9be6b0dbb88973b36c9db2ced9cf51073bde26dc01685eeda521bd297c656c0"
     },
     {
       "name": "author-agent-skills",
       "type": "skill-md",
-      "description": "Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill...",
+      "description": "Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier p...",
       "url": "core/skills/agent/author-agent-skills/SKILL.md",
-      "digest": "sha256:7d769c3aa069f9ae6042aa7f07a4afeb46caaa9813b9ff110659b2e405f36430"
+      "digest": "sha256:014a6451222a41cf89943623398b399921e174c7bf871b749ee3b51c1ed57eed"
     },
     {
       "name": "author-game-ai",
       "type": "skill-md",
-      "description": "Authors modular game AI architectures using Behavior Trees (BT), shared and local blackboards, Ut...",
+      "description": "Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, loca...",
       "url": "core/skills/gamedev/author-game-ai/SKILL.md",
-      "digest": "sha256:f694745cd2ece4020ba6d793df8fb221b544287b129849b4ebd15a145b3938dc"
+      "digest": "sha256:aaf78715a80bcd07ddaa3cbd7b688ad17c87c62f1d859c3c4fe8d72c93b7aa88"
     },
     {
       "name": "automate-game-publishing",
       "type": "skill-md",
       "description": "Automate headless cross-platform game builds, Steamworks SteamPipe depot uploads, itch.io Butler...",
       "url": "core/skills/gamedev/automate-game-publishing/SKILL.md",
-      "digest": "sha256:737e15151275e356c7350e4c155f2d3b35a00ef53d0465b746d4839e2d6a7b7c"
+      "digest": "sha256:72ed2ca33391567d547b606ad5a443da57fe040453c55139afd16b76fc677812"
     },
     {
       "name": "aws-infrastructure",
       "type": "skill-md",
-      "description": "Provision, configure, and optimize AWS cloud infrastructure via OpenTofu state KMS encryption, Cr...",
+      "description": "Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottle...",
       "url": "core/skills/platform/aws-infrastructure/SKILL.md",
-      "digest": "sha256:4c505ea8c3836cc604f1361de0a3349f4fac3b14ba1355bc7c27001c951337fa"
+      "digest": "sha256:4e2333522ecedc3729920883715a28bb341145b1cf2144c2fa3fe6556f71ec9e"
     },
     {
       "name": "build-credit-scorecard",
       "type": "skill-md",
       "description": "Use when building regulatory credit risk scorecards, performing monotonic WOE binning, evaluating...",
       "url": "overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md",
-      "digest": "sha256:4d7223ccd351d8fec17d91a2e588c01bafa5266d7fafa289481ace37aba3b745"
+      "digest": "sha256:e21b97c05b71bc83d9c4edb55685119a25e22bb3857dc932ecabb7adf52707db"
     },
     {
       "name": "build-data-pipeline",
       "type": "skill-md",
-      "description": "Design and implement transactional lakehouse pipelines (Iceberg v3/Delta 4.4), enforce ODCS v3.2....",
+      "description": "Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snap...",
       "url": "core/skills/security-data/build-data-pipeline/SKILL.md",
-      "digest": "sha256:603530c8f20450166aeb1bffd03f1f1bd3dc8d0c617999b4ca5ed76fac178d73"
+      "digest": "sha256:6d8d4097893d19e95f76f7ddaca46aa1c4fe013daedc385d61acfcac98f4a6ef"
     },
     {
       "name": "build-game-ui-ux",
       "type": "skill-md",
-      "description": "Builds responsive game UI and HUD architectures featuring multi-resolution canvas scaling, 9-slic...",
+      "description": "Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobil...",
       "url": "core/skills/gamedev/build-game-ui-ux/SKILL.md",
-      "digest": "sha256:8a10839ff52f958359d2b41d9cdd4af2d78cd4f2b89c934a4a22ed11949e332f"
+      "digest": "sha256:8cc858770cc1b7a442a02030eadb12051a5e2d7737626eca388344013f9d7e8f"
     },
     {
       "name": "build-mcp-server",
       "type": "skill-md",
       "description": "Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend...",
       "url": "core/skills/backend/build-mcp-server/SKILL.md",
-      "digest": "sha256:0b2f0e1d37c58e36565d878103d49fb7e07c7a16bb7c212d46d344384c9d28d6"
+      "digest": "sha256:5f936c8c3c6a5ee6d4176b095bec6ad1702e7a31eb151f9ddafb2c76a9a2deac"
     },
     {
       "name": "build-story-map",
       "type": "skill-md",
-      "description": "Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swi...",
+      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Meth...",
       "url": "core/skills/product/build-story-map/SKILL.md",
-      "digest": "sha256:5a0bb84583d906c154df4912f96a28a1681a2b54f65cdaa16e5046d0664472db"
+      "digest": "sha256:876423e405e1ffb23a88dfa14020b12c4b6966bf662f8e06753dfcf060bd119a"
     },
     {
       "name": "cloudflare-email-service",
       "type": "skill-md",
-      "description": "Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routin...",
+      "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability...",
       "url": "core/skills/platform/cloudflare-email-service/SKILL.md",
-      "digest": "sha256:615731c3198faf66fe4df6427afe25f87fa7f34e5414689912594d165ad090e6"
+      "digest": "sha256:3026bd95ec8b357612acc839d2230b1716eba2c2161bd0873cfce40f1fd60c9c"
     },
     {
       "name": "combinatorial-testing",
       "type": "skill-md",
       "description": "Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering paramete...",
       "url": "core/skills/foundation/combinatorial-testing/SKILL.md",
-      "digest": "sha256:be5ed9c2283ec3aba12e78709a47594456e346ca016a028bc075d19423d6a1b6"
+      "digest": "sha256:37ca853d54598f3b0a3630e4d1149368ea3bcf95faf34301a500424715381e7b"
     },
     {
       "name": "commit-code",
       "type": "skill-md",
       "description": "Validate and package a finished change into a clean commit by following repo-local validation, ge...",
       "url": "core/skills/repo-ops/commit-code/SKILL.md",
-      "digest": "sha256:4e2da989a5a14992016d07634eaf87dece262e1b9b6e8996c3cd801fbe15e997"
+      "digest": "sha256:49174dcc5e13ffbfc76e91a594d893665d1c087546f40867478cf89e2a43be6a"
     },
     {
       "name": "component-composition",
       "type": "skill-md",
       "description": "Architect scalable UI components using compound components, Radix-style asChild slot delegation,...",
       "url": "core/skills/frontend/component-composition/SKILL.md",
-      "digest": "sha256:6ad22effce9be968d7f9631ca79f89bfb54594d1752b857a4f3e66d1528d9212"
+      "digest": "sha256:70972d22976c2a33c7123e0656f81d27f81108784216fd629d205208fdebc96f"
     },
     {
       "name": "conduct-product-discovery",
       "type": "skill-md",
-      "description": "Run continuous, hypothesis-driven product discovery combining SVPG Four Product Risks (Value, Usa...",
+      "description": "Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), s...",
       "url": "core/skills/product/conduct-product-discovery/SKILL.md",
-      "digest": "sha256:e65dbaf1c233630ab2d30e9c13530d38d268c0b3fb868dcf374ee319aec98ede"
+      "digest": "sha256:92b7a52494ecdc2ec2d9f3a2eb5852075ab14dcadbb0a8cb0cf5b9e65ef0c596"
     },
     {
       "name": "conduct-research",
       "type": "skill-md",
-      "description": "Execute iterative, deeply-verified research to discover, validate, and synthesize complex informa...",
+      "description": "Execute multi-round, primary-source research using Citation DAG topology and Chain-of-Verificatio...",
       "url": "core/skills/foundation/conduct-research/SKILL.md",
-      "digest": "sha256:b02c089d900e7b1eed46a48efd6c4286e3153d7ad100500de0ca0ea304cc543f"
+      "digest": "sha256:e816143629103bb2ea9f1e63d07934934db61362757118cc9fe9e6bfc6c9d18e"
     },
     {
       "name": "configure-agent-commerce",
       "type": "skill-md",
-      "description": "Implements agentic commerce standards — x402 and Stripe's Machine Payments Protocol (MPP) for HTT...",
+      "description": "Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated pur...",
       "url": "core/skills/agent/configure-agent-commerce/SKILL.md",
-      "digest": "sha256:c04cdd84f445be193c80b5f094d672e494b66c16cf450a345aad2e036befa62f"
+      "digest": "sha256:4bab35e39589f056a178f954ce1758f5e4f5a808ce5d2833eaf176687471342f"
     },
     {
       "name": "configure-agent-headers",
       "type": "skill-md",
-      "description": "Exposes well-known agentic endpoints via RFC 8288 HTTP Link headers and optional DNS-AID SVCB rec...",
+      "description": "Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use...",
       "url": "core/skills/agent/configure-agent-headers/SKILL.md",
-      "digest": "sha256:e9f116823bb8f5ac611e4afaac14ea43a3b20b8360fc0a2856a6c3197312b686"
+      "digest": "sha256:80ee146d92a1fffd48b97406ea574b210f9ad65c71764e21d1470a111cf78842"
     },
     {
       "name": "configure-agent-skills",
       "type": "skill-md",
-      "description": "Creates and manages the agentskills.io manifest index at `/.well-known/agent-skills/index.json`,...",
+      "description": "Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SH...",
       "url": "core/skills/agent/configure-agent-skills/SKILL.md",
-      "digest": "sha256:838970e8595b21fef85688d6b3e5f72eff630ce6298f64771ff918fbf2d77710"
+      "digest": "sha256:b126a075ce57e40c06fa2c0989980103745046da21044355b8d8b2499d1ccb00"
     },
     {
       "name": "configure-ci-cd-pipeline",
       "type": "skill-md",
       "description": "Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permission...",
       "url": "core/skills/platform/configure-ci-cd-pipeline/SKILL.md",
-      "digest": "sha256:219bc21b589e4d01427a988d5c9c5f40686b5ea9b807fa9d985f7d2ba35439ae"
+      "digest": "sha256:be1edcf31994058aab96b12ea9e3edc32389ff325aa8397de47fa8466707d0bf"
     },
     {
       "name": "configure-llms-txt",
       "type": "skill-md",
-      "description": "Create and maintain the llms.txt and llms-full.txt files for a domain or project, making document...",
+      "description": "Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent dis...",
       "url": "core/skills/documentation/configure-llms-txt/SKILL.md",
-      "digest": "sha256:5661a4e89465d00131684302f761815b5aa958a7de297b4d4b4be7687ccbe13b"
+      "digest": "sha256:79e4798a4bd21735e47938fe1d37050857146d51fbb47f4d1e7f86be74ea20b5"
     },
     {
       "name": "configure-mcp",
       "type": "skill-md",
-      "description": "Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP brow...",
+      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, an...",
       "url": "core/skills/agent/configure-mcp/SKILL.md",
-      "digest": "sha256:20965edd67f2923ff8e641147e841b88d04fd7e9612e72796c8ea214ff3bc5e9"
+      "digest": "sha256:8fdacc2e23c4da7987b64e2695df9810a065c0126ccbd75fc8090c8955e1788f"
     },
     {
       "name": "configure-oauth-metadata",
       "type": "skill-md",
-      "description": "Configures well-known OAuth 2.0 and OpenID Connect discovery endpoints (`oauth-protected-resource...",
+      "description": "Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server,...",
       "url": "core/skills/agent/configure-oauth-metadata/SKILL.md",
-      "digest": "sha256:73f6bb77d7c5f5c7d8a0d8fac66787bb3fcdabd43f95a26f5ee3951fab6fe523"
+      "digest": "sha256:87f656291782204f4b731ac69a7e30575bf2516a9fb3e3471173a74fea15c600"
     },
     {
       "name": "configure-physics-collision",
       "type": "skill-md",
-      "description": "Configures deterministic fixed timestep tuning, Continuous Collision Detection (CCD), spatial que...",
+      "description": "Configure fixed-timestep simulation, Continuous Collision Detection (CCD), spatial query layers,...",
       "url": "core/skills/gamedev/configure-physics-collision/SKILL.md",
-      "digest": "sha256:80560ff7103ed8e0a8e6bc7ca4a9f11e6974e53f4ce5e6dfe74e8f0c34b6a812"
+      "digest": "sha256:d2400b39fb3386534e35f346143f4e1073420d4668050b17e87e945b3a2e7571"
     },
     {
       "name": "constraint-driven-development",
       "type": "skill-md",
-      "description": "Use when establishing non-negotiable quality constraints at project kickoff or milestone gates. D...",
+      "description": "Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcem...",
       "url": "core/skills/foundation/constraint-driven-development/SKILL.md",
-      "digest": "sha256:f69697afdf60ece739e6ae8916d89a84426ad3392bb7fc4eec564f1e96ffba08"
+      "digest": "sha256:fb7e78e94fdc375462ca0958af41f29a9b286147967211f9c673ab58e36dbbff"
     },
     {
       "name": "context-optimization",
       "type": "skill-md",
       "description": "Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplica...",
       "url": "core/skills/ai-agent/context-optimization/SKILL.md",
-      "digest": "sha256:10e51dba83074a1e225dbf9d3871e974a84c8fd39348f43bc5253dc3eedb3561"
+      "digest": "sha256:6b9e37c0780b6491d376c32c610f3e035cb127f48cb65006fd86f68e8c98e1ca"
     },
     {
       "name": "create-automation-script",
       "type": "skill-md",
       "description": "Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Ca...",
       "url": "core/skills/mmo/create-automation-script/SKILL.md",
-      "digest": "sha256:ff310b11cbec9afbb140917d41387b11b0a97499bb346be0d7a27923c2562366"
+      "digest": "sha256:6d09d9eb718fac40ddc12b952301efef4e5af159e0bf2a07f09f63bf22f88756"
     },
     {
       "name": "create-exercises",
       "type": "skill-md",
       "description": "Design educational assignments, practice tests, and quizzes following designated curriculum matri...",
       "url": "core/skills/education/create-exercises/SKILL.md",
-      "digest": "sha256:1124f8011ab610cc2603669dbc72b606dbda46df61bdf270b2c1de96d8e7d478"
+      "digest": "sha256:0d67b60d7b5f293489cc27b0ebbd0877af0356f45377d304278bc7cbe240f6f9"
     },
     {
       "name": "create-migration",
       "type": "skill-md",
       "description": "Create safe schema or data migrations by following the repo's local migration tool, naming rules,...",
       "url": "core/skills/foundation/create-migration/SKILL.md",
-      "digest": "sha256:2b757e7e6dd50095d6f3f41a602c4f6d048bc616fd09d5b49d052a22a62cc32b"
+      "digest": "sha256:53e95b4858ae3d283a7bd5f5a548bcd31bf2c8c0089231044ea1df3963fbd872"
     },
     {
       "name": "database-maintenance",
       "type": "skill-md",
-      "description": "Plan and execute operational data store and modern lakehouse maintenance, including Apache Iceber...",
+      "description": "Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifes...",
       "url": "core/skills/security-data/database-maintenance/SKILL.md",
-      "digest": "sha256:a30d740904486e1e72240979c56c1d09030d3dc7979ed3f665e3c02079ec6528"
+      "digest": "sha256:c2f943dfc903577e4ec4a14f6b7b597513f672887855aef5a035c839b5600663"
     },
     {
       "name": "debug-3d-scene",
       "type": "skill-md",
-      "description": "Debug 3D scene behavior by tracing scene graph structure, transforms, raycasting, decals, materia...",
+      "description": "Debug Three.js, React Three Fiber, WebGL, and WebGPU scenes by tracing scene graphs, transforms,...",
       "url": "overlays/r3f-stack/skills/debug-3d-scene/SKILL.md",
-      "digest": "sha256:4440c4dae2707f6223face2d348567f41f6cb7078aeded10e020bbd77a4dbce6"
+      "digest": "sha256:1ac495b7bc8751ca839defd111242091d4301501a01a77229b97f25dfc4bcfef"
     },
     {
       "name": "debug-identity-provider",
       "type": "skill-md",
-      "description": "Diagnoses and resolves failures reported by WorkOS Agentic Registration scanners, `isitagentready...",
+      "description": "Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS...",
       "url": "core/skills/agent/debug-identity-provider/SKILL.md",
-      "digest": "sha256:dd8bf8d8524c1f1f5a48295683a9b3ebcbca96a17067fa91ffe3c690e6197951"
+      "digest": "sha256:9f14357dd2c05322dc1df80b3bbb058940c8bfc080f0e0bf8b3a893570c44f74"
     },
     {
       "name": "debug-runtime-platform",
       "type": "skill-md",
       "description": "Investigate deployment, environment, runtime, and rollout issues that are not purely application-...",
       "url": "core/skills/platform/debug-runtime-platform/SKILL.md",
-      "digest": "sha256:9eec73c07aafbfa3facca3894e93b1be0eb0689e891222df154f119a95ef0c24"
+      "digest": "sha256:1403b5695e074c705718a13e5df946debfcc7b24e7ea824fc126e58297b379d0"
     },
     {
       "name": "debug-workers-edge",
       "type": "skill-md",
       "description": "Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy...",
       "url": "core/skills/platform/debug-workers-edge/SKILL.md",
-      "digest": "sha256:bc0dc1e645f7d28ea7d67c4d5603d1f327599fb07cd64099bdeb16daee1cb88f"
+      "digest": "sha256:32e8a546c9fa05201e885decca1055b49cedf68fc25f20fd9c92bcc2c4621dc5"
     },
     {
       "name": "decompose-agentic-system",
       "type": "skill-md",
-      "description": "Architect recursive system and task decomposition for large-scale multi-agent architectures (100+...",
+      "description": "Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent pl...",
       "url": "core/skills/agent/decompose-agentic-system/SKILL.md",
-      "digest": "sha256:e7bd7dd11616aa3e9a90d450e877b75c5a299e9f9e352cdc5607adfe3fb76b5b"
+      "digest": "sha256:ca47eabb93b04ab8c515a19663699b0878d386a26691c98f63ee143e4d42922a"
     },
     {
       "name": "define-product-strategy",
       "type": "skill-md",
-      "description": "Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Ha...",
+      "description": "Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and...",
       "url": "core/skills/product/define-product-strategy/SKILL.md",
-      "digest": "sha256:f47995141ee8629cc700937f40706ac904eb7d64180de7ce78ad0a9b90350e1f"
+      "digest": "sha256:44721ff5112ec8bfa03988029bb4956a5e475f26e2f66a5dec1abbf7cecaed5c"
     },
     {
       "name": "deploy-aws-eks-workloads",
       "type": "skill-md",
-      "description": "Deploy, scale, and govern cloud-native application workloads on Amazon EKS using SOTA 2026-2027 A...",
+      "description": "Deploy Amazon EKS workloads with Karpenter v1.0+ NodePools, EKS Pod Identity, VPC Lattice Gateway...",
       "url": "core/skills/platform/deploy-aws-eks-workloads/SKILL.md",
-      "digest": "sha256:0ea5e472bbfb8a715828fc05f266db6675d51732ea8462d22bac5ea72b638d88"
+      "digest": "sha256:767d77bff652ebecef1361b526ca856e2ddfd9fc0d83873f31c68d8ef47523c3"
     },
     {
       "name": "deploy-depin-fleet",
       "type": "skill-md",
-      "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepa...",
+      "description": "Containerize and run DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet au...",
       "url": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
-      "digest": "sha256:c32049a93084d9f1179af3dbdad306903cd5b2b62cf9c59226d6790e6447b1c5"
+      "digest": "sha256:e0a8bc5369840d786be9b5c3f673c8758091aecfb79111707b7bd04c21223f5a"
     },
     {
       "name": "deploy-mmo-infrastructure",
       "type": "skill-md",
       "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser...",
       "url": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
-      "digest": "sha256:6e9f3dcd90e7da171f5c79c8bd693dc79d898494511b20cb5e49e08d6dc2237a"
+      "digest": "sha256:3a1359861b6e0d50ac62fcc6593063cb0246cb69a6bb97fdbb66cde242767d53"
     },
     {
       "name": "deploy-mobile-app",
       "type": "skill-md",
-      "description": "Configure and execute mobile deployment pipelines using EAS Build, native code signing credential...",
+      "description": "Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symboli...",
       "url": "core/skills/mobile/deploy-mobile-app/SKILL.md",
-      "digest": "sha256:32a10d35dca0aee7a80c862d54f5da689bea7591443daf3799131eb1282fed92"
+      "digest": "sha256:c2ebc0babf5aef4a70008c125430ae2dac97a196d0f1867a1867f3949c244efd"
     },
     {
       "name": "deploy-vllm-inference",
       "type": "skill-md",
-      "description": "Deploy, configure, scale, and optimize high-throughput LLM inference workloads using the vLLM V1...",
+      "description": "Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic...",
       "url": "core/skills/ai/deploy-vllm-inference/SKILL.md",
-      "digest": "sha256:4a3bcaa043794e0338a1e4b8421cddfab9ef633e55b9de6e2296cf7ff3d5c1f5"
+      "digest": "sha256:3731208956b9e9c9e1199dd9ad1b22492e47a05f7471f83b4574f644744cab7f"
     },
     {
       "name": "design-caching-and-locking",
       "type": "skill-md",
-      "description": "Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede prote...",
+      "description": "Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XF...",
       "url": "core/skills/backend/design-caching-and-locking/SKILL.md",
-      "digest": "sha256:56165cc11f873cd6a77232d8df4c3b95d4bce96e461359f815bb8cbe6d499039"
+      "digest": "sha256:6d2cfdb5fc8a3af8ebe98c4ce4a217fede81c2d5bfbee3322d2cfcd1d5dfc98f"
     },
     {
       "name": "design-content-strategy",
       "type": "skill-md",
-      "description": "Design holistic content portfolio strategies, pillar-and-cluster architectures, topical authority...",
+      "description": "Architect site content portfolios, pillar-cluster taxonomy, TOFU/MOFU/BOFU funnels, Information G...",
       "url": "core/skills/content/design-content-strategy/SKILL.md",
-      "digest": "sha256:34f057823341ab3365a4d7e700997d25e4316a39149363124c25e11606196e6e"
+      "digest": "sha256:afa7a47a33821b048b0cfced20e23d53df02a7425ac5400961d0c162c7792398"
     },
     {
       "name": "design-learning-plan",
       "type": "skill-md",
       "description": "Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART o...",
       "url": "core/skills/education/design-learning-plan/SKILL.md",
-      "digest": "sha256:265013eee06ac6f4d6be68772cc7a2ff901c8b344443599c6712b033ac0cc09e"
+      "digest": "sha256:f31c2f44e48e8a0a4752da64a4c3df3011b1de96807847ced30dac66a49cc2cc"
     },
     {
       "name": "design-md-specification",
       "type": "skill-md",
       "description": "Use when generating machine-readable DESIGN.md documents, specifying YAML frontmatter design toke...",
       "url": "core/skills/frontend/design-md-specification/SKILL.md",
-      "digest": "sha256:d94602a676d21a46a13f77442815679a1ae2116efae77cb9a20ee274c1bc3920"
+      "digest": "sha256:7c92dab7194c0582f85571632a4edb1f3e80cc5353c53edf8ccf2c62a03261ce"
     },
     {
       "name": "design-procedural-generation",
       "type": "skill-md",
-      "description": "Designs deterministic procedural content generation (PCG) pipelines using seeded PRNG streams, mu...",
+      "description": "Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Pe...",
       "url": "core/skills/gamedev/design-procedural-generation/SKILL.md",
-      "digest": "sha256:fa20ba9813f8e074612a6bb6b07d623257455bebc1a0fabb1a706711ef80f2f4"
+      "digest": "sha256:2c463cd7e7361806594e36729f83fe06031e9a80dcc54218b09ac6d5a2763877"
     },
     {
       "name": "design-review",
       "type": "skill-md",
       "description": "Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against spec...",
       "url": "core/skills/foundation/design-review/SKILL.md",
-      "digest": "sha256:565345342d1328198184f6c06baba67b0c6d145cbae4150e6a1bc6379ed96cb6"
+      "digest": "sha256:60fb910586344e7fc1fe881cf6d4722dce6cc3fe5700bee6886b4ca8d5eefd9c"
     },
     {
       "name": "design-system-engineering",
       "type": "skill-md",
       "description": "Use when engineering design token architectures, calculating concentric border radii, establishin...",
       "url": "core/skills/frontend/design-system-engineering/SKILL.md",
-      "digest": "sha256:fd15bf6a9ce834ee275fdae880c9c271cdc5bbd0d395c7ddfcd71df1aecc175e"
+      "digest": "sha256:d031167e73dd547c334f3956f493f8cd0e8893e4e08c3a34758016f394b3c38e"
     },
     {
       "name": "design-ux-flow",
       "type": "skill-md",
       "description": "Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction...",
       "url": "core/skills/foundation/design-ux-flow/SKILL.md",
-      "digest": "sha256:b4ad470def9ccede2acfb0506cc2ae89e87eaaf6a55af2e1b9faa8f46552e9cd"
+      "digest": "sha256:f2b6fddb7416d79bb8154e0ae70c284cb521dedd65c3723fb882e12c424c3a20"
     },
     {
       "name": "develop-b2b-catalog-feature",
       "type": "skill-md",
       "description": "Develop features for the B2B factory direct catalog — an Astro v5 B2B manufacturing catalog on Cl...",
       "url": "overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md",
-      "digest": "sha256:211e9721ad365360ae9a8b6641a06da998e6ffdb11de98811771a4dbc0269f21"
+      "digest": "sha256:b154fb6dd2e67ec66c839992cf0c74b73bf9be6a6e05f0c999101b3fdba20cdc"
     },
     {
       "name": "develop-b2b-golf-feature",
       "type": "skill-md",
       "description": "Develop features for the B2B Golf niche catalog — an Astro v5 golf apparel site on Cloudflare Pag...",
       "url": "overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md",
-      "digest": "sha256:cbc9047a558cd0688e8ba80fd5a2be89c839bb3744c1a15f80f461c05e6da390"
+      "digest": "sha256:66e8a7dd60a20768d619e679475ed9d87573617c74c9acc77f66146287e745bc"
     },
     {
       "name": "develop-gameplay-systems",
       "type": "skill-md",
       "description": "Build deterministic, high-performance gameplay systems, character controllers, state machines, an...",
       "url": "core/skills/gamedev/develop-gameplay-systems/SKILL.md",
-      "digest": "sha256:c4bc16a0cd1b912d89f9ebac2686691cd5b1aa7b2c6ad8b715a56504bd7d21cc"
+      "digest": "sha256:eb85370d801de3135dc76067d08a3175e4bb55959686eda1ab255754d3870fda"
     },
     {
       "name": "develop-laravel-ecommerce-feature",
       "type": "skill-md",
-      "description": "Develop features for Laravel 13 + Filament v4 e-commerce. Use when adding Filament admin resource...",
+      "description": "Build transactional Laravel storefront checkout—shopping cart state, server-side SKU pricing, cou...",
       "url": "overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md",
-      "digest": "sha256:7110009e3d8c8af0167852bc8d04f661f5827395eb34bfdaeb7296d8d69bddd2"
+      "digest": "sha256:2a03b152777c46dc63f99b55bb4d78181084ebdb2abbf2d74ffa5a11c0cc008d"
     },
     {
       "name": "develop-laravel-feature",
       "type": "skill-md",
-      "description": "Develop features in a Laravel 13 + Filament v4 + Livewire 3 monolith. Use when adding admin resou...",
+      "description": "Build Laravel 13 + Filament v4 admin panel resources, Livewire 3 form/table islands, Service/Acti...",
       "url": "overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md",
-      "digest": "sha256:e5987006c9b9053d42eb61887c5b0198492b907a5016dd451a0b079d3a806fe8"
+      "digest": "sha256:d4c132256d6a3ff47efe67a58fd7ec38151d30d1ca361b05fa09213395dd92b6"
     },
     {
       "name": "develop-mobile-app",
       "type": "skill-md",
-      "description": "Architect high-performance mobile applications using React Native New Architecture, Hermes byteco...",
+      "description": "Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashLi...",
       "url": "core/skills/mobile/develop-mobile-app/SKILL.md",
-      "digest": "sha256:ae9c54a288ac0e7e66c08ec774ea5c1dcb9c47758284c6d24e025f425897e69f"
+      "digest": "sha256:1e99a4acd8b17972e24d780296ce616109f9e264c98e3a87e17b87a2f581e6fa"
     },
     {
       "name": "develop-obj-feature",
       "type": "skill-md",
       "description": "Develop features for the OBJ 3D Product Configurator — an Astro + React Three Fiber app with Thre...",
       "url": "overlays/obj-configurator/skills/develop-obj-feature/SKILL.md",
-      "digest": "sha256:b1a01eb478224e3e852b5ebf124b075fd1fc14f03ff0bc4fb91c380aef15695a"
+      "digest": "sha256:18075e99cb9dacd2c19eaec8b5a379f2a087fc33ab30443ff009ab615ea60a61"
     },
     {
       "name": "direct-camera-systems",
       "type": "skill-md",
-      "description": "Directs 2D and 3D virtual camera systems including frame-rate independent smooth dampening, deadz...",
+      "description": "Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity lo...",
       "url": "core/skills/gamedev/direct-camera-systems/SKILL.md",
-      "digest": "sha256:fa13e8a03f119f738754077afb0d3df33d043c89504957cb2747b081a37d6685"
+      "digest": "sha256:c150bc80cbc898e10bee8958b3ad99f7bf512b4da65a5589f58cde1d60b9051e"
     },
     {
       "name": "discernment-nudge",
       "type": "skill-md",
       "description": "Use when evaluating high-stakes architectural plans, financial projections, or critical code revi...",
       "url": "core/skills/foundation/discernment-nudge/SKILL.md",
-      "digest": "sha256:d576878c22ca2f582a65b9d60bfb68d64dce890fd197d9496c70a1d213b7259d"
+      "digest": "sha256:b4239f26cfc0b0a894c394a15152885bb1a1914fc16defe63a9eed2bc78a8ce1"
     },
     {
       "name": "docx",
       "type": "skill-md",
       "description": "Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing...",
       "url": "core/skills/document/docx/SKILL.md",
-      "digest": "sha256:474c599debe0366acb4f5cdd8f6658d794a4309f6a9aaf2cb086c6eb3f1b349b"
+      "digest": "sha256:81da355e53ce1678a574ab786f71665c7ae649a92acf629d83065d0f30e2b351"
     },
     {
       "name": "doubt-driven-development",
       "type": "skill-md",
       "description": "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use...",
       "url": "core/skills/foundation/doubt-driven-development/SKILL.md",
-      "digest": "sha256:d7b29fa29ecf43ca8a7e2b499319072819a43e6b8ef68e6bf84ec4b97bd12a39"
+      "digest": "sha256:fc96e40da347bc36c95888054b06338d0ca9209d6f32dff480ec99413a450ae0"
     },
     {
       "name": "draft-legal-opinion",
       "type": "skill-md",
       "description": "Use when drafting a structured formal legal opinion on a Vietnamese legal matter — covering quest...",
       "url": "core/skills/legal-compliance/draft-legal-opinion/SKILL.md",
-      "digest": "sha256:5380b31c6d5f0998f8c50ac1e51aa2414771191404a56eb5ae6e1684792f9f5b"
+      "digest": "sha256:c4f61d950267a9ad724778e509eaf3ffa87c0c298d990c1d7c67671eedfd0f19"
     },
     {
       "name": "durable-objects",
       "type": "skill-md",
-      "description": "Create and review Cloudflare Durable Objects. Use when building stateful coordination (chat rooms...",
+      "description": "Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms...",
       "url": "core/skills/platform/durable-objects/SKILL.md",
-      "digest": "sha256:5cb3387bb95bbe58e5c48a394ceea7074aea17360b42191b5dea0d1abdfcb66f"
+      "digest": "sha256:615520960b3ea6a2476f58ff439c9bf09163b990ee0eae7ae35bb66a056eb50a"
     },
     {
       "name": "elicit-requirements",
       "type": "skill-md",
-      "description": "Elicit business requirements from stakeholders using Funnel Questioning (Open, Probing, Closed),...",
+      "description": "Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 qual...",
       "url": "core/skills/business/elicit-requirements/SKILL.md",
-      "digest": "sha256:4e9135ae9ffce1bb5522c0952865e0a6a55a50ec603dab54c669a22ef8af27cb"
+      "digest": "sha256:6fdca19047427112d07b078310740f46a961778573a9d58e341c49bac05bb922"
     },
     {
       "name": "frontend-micro-polish",
       "type": "skill-md",
       "description": "Use when applying micro-typographic polish, optical padding compensations, mobile input zoom guar...",
       "url": "core/skills/frontend/frontend-micro-polish/SKILL.md",
-      "digest": "sha256:a04a2ab0f63a2e8cbf7993f4c23a2aff5491ca8b41dfd7064dd383b36c98cd30"
+      "digest": "sha256:0dddcb5e8308b5187c99812749c8d7ca6427a083d05e555bc68ea705a6376df7"
     },
     {
       "name": "frontend-testing",
       "type": "skill-md",
       "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling,...",
       "url": "core/skills/frontend/frontend-testing/SKILL.md",
-      "digest": "sha256:fe24f39db66663efa4508e7437765e302c007962abe7603f863722e0887d9c62"
+      "digest": "sha256:339fb92e7507d9b7a4172b967eaeaf74c6984c018b763fa57494177d8a854d90"
     },
     {
       "name": "generate-game-assets-pipeline",
       "type": "skill-md",
       "description": "Automate procedural and AI-assisted game asset pipelines including pixel sprite sheets, texture a...",
       "url": "core/skills/gamedev/generate-game-assets-pipeline/SKILL.md",
-      "digest": "sha256:ac070ba1074bb2479673c1543e015d04f7027409b3f0cb4e41a0d0b75231de96"
+      "digest": "sha256:2d3f0f66d0d7a38ff5c163db7aae51534d3dadbc1e87b0923478c48df74ae76d"
     },
     {
       "name": "generate-mmo-content",
       "type": "skill-md",
-      "description": "Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal s...",
+      "description": "Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS soc...",
       "url": "core/skills/mmo/generate-mmo-content/SKILL.md",
-      "digest": "sha256:9b9fada803e8de6510ba01c3cdc4663690f9443b6089192f25b7d551132525d9"
+      "digest": "sha256:b1c443241ba1cd194e17dc56266d210edfbdb409d3598f46006a5f007788868a"
     },
     {
       "name": "grade-and-review",
       "type": "skill-md",
       "description": "Evaluate learner work and provide constructive feedback on the designated grading scale. Use when...",
       "url": "core/skills/education/grade-and-review/SKILL.md",
-      "digest": "sha256:a75b220d7e111bddd8aab6406374be5917f767f8d3a86d8fa7b06f6acba515d9"
+      "digest": "sha256:0ee67fd6d8e17cffd6b098edd513bd87e979fd1b7ff32bf459ee0a2b45d7aa3f"
     },
     {
       "name": "handle-checkout-flow",
       "type": "skill-md",
       "description": "Design and implement the end-to-end checkout flow including cart management, tax and shipping cal...",
       "url": "core/skills/commerce/handle-checkout-flow/SKILL.md",
-      "digest": "sha256:c96ec4e4881cfbce93f1667c870fbb3c863360d3c816011954034a92ee5aab8c"
+      "digest": "sha256:6209f2cb624898c3ec64e34b08e69c5b54ee5b84d39fbd9f8ed5d6381838d500"
     },
     {
       "name": "hostile-component-stress-testing",
       "type": "skill-md",
       "description": "Use when subjecting UI components to hostile edge-case inputs across 6 scenario axes on an isolat...",
       "url": "core/skills/foundation/hostile-component-stress-testing/SKILL.md",
-      "digest": "sha256:821afbd040517345ff91b587cb8eeafeae7b7fa7f5857085831be53ee9fe45a8"
+      "digest": "sha256:57877df0dfe6a1bdf286d1bf7026c45feafcd9e5aa28899b5b68f6aa478cc6a5"
     },
     {
       "name": "implement-ai-disclosure",
       "type": "skill-md",
-      "description": "Implement EU AI Act Article 50 transparency components - AIDisclosureBanner, data-ai-generated at...",
+      "description": "Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2P...",
       "url": "core/skills/frontend/implement-ai-disclosure/SKILL.md",
-      "digest": "sha256:55b527188f1596f917551244109e32add886822b63e77196be9b286710e9cd36"
+      "digest": "sha256:5573e9bb78bb5d94aef33bf304448fe14a507fe7e00893f50d95ed30434d608e"
     },
     {
       "name": "implement-auth",
       "type": "skill-md",
       "description": "Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis r...",
       "url": "core/skills/backend/implement-auth/SKILL.md",
-      "digest": "sha256:d3cabb6acfef95982ac8dac7eaac98a95d5a2277ebcbe63884bb71f934e760c1"
+      "digest": "sha256:5e91bdd736f62eafe237833f28cf875e0bfb3d085ab0b3e9eed295e2a04fc3b1"
     },
     {
       "name": "implement-save-persistence",
       "type": "skill-md",
       "description": "Implements monotonic save schemas, version migration pipelines, cryptographic integrity checksums...",
       "url": "core/skills/gamedev/implement-save-persistence/SKILL.md",
-      "digest": "sha256:c2e444d932bdf6171a3d705df82b54a9a663e5a7e4325440e7ecd15c582796dc"
+      "digest": "sha256:8fa113334945f1e29f1b3c8f8b79117c3e64c3a155526c7f46237edb7ccd3750"
     },
     {
       "name": "implement-schema-markup",
       "type": "skill-md",
-      "description": "Architect, generate, and validate connected Schema.org @graph JSON-LD structured data linking Web...",
+      "description": "Architect and validate connected Schema.org @graph JSON-LD linking WebSite, Organization, Person...",
       "url": "core/skills/seo/implement-schema-markup/SKILL.md",
-      "digest": "sha256:70b799b49e92b3921f1f4431cd775f3ba1a6ebac1883b2ab25edd71b83d9c795"
+      "digest": "sha256:690d93140085a17b74cb9298657b3b05ce9d56bd732fe39a6cf3945ba8a7ea15"
     },
     {
       "name": "implement-structured-outputs",
       "type": "skill-md",
       "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON...",
       "url": "core/skills/backend/implement-structured-outputs/SKILL.md",
-      "digest": "sha256:44a9c250b61e71a5f654d16890db0b601869f10c5fa886bd68f184721f813014"
+      "digest": "sha256:a3d99501384176c577b478c9c749e013c50c7570ea56377b981cfa4a0a605fca"
     },
     {
       "name": "implement-view-transitions",
       "type": "skill-md",
       "description": "Implement fluid, native-feeling page and state transitions using CSS View Transitions API, React...",
       "url": "core/skills/frontend/implement-view-transitions/SKILL.md",
-      "digest": "sha256:501e9e15ab081bc891469016b75f46cc8ce7ccdba5a1ebf6b6a3a2811cf1f29b"
+      "digest": "sha256:90919a1c852b12a4e6f33cd8200c4063f5ce054c9d9f8db76b922b4676e1903a"
     },
     {
       "name": "implement-webmcp",
       "type": "skill-md",
       "description": "Exposes browser context, DOM state, and client-side actions to AI agents via WebMCP. Use when ena...",
       "url": "core/skills/frontend/implement-webmcp/SKILL.md",
-      "digest": "sha256:4e98ed7d3771c93d888bd4ba54f845a37b6a68db190082d82675f8618db60327"
+      "digest": "sha256:df1837e6676a96bf37111000741a64858a5e3fe48b4152db702f12713b419bf6"
     },
     {
       "name": "incident-report",
       "type": "skill-md",
       "description": "Capture, structure, and communicate an incident from triage through resolution and prevention. Us...",
       "url": "core/skills/foundation/incident-report/SKILL.md",
-      "digest": "sha256:2677bcdfb1c5d61f5bf070111c2a6298652bf9222d9882575538de8c7f53855d"
+      "digest": "sha256:fd0a89742bb95f815d457240c6579d73c1dfff2dd965b3635ea9f5d39668f467"
     },
     {
       "name": "incremental-implementation",
       "type": "skill-md",
       "description": "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical...",
       "url": "core/skills/foundation/incremental-implementation/SKILL.md",
-      "digest": "sha256:2fb06b00732a7e1399435161bf2e3993e24ca124a091eb303c0e837224bf6d68"
+      "digest": "sha256:4af730bd71b49244cf4c7d71d8b6bedf64d7c0e5297f3a900ed148aabe403984"
     },
     {
       "name": "inspect-blender-rigs-motion",
       "type": "skill-md",
       "description": "Diagnose and repair Blender armatures, bone roll alignment, animation retargeting hierarchies, an...",
       "url": "core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md",
-      "digest": "sha256:ba9569e5e330211d927513bcd2efd62c2dae21be6b98fd8c76c58759d9ce1279"
+      "digest": "sha256:0e2069c892bd8a911f514735ee871a05c46890ba2241ffc4fa03fa4cc450db9d"
     },
     {
       "name": "integrate-api-client",
       "type": "skill-md",
       "description": "Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handl...",
       "url": "core/skills/frontend/integrate-api-client/SKILL.md",
-      "digest": "sha256:45f2d810d5ce61c708a068c8e46a3e69f1df1247c23f29ccd02de0649fc35707"
+      "digest": "sha256:b6fca942b7a7608420b6e89f72b6743057fe393b05a384c9901b10c5f534d95c"
     },
     {
       "name": "integrate-dialogue-narrative",
       "type": "skill-md",
       "description": "Integrates branching narrative trees, deterministic condition flag evaluators, localization strin...",
       "url": "core/skills/gamedev/integrate-dialogue-narrative/SKILL.md",
-      "digest": "sha256:6cc0d7fcca162117d8de264b497b5bbb439b481dc1ee7fc42ecc1b299351c764"
+      "digest": "sha256:8888abc63d4a57f877e872181f535b697926a0fcf2f7b50642ecfe58ea70ac06"
     },
     {
       "name": "integrate-game-engine",
       "type": "skill-md",
       "description": "Bridge game architecture across engines, manage headless test runners, configure export pipelines...",
       "url": "core/skills/gamedev/integrate-game-engine/SKILL.md",
-      "digest": "sha256:2c4ff20efcab6aa553917d44b9e3540fc1c74b23bd4516e660aad776a3e6587e"
+      "digest": "sha256:6ac1abe9c9f1e7aa546965376ec5e585ca41fd53789ba1aaafab89b3a8a1bcde"
     },
     {
       "name": "integrate-payment-gateway",
       "type": "skill-md",
       "description": "Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce appl...",
       "url": "core/skills/commerce/integrate-payment-gateway/SKILL.md",
-      "digest": "sha256:1b2a55c10c279b26d6dfae807ef7416eaa29137851cf8c06ccf539555f6751e9"
+      "digest": "sha256:cd72907a11238c6feaa1ea1e1bde87bee55fe0c2122adbee23fff620b57969f5"
     },
     {
       "name": "integrate-r3f-three-legacy",
       "type": "skill-md",
-      "description": "Integrate or migrate between React Three Fiber and legacy imperative Three.js code by controlling...",
+      "description": "Bridge React Three Fiber with imperative Three.js modules by governing Canvas ownership, useFrame...",
       "url": "overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md",
-      "digest": "sha256:ee5448973a3f2ca5ee59c69adb4a909c6e01701dcfcab4e4135f3f8fce1ca7ed"
+      "digest": "sha256:bdece110f3ca94273e8620b96f4d95cf3b2499e67b37ce999cadd0d2b161ad7e"
     },
     {
       "name": "interactive-component-workbench",
       "type": "skill-md",
       "description": "Use when building scratch-route component workbenches with search-param state switchers and multi...",
       "url": "core/skills/frontend/interactive-component-workbench/SKILL.md",
-      "digest": "sha256:5f35c3c0fcad9348bcd09ca4c229c6597a8a378d16775c106c83be7bd09e1c80"
+      "digest": "sha256:e4df00416c75410084d2d6b1eabc764ef977be1a5156e85e9bc6b740515f1b5e"
     },
     {
       "name": "isometric-svg-projection",
       "type": "skill-md",
       "description": "Use when generating precision isometric vector diagrams, engineering schematics, and CAD projecti...",
       "url": "overlays/cad-projection/skills/isometric-svg-projection/SKILL.md",
-      "digest": "sha256:661217316c075f67abfc8886511b2a81ddc618b6d0e2c6e49e91f18afe4517ce"
+      "digest": "sha256:ba29120135167045bcb2f38921e060637ce1c9dbafb41716b16a2259904df75f"
     },
     {
       "name": "manage-agent-identity",
       "type": "skill-md",
-      "description": "Manages the full lifecycle of Non-Human Identities (NHI) for AI agent sessions — including provis...",
+      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselin...",
       "url": "core/skills/agent/manage-agent-identity/SKILL.md",
-      "digest": "sha256:5a7522e0674faa788270006001e1d8c2f61b4b7b170ece7b6dca0bda1ada8c51"
+      "digest": "sha256:8b22b251e5fa2d05ae930be0f8a6d1eeb2d8300e7e3f815135cafacfa10ff4f9"
     },
     {
       "name": "manage-api-catalog",
       "type": "skill-md",
       "description": "Use when publishing and maintaining RFC 9727 API Catalog registries for automated API discovery b...",
       "url": "core/skills/agent/manage-api-catalog/SKILL.md",
-      "digest": "sha256:400104897f14e1bd259d90ef2ee0ccdbb5893722243837b97077d7b1cc331b9c"
+      "digest": "sha256:4cf7f795f6c6fc8dea6399b86e38051f8d8e3ddec0657af9cc4c75391c8c4773"
     },
     {
       "name": "manage-auth-md",
       "type": "skill-md",
       "description": "Use when creating, updating, or auditing the /auth.md file at the repository or domain root to en...",
       "url": "core/skills/agent/manage-auth-md/SKILL.md",
-      "digest": "sha256:abbbd3ee76729193f580fc592c6459ff67013d8be14510fa1485b7b85403ec17"
+      "digest": "sha256:ecf8fe38c8beb39e33cbbf002a25c5188a291269ecb3ae345b740d969871c81a"
     },
     {
       "name": "manage-mmo-assets",
       "type": "skill-md",
-      "description": "Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using...",
+      "description": "Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automatio...",
       "url": "core/skills/mmo/manage-mmo-assets/SKILL.md",
-      "digest": "sha256:c95855e276443c8fa4c4a9ba8a81b63de8bde3434cd914f57a8b89d3dfc60d5a"
+      "digest": "sha256:9e521bbe4d2d51fbac56c331779f90212ad42292d5f6b8a39fa94befd557c376"
     },
     {
       "name": "manage-order-fulfillment",
       "type": "skill-md",
       "description": "Implement and manage the post-purchase order lifecycle including order status management, packing...",
       "url": "core/skills/commerce/manage-order-fulfillment/SKILL.md",
-      "digest": "sha256:7b777da5612e23734ed594032e42716693f6f789012dc3a66e514e8ca2a66f04"
+      "digest": "sha256:2ca9bd070f7e3bda0a57d3b669afdc4950c6132a7cd1ea052e0e4b06f6a74a40"
     },
     {
       "name": "manage-product-backlog",
       "type": "skill-md",
-      "description": "Govern AI-native Product Backlog ordering, Sprint Goals, 10-point Definition of Ready (DoR) and D...",
+      "description": "Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slici...",
       "url": "core/skills/product/manage-product-backlog/SKILL.md",
-      "digest": "sha256:5f69dd0bde9176305e3ab9979487e043dc88a1c6e085cd39bfa1eb691ff2fb62"
+      "digest": "sha256:de0e5db2a473c0878c136f58e33a363855dde7c719a2359209c271115dc1acd3"
     },
     {
       "name": "manage-product-catalog",
       "type": "skill-md",
       "description": "Build or maintain a product catalog including product creation, variant management (size, color,...",
       "url": "core/skills/commerce/manage-product-catalog/SKILL.md",
-      "digest": "sha256:76d80b26d7cb4ba11cc71c95f14ea828a71a6a926691b6298ccd3a32d78d56d3"
+      "digest": "sha256:f368696ce468bee937d0d460c29e70d0091091cf0010373c75fea770f49dfdfb"
     },
     {
       "name": "manage-project-delivery",
       "type": "skill-md",
-      "description": "Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method...",
+      "description": "Plan human-agent delivery via Kahn DAG checks, CPM scheduling, Monte Carlo P85 confidence, Token...",
       "url": "core/skills/product/manage-project-delivery/SKILL.md",
-      "digest": "sha256:fd6df264c3f38336f0baf94784609c78611673cdf56e47da74d4d3809e88b9a2"
+      "digest": "sha256:119d2c8e7abccb56faf5874140e5d06b1fc0589663ee5e2da038a7f2c990a69b"
     },
     {
       "name": "manage-scene-lifecycle",
       "type": "skill-md",
       "description": "Orchestrate scene hierarchies, asynchronous level streaming, additive scene loading, and resource...",
       "url": "core/skills/gamedev/manage-scene-lifecycle/SKILL.md",
-      "digest": "sha256:db7f9c7dd653530ff43271b305edd14f02c62af8854fd04088dbaaf34fa0d7f9"
+      "digest": "sha256:06322856edfcb59ca3da566334737c02be52e9faff40ffc4b8cbf44cdb6dfdce"
     },
     {
       "name": "manage-secrets",
       "type": "skill-md",
       "description": "Add, update, rotate, or review secret handling by following the repo's source-of-truth, access-co...",
       "url": "core/skills/security-data/manage-secrets/SKILL.md",
-      "digest": "sha256:5bc2086cfadab1a6caa37c5152ca760257b2c08ad6e90f95602a5f4dd85df7aa"
+      "digest": "sha256:831e288f131894403d43446229cec756a41972b338384ef4d183be9b692989ec"
     },
     {
       "name": "manage-vietnam-accounting",
       "type": "skill-md",
-      "description": "Prepare and review Vietnam accounting controls, accounting-regime evidence, reconciliations, invo...",
+      "description": "Prepare and review Vietnam accounting controls, Vas/IFRS workpapers, reconciliations, e-invoice c...",
       "url": "core/skills/security-data/manage-vietnam-accounting/SKILL.md",
-      "digest": "sha256:8a7292189a75baabada7bd662007eb59ecb5e8fe4c99999159d10c61690307e1"
+      "digest": "sha256:8ffd9af8c3659e0d858347cfd89c02d0e700d143c0dce5212e567e278c50b43f"
     },
     {
       "name": "manage-vietnam-legal",
       "type": "skill-md",
       "description": "Use when assessing Vietnamese statutory compliance, vetting commercial contracts, auditing Person...",
       "url": "core/skills/legal-compliance/manage-vietnam-legal/SKILL.md",
-      "digest": "sha256:82f6f924cab720a7db5e8dbbad310ec9e41e6ee7ab1382ad63be5074c507cf24"
+      "digest": "sha256:71b18a9856b3bd59ad74ed657d5b94f084a7ffbbe196a8099a329be6a5c77f26"
     },
     {
       "name": "meeting-review",
       "type": "skill-md",
-      "description": "Run a structured multi-perspective review of a topic, proposal, code area, bug, feature, or risky...",
+      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, t...",
       "url": "core/skills/meetings-analysis/meeting-review/SKILL.md",
-      "digest": "sha256:fe64358b5ef6b09a4c2d3130dac90a3b4c150a7d85c634f54d543046faa59590"
+      "digest": "sha256:4d8cfda2d6d07f2e7b9d3d54f84d9a095b9a0ee42950a2c923213667e1229c38"
     },
     {
       "name": "memory-hygiene",
       "type": "skill-md",
-      "description": "Use when auditing, triaging, compacting, and archiving agent persistent memory stores (MEMORY.md,...",
+      "description": "Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), ver...",
       "url": "core/skills/ai-agent/memory-hygiene/SKILL.md",
-      "digest": "sha256:9eff7caf1eeb8d8305606458b7c497cae1c3fc3745035993fccabfc13fd4d460"
+      "digest": "sha256:ada6db18096a51af8e1c87372c4d5b72e00401b347d8b76db1a4bd8a376ca468"
     },
     {
       "name": "mix-dynamic-game-audio",
       "type": "skill-md",
       "description": "Architect dynamic game audio hierarchies, bus mixers, sidechain ducking, adaptive music stem cros...",
       "url": "core/skills/gamedev/mix-dynamic-game-audio/SKILL.md",
-      "digest": "sha256:7eca83aad2f7eb768d39ef0b376a84c4dbfbf3951e919e7f4790f80ec3553170"
+      "digest": "sha256:bfc238bdd2b262fa541c5e17ab0df0ae5ada8151ae03deb7e22855bffb8f2f78"
     },
     {
       "name": "model-saas-metrics",
       "type": "skill-md",
-      "description": "Model SaaS unit economics, deterministic financial metrics, Van Westendorp price sensitivity, and...",
+      "description": "Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp...",
       "url": "core/skills/product/model-saas-metrics/SKILL.md",
-      "digest": "sha256:ce830baefea04bc48c84a02c918d57fb80a14ad83bfa28bf5755c2a5edfc751f"
+      "digest": "sha256:8c151fb10ffdbff38af77e2be87ab252619e6dbd40bf1a433177e27050f31ab1"
     },
     {
       "name": "motion-performance-engineering",
       "type": "skill-md",
       "description": "Use when engineering 60fps/120fps hardware-accelerated animations, restricting transitions to com...",
       "url": "core/skills/frontend/motion-performance-engineering/SKILL.md",
-      "digest": "sha256:6a87059c3e977405556cedae029fe7cad5375c800b14712ae870754842568ffa"
+      "digest": "sha256:4928f0df6ee130883d3002a25082d1f20cf012c698f5fa9b0a7320543010b6fa"
     },
     {
       "name": "navigate-service",
       "type": "skill-md",
       "description": "Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencie...",
       "url": "core/skills/repo-ops/navigate-service/SKILL.md",
-      "digest": "sha256:ca0d8d83b501de0b7c5575c3a2008b525af4b16d187d22c8024ded9cd33814b9"
+      "digest": "sha256:f10eb25cef417b8fc3a65c7029ff0f1b7e4bd8d005941a54158c2fbde5c8fa44"
     },
     {
       "name": "openrouter-task",
       "type": "skill-md",
-      "description": "Offload lightweight tasks, boilerplate code generation, unit tests, summarization, and data trans...",
+      "description": "Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTE...",
       "url": "core/skills/ai/openrouter-task/SKILL.md",
-      "digest": "sha256:c916a434065b56516e361f11a5d741b2639707d54f66ccfe212c0b610223635d"
+      "digest": "sha256:afa12ad7931ad4806bfa83e3db1eb5f62c38192fc3ec8db92569cba1e7d8881e"
     },
     {
       "name": "optimize-3d-assets",
       "type": "skill-md",
-      "description": "Optimize 3D assets and rendering inputs by reviewing model formats, geometry density, texture mem...",
+      "description": "Optimize WebGL/R3F 3D assets—enforcing polygon LOD budgets, Draco/Meshopt GLB compression, KTX2 t...",
       "url": "overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md",
-      "digest": "sha256:1c2c220815513c55a1b1bfb6a1f43ab996d5d8d175194b4dd92100a5296491b9"
+      "digest": "sha256:742da3da702e7e7f5b0b62fa2c524f67040e6d9750f6c7d8a2d955b358b31201"
     },
     {
       "name": "optimize-olap-database",
       "type": "skill-md",
-      "description": "Design high-throughput OLAP schemas for Iceberg v3, tune ClickHouse/DuckDB columnar engines, conf...",
+      "description": "Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 part...",
       "url": "core/skills/security-data/optimize-olap-database/SKILL.md",
-      "digest": "sha256:226bfe45e7e783f09e6f6c649e62befcc2f84d10fe33061636d7c73cb2f9f296"
+      "digest": "sha256:996b5fa752f5418565be9a335be77325890b97e4aa84895ae14a4fba4b733e37"
     },
     {
       "name": "optimize-postgres",
       "type": "skill-md",
       "description": "Optimize PostgreSQL performance, serverless connection pooling, ephemeral database branching, EXP...",
       "url": "core/skills/backend/optimize-postgres/SKILL.md",
-      "digest": "sha256:d852c0ace05e2f8cc35a81c0faaa968408b6296614d7d0b3772b51d268a3096f"
+      "digest": "sha256:6e5eb169a967fa493c99e4833f2ef3d29865aceabf23f1cfcbeb912f18e93ff6"
     },
     {
       "name": "optimize-seo",
       "type": "skill-md",
-      "description": "Research search intent, define keywords, produce SEO content briefs, audit on-page elements, opti...",
+      "description": "Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, an...",
       "url": "core/skills/content/optimize-seo/SKILL.md",
-      "digest": "sha256:2a21d77612d83a060e129cab92c225acc55b2ed10cc027612b7fa0304c632da7"
+      "digest": "sha256:19fb494cb537736f645fa5343b18305a56cf9410e999b7d267970280f764d73a"
     },
     {
       "name": "orchestrate-chaos-experiment",
       "type": "skill-md",
       "description": "Plan, execute, and verify controlled chaos engineering experiments and game days. Use when valida...",
       "url": "core/skills/platform/orchestrate-chaos-experiment/SKILL.md",
-      "digest": "sha256:e5c1baa6b143cb4ac7e86e6e746b45719ed5e1b2150614f5c73b86f0becaf2db"
+      "digest": "sha256:7fa354341c6a668de6539ff7d7a5466bba7615dd3d1baf17ec4703381fc96795"
     },
     {
       "name": "pdf",
       "type": "skill-md",
       "description": "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via p...",
       "url": "core/skills/document/pdf/SKILL.md",
-      "digest": "sha256:f59046860708d7e8b809f4ffc7d77b6ee1b9557f19c8f64dd338aa2b8f329c34"
+      "digest": "sha256:0471af4301931fa8672488a3354934c69b6f4d6f8181d996aa5e36cb58d5fe55"
     },
     {
       "name": "performance-profiling",
       "type": "skill-md",
       "description": "Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths...",
       "url": "core/skills/foundation/performance-profiling/SKILL.md",
-      "digest": "sha256:961dce39770c9079ebb704f0de5d4907bfdc833238aadf51779071f0a7ba6413"
+      "digest": "sha256:a52fbe1ed7b3e953740c2ef2d1849da3433f2e5f44343232220f274cc0f85d15"
     },
     {
       "name": "plan-technical-delivery",
       "type": "skill-md",
       "description": "Turn architecture decisions and requirements into a delivery-ready technical plan with slices, qu...",
       "url": "core/skills/foundation/plan-technical-delivery/SKILL.md",
-      "digest": "sha256:523a1e7329dd8b109ee12d340f9ea480a932b1421123093d7f8b03e7cf55659f"
+      "digest": "sha256:cbbc32cc4368834d75c480c68c8bfe9cafcdd748069b8289adc30aebf4e5a45e"
     },
     {
       "name": "playwright-evidence-qa",
       "type": "skill-md",
       "description": "Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM sn...",
       "url": "core/skills/foundation/playwright-evidence-qa/SKILL.md",
-      "digest": "sha256:98959b9336d2a67189f1fb30153754ce4b02921f5510bf6f1f9f00cf6ee79a7e"
+      "digest": "sha256:cd05b2e6343314e019ed68db700899ed5c57f0355221176b4d0e7771528fb63e"
     },
     {
       "name": "pptx",
       "type": "skill-md",
       "description": "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks...",
       "url": "core/skills/document/pptx/SKILL.md",
-      "digest": "sha256:a02334b4e7aebc4ab111f216a65f19591111da531d0244acbb50d905fde56acc"
+      "digest": "sha256:0d69929b7bbe82f08c0bbe3e155f9b656e9a6342a06c0780da6892823dd7a857"
     },
     {
       "name": "prioritize-roadmap",
       "type": "skill-md",
-      "description": "Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano clas...",
+      "description": "Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted...",
       "url": "core/skills/product/prioritize-roadmap/SKILL.md",
-      "digest": "sha256:f4b720f38b43d542452981ea32089a566c35893acfe513d0fee56d574cf59310"
+      "digest": "sha256:15b2b4d927ecf58f031b6cdb237d5e5e54bfc0c850c416ae22fdd4b789bb6fcf"
     },
     {
       "name": "profile-game-performance",
       "type": "skill-md",
       "description": "Profile and optimize CPU/GPU frame budgets, eliminate garbage collection stalls, batch draw calls...",
       "url": "core/skills/gamedev/profile-game-performance/SKILL.md",
-      "digest": "sha256:bba8d4bc4bba09925762c6a458f53a7dbd7052f0be4414978b4b8ffce6de1465"
+      "digest": "sha256:e98271981bd3828142472433f1bfc3fea1249bba286a395efcd2db6cfe116a0a"
     },
     {
       "name": "program-game-shaders",
       "type": "skill-md",
       "description": "Author high-performance vertex and fragment shaders across GLSL, HLSL, and Godot Shader Language...",
       "url": "core/skills/gamedev/program-game-shaders/SKILL.md",
-      "digest": "sha256:6517084d40f26fdd7c850bb826909c86b4413b81293d1543c0b61016bfc566a0"
+      "digest": "sha256:d0d27d43d8c80509d01148a8abd46ac7fb50d128e97c5c3088917e042df02582"
     },
     {
       "name": "prompt-injection-defense",
       "type": "skill-md",
       "description": "Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementin...",
       "url": "core/skills/security-data/prompt-injection-defense/SKILL.md",
-      "digest": "sha256:83fcb5ea652735af831ff98e4713a4eae1934004a1b8916bdc28572d18b57fba"
+      "digest": "sha256:3d100f276400ec1436c5dc4310016507fb5396a814f921f7ea17278ed0c276f1"
     },
     {
       "name": "query-analytical-engine",
       "type": "skill-md",
-      "description": "Execute in-process analytical SQL with chDB and DuckDB v1.5+, orchestrate multi-step stateful pip...",
+      "description": "Run fast in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, PostgreSQL, and Arro...",
       "url": "core/skills/security-data/query-analytical-engine/SKILL.md",
-      "digest": "sha256:31042dee7429534e121102eca59efb3d03f6c1e6bc5df0a4ad55b162f526f340"
+      "digest": "sha256:8bb6de54bae54c69f15a65686ea2a635ceb4f265c25db03a5ec4664a96d39b9a"
     },
     {
       "name": "red-team-ai-system",
       "type": "skill-md",
-      "description": "Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned w...",
+      "description": "Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, AS...",
       "url": "core/skills/security-data/red-team-ai-system/SKILL.md",
-      "digest": "sha256:1da68e9fd8b33ebd6b1a339bfd0bcacc3c1a6da56c992b03d141a2021dff1a8d"
+      "digest": "sha256:4dd75cf3380e51696ed5ec8a348e538e6834611570aeab5e4ade7a7a583bd385"
     },
     {
       "name": "refactor-legacy-code",
       "type": "skill-md",
       "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inve...",
       "url": "core/skills/foundation/refactor-legacy-code/SKILL.md",
-      "digest": "sha256:95549891c67e8954e67e13d6a7b4e952127c7a44587f70e19228eed4aba2d366"
+      "digest": "sha256:bfbd81ce4bc0cc1e72568a3071dc2009e6b1b98d63dffd3227a6df35a8cb901d"
     },
     {
       "name": "release-notes",
       "type": "skill-md",
       "description": "Draft, structure, and review release notes for a software change so that users, operators, and do...",
       "url": "core/skills/foundation/release-notes/SKILL.md",
-      "digest": "sha256:2b2b9fc8d72e329882e09881b55d99c5129d3c6d3b741a7871388209680c6904"
+      "digest": "sha256:0801d7720dec9f91da4783eb42e9d645c430acf8c5462730f0694a01e126d0dc"
     },
     {
       "name": "render-webgl-threejs",
       "type": "skill-md",
       "description": "Architect interactive WebGL2 and WebGPU 3D scenes using Three.js or React Three Fiber with compre...",
       "url": "core/skills/gamedev/render-webgl-threejs/SKILL.md",
-      "digest": "sha256:914d3bd5b693dba1348dc8e7efb50b33c45cf921505f876733e2d798ba5057df"
+      "digest": "sha256:3bfd42da020c95b6391ce48856b115e80550b659cc590ad46fc952b9d5b0eeb0"
     },
     {
       "name": "repurpose-content",
       "type": "skill-md",
       "description": "Extract and format micro-content variants (social threads, newsletters, short video scripts) from...",
       "url": "core/skills/content/repurpose-content/SKILL.md",
-      "digest": "sha256:05c56ae39856ae25f9d0cbf72426f93dc2d06494e25089791d6832b97bbffe9f"
+      "digest": "sha256:756902c2d479f2cfc06e4666eb1bd14ae0b8a63eb3bedda47347f8bb9b8f4453"
     },
     {
       "name": "respond-security-incident",
       "type": "skill-md",
-      "description": "Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Conta...",
+      "description": "Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID re...",
       "url": "core/skills/security-data/respond-security-incident/SKILL.md",
-      "digest": "sha256:c919ba8537d19c20c880356422d4787ee38fd1afd0e5011a234c1943c0c43a8b"
+      "digest": "sha256:9e519da5a82cfa8f31e72857aeb37416a9d70430de0e84638ee4f897c64c7068"
     },
     {
       "name": "reverse-engineer-binary",
       "type": "skill-md",
-      "description": "Deconstruct compiled binaries, proprietary protocols, and obfuscated bytecode in air-gapped sandb...",
+      "description": "Deconstruct compiled binaries, protocols, and bytecode inside air-gapped sandboxes to recover log...",
       "url": "core/skills/security-data/reverse-engineer-binary/SKILL.md",
-      "digest": "sha256:56699ee5de48cb442f6309bc52996266892b3b4b3a29f63e2b078935228227b9"
+      "digest": "sha256:381f20a6cd8d89566961f6cdb3e90bc7ab42503457a05ba1914764b2dc935211"
     },
     {
       "name": "review-code",
       "type": "skill-md",
-      "description": "Review a diff along separate Standards and Spec axes without reranking, catching silent error swa...",
+      "description": "Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowi...",
       "url": "core/skills/repo-ops/review-code/SKILL.md",
-      "digest": "sha256:0c12b7f410230bc60aaf9fe15207b5d7cfa9142999e16666bfa77befdd173e6b"
+      "digest": "sha256:0958837fd0d0963c2370965705a36743393a35856fd538207c64d483fced9b33"
     },
     {
       "name": "review-service",
       "type": "skill-md",
       "description": "Review an entire service for release readiness, evaluating code, contracts, data migrations, depe...",
       "url": "core/skills/repo-ops/review-service/SKILL.md",
-      "digest": "sha256:36da6a428a4f1b285073a3d0ed7c86d5180d01d24fd870e24024791f90b33c0b"
+      "digest": "sha256:09a617dd79662c06a56bb65fd75ffbb01b72507cbac3c300fcc97753a44855f2"
     },
     {
       "name": "sandbox-sdk",
       "type": "skill-md",
-      "description": "Builds secure, isolated code execution environments on Cloudflare Workers using the Cloudflare Sa...",
+      "description": "Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers w...",
       "url": "core/skills/platform/sandbox-sdk/SKILL.md",
-      "digest": "sha256:4549ae930e8806a2076810aa50ec6ec1088865295e6c6d1431221e51682fad5d"
+      "digest": "sha256:551d41c467c5c361fbadd3d6a20b36dce8ae832d75bf053e365ec620cef2132f"
     },
     {
       "name": "scaffold-new-service",
       "type": "skill-md",
       "description": "Bootstrap a new service or bounded component from repo-local templates and conventions. Use when...",
       "url": "core/skills/backend/scaffold-new-service/SKILL.md",
-      "digest": "sha256:778faaf8448185d07da9e9e3ed885c78b705f375d80ab3611898a935978c98df"
+      "digest": "sha256:7df3007561b05a2698d921307cf21574ba761e50819b72d317682a79eb2b1cba"
     },
     {
       "name": "security-audit",
       "type": "skill-md",
-      "description": "Review code, configuration, and service behavior for security risks by checking trust boundaries,...",
+      "description": "Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OW...",
       "url": "core/skills/security-data/security-audit/SKILL.md",
-      "digest": "sha256:33df19e7927d2308dbd01ad9c6d5ae0daaa4322cf0c5144de45eb785a9253a2b"
+      "digest": "sha256:72fddb53887677d6718df3ffc291f6fccd0c7b48665be20a64386a481c1df122"
     },
     {
       "name": "setup-deployment",
       "type": "skill-md",
       "description": "Add or update deployment source-of-truth configuration for a service or component. Use when a cha...",
       "url": "core/skills/platform/setup-deployment/SKILL.md",
-      "digest": "sha256:45ad8ae0edf5449057fb9b2df71e0dffb4c442dfdc6bcb4b43e22ee4a20fbe6c"
+      "digest": "sha256:e416152cbad46d676d7a34c77b88b3887413b6e9f10a5168cfec711ad1122d82"
     },
     {
       "name": "setup-design-system",
       "type": "skill-md",
       "description": "Configure a scalable design system, styling framework, and component architecture for a frontend...",
       "url": "core/skills/frontend/setup-design-system/SKILL.md",
-      "digest": "sha256:8a345e660c656c94d5da2bb755c0c66e1d4c05136442619bd2d7267945236e38"
+      "digest": "sha256:89d5951b64f555a43d00bbcefb0d7bf080daeb57a2c654fb8b79d21c4859e301"
     },
     {
       "name": "setup-gpu-finops",
       "type": "skill-md",
       "description": "Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific nam...",
       "url": "core/skills/platform/setup-gpu-finops/SKILL.md",
-      "digest": "sha256:4cb117ad8c7d75790791c96a0135f95aa3ffa15ac1130888f929cc2855f98587"
+      "digest": "sha256:e30988cf18ba02c554b5592fcf9804ededdf8daf002300542b43898f50bb0447"
     },
     {
       "name": "setup-llm-gateway",
       "type": "skill-md",
       "description": "Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when de...",
       "url": "core/skills/platform/setup-llm-gateway/SKILL.md",
-      "digest": "sha256:6f602fdf5ff815cb32762816de3b134019bcd727bf7210e8bffccf0b603991c1"
+      "digest": "sha256:7037a9dbe7bee6799e55658002a8fe44870ac3cea22a4744c29e9870c4e83676"
     },
     {
       "name": "setup-tracking-system",
       "type": "skill-md",
       "description": "Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v...",
       "url": "core/skills/mmo/setup-tracking-system/SKILL.md",
-      "digest": "sha256:f6428c023615e270b6c25887e88fd8d96f3fa1304f7f27915d410092c03f9e9e"
+      "digest": "sha256:e28882e25dfe64985520628d211e215c57e5e15ea8d29f77057e309a1991ef1e"
     },
     {
       "name": "setup-visual-regression",
       "type": "skill-md",
       "description": "Configure automated visual diffing for UI components and pages. Use when establishing pixel-level...",
       "url": "core/skills/frontend/setup-visual-regression/SKILL.md",
-      "digest": "sha256:f37e6cc1cb87d14c2546a2c3715331432fbdd35745fdafb83f55ba19bc2aee8e"
+      "digest": "sha256:a81c2159e5292fa65ce5c41fb97b55a49758dda413978f188d212821123b841c"
     },
     {
       "name": "skill-preflight-ast-check",
       "type": "skill-md",
       "description": "Use when performing zero-execution static AST security vetting of third-party agent skills, enfor...",
       "url": "core/skills/security-data/skill-preflight-ast-check/SKILL.md",
-      "digest": "sha256:9d2f8dd2fa18b78f940261df79f6ae2293673f16072c0f6c59a3e7e7511340c4"
+      "digest": "sha256:be1e11595ebce2dc80c8594cae92bf59286b1404657ad06822556e93431efef4"
     },
     {
       "name": "source-driven-development",
       "type": "skill-md",
       "description": "Use when selecting frameworks, implementing library integrations, or writing code against APIs. G...",
       "url": "core/skills/foundation/source-driven-development/SKILL.md",
-      "digest": "sha256:3dbdc3224a0ffa5acd8373e349f9454b6031cf26d4d9432bf71bd0b85e23ea12"
+      "digest": "sha256:efdf23d5a16c7c4863573606e3bdd223ad6a9ac8ec00cd1899c41e8605d52f53"
     },
     {
       "name": "supply-chain-security",
       "type": "skill-md",
-      "description": "Implement software supply chain security by generating SBOMs (CycloneDX/SPDX), enforcing SLSA bui...",
+      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sig...",
       "url": "core/skills/platform/supply-chain-security/SKILL.md",
-      "digest": "sha256:4687cd6a0f390a533f4260483aab36cb5ee84b4baf6aa97f680d8c1780a83a29"
+      "digest": "sha256:a0a5aefb5c171de4666dc8732104a93f8d23eca957bdc87679c89b924b4ba998"
     },
     {
       "name": "system-design",
       "type": "skill-md",
-      "description": "Design, specify, and document complex system architectures covering compute, network, storage, mi...",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures...",
       "url": "core/skills/platform/system-design/SKILL.md",
-      "digest": "sha256:fff84f04f68379c0227a23283b4a528ccdb51ed4f8450816f692efc5a708db00"
+      "digest": "sha256:27d3e3bcfb32ca62a04a30b63dfd27968cdc8eab274aa978a966b7d119e8eb55"
     },
     {
       "name": "systematic-debugging",
       "type": "skill-md",
       "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-b...",
       "url": "core/skills/foundation/systematic-debugging/SKILL.md",
-      "digest": "sha256:45300b98c23ee9d98174ffcc2e68372f48ed86e961a32f7c7b3f932c45466424"
+      "digest": "sha256:4809c23b0ede569ea20f59dcd91e662d1f7d0eba9e61d56e36e9b030ac634ef1"
     },
     {
       "name": "threat-model-system",
       "type": "skill-md",
-      "description": "Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7...",
+      "description": "Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP M...",
       "url": "core/skills/security-data/threat-model-system/SKILL.md",
-      "digest": "sha256:7ab65b1892449236f431a91cd4ddd4e7d89d5a41c8ffe3b1f9079d5dfd7ad533"
+      "digest": "sha256:13b035ef7b885afe4e7ed1c7bd5f5e21ab32d3f4f3c151bd294c5709fe4147b8"
     },
     {
       "name": "trace-requirements-impact",
       "type": "skill-md",
-      "description": "Build Requirements Traceability Matrices (RTM), run BFS change-request impact analysis across req...",
+      "description": "Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3...",
       "url": "core/skills/business/trace-requirements-impact/SKILL.md",
-      "digest": "sha256:3c3aef9f927c6f7f44693a6e9824414c4d1e0c7c3064744d9bf435666826c63f"
+      "digest": "sha256:2bc9d922e072eb8af85e98cc7a77d09dc848857dbbcc8c2afe7e74f7750e30b5"
     },
     {
       "name": "troubleshoot-service",
       "type": "skill-md",
       "description": "Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the faili...",
       "url": "core/skills/repo-ops/troubleshoot-service/SKILL.md",
-      "digest": "sha256:8c971c0ade0dd47658e9026ec185c972b031c5d3e5f9557f196c46c77b762e1e"
+      "digest": "sha256:a84e2accef3f9bdb52f2db50ee0e19406eade5fffed67e261e2b911fb9c24aab"
     },
     {
       "name": "tune-game-feel",
       "type": "skill-md",
       "description": "Tune responsiveness, input buffering, screen shake, hit-stop, and audiovisual juice to maximize g...",
       "url": "core/skills/gamedev/tune-game-feel/SKILL.md",
-      "digest": "sha256:bc819717165a6f51d0aa1b72cec4388c1c2cbc40523f969e7a037be4b28c71f8"
+      "digest": "sha256:77a39302916aeff6dd7025c157743e0997af67af5b1159d67e9414f1ffcba197"
     },
     {
       "name": "turnstile-spin",
       "type": "skill-md",
-      "description": "Implements end-to-end Cloudflare Turnstile CAPTCHA protection — widget creation, managed siteveri...",
+      "description": "Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, t...",
       "url": "core/skills/platform/turnstile-spin/SKILL.md",
-      "digest": "sha256:fca08df576f0e67bb4d36d239f509e93577424c692bf094f050c29df3403f9b8"
+      "digest": "sha256:c09089022e9e4e1c14f08c7c111f113cf39c95bcbc32819217c82214bb8d531c"
     },
     {
       "name": "verify-formal-properties",
       "type": "skill-md",
       "description": "Use when verifying complex state machines, financial math, or critical workflows across six forma...",
       "url": "core/skills/foundation/verify-formal-properties/SKILL.md",
-      "digest": "sha256:964ebb4d7f0f45bf6cb3f9a03d6249437deca1e9629f82abe0fe0936f9ad313c"
+      "digest": "sha256:5378a67feabf93f5ff84285eb6717bc121cfd870f5b3632c3b3c17a54d1a0bee"
     },
     {
       "name": "web-perf",
       "type": "skill-md",
-      "description": "Analyzes web page performance using Chrome DevTools MCP — measuring Core Web Vitals (LCP, INP, CL...",
+      "description": "Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring...",
       "url": "core/skills/platform/web-perf/SKILL.md",
-      "digest": "sha256:04e8ce03251d5091b486472226c3689ba6ea568ef968c140d894d193b93c1992"
+      "digest": "sha256:14866dffee9c7074bfc6e577ac84761bd49ee356391b27502c430f960e20d86c"
     },
     {
       "name": "web-quality-audit",
       "type": "skill-md",
       "description": "Use when conducting Core Web Vitals audits, profiling Long Animation Frames and interaction respo...",
       "url": "core/skills/frontend/web-quality-audit/SKILL.md",
-      "digest": "sha256:43f3030153b6c48787a83577d38d289571ba452acaea8768c65e82cf56486f58"
+      "digest": "sha256:339265f810b7fbd62e1ea596baf1aa758df0770405a9aa215aa9658d4eb76a99"
     },
     {
       "name": "webapp-server-runner",
       "type": "skill-md",
       "description": "Use when executing local web application test suites, managing multi-server background lifecycles...",
       "url": "core/skills/foundation/webapp-server-runner/SKILL.md",
-      "digest": "sha256:d19863ea3a46b4edbf2efba3bbd6290b6bd6b802a9a578307bd8061a33ec27fa"
+      "digest": "sha256:1041a1ecf8885da171c8c1276d85ef328de9c96223ec78acd3f055ad94770a96"
     },
     {
       "name": "workers-best-practices",
       "type": "skill-md",
-      "description": "Reviews and authors Cloudflare Workers code against production best practices — covering async pa...",
+      "description": "Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation...",
       "url": "core/skills/platform/workers-best-practices/SKILL.md",
-      "digest": "sha256:6fd504dd8e0df24604f0f04a3c5624e7fd9c5b0ce2a4c2d826b8bedc0f620af6"
+      "digest": "sha256:8a5a3d4b9ce5048f8a8b97a79360520fae3a4016e110076c21ed5a24620ec9aa"
     },
     {
       "name": "wrangler",
       "type": "skill-md",
-      "description": "Deploys, develops, and manages Cloudflare Workers and their bindings — KV, R2, D1, Vectorize, Hyp...",
+      "description": "Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (K...",
       "url": "core/skills/platform/wrangler/SKILL.md",
-      "digest": "sha256:6eb7bfbba7fa1efaad8657123c0b8008d2a158d10c03260ba820cbff078b95a8"
+      "digest": "sha256:c3ac0e1bfd46b7f6631ffb6287348f993757cc28f6e2cdc3a7be0ac58b965910"
     },
     {
       "name": "write-article",
       "type": "skill-md",
-      "description": "Plan, research, outline, and draft long-form articles and blog posts with explicit evidence disci...",
+      "description": "Research, outline, and draft long-form articles with evidence discipline, <=60-word answer-first...",
       "url": "core/skills/content/write-article/SKILL.md",
-      "digest": "sha256:0d8ec90330add212697717fb654f546fee318b1131dc2aa7b5978d94866f1010"
+      "digest": "sha256:e76fb0e7a1102d0e3813e907e215997586e2b2738cd719094508ecaf20047e06"
     },
     {
       "name": "write-copy",
       "type": "skill-md",
-      "description": "Craft high-conversion direct-response marketing copy, landing pages, sales funnels, email sequenc...",
+      "description": "Write high-conversion direct-response landing pages, email sequences, and CTAs using AIDA, PAS, B...",
       "url": "core/skills/content/write-copy/SKILL.md",
-      "digest": "sha256:03f40fe99aecdce538b1d57e6926c4af934b59d46a042238d6f0132c58d29bbd"
+      "digest": "sha256:ae32b3ed8543b92a7173b3fd3b7cdf4105efd387357f025ccae2740864d4d953"
     },
     {
       "name": "write-documentation",
       "type": "skill-md",
       "description": "Draft or update technical documentation by following the repo's existing doc structure, audience...",
       "url": "core/skills/documentation/write-documentation/SKILL.md",
-      "digest": "sha256:59042c4c20ed75d916d18f8eb2c00b1e59aefc1e2f66716a968e274af768f56d"
+      "digest": "sha256:7de4941273534f0da2719414d02079b8852f351956f487bcd751a25d86898674"
     },
     {
       "name": "write-hugo-twin-content",
       "type": "skill-md",
       "description": "Draft or update Hugo Markdown for the authority blog or the learn notes site. Use when creating o...",
       "url": "overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md",
-      "digest": "sha256:02909fc2dcb15451e004f6e98e0388d5dcb5e5bf4ba383509f79bacadb34fcb9"
+      "digest": "sha256:dacc986f8ddf2f20ec4bbb5cfccc1f1c17748f4e0a16cd130c0ff82aa4d04b4f"
     },
     {
       "name": "write-hvac-authority-content",
       "type": "skill-md",
-      "description": "Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authori...",
+      "description": "Author technical HVAC engineering reviews, cooling-capacity benchmarks, and ASHRAE buying guides...",
       "url": "overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md",
-      "digest": "sha256:f2a62d53e66c7afe8bc3822670d66a04c4872080850d32cee4474689fa02a557"
+      "digest": "sha256:b33036838034e8f42bb0406ae1607734512b4ba71f19efd81da48468611e2d61"
     },
     {
       "name": "write-product-brief",
       "type": "skill-md",
       "description": "Write or refine a product brief that makes user value, business outcome, preserved behavior, affe...",
       "url": "core/skills/foundation/write-product-brief/SKILL.md",
-      "digest": "sha256:e581b9fbb6e7a48df5f1ce0335e685969783e911b99746db9b5d80c744c0ce34"
+      "digest": "sha256:e708f7ed58d60fec185ffe266375ab5e79c9ff05a3eb9ec5547f9ad64224e2e4"
     },
     {
       "name": "write-real-estate-astro-data",
       "type": "skill-md",
-      "description": "Draft or update Astro Content Collection Markdown/MDX for the Real Estate and HVAC portals. Use w...",
+      "description": "Author property listings, residential project pages, and regional housing guides in Astro MDX col...",
       "url": "overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md",
-      "digest": "sha256:0ca22d0b528d3bf19ecafc7e6594c6f5a1d23ff3347f9727d7962c0cc49f7a87"
+      "digest": "sha256:8f01070c9a6e58e0a9728741b5fd1ee804bc77b1898dceb132dd408ea6beb4e4"
     },
     {
       "name": "write-tech-radar",
       "type": "skill-md",
       "description": "Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and...",
       "url": "core/skills/documentation/write-tech-radar/SKILL.md",
-      "digest": "sha256:884459c69ac98e4fbdb97105438f6158266dc4d86c7ecd15993e25f294a7857e"
+      "digest": "sha256:7d2aa5bacccbbc128d10f8fbf94882a48892497408fb549b8f4859c43d1c3f18"
     },
     {
       "name": "write-tests",
       "type": "skill-md",
       "description": "Add or update tests by following repo-local test conventions, choosing the right test scope, isol...",
       "url": "core/skills/foundation/write-tests/SKILL.md",
-      "digest": "sha256:598d01ce7876b44fee596d0c7dbbc8773e76925ca28f993421ac1357e38490da"
+      "digest": "sha256:0ea3f06b9f38f80128e96f77a376ae1e776d80341278640efc8ca5eec6f8f266"
     },
     {
       "name": "write-use-cases",
       "type": "skill-md",
-      "description": "Scope, structure, and document production-grade Use Cases using Karl Wiegers 13-field template, A...",
+      "description": "Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit except...",
       "url": "core/skills/business/write-use-cases/SKILL.md",
-      "digest": "sha256:e7706178195aa4b6ca3db810d83489cdc0d3c29637182ac727fc56bf5988991d"
+      "digest": "sha256:1b7141caf5202a4b706744e76d155922a6deb6fc9abee8e2cca1248ed9674b4a"
     },
     {
       "name": "xlsx",
       "type": "skill-md",
       "description": "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the...",
       "url": "core/skills/document/xlsx/SKILL.md",
-      "digest": "sha256:bf0a2d89c0b01a42b1d435f251aa504b54b628fb0e9dd7fcdabd7f3a5382d539"
+      "digest": "sha256:95d95515e099a330e0dcff1f021a851529638591238c4b85173495c7fff8e38f"
     }
   ]
 }

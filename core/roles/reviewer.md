@@ -180,11 +180,12 @@ Contracts owned by other roles — do not author these as Reviewer:
 
 - `review-code`
 - `review-service`
-- `configure-mcp`
 - `discernment-nudge`
 - `doubt-driven-development`
 
 ### Supporting Skills (use when collaborating)
+
+- `configure-mcp`
 
 - `implement-structured-outputs`
 - `design-review`

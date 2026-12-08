@@ -1,6 +1,6 @@
 # Commit-Time Zero-Token Diff Auditor
 
-`core/scripts/audit-git-diff.py` enforces deterministic, zero-token commit and branch diff hygiene before changes land in version control (`agent-skills` `6.0.0`).
+`core/scripts/audit-git-diff.py` enforces deterministic, zero-token commit and branch diff hygiene before changes land in version control (`agent-skills` `6.3.0`).
 
 ## Purpose
 

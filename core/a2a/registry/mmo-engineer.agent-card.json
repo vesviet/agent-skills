@@ -4,7 +4,7 @@
   "name": "mmo-engineer",
   "description": "Design, deploy, and operate end-to-end Make Money Online (MMO) operations. Maximize ROI through advanced stealth automation, privacy-first tracking (S2S), anti-detect infrastructure, AI-driven content generation, secure asset sharing, and large-scale proxyware farming, adapting to the 2026–2027 landscape of binary-level fingerprinting evasion (Camoufox C++ engine, BoringSSL JA4 TLS signatures, MurmurHash3 canvas noise), biometric humanization (Fitts' Law cubic Bézier trajectories), quantitative financial modeling (Thompson Sampling budget allocation, True ROI accounting), and strict 1:1:1 asset isolation.",
   "url": "pack://agent-skills/core/roles/mmo-engineer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -99,7 +99,7 @@
     {
       "id": "manage-mmo-assets",
       "name": "Manage Mmo Assets",
-      "description": "Manage and share MMO assets (Business Managers, Via, Pixels/Datasets, Anti-Detect profiles) using Role-Based Access Control (RBAC), RFC 6238 2FA/TOTP programmatic generation, Vault secret storage, and VCC isolation with BIN diversity. Use when onboarding new ad accounts, sharing BMs with team members, auditing asset health, or recovering from a cascading ban incident.",
+      "description": "Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automation, Vault secrets, and isolated BINs. Use when onboarding ad accounts or isolating cascading ban risk.",
       "tags": [
         "operations",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "deploy-depin-fleet",
       "name": "Deploy Depin Fleet",
-      "description": "Containerize and orchestrate modern DePIN bandwidth monetization light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet authentication, WebSocket telemetry, and uptime scoring. Use when scaling decentralized bandwidth monetization fleets, orchestrating residential DePIN nodes, or configuring proof-of-bandwidth telemetry.",
+      "description": "Containerize and run DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet auth, WebSocket telemetry, and uptime tracking. Use when scaling residential proxyware fleets safely.",
       "tags": [
         "operations",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "generate-mmo-content",
       "name": "Generate Mmo Content",
-      "description": "Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal short-form social video hooks (TikTok/Reels/Shorts) with AIDA/PAS scripts. Use when launching programmatic landing page campaigns, scaling SEO content volume, or producing high-converting social video hooks.",
+      "description": "Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS social video hooks (TikTok/Reels/Shorts). Use when launching pSEO campaigns or video conversion scripts.",
       "tags": [
         "operations",
         "pack"

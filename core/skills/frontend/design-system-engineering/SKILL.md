@@ -2,7 +2,7 @@
 name: design-system-engineering
 description: Use when engineering design token architectures, calculating concentric border radii, establishing perceptual OKLCH color ramps, and verifying APCA contrast tables.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---
 
 # Design System Engineering
@@ -99,21 +99,22 @@ When producing design system specifications, emit `contracts/schemas/ui-componen
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Add raw hex values directly into component tokens without OKLCH perceptual scaling." | Establish uniform perceptual lightness ramps in OKLCH with verified APCA contrast pairs. |
+| "Approve WCAG/APCA contrast against light mode only while guessing dark mode." | Verify APCA Lc contrast across all foreground/surface pairings in every theme polarity. |
+| "Hardcode inner radius tokens independent of parent padding." | Derive nested radii algebraically from outer radius minus padding (`R_in = R_out - d`). |
+
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+
+- Hardcoded hex literals bypassing semantic token hierarchy
+- Unverified APCA Lc contrast ratios on dark mode, disabled, or focus states
+- Uneven perceptual lightness jumps inside OKLCH color ramps
+- Inconsistent concentric radius formulas across card/modal/input primitives
+
 
 ## Failure Modes
 

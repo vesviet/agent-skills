@@ -1,8 +1,8 @@
 ---
 name: manage-project-delivery
-description: Orchestrate hybrid human-agent project delivery using Kahn DAG cycle checks, Critical Path Method (CPM) scheduling, Monte Carlo P50/P85/P95 forecasting, Token FinOps budget circuit breakers, 4-tier HITL review dwell-time SLAs, GIST code-debt ceilings, and EU AI Act milestones. Use when planning complex releases, forecasting delivery confidence, or governing multi-agent delivery budgets.
+description: Plan human-agent delivery via Kahn DAG checks, CPM scheduling, Monte Carlo P85 confidence, Token FinOps circuit breakers, and HITL dwell-time SLAs. Use when governing multi-agent milestones and budgets.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Manage Project Delivery
@@ -43,12 +43,12 @@ Track subagent progress heartbeats ($\le 15\text{m}$), review dwell ($\le 4\text
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Leadership needs a single exact launch date, so ignore PERT variance and P85 buffers." | Point dates collapse on stochastic rework/eval loops; run `forecast_delivery.py` and commit at $P_{85}$. |
-| "Put every small agent file edit behind manual approval just to be safe." | Gate fatigue causes rubber-stamping; restrict blocking HITL to Tier 3/4 and auto-run Tier 1/2 reads & local checks. |
-| "Let the agents keep retrying overnight until the integration suite passes." | Unbounded retry loops cause invoice shock; enforce 60%/75%/100% Token FinOps circuit breakers in CI/orchestrator. |
-| "Two agents editing different files in the same package directory is fine without checks." | Shared barrel files and test fixtures collide; verify parallel `write_scope` disjointness and DAG acyclicity first. |
+
+- **Leadership needs a single exact launch date, so ignore PERT variance and P85 buffers** — Point dates collapse on stochastic rework/eval loops
+- **Put every small agent file edit behind manual approval just to be safe** — Gate fatigue causes rubber-stamping
+- **Let the agents keep retrying overnight until the integration suite passes** — Unbounded retry loops cause invoice shock
+- **Two agents editing different files in the same package directory is fine without checks** — Shared barrel files and test fixtures collide
+
 
 ## Checklist
 
@@ -67,10 +67,14 @@ Track subagent progress heartbeats ($\le 15\text{m}$), review dwell ($\le 4\text
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "Leadership needs a single exact launch date, so ignore PERT variance and P85 buffers." | Point dates collapse on stochastic rework/eval loops; run `forecast_delivery.py` and commit at $P_{85}$. |
+| "Put every small agent file edit behind manual approval just to be safe." | Gate fatigue causes rubber-stamping; restrict blocking HITL to Tier 3/4 and auto-run Tier 1/2 reads & local checks. |
+| "Let the agents keep retrying overnight until the integration suite passes." | Unbounded retry loops cause invoice shock; enforce 60%/75%/100% Token FinOps circuit breakers in CI/orchestrator. |
+| "Two agents editing different files in the same package directory is fine without checks." | Shared barrel files and test fixtures collide; verify parallel `write_scope` disjointness and DAG acyclicity first. |
+
 
 ## Failure Modes
 

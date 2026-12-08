@@ -142,11 +142,11 @@ Contracts owned by other roles — do not author these as Task Planner:
 
 ### Primary Skills
 
-- `design-ux-flow`
 - `plan-technical-delivery`
 
 ### Supporting Skills (use when collaborating)
 
+- `design-ux-flow`
 - `manage-project-delivery`
 - `meeting-review`
 - `write-product-brief`
@@ -262,16 +262,6 @@ See [references/task-planner-review-checklist.md](references/task-planner-review
 - To Technical Lead or Developers: provide scoped steps and technical unknowns to validate
 - To Content Writer: provide plan/baiviet steps and topic context after SEO briefs exist; expect content-handoff.json and publish-log update under seo-publishing overlay
 
-## Optional Overlays
-
-For dual-site SEO publishing (plan/baiviet, Lease + May lanh sprint):
-
-```
-Overlay: overlays/seo-publishing
-```
-
-Use with SEO Analyst for keyword assignment; coordinate with SEO Analyst who emits `contracts/schemas/seo-weekly-board.json` when automation requires structured board state.
-
 ## Definition Of Done
 
 - the plan states objective, scope, non-goals, ordered steps, and validation
@@ -286,5 +276,15 @@ Use with SEO Analyst for keyword assignment; coordinate with SEO Analyst who emi
 - **CI eval gate planned** (golden dataset, calibrated judge ≥85%)
 - **OWASP AST10 skill security verified**: zero-execution AST scan passed, lethal trifecta blocked, immutable pins confirmed, and identity files protected
 - **Contract schema verified**: emitted `technical-delivery-plan.json` and `coordination-plan.json` conform to schema and validation passes with exit code 0
+
+## Optional Overlays
+
+For dual-site SEO publishing (plan/baiviet, Lease + May lanh sprint):
+
+```
+Overlay: overlays/seo-publishing
+```
+
+Use with SEO Analyst for keyword assignment; coordinate with SEO Analyst who emits `contracts/schemas/seo-weekly-board.json` when automation requires structured board state.
 
 Last updated: 2026-11-28

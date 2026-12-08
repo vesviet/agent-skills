@@ -1,6 +1,6 @@
 ---
 name: optimize-3d-assets
-description: Optimize 3D assets and rendering inputs by reviewing model formats, geometry density, texture memory, material strategy, compression, and loading behavior. Use when a 3D web experience suffers from heavy OBJ/GLTF assets, texture bloat, long load times, frame drops, or unnecessary GPU and memory pressure.
+description: Optimize WebGL/R3F 3D assets—enforcing polygon LOD budgets, Draco/Meshopt GLB compression, KTX2 textures, instancing, and linear/sRGB materials. Use when reducing GPU VRAM, draw calls, or load time.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---
@@ -90,15 +90,22 @@ Outputs must conform to the `contracts/schemas/performance-audit.json` schema. P
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Ship raw 4K uncompressed PNG textures and un-decimated CAD meshes to browsers." | Enforce polygon LOD budgets, KTX2/BasisU compressed textures, and Draco/Meshopt GLB. |
+| "Keep dozens of single-mesh draw calls instead of instancing or atlas merging." | High draw calls starve mobile GPUs even when triangle counts look modest. |
+| "Convert textures without checking linear vs sRGB channel encoding." | Corrupt color spaces ruin roughness/normal maps and visual fidelity. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Uncompressed 4K textures or meshes exceeding target polygon/draw-call budgets
+- Missing Draco/Meshopt geometry compression and KTX2/WebP GPU texture transcoding
+- Incorrect linear/sRGB color-space tagging on normal, roughness, or AO channels
+- Missing LOD transitions or `InstancedMesh` batching for repeated props
+
 
 ## Failure Modes
 

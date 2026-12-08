@@ -1,6 +1,6 @@
 ---
 name: generate-mmo-content
-description: Generate Programmatic SEO (pSEO) Answer-First landing pages with JSON-LD schemas and multimodal short-form social video hooks (TikTok/Reels/Shorts) with AIDA/PAS scripts. Use when launching programmatic landing page campaigns, scaling SEO content volume, or producing high-converting social video hooks.
+description: Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS social video hooks (TikTok/Reels/Shorts). Use when launching pSEO campaigns or video conversion scripts.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---
@@ -113,7 +113,7 @@ Skip emission for single-asset local experiments that do not cross role boundari
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
 | "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |

@@ -1,8 +1,8 @@
 ---
 name: define-product-strategy
-description: Formulate, stress-test, and document product strategy using Amazon Working Backwards (PR/FAQ), Hamilton Helmer 7 Powers moat analysis, Teresa Torres Opportunity Solution Trees (OST), and Rob Fitzpatrick The Mom Test problem validation. Use when shaping new product initiatives, framing strategic bets, analyzing competitive defensibility, validating customer demand without leading bias, or activating the Framing Gate to push back on underspecified requirements.
+description: Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom Test validation. Use when framing new initiatives or gating underspecified requirements.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Define Product Strategy
@@ -60,12 +60,12 @@ Set explicit, pre-committed negative signals that will trigger an immediate kill
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "The CEO asked for this exact feature, so skip the Framing Gate and write the PR/FAQ." | Authority is not problem validation; push back via the Framing Gate until target segment, quantified pain, and outcome evidence exist. |
-| "Ask customers in interviews: 'Would you pay $20/mo for this AI feature?'" | Hypothetical pitch questions violate The Mom Test and create false-positive demand; ask solely about past behavior and workaround costs. |
-| "One obvious solution per OST opportunity is plenty." | Single-solution anchoring hides superior alternatives; compare at least 3 distinct solutions per high-priority opportunity. |
-| "Leave Kill Criteria vague so the team stays flexible." | Missing kill criteria breed sunk-cost zombie initiatives; pre-commit objective negative thresholds before engineering starts. |
+
+- **The CEO asked for this exact feature, so skip the Framing Gate and write the PR/FAQ** — Authority is not problem validation
+- **Ask customers in interviews: 'Would you pay $20/mo for this AI feature?** — Hypothetical pitch questions violate The Mom Test and create false-positive demand
+- **One obvious solution per OST opportunity is plenty** — Single-solution anchoring hides superior alternatives
+- **Leave Kill Criteria vague so the team stays flexible** — Missing kill criteria breed sunk-cost zombie initiatives
+
 
 ## Checklist
 
@@ -90,10 +90,14 @@ Skip emission for early exploratory framing with no downstream consumer.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "The CEO asked for this exact feature, so skip the Framing Gate and write the PR/FAQ." | Authority is not problem validation; push back via the Framing Gate until target segment, quantified pain, and outcome evidence exist. |
+| "Ask customers in interviews: 'Would you pay $20/mo for this AI feature?'" | Hypothetical pitch questions violate The Mom Test and create false-positive demand; ask solely about past behavior and workaround costs. |
+| "One obvious solution per OST opportunity is plenty." | Single-solution anchoring hides superior alternatives; compare at least 3 distinct solutions per high-priority opportunity. |
+| "Leave Kill Criteria vague so the team stays flexible." | Missing kill criteria breed sunk-cost zombie initiatives; pre-commit objective negative thresholds before engineering starts. |
+
 
 ## Failure Modes
 

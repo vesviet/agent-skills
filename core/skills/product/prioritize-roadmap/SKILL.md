@@ -1,8 +1,8 @@
 ---
 name: prioritize-roadmap
-description: Score, sequence, and balance product roadmaps using calibrated quantitative RICE, WSJF, Kano classification, weighted scoring decision matrices, and capacity timeboxing. Use when resolving competing feature requests, evaluating build vs. buy decisions, prioritizing quarterly roadmaps, conducting vendor evaluations, or enforcing the Kill-Early protocol on underperforming bets.
+description: Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted decision matrices, capacity timeboxing, and Kill-Early triggers. Use when prioritizing bets or build/buy.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Prioritize Roadmap
@@ -62,12 +62,12 @@ Explicitly publish non-goals and deferred candidates. Document kill criteria and
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Bump Confidence to 100% and Reach to 'everyone' so our strategic pet bet ranks #1." | Inflated intuition scores destroy roadmap credibility; cap Confidence at 50% without telemetry/experiments and 80% without controlled A/B proof. |
-| "Fill 100% of engineering velocity with roadmap features this quarter." | Zero capacity reserve guarantees reliability collapse; enforce the 70/30 rule protecting 30% for bugs, tech debt, and context hygiene. |
-| "Score Effort using backend dev weeks only to keep RICE attractive." | Undercounting Design, QA, Eval curation, and Docs corrupts capacity planning; include full cross-functional person-months. |
-| "Give this lagging bet one more sprint — we've already sunk two months into it." | Violates the Kill-Early Protocol; evaluate against pre-committed leading thresholds and cut losses cleanly when breached. |
+
+- **Bump Confidence to 100% and Reach to 'everyone' so our strategic pet bet ranks #1** — Inflated intuition scores destroy roadmap credibility
+- **Fill 100% of engineering velocity with roadmap features this quarter** — Zero capacity reserve guarantees reliability collapse
+- **Score Effort using backend dev weeks only to keep RICE attractive** — Undercounting Design, QA, Eval curation, and Docs corrupts capacity planning
+- **Give this lagging bet one more sprint — we've already sunk two months into it** — Violates the Kill-Early Protocol
+
 
 ## Checklist
 
@@ -81,19 +81,24 @@ Explicitly publish non-goals and deferred candidates. Document kill criteria and
 
 ## Output Contracts
 
-No dedicated roadmap schema exists; specify the deliverable inline when handing off:
+When publishing a prioritized release roadmap for delivery planning, emit structured contract handoffs:
 
-- **prioritized-roadmap** (markdown table or JSON) — required fields per initiative: normalized outcome statement with user segment, RICE or WSJF score with full component breakdown (reach, impact tier, confidence, effort in person-months), Kano class, capacity slot within the 70% committed envelope, and pre-committed kill metrics with checkpoint dates.
-- **decision-matrix** (inline deliverable, for build-vs-buy or vendor evaluations) — criteria with weights normalized to 100%, 1–5 rubric scores per candidate, and the ±20% sensitivity-analysis result proving ranking robustness.
+- **`contracts/schemas/assumptions-ledger.json`** — Risk-scored bet assumptions, RICE Confidence evidence tiers, and pre-committed Kill-Early thresholds/checkpoint dates.
+- **`contracts/schemas/coordination-plan.json`** — Sequenced quarterly initiatives within the 70% committed velocity envelope with dependency order and owners.
+- **prioritized-roadmap & decision-matrix** (inline table/JSON) — normalized outcome statement, RICE/WSJF component breakdown, Kano class, and ±20% sensitivity check.
 
 Skip emission for individual backlog triage with no cross-team handoff.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "Bump Confidence to 100% and Reach to 'everyone' so our strategic pet bet ranks #1." | Inflated intuition scores destroy roadmap credibility; cap Confidence at 50% without telemetry/experiments and 80% without controlled A/B proof. |
+| "Fill 100% of engineering velocity with roadmap features this quarter." | Zero capacity reserve guarantees reliability collapse; enforce the 70/30 rule protecting 30% for bugs, tech debt, and context hygiene. |
+| "Score Effort using backend dev weeks only to keep RICE attractive." | Undercounting Design, QA, Eval curation, and Docs corrupts capacity planning; include full cross-functional person-months. |
+| "Give this lagging bet one more sprint — we've already sunk two months into it." | Violates the Kill-Early Protocol; evaluate against pre-committed leading thresholds and cut losses cleanly when breached. |
+
 
 ## Failure Modes
 

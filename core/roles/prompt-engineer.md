@@ -135,13 +135,14 @@ Contracts owned by other roles — do not author these as Prompt Engineer:
 
 - `context-optimization`
 - `memory-hygiene`
+- `agent-prompt-lifecycle`
+- `implement-structured-outputs`
+- `agent-evaluation`
 
 ### Supporting Skills (use when collaborating)
 
-- `agent-evaluation`
 - `prompt-injection-defense`
 - `agent-tool-orchestration`
-- `implement-structured-outputs`
 - `systematic-debugging`
 - `agent-memory-compaction`
 - `author-agent-skills`

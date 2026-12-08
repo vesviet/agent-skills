@@ -1,8 +1,8 @@
 ---
 name: meeting-review
-description: Run a structured multi-perspective review of a topic, proposal, code area, bug, feature, or risky change by producing a decision-ready artifact with trade-offs, preserved behavior, impact radius, and next actions. Use when a user wants cross-functional review signal before deciding, building, shipping, or changing course.
+description: Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Meeting Review
@@ -82,15 +82,22 @@ This skill does not require real subagents. By default, synthesize the needed pe
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Meeting notes are sufficient" | Analyze-business-requirements extracts structured requirements; meeting-review for decisions. |
+| "Hold a 60-minute live call before circulating a written RFC or decision options." | Enforce async-first RFC + 48–72h written comment window with explicit DACI ownership. |
+| "Smooth over unresolved architectural/security dissent and record fake consensus." | Surface dissenting perspectives, preserved invariants, impact radius, and explicit owners. |
+| "Leave meeting outcomes as chat bullets without an ADR/ticket follow-up." | Promote bound technical choices into formal ADR/decision artifacts and concrete next actions. |
+
 
 ## Red Flags
 
-- No structured requirement extraction
-- Decisions not tracked from meetings
-- Data analysis without business context
+
+- Synchronous meetings called without pre-read RFC brief or DACI owners
+- Reporting consensus while hiding unresolved security, UX, or ops objections
+- Decisions recorded in ephemeral chat instead of traceable decision/ADR artifacts
+- Missing preserved-behavior constraints and blast-radius sign-off before ship
+
 
 ## Failure Modes
 
@@ -117,3 +124,4 @@ This skill does not require real subagents. By default, synthesize the needed pe
 ## Related Skills
 
 - **review-code**: Review concrete implementation changes
+- Companion reference: `references/perspectives-and-process.md`

@@ -1,6 +1,6 @@
 ---
 name: audit-content
-description: Run a structured content refresh cycle on an existing published piece — audit current performance and health, read the full content, research the latest standards and facts, update the content, then re-audit for SEO/GEO/AEO readiness. Use when refreshing stale or declining content, correcting outdated facts, closing information-gain gaps against newer competitors, or bringing a legacy article up to current E-E-A-T and AI-search standards without rewriting from scratch.
+description: Run structured refreshes on published articles—audit decay metrics, research current primary sources, update facts/schema, and verify SEO/GEO/AEO readiness. Use when reviving declining or outdated articles.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
@@ -41,7 +41,7 @@ Skip structured emission for trivial `keep-as-is` audits that do not cross a rol
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
 | "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |

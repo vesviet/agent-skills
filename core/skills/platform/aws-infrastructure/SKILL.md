@@ -1,6 +1,6 @@
 ---
 name: aws-infrastructure
-description: Provision, configure, and optimize AWS cloud infrastructure via OpenTofu state KMS encryption, Crossplane Go compositions, Bottlerocket distroless EKS nodes, and IAM Zero-Trust. Use when provisioning VPCs, EKS, RDS, S3, Bedrock, or specialized silicon; authoring EKS Pod Identity roles and SCPs; or enforcing FinOps cost tags.
+description: Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottlerocket EKS nodes, Pod Identity, and IAM/SCP Zero-Trust. Use when managing VPC, EKS, RDS, or S3 resources.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -97,7 +97,7 @@ Skip emission for local sandbox experimentation where no cloud resources are pro
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |

@@ -52,15 +52,22 @@ limitations under the License.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Guess AcroForm field names instead of running `check_fillable_fields.py` first." | Deterministic field discovery prevents silent blank fields or wrong coordinate overlays. |
+| "Trust naive `pypdf` text dumps on multi-column tables or scanned PDFs." | Use tripartite extraction (`pdfplumber`, `pypdf`, OCR) to preserve table alignment. |
+| "Flatten or annotate PDFs containing digital signatures without warning about invalidation." | Modifying signed byte ranges breaks cryptographic signature verification. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Populating AcroForm fields without running field discovery first
+- Extracting multi-column financial/legal tables with raw non-layout text dumps
+- Silent text clipping or bounding-box overflow on generated/filled PDF pages
+- Corrupting existing digital signatures or omitting visual page verification
+
 
 ## Failure Modes
 

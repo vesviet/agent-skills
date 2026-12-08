@@ -77,13 +77,14 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "I'll write the handler first and update OpenAPI/Zod later." | Spec and runtime drift immediately across clients and generated SDKs. |
+| "Internal routes sit behind the gateway, so authz middleware is optional." | Broken Object Level Authorization (BOLA) turns internal routes into lateral movement. |
+| "Returning `err.message` speeds up debugging in staging." | Stack traces and SQL errors leak schema topology to attackers. |
+| "POST/PATCH retries can wait until a client complains." | Network retries execute duplicate charges or state mutations. |
+
 
 ## Failure Modes
 
@@ -103,12 +104,12 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "I'll write the handler first and update OpenAPI/Zod later." | Spec and runtime drift immediately across clients and generated SDKs. | Author and validate `api-contract-spec.json` / OpenAPI first. |
-| "Internal routes sit behind the gateway, so authz middleware is optional." | Broken Object Level Authorization (BOLA) turns internal routes into lateral movement. | Wire default-deny auth/authz middleware on every non-public route. |
-| "Returning `err.message` speeds up debugging in staging." | Stack traces and SQL errors leak schema topology to attackers. | Always return sanitized RFC 9457 Problem Details with `trace_id`. |
-| "POST/PATCH retries can wait until a client complains." | Network retries execute duplicate charges or state mutations. | Require `Idempotency-Key` and deduplicate mutating operations atomically. |
+
+- **I'll write the handler first and update OpenAPI/Zod later** — Spec and runtime drift immediately across clients and generated SDKs
+- **Internal routes sit behind the gateway, so authz middleware is optional** — Broken Object Level Authorization (BOLA) turns internal routes into lateral movement
+- **Returning `err.message` speeds up debugging in staging** — Stack traces and SQL errors leak schema topology to attackers
+- **POST/PATCH retries can wait until a client complains** — Network retries execute duplicate charges or state mutations
+
 
 ## Related Skills
 
@@ -120,3 +121,4 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **add-service-client**: Integrate downstream calls behind the endpoint
 - **add-telemetry-instrumentation**: Wire OTel spans for the endpoint
 - **commit-code**: Prepare the change for delivery
+- Companion detail: `references/idempotency-and-rate-limiting.md` · `examples/express-zod-rfc9457-endpoint.md` · `examples/kratos-go-clean-architecture-endpoint.md`

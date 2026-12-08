@@ -1,6 +1,6 @@
 ---
 name: write-hvac-authority-content
-description: Draft, optimize, and update technical HVAC Astro Content Collection Markdown/MDX for HVAC Authority Portal. Use when editing or creating posts under src/data/post or products under src/data/product.
+description: Author technical HVAC engineering reviews, cooling-capacity benchmarks, and ASHRAE buying guides under src/data/post and src/data/product. Use when publishing chiller, VRF, or heat-pump specs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
@@ -43,15 +43,22 @@ Populate all mandatory schema fields: `title` (<= 60 chars), `excerpt`, `categor
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Use generic marketing superlatives without COP/EER/static-pressure specs." | HVAC authority content demands empirical ASHRAE/manufacturer engineering rigor. |
+| "Ignore E-E-A-T author persona alignment or target category taxonomy." | Articles must land under validated `src/data/post` or `src/data/product` collections. |
+| "Bury the engineering verdict at the bottom after 500 words of intro fluff." | Answer-First BLUF verdict is mandatory immediately after the opening context. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Missing Answer-First engineering BLUF in the opening section
+- Unverified HVAC capacity, SEER/COP, or refrigerant claims without source specs
+- Misplaced MDX taxonomy fields breaking Astro Content Collection validation
+- Missing structured technical comparison tables or maintenance cautions
+
 
 ## Failure Modes
 

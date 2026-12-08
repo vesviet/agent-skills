@@ -107,7 +107,7 @@ For machine-to-machine handoff, output a structured JSON plan (e.g., `deployment
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |

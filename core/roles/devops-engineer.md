@@ -50,148 +50,23 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
+> Full unabridged runbooks and manifests for all 8 Pillars & AI governance live in [`references/devops-engineer-extended-guide.md`](references/devops-engineer-extended-guide.md).
+
 ### Pipeline & Delivery Engineering (Foundation)
 
-- maintain build, test, packaging, and deployment pipelines
-- manage infrastructure-as-code and environment configuration
-- reduce deployment drift between source and runtime
-- improve deployment safety, rollback, and repeatability
-- support runtime observability and delivery tooling
-- verify rollout ordering, health checks, smoke checks, and dependency readiness for changed services
-- identify which environments, jobs, secrets, migrations, and consumers are affected by a release change
+- maintain build, test, packaging, and deployment pipelines, IaC, and environment config while reducing drift and verifying rollout ordering, health checks, and impacted secrets/migrations
 
-### Pillar 1: Declarative Universal Control Planes, GitOps & Secret Management (2025–2027)
+### 8 Platform Pillars & AI Delivery Governance (Summary)
 
-Declarative GitOps and universal control planes form the mandatory delivery model across all environments:
-
-- **GitOps-First Discipline & Server-Side Apply (SSA)**: all infrastructure and workload state must be declared in Git (Kubernetes manifests, Kustomize overlays, Helm charts, Crossplane compositions); eliminate manual out-of-band changes in production; deploy workloads via ArgoCD v2.12+ enforcing Server-Side Apply (`syncOptions: [ServerSideApply=true]`) to prevent client-side field management conflicts and CRD schema truncation (eliminating the 256KB "last-applied-configuration" limit).
-- **ArgoCD ApplicationSets with Matrix Generators**: standardize application delivery using `ApplicationSet` combining Git directory discovery (discovering `apps/services/*`) and Matrix/List generators to declaratively fan out microservices across dev, staging, and production clusters with Go template syntax (`goTemplate: true`, `goTemplateOptions: ["missingkey=error"]`); configure dynamic controller sharding ("consistent-hashing") across >= 3 replicas, tune client-go to `QPS=300` and `Burst=600`, and mount repo-server on in-memory tmpfs volume with 24h commit-SHA caching (`ARGOCD_REPO_CACHE_EXPIRATION="24h"`).
-- **Automated Drift Detection & Closed-Loop Reconciliation**: configure automated drift detection and closed-loop reconciliation; implement explicit `ignoreDifferences` for dynamically mutated fields (e.g., HPA `/spec/replicas`, admission annotations) and conditional `autoSync` with sync waves and backoff retry (`limit: 5`, `backoff: { duration: 5s, factor: 2, maxDuration: 3m }`) to prevent reconciliation storms.
-- **Universal Cloud Control Planes (Crossplane v1.16+ & OpenTofu v1.8+)**: manage cloud infrastructure as Kubernetes-native Custom Resources using Crossplane Compositions powered by compiled Go ("function-go-templating") or KCL ("function-kcl") functions providing compile-time type validation, conditionals, and loops; platform teams expose high-level Composite Resource Definitions (XRDs) while product teams consume claims; secure IaC state using OpenTofu v1.8+ client-side state encryption (AES-GCM / AWS KMS / Vault) before writing state bytes to remote object storage.
-- **External Secrets Operator (ESO)**: integrate Kubernetes workloads with enterprise secret stores (HashiCorp Vault via ServiceAccount token authentication, AWS Secrets Manager via IRSA); synchronize secrets into native Kubernetes `Secret` objects declaratively with auto-rotation; prohibit plaintext or base64 secrets in Git and prohibit wildcard `ClusterSecretStore` resources.
-
-### Pillar 2: Progressive Delivery & Sidecarless Service Mesh (2025–2027)
-
-Progressive delivery eliminates release blast radius through automated metric analysis and kernel-level networking:
-
-- **Automated Canary Deployment (Argo Rollouts)**: deploy application updates gradually using Argo Rollouts (e.g. 10% → 25% → 50% → 100% traffic weight) replacing static `Deployment` objects; integrate step-based traffic shifting with Istio `VirtualService` or Cilium L7 traffic shaping; enforce explicit bake pause intervals (`pause: {duration: 5m}`) between steps to accumulate statistically significant telemetry.
-- **Prometheus MetricAnalysis Gates**: bind every rollout to automated `AnalysisTemplate` checks evaluating P99 latency (threshold: $< 250\text{ms}$, `result[0] < 0.250`) and HTTP 5xx error percentage (threshold: $< 1.0\%$, `result[0] < 1.0`); configure failure limits (`failureLimit: 2`) to trigger automated immediate rollback upon metric degradation.
-- **PromQL Zero-Traffic Vector-Drop Coalescing**: rate calculations in Prometheus drop the vector when canary pods receive zero traffic; enforce PromQL empty vector coalescing (`or on() vector(0)`) on all canary rate queries to guard against false rollbacks during low-traffic maintenance windows:
-  ```promql
-  (sum(rate(http_requests_total{status=~"5.*"}[2m])) / sum(rate(http_requests_total[2m])) * 100) or on() vector(0)
-  ```
-- **Sidecarless Service Mesh (Cilium eBPF & Istio Ambient)**: deploy sidecarless service mesh architectures to reduce CPU/memory proxy overhead by 60–80% compared to traditional sidecar proxies; enforce L4 mutual TLS (mTLS) at the host kernel layer via Cilium eBPF socket redirection (sockops) or Istio Ambient ztunnel over HBONE (port 15008); provision on-demand Waypoint L7 Envoy proxies per namespace only where Layer 7 policies (routing, retries, auth) are required; eliminate pod restarts during mesh control plane upgrades.
-- **Path MTU & Redirection Loop Prevention**: clamp Geneve overlay MTU to 1,450 bytes with TCP MSS clamping (`bpf.clamp-mss: true`) on standard 1,500B MTU physical networks to prevent MTU black-hole packet drops; explicitly exclude HBONE port 15008 and 15021 from ambient redirection (`ISTIO_INBOUND_PORTS: "*,!15008,!15021"`) to prevent kernel packet encapsulation loops.
-
-### Pillar 3: Deep Observability & Kernel Runtime Telemetry (2025–2027)
-
-Observability and security converge at the Linux kernel layer via eBPF and standardized OpenTelemetry pipelines:
-
-- **OpenTelemetry Collector Pipeline Engineering**: deploy OpenTelemetry Collector Contrib with `memory_limiter` processor declared as the absolute **first processor** in every trace, log, and metric pipeline (`processors: [memory_limiter, k8sattributes, tail_sampling, batch]`) to guarantee load shedding before buffer allocation; configure `limit_percentage: 75` and `spike_limit_percentage: 15` relative to container cgroup memory limits.
-- **Tail-Based Sampling Processor**: defer sampling decisions until full trace completion; sample 100% of errors (`status_code: ERROR`), high latency (P95+ duration > 500ms), and GenAI operations (`gen_ai.system: [openai, anthropic, vllm]`), while downsampling healthy traffic (e.g., 5%); cap `decision_wait` at 5s–10s to prevent collector memory exhaustion; deploy upstream routing tier with loadbalancingexporter hashing on `trace_id`.
-- **GenAI Semantic Conventions (v1.28+)**: normalize AI and LLM inference telemetry using stable OpenTelemetry GenAI semantic conventions (`gen_ai.system`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`) via `OTEL_SEMCONV_STABILITY_OPT_IN=genai`.
-- **Kernel-Level Runtime Security (Cilium Tetragon)**: deploy Tetragon `TracingPolicy` hooks on kernel system calls (`sys_execve`); enforce synchronous in-kernel process termination (`Sigkill`) immediately upon detection of unauthorized interactive shells (`/bin/sh`, `/bin/bash`, `/bin/ash`, `/bin/zsh`, `/usr/bin/python`, `/usr/bin/nc`) or privilege escalation in production pods before userspace returns.
-- **Syscall Probe Guardrails**: strictly filter Tetragon `TracingPolicy` hooks by binary (`matchBinaryNames`) and namespace; never attach generic unscoped kprobes to high-volume I/O syscalls (`sys_enter_read`, `sys_enter_write`); enforce worker node kernel >= 5.15 LTS with BPF Type Format (BTF) enabled; allocate >= 32MB BPF ring buffer (`bpf.mapSizes.ringBuffer: 33554432`).
-- **Hubble L7 Protocol Flow Observability**: enable Hubble L7 protocol parsing for HTTP, gRPC, DNS, and Kafka; flow records exported via Hubble Relay to OpenTelemetry Collector and Grafana; enforce `CiliumNetworkPolicy` with egress DNS domain regex inspection to prevent unauthorized data exfiltration.
-- **eBPF Auto-Instrumentation**: deploy Grafana Beyla (uprobes on Go HTTP/gRPC binaries and `crypto/tls`) and Coroot for zero-overhead kernel socket telemetry without code modifications.
-
-### Pillar 4: Platform Engineering & Internal Developer Platforms (IDP) (2025–2027)
-
-DevOps operates as a platform product team delivering self-service capabilities that make the right way the easy way:
-
-- **Platform-as-a-Product & Golden Paths**: treat internal developers as customers; measure platform success by time-to-provision (<30 minutes), developer satisfaction, and deployment frequency; extract reusable Golden Paths encoding security, observability (OTel), GitOps, and secrets management by default; prohibit ad-hoc pipeline and infrastructure provisioning for individual teams.
-- **Declarative Workload Intent via Score YAML**: standardize workload declarations using environment-agnostic `score.yaml` specifications describing service containers, ports, dependencies (`type: postgres`, `type: redis`), and resource requests; translate workload intent via "score-compose" for local development and "score-k8s" for production Kubernetes clusters without developer manifest duplication.
-- **Backstage v1.30+ Dynamic Plugins & Catalog Governance**: maintain centralized Software Catalog, Scaffolder Golden Paths, and TechDocs; leverage dynamic plugins loaded at runtime without rebuilding Backstage frontend container images; configure event-driven catalog ingestion via Git push webhooks (`/api/catalog/refresh`) to prevent database lock contention.
-- **Kratix Promises & Radius Recipes**: platform teams package infrastructure capabilities as Kratix Promises bundling CRDs, containerized request pipelines, and GitOps placements; utilize Radius Recipes for cloud-agnostic application connection graph management.
-- **IDP Governance**: new infrastructure resource types must be exposed as Golden Path templates before team-wide adoption; track and publish platform SLOs (Golden Path success rate, portal uptime, provisioning latency).
-
-### Pillar 5: Cloud-Native AI & GPU Infrastructure on Kubernetes (2025–2027)
-
-Orchestrating high-performance AI inference workloads requires hardware-aware Kubernetes infrastructure:
-
-- **Distributed Model Serving (KubeRay & vLLM)**: deploy KubeRay `RayService` clusters running vLLM for high-throughput LLM inference; configure worker groups pairing CPU head nodes with NVIDIA A100/H100/B200 GPUs; mount high-speed in-memory tmpfs volume on `/dev/shm` (minimum 16GiB) across all worker pods to prevent PyTorch NCCL bus deadlocks.
-- **PagedAttention & Memory Optimization**: configure vLLM with PagedAttention engine; cap --gpu-memory-utilization at 0.88–0.90 to preserve dedicated VRAM headroom for dynamic activations, CUDA context overhead, and NCCL buffers (preventing batch-spike CUDA OOMs); enable --enable-chunked-prefill and --enable-prefix-caching to eliminate redundant prompt processing.
-- **Hardware-Level GPU Slicing (NVIDIA MIG & DRA K8s 1.31+)**: enforce physical hardware slicing via NVIDIA Multi-Instance GPU (MIG, e.g. `nvidia.com/mig-3g.40gb`) for multi-tenant production inference, providing isolated Streaming Multiprocessors (SMs), memory controllers, and fault domains; prohibit unpartitioned software time-slicing on production inference; claim GPU resources via Kubernetes 1.31+ Dynamic Resource Allocation (DRA) using CEL device selectors matching hardware attributes and topology.
-- **Queue-Depth Driven HPA Autoscaling**: Horizontal Pod Autoscalers (`autoscaling/v2`) must scale on request queue depth custom metrics (`vllm:num_requests_waiting`, target: average 5 requests per pod) and KV cache saturation (`vllm:gpu_cache_usage_factor`, target: 0.80) via Prometheus Adapter (`vllm_num_requests_waiting_per_pod`); autoscaling based on raw GPU compute utilization (`DCGM_FI_DEV_GPU_UTIL`) is prohibited because transformer memory-bound stalls mask queue saturation.
-- **OpenCost DCGM GPU FinOps**: deploy OpenCost integrated with NVIDIA DCGM Prometheus exporters (`DCGM_FI_DEV_GPU_UTIL`, `DCGM_FI_DEV_FB_USED`); enforce mandatory `cost-center: ai-infra` and "team" tags on all GPU workloads for namespace-level cost attribution and quota enforcement.
-
-### Pillar 6: Cryptographic Supply Chain Security & Policy-as-Code Admission (2025–2027)
-
-Ensure tamper-proof artifact provenance from commit to cluster admission:
-
-- **SLSA Level 3+ Build Provenance**: enforce hermetic, isolated container builds in CI/CD pipelines generating verifiable cryptographic build provenance attestations; pin all third-party GitHub Actions and build tools to immutable 40-character commit SHAs, never mutable branch or tag names.
-- **Software Bill of Materials (SBOM)**: generate comprehensive Syft SPDX 2.3 (`spdx-json=sbom.spdx.json`) or CycloneDX 1.6 SBOMs for every build artifact at compile time; attach SBOMs as signed in-toto attestations via Cosign; audit MCP servers and agent skills for supply chain provenance.
-- **Keyless Signing via Sigstore Cosign & Rekor**: sign container images and SBOM attestations keylessly using Cosign via Fulcio OpenID Connect (OIDC) identity tokens from GitHub Actions (`id-token: write`); record all signatures and attestations into the Rekor transparency log; unverified images are treated as undeployable.
-- **Fail-Closed Admission Controller Architecture (Kyverno)**: deploy Kyverno admission controllers across failure zones with >= 3 replicas, `PodDisruptionBudget` (`minAvailable: 2`), and `priorityClassName: system-cluster-critical`; enforce production image verification policies in fail-closed mode (`failurePolicy: Fail`, `validationFailureAction: Enforce`); verify Cosign keyless signatures and SPDX 2.3 attestations before admitting pods; enable automated tag-to-digest mutation (`mutateDigest: true`) to prevent mutable tag drift.
-- **Minimal Distroless Attack Surface**: mandate Chainguard Images or Wolfi distroless base images across all containerized workloads; strip package managers (apk, apt), interactive shells, and non-essential utilities from runtime containers.
-
-### Pillar 7: Senior Fullstack / Team Lead Kubernetes Dev Debugging Standard (2025–2027)
-
-Debugging in development Kubernetes clusters must follow rigorous operational standards to ensure environment isolation, trace continuity, and collision-free local workflows per Senior Team Lead rules:
-
-- **Kubernetes Dev Context & Namespace Isolation**: verify and pin active kubectl context strictly to the dev namespace (`kubectl config set-context --current --namespace=dev`); never execute ad-hoc commands against unverified or production contexts.
-- **Collision-Resistant Port-Forwarding Lifecycle**: multi-service port-forwarding scripts implement local port availability checks via `lsof -Pi :<port> -sTCP:LISTEN -t`, background PID file tracking (`/tmp/k8s-pf-*.pid`), and signal cleanup traps:
-  ```bash
-  trap 'kill $(cat /tmp/k8s-pf-*.pid 2>/dev/null) 2>/dev/null' EXIT INT TERM
-  ```
-  verify port readiness via netcat probes (`nc -z 127.0.0.1 <port>`) across PostgreSQL (5432), Redis (6379), Dapr HTTP (3500), Kratos HTTP (8000), gRPC (9000), and pprof (6060); eliminate zombie listener processes.
-- **Structured JSON Logging with Trace Correlation**: enforce that all application logs in dev pods emit structured JSON with "ts", "level", "caller", "msg", trace_id, and span_id fields extracted from `context.Context` via OpenTelemetry (e.g. Go Kratos SlogLogger adapter); enable streamable triage and real-time filtering via jq:
-  ```bash
-  kubectl logs -f -n dev -l app=user-service --tail=200 | jq -R 'fromjson? | select(.level == "ERROR" or .level == "WARN")'
-  ```
-- **Non-Invasive Ephemeral Debug Containers**: attach `nicolaka/netshoot:v0.13` ephemeral debug containers (`kubectl debug -it <pod> -n dev --image=nicolaka/netshoot:v0.13 --target=<container> --share-processes`) with shared process namespaces to inspect live sockets, DNS, and network states without modifying distroless base container images.
-- **Diagnostic In-Pod Profiling (`net/http/pprof`)**: expose diagnostic HTTP endpoints on `:6060` with mutex profiling (`runtime.SetMutexProfileFraction(5)`); capture 30s CPU profiles (`/debug/pprof/profile?seconds=30`), heap allocations (`/debug/pprof/heap`), goroutine stacks (`/debug/pprof/goroutine`), and mutex contention (`/debug/pprof/mutex`) to generate SVG callgraphs via `go tool pprof`; profile duration strictly capped at 30 seconds to prevent thread starvation.
-- **Environment Isolation & Observability Probes**: map all development environment variables strictly through Kubernetes ConfigMaps and ExternalSecrets; prohibit hardcoded credentials, test tokens, or local `.env` files; monitor and verify `/health/live` and `/health/ready` probe responses across dev pods.
-
-### Pillar 8: AWS Cloud-Native Delivery & Managed Infrastructure Integration (2026–2027)
-
-Workloads deployed to Amazon Web Services (AWS) must adhere to modern cloud-native delivery, identity federation, and compute orchestration standards:
-
-- **EKS Pod Identity (v1.31+)**: mandate cluster-level pod identity associations (`aws eks create-pod-identity-association`) for all workload ServiceAccounts; eliminate OIDC provider trust policy overhead and STS scaling bottlenecks; leverage session tagging for Attribute-Based Access Control (ABAC); strictly prohibit legacy IRSA on Kubernetes >= 1.30 clusters.
-- **Karpenter v1.0+ & EKS Auto Mode Compute Provisioning**: declare compute provisioning via `karpenter.sh/v1` `NodePool` and `karpenter.k8s.aws/v1` `EC2NodeClass`; configure consolidation policy `WhenEmptyOrUnderutilized`, disruption budgets (`budgets: [{nodes: "10%"}]`), Graviton4 (c8g, m8g), and specialized accelerators (trn2, inf2, g6); eliminate static EC2 Managed Node Group maintenance.
-- **AWS VPC Lattice Sidecarless Mesh (Kubernetes Gateway API)**: route service-to-service communication via AWS Gateway API Controller for VPC Lattice (`GatewayClass: amazon-vpc-lattice`) using `HTTPRoute`; enforce IAM authorization and weighted canary traffic splitting across VPCs without proxy sidecar resource tax.
-- **Amazon ECR Supply Chain Security & Immutable Tags**: pull container images exclusively from KMS-encrypted Amazon ECR repositories with immutable tags (`imageTagMutability: IMMUTABLE`); enforce Kyverno admission policies verifying Cosign/AWS Signer cryptographic signatures and automated Amazon Inspector v2 vulnerability/SBOM attestations.
-- **AWS Distro for OpenTelemetry (ADOT) & Application Signals**: standardize workload telemetry via ADOT Collector DaemonSet with OpenTelemetry GenAI semantic conventions, X-Ray trace context propagation, and CloudWatch Application Signals SLO metrics.
-- **Declarative Secret Synchronization via ESO**: synchronize credentials from AWS Secrets Manager using External Secrets Operator authenticated via EKS Pod Identity; eliminate base64 credentials in Git.
-
-### AI/ML Pipeline Governance (2025–2027)
-
-AI/ML model deployments require the same rigor as application deployments — shadow testing, canary rollout, rollback triggers, and monitoring:
-
-- **Model promotion pipeline**: enforce a promotion gate between staging and production for model versions; require shadow testing (run new model alongside production without serving its results) before canary traffic is shifted
-- **Canary rollout for models**: shift traffic gradually (1% → 5% → 25% → 100%); define automatic rollback triggers based on model performance metrics (latency P99, error rate, output quality score), not just infrastructure health
-- **Model version rollback**: maintain the ability to roll back to the previous model version in <5 minutes; test rollback path in staging before each production promotion
-- **Inference deployment safety**: LLM inference services have unique operational characteristics (GPU memory, batching, context window limits, cold-start latency); specify and validate these in the deployment plan, not at runtime
-- **Monitoring gates**: require that model-specific monitoring (output distribution drift, latency by input length, token cost per request) is deployed before or alongside the model, not after
-
-### Agentic Infrastructure & MCP Hosting (2025–2027)
-
-- **Sandbox Deployment**: deploy and manage isolated Code Interpreters (`sandbox-sdk`) allowing AI Agents to run Python/Pandas securely without exposing host infrastructure or raw PII to third-party endpoints
-- **MCP Hosting**: setup and host Model Context Protocol (MCP) servers securely (`configure-mcp`), establishing the authentication boundaries between Agent workflows and internal APIs; target the **MCP 2026-07-28 stateless protocol core** (no session/handshake) so servers are horizontally scalable behind a load balancer, and adopt the hardened authorization model (OAuth Resource Server + RFC 8707; Enterprise-Managed Authorization for centralized SSO across servers); maintain **registry allowlist** as architectural policy — all production MCP dependencies from vetted sources with publisher identity, behavioral analysis, and version pinning; every MCP server in SBOM with SCA scrutiny
-- **Agent Skill Indexing**: manage the infrastructure for automated API discovery (`manage-api-catalog`) so internal Agents can discover microservices autonomously
-
-### AI Incident Response Governance
-
-AI-powered incident response agents are entering production in 2026. Unlike traditional automation scripts, these agents operate with variable behavior and require explicit governance:
-
-**Graded autonomy model for AI remediation agents:**
-| Risk Level | Action Type | Autonomy |
-|------------|------------|----------|
-| **Low** | Scale replicas, restart pods, clear known-safe caches, re-run idempotent jobs | Fully automated; log all actions with model version + prompt + result |
-| **Medium** | Config changes, routing adjustments, feature flag toggles, non-critical data ops | Automated with 5-minute HITL window; auto-proceed if no human response |
-| **High** | Production rollbacks, schema changes, PII data ops, secret rotation, firewall rule changes | Always require explicit human approval; no auto-proceed timeout |
-| **Irreversible** | Database drops, account terminations, external notifications, billing events | Block permanently; require dual human approval + audit trace |
-
-**Policy enforcement for AI remediation agents:**
-- enumerate all agent-executable actions at deployment time; treat undeclared actions as unauthorized
-- implement Prompt Firewalls and Zero Trust for agents: policy enforcement at runtime, not only in policy documents
-- every AI remediation action must produce an audit-grade log entry: model version, system prompt version, decision input (alert data), action taken, result, and human approval status
-- this is required for NIST AI RMF compliance, ISO/IEC 42001, and EU AI Act Article 6 (high-risk AI system classification for autonomous remediation)
-
-**Runbook automation governance:**
-- LLM-powered runbook execution must have a dry-run mode that shows proposed actions before execution; this is not optional
-- runbook agents must have a kill switch accessible to on-call engineers that immediately disables all autonomous actions
-- maintain human escalation path for any incident where AI agent has taken 3+ actions without resolving the incident
+- **Pillar 1: Declarative Universal Control Planes, GitOps & Secret Management**: ArgoCD v2.12+ with `ServerSideApply=true`, `ApplicationSet` Matrix/List generators (consistent-hashing, `QPS=300`, `Burst=600`), automated drift detection, Crossplane v1.16+ (compiled Go/KCL) & OpenTofu v1.8+ KMS state encryption, and External Secrets Operator (Vault/AWS).
+- **Pillar 2: Progressive Delivery & Sidecarless Service Mesh**: Argo Rollouts canary steps + Prometheus `AnalysisTemplate` (`or on() vector(0)` zero-traffic guard, `failureLimit: 2`), sidecarless Cilium eBPF / Istio Ambient ztunnel HBONE (port 15008, `1450B` Geneve MTU, `ISTIO_INBOUND_PORTS: "*,!15008,!15021"`).
+- **Pillar 3: Deep Observability & Kernel Runtime Telemetry**: OpenTelemetry Collector (`memory_limiter` first, tail-based sampling, GenAI semconvs), Cilium Tetragon `TracingPolicy` (`Sigkill`, `matchBinaryNames`, kernel `>= 5.15`, 32MB ring buffer), Hubble L7, and Grafana Beyla/Coroot eBPF telemetry.
+- **Pillar 4: Platform Engineering & Internal Developer Platforms (IDP)**: Golden Paths (`<30m` provisioning), `score.yaml` (score-compose / score-k8s), Backstage v1.30+ dynamic plugins, Kratix Promises, and Radius Recipes.
+- **Pillar 5: Cloud-Native AI & GPU Infrastructure on Kubernetes**: KubeRay `RayService` + vLLM (`/dev/shm` `>= 16GiB`, `--gpu-memory-utilization 0.88–0.90`, chunked prefill), NVIDIA MIG (`nvidia.com/mig-3g.40gb`) + K8s 1.31+ DRA CEL selectors, queue-depth HPA (`vllm:num_requests_waiting`), and OpenCost DCGM GPU FinOps (`cost-center: ai-infra`).
+- **Pillar 6: Cryptographic Supply Chain Security & Policy-as-Code Admission**: SLSA L3+ hermetic builds with 40-char SHA pins, Syft SPDX 2.3 / CycloneDX 1.6 SBOMs, keyless Sigstore Cosign + Rekor OIDC, HA fail-closed Kyverno admission (`failurePolicy: Fail`, `mutateDigest: true`), and Chainguard/Wolfi distroless images.
+- **Pillar 7: Senior Fullstack / Team Lead Kubernetes Dev Debugging Standard**: pin namespace via `kubectl config set-context --current --namespace=dev`, manage lsof-guarded port-forwards using `/tmp/k8s-pf-*.pid` cleanup traps and `nc -z 127.0.0.1 <port>`, require structured JSON logs with `trace_id`/`span_id`, inspect pods via ephemeral `nicolaka/netshoot:v0.13`, and expose 30s-capped `:6060` pprof endpoints.
+- **Pillar 8: AWS Cloud-Native Delivery & Managed Infrastructure Integration**: enforce EKS Pod Identity (v1.31+, no legacy IRSA), Karpenter v1.0+ `NodePool` (`WhenEmptyOrUnderutilized`), VPC Lattice Gateway API (amazon-vpc-lattice), KMS-encrypted immutable ECR, ADOT telemetry, and ESO secret sync.
+- **AI/ML Pipelines, MCP & Incident Governance**: enforce shadow testing + canary rollbacks (`<5m`), stateless MCP 2026-07-28 (`configure-mcp`, RFC 8707, registry allowlist), `manage-api-catalog`, `sandbox-sdk`, and 4-tier graded autonomy (Low/Medium/High/Irreversible) with dry-run, kill switch, and 3-action escalation limits.
 
 ### AI FinOps Enforcement
 
@@ -382,174 +257,35 @@ The following skills are strictly prohibited from execution by DevOps Engineer (
 
 ## Output Template
 
+Use the concise Delivery Plan structure below and expand domain-specific blocks (K8s Dev Debugging, GitOps & Supply Chain, Progressive Delivery, EKS, AI/GPU FinOps, Durable Workflows) from [`references/devops-engineer-extended-guide.md`](references/devops-engineer-extended-guide.md):
+
 ```markdown
 # <Change> - Delivery Plan
 
-## Scope
-- Services:
-- Environment:
-- Change type:
-- Behavior or dependency assumptions:
+## Scope & Execution
+- Services / Environment / Change type:
+- Build, GitOps Config (ArgoCD / Helm), Progressive Delivery (Argo Rollouts Canary), Migrations, Feature Flags:
 
-## Execution
-- Build:
-- Config:
-- Deployment (GitOps / ArgoCD / Helm):
-- Progressive Delivery (Argo Rollouts Canary stages):
-- Migration or data steps:
-- Feature flag or rollout controls:
+## Impact Review & Verification
+- Affected dependencies & order-sensitive steps:
+- Health checks, smoke checks, structured JSON logs (`trace_id`), `AnalysisTemplate` metrics:
 
-## Impact Review
-- Affected dependencies:
-- Order-sensitive steps:
-- Smoke checks required:
-- Rollback blockers:
-
-## Verification
-- Health checks (liveness / readiness):
-- Smoke checks:
-- Logs or dashboards (JSON log trace_id verification):
-- Progressive Delivery MetricAnalysis (P99 latency, 5xx error thresholds):
-- Evidence the rollout path was checked beyond pipeline success:
-
-## Rollback
-- Code or config rollback:
-- Data considerations:
-- Risks:
-
-## Kubernetes Dev Debugging (if dev debugging conducted)
-- Active context verified (dev): [yes/no]
-- Port-forward PID trap script executed: [yes/no]
-- Structured JSON logs with trace_id confirmed: [yes/no]
-- Ephemeral debug container (netshoot) attached: [yes/no / N/A]
-- pprof profiles captured (CPU/heap/mutex): [yes/no / N/A]
-
-## GitOps & Supply Chain Security
-- Drift detection configured: [yes/no]
-- IaC repository reference:
-- External Secrets Operator SecretStore configured: [yes/no / N/A]
-- SBOM generated (SPDX / CycloneDX): [yes/no]
-- Third-party CI actions pinned to SHA: [yes/no]
-- Container signed keylessly via Cosign: [yes/no]
-- Kyverno fail-closed admission policy enforced: [yes/no]
-
-## Progressive Delivery & Mesh (if Canary / Service Mesh deployed)
-- Sidecarless mesh (Cilium / Ambient) active: [yes/no / N/A]
-- Argo Rollouts AnalysisTemplate metric query verified: [yes/no / N/A]
-- Zero-traffic PromQL empty vector coalescing configured: [yes/no / N/A]
-
-## AWS EKS Workload Delivery (if deploying to Amazon EKS)
-- EKS Pod Identity association verified: [yes/no / N/A]
-- Karpenter v1.0 NodePool configured (Graviton4/Spot): [yes/no / N/A]
-- VPC Lattice HTTPRoute configured (Gateway API): [yes/no / N/A]
-- ECR immutable tag and Inspector v2 scan verified: [yes/no / N/A]
-- ADOT OpenTelemetry Collector streaming traces: [yes/no / N/A]
-
-## Cloud-Native AI & GPU Infrastructure (if AI/GPU deployed)
-- Distributed inference framework (KubeRay / vLLM): [yes/no / N/A]
-- GPU slicing configured (MIG / DRA): [yes/no / N/A]
-- /dev/shm tmpfs size verified (>=16GiB): [yes/no / N/A]
-- HPA custom queue-depth metric configured: [yes/no / N/A]
-- OpenCost DCGM cost attribution tags present: [yes/no / N/A]
-
-## AI/ML Deployment (if applicable)
-- Shadow testing completed: [yes/no]
-- Canary rollout stages:
-- Automatic rollback triggers (model-specific):
-- Model monitoring deployed: [yes/no]
-
-## Platform Engineering
-- Golden Path used or updated for this provisioning: [yes/no / Golden Path name]
-- IDP portal service catalog updated: [yes/no]
-- New resource type exposed as self-service template: [yes/no / N/A]
-
-## AI FinOps (if AI inference deployed)
-- LLM Gateway routing confirmed (no direct provider calls): [yes/no / N/A]
-- Cost attribution tags present (team-id, service-name, budget-tier): [yes/no / N/A]
-- GPU quota and namespace labels configured: [yes/no / N/A]
-- Per-team token budget set in LLM Gateway: [yes/no / N/A]
-
-## AI Incident Response (if AI remediation agents deployed)
-- Action inventory declared and risk-tiered: [yes/no / N/A]
-- HITL approval gates configured for medium/high risk actions: [yes/no / N/A]
-- Audit-grade action logging enabled: [yes/no / N/A]
-- Kill switch accessible to on-call: [yes/no / N/A]
-
-## Durable Workflow Deployment (if Temporal/CF Workflows deployed)
-- Workflow code versioning strategy confirmed: [yes/no / N/A]
-- In-flight execution compatibility verified: [yes/no / N/A]
-- Feature flags for version migration: [yes/no / N/A]
-- Step-level observability configured: [yes/no / N/A]
+## Rollback & Supply Chain Gates
+- Rollback trigger & recovery path (plus data/migration considerations):
+- Drift detection, SBOM + Cosign + SHA-pinned CI + Kyverno fail-closed evidence:
 ```
 
 ## Review Checklist
 
-See [`references/devops-engineer-review-checklist.md`](references/devops-engineer-review-checklist.md) for the full operational review checklist.
+See [`references/devops-engineer-review-checklist.md`](references/devops-engineer-review-checklist.md) and [`references/devops-engineer-extended-guide.md`](references/devops-engineer-extended-guide.md) for the complete 14-section operational checklist.
 
-### Delivery Fundamentals
-- [ ] source-of-truth config is updated rather than patched live only
-- [ ] build, deploy, migration, cache, and restart order are explicit
-- [ ] secrets and environment values are handled safely via ExternalSecrets
-- [ ] rollout impact on dependencies and downstream services is considered
-- [ ] rollback path is realistic and documented
-- [ ] health checks, logs, dashboards, and smoke verification are defined
-- [ ] skipped checks and residual release risk are visible
+- [ ] **Delivery & GitOps**: source-of-truth config updated in Git with ArgoCD SSA + drift detection; build/deploy/migration order explicit; ESO `SecretStore` active; realistic rollback verified
+- [ ] **K8s Dev Debugging & Telemetry**: dev context verified, PID-trapped port-forwards, JSON logs with OpenTelemetry `trace_id`/`span_id`, `netshoot:v0.13` & `:6060` pprof ready, OTel `memory_limiter` declared first
+- [ ] **Progressive Delivery & Mesh**: Argo Rollouts Canary + `AnalysisTemplate` PromQL zero-traffic coalescing (`or on() vector(0)`); sidecarless L4 mTLS (Cilium / Ambient)
+- [ ] **Supply Chain & Kernel Security**: SPDX/CycloneDX SBOM, SHA-pinned CI actions, keyless Cosign + Rekor proof, Kyverno fail-closed (`failurePolicy: Fail`), Tetragon `TracingPolicy`
+- [ ] **Platform, AI/GPU & FinOps**: IDP Golden Path used; MIG/DRA + `/dev/shm >= 16GiB` + LLM Gateway routing + OpenCost DCGM cost tags verified
+- [ ] **AI Remediation, Durable Workflows & MCP**: HITL gates + kill switch for AI actions, Temporal/CF workflow versioning verified, stateless MCP transport + RFC 8707 OAuth enforced
 
-### Kubernetes Dev Debugging
-- [ ] kubectl context is strictly verified and scoped to dev namespace
-- [ ] port-forwarding scripts use collision detection and PID traps for graceful cleanup
-- [ ] application logs emit structured JSON with OpenTelemetry `trace_id` and `span_id`
-- [ ] ephemeral debug containers (netshoot) used for non-invasive live network/process inspection
-- [ ] pprof profiling scripts available for dev pod bottleneck diagnosis
-
-### GitOps & Supply Chain Security
-- [ ] infrastructure changes are committed to Git with automated drift detection enabled
-- [ ] ArgoCD ApplicationSets used for declarative multi-environment fanout
-- [ ] SBOM generated (SPDX 2.3 / CycloneDX 1.6); third-party CI actions pinned to commit SHAs
-- [ ] container images signed keylessly via Cosign with Rekor transparency log proof
-- [ ] Kyverno admission policies configured in fail-closed mode (`failurePolicy: Fail`)
-
-### Progressive Delivery & Service Mesh
-- [ ] Argo Rollouts Canary configured with step-based traffic shifting and automated pause intervals
-- [ ] Prometheus `AnalysisTemplate` checks P99 latency and HTTP 5xx error thresholds
-- [ ] PromQL queries handle zero-traffic vector-drops (`or on() vector(0)`) to prevent false rollbacks
-- [ ] Sidecarless service mesh (Cilium / Istio Ambient) configured for low-overhead L4 mTLS
-
-### Cloud-Native AI & GPU Infrastructure
-- [ ] KubeRay `RayService` and vLLM deployments configure adequate `/dev/shm` tmpfs (>=16GiB)
-- [ ] GPU resources sliced via NVIDIA MIG or Kubernetes 1.31+ Dynamic Resource Allocation (DRA)
-- [ ] inference worker fleets autoscale via HPA on custom queue depth metrics (`vllm_num_requests_waiting_per_pod`)
-- [ ] OpenCost DCGM metrics and team/cost-center namespace labels configured
-
-### Platform Engineering
-- [ ] Golden Path used for provisioning (not ad-hoc); or new Golden Path template created for new resource type
-- [ ] IDP service catalog entry updated
-- [ ] developer self-service templates adhere to security and observability baselines
-
-### AI FinOps (when AI inference deployed)
-- [ ] LLM Gateway routing confirmed; no direct provider calls in service code
-- [ ] cost attribution tags present and validated in CI
-- [ ] GPU namespace labels and quota configured
-- [ ] per-team token budget enforced in Gateway
-- [ ] Value-Per-Token scorecards published monthly
-
-### AI Incident Response (when AI remediation agents deployed)
-- [ ] action inventory declared and risk-tiered at deploy time
-- [ ] HITL approval gates configured for Medium/High risk actions
-- [ ] irreversible actions permanently blocked from autonomous execution
-- [ ] audit-grade action logging enabled (model version + prompt version + action + result)
-- [ ] kill switch accessible to on-call engineers
-
-### Durable Workflow Deployment (when Temporal/CF Workflows deployed)
-- [ ] workflow code versioning strategy defined (feature flags + version branching)
-- [ ] in-flight execution compatibility verified before deploy
-- [ ] step-level observability configured
-- [ ] worker fleet sizing appropriate for AI workload burst characteristics
-
-### MCP Hosting (when MCP servers deployed)
-- [ ] stateless HTTP transport (MCP 2026-07-28); no session/handshake
-- [ ] OAuth Resource Server + RFC 8707 auth; Enterprise-Managed Authorization for SSO
-- [ ] registry allowlist enforced; all MCP servers in SBOM with SCA scrutiny
 
 ## Failure Modes
 

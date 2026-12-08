@@ -123,6 +123,14 @@ def validate_role(path: Path, known_skills: set[str]) -> list[str]:
             errors.append(f"section out of order: {section}")
         last_index = index
 
+    if not re.search(r"(?m)^##\s+Failure Modes\b", body_without_fences):
+        errors.append("missing required H2 section: ## Failure Modes")
+
+    overlays_pos = body.find("## Optional Overlays")
+    dod_pos = body.find("## Definition Of Done")
+    if overlays_pos != -1 and dod_pos != -1 and overlays_pos < dod_pos:
+        errors.append("## Optional Overlays must appear after ## Definition Of Done per role-standard.md")
+
     for section, minimum in MIN_ITEMS.items():
         content = section_text(body, section, level_aware=True)
         if content and bullet_count(content) < minimum:

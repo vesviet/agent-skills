@@ -70,13 +70,14 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "Query looks fast on 100 local dev rows, so `EXPLAIN (ANALYZE, BUFFERS)` isn't needed." | Production table sizes hit seq-scan cliffs and `external merge Disk` spills. |
+| "Increase `max_connections` to 500 instead of tuning pool sizes." | Context-switching and memory exhaustion tank database throughput under load. |
+| "Skip `lock_timeout` so the migration finishes reliably." | Queued `ACCESS EXCLUSIVE` DDL blocks every subsequent read/write on the pool. |
+| "Leave a failed `CREATE INDEX CONCURRENTLY` alone; we'll fix it next sprint." | `indisvalid=false` indexes consume disk and slow every `INSERT`/`UPDATE`. |
+
 
 ## Failure Modes
 
@@ -93,12 +94,12 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Query looks fast on 100 local dev rows, so `EXPLAIN (ANALYZE, BUFFERS)` isn't needed." | Production table sizes hit seq-scan cliffs and `external merge Disk` spills. | Capture buffer-verified `EXPLAIN (ANALYZE, BUFFERS)` plans before merging. |
-| "Increase `max_connections` to 500 instead of tuning pool sizes." | Context-switching and memory exhaustion tank database throughput under load. | Use transaction-mode pooling (`6543`, `statement_cache_size=0`) bounded by cores. |
-| "Skip `lock_timeout` so the migration finishes reliably." | Queued `ACCESS EXCLUSIVE` DDL blocks every subsequent read/write on the pool. | Prepend `SET lock_timeout = '2s';` and use two-phase `NOT VALID` constraints. |
-| "Leave a failed `CREATE INDEX CONCURRENTLY` alone; we'll fix it next sprint." | `indisvalid=false` indexes consume disk and slow every `INSERT`/`UPDATE`. | Inspect `WHERE NOT indisvalid` and drop/rebuild failed indexes immediately. |
+
+- **Query looks fast on 100 local dev rows, so `EXPLAIN (ANALYZE, BUFFERS)` isn't needed** — Production table sizes hit seq-scan cliffs and `external merge Disk` spills
+- **Increase `max_connections` to 500 instead of tuning pool sizes** — Context-switching and memory exhaustion tank database throughput under load
+- **Skip `lock_timeout` so the migration finishes reliably** — Queued `ACCESS EXCLUSIVE` DDL blocks every subsequent read/write on the pool
+- **Leave a failed `CREATE INDEX CONCURRENTLY` alone; we'll fix it next sprint** — `indisvalid=false` indexes consume disk and slow every `INSERT`/`UPDATE`
+
 
 ## Related Skills
 

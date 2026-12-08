@@ -1,8 +1,8 @@
 ---
 name: build-story-map
-description: Structure and visualize product backlogs using Jeff Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency scheduling. Use when organizing features into Epic-to-Story hierarchies, defining MVP walking skeletons, slicing releases, calculating float time on critical path tasks, or handing off scoped initiatives to engineering.
+description: Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Build Story Map
@@ -63,12 +63,12 @@ Convert the release swimlane into a task dependency network. Perform forward and
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Build 100% of Auth & Admin first as MVP, then wire Checkout in Release 1.1." | Siloed completion violates the Walking Skeleton; MVP MUST traverse all backbone activities end-to-end. |
-| "Write quick ticket labels like 'Settings UI' and skip 'As a... I want... So that...'." | Valueless task labels obscure customer intent and fail BA/PO handoff; enforce three-part value statements per story. |
-| "Mark every story in MVP as Must-Have so nothing gets cut." | Unbounded Must-Haves defeat MoSCoW prioritization; force strict slice trade-offs and explicit Won't-Have exclusions. |
-| "Guess the Critical Path visually without computing ES/EF/LS/LF." | Informal critical paths miss hidden float bottlenecks; compute forward/backward passes cleanly and annotate zero-float chains. |
+
+- **Build 100% of Auth & Admin first as MVP, then wire Checkout in Release 1.1** — Siloed completion violates the Walking Skeleton
+- **Write quick ticket labels like 'Settings UI' and skip 'As a... I want... So that...'** — Valueless task labels obscure customer intent and fail BA/PO handoff
+- **Mark every story in MVP as Must-Have so nothing gets cut** — Unbounded Must-Haves defeat MoSCoW prioritization
+- **Guess the Critical Path visually without computing ES/EF/LS/LF** — Informal critical paths miss hidden float bottlenecks
+
 
 ## Checklist
 
@@ -91,10 +91,14 @@ Skip emission for solo backlog grooming with no downstream consumer.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Roadmap prioritization is intuitive" | Prioritize-roadmap with evidence, RICE/WSJF, and story mapping. |
-| "Product discovery can be skipped" | Conduct-product-discovery required before build-story-map. |
+| "Build 100% of Auth & Admin first as MVP, then wire Checkout in Release 1.1." | Siloed completion violates the Walking Skeleton; MVP MUST traverse all backbone activities end-to-end. |
+| "Write quick ticket labels like 'Settings UI' and skip 'As a... I want... So that...'." | Valueless task labels obscure customer intent and fail BA/PO handoff; enforce three-part value statements per story. |
+| "Mark every story in MVP as Must-Have so nothing gets cut." | Unbounded Must-Haves defeat MoSCoW prioritization; force strict slice trade-offs and explicit Won't-Have exclusions. |
+| "Guess the Critical Path visually without computing ES/EF/LS/LF." | Informal critical paths miss hidden float bottlenecks; compute forward/backward passes cleanly and annotate zero-float chains. |
+
 
 ## Failure Modes
 

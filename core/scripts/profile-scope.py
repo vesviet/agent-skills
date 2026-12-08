@@ -24,6 +24,8 @@ REQUIRED_PRESETS = (
     "frontend-ui",
     "architect",
     "full",
+    "core-10",
+    "frontier-minimal",
 )
 VALID_HOOK_PROFILES = {"minimal", "standard", "strict"}
 VALID_TARGETS = {"antigravity", "claude", "cursor", "codex", "zcode", "generic"}
@@ -696,7 +698,7 @@ def run_self_test(repo_root: Path, presets_path: Path) -> int:
         except YamlParseError:
             pass
 
-    print("profile-scope.py --self-test PASSED (7 presets, live catalog, stdlib YAML, precedence, fail-closed).")
+    print("profile-scope.py --self-test PASSED (9 presets, live catalog, stdlib YAML, precedence, fail-closed).")
     return 0
 
 

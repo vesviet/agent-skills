@@ -186,10 +186,11 @@ This role must follow [role-standard](role-standard.md) first.
 - `optimize-seo`
 - `audit-technical-seo`
 - `implement-schema-markup`
-- `configure-agent-headers`
-- `configure-mcp`
 
 ### Supporting Skills (use when collaborating)
+
+- `configure-agent-headers`
+- `configure-mcp`
 
 - `conduct-research`
 - `analyze-business-requirements`

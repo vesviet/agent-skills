@@ -1,6 +1,6 @@
 ---
 name: debug-3d-scene
-description: Debug 3D scene behavior by tracing scene graph structure, transforms, raycasting, decals, materials, camera logic, render loops, and WebGL lifecycle issues. Use when a Three.js, React Three Fiber, WebGL, or WebGPU scene has rendering bugs, interaction bugs, clipping problems, context instability, or suspicious visual math.
+description: Debug Three.js, React Three Fiber, WebGL, and WebGPU scenes by tracing scene graphs, transforms, raycasting, decals, shaders, and VRAM disposal. Use when fixing 3D render, clipping, or leak bugs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---
@@ -30,70 +30,12 @@ Use this skill when a 3D experience behaves incorrectly and the fix depends on u
 
 ## Suggested Process
 
-### 1. Define The 3D Failure
+Follow the detailed layer-classification checklist in [`references/3d-debugging-protocol.md`](references/3d-debugging-protocol.md):
 
-Clarify:
-
-- what the user sees versus what is expected
-- whether the issue is visual, interactive, performance-related, or lifecycle-related
-- which scene, model, decal, material, camera path, or device profile is affected
-- what behavior must stay stable while fixing it
-
-### 2. Classify The Failure Layer
-
-Decide where the failure most likely lives:
-
-- scene graph or parent-child transform logic
-- mesh geometry, normals, UVs, or winding
-- material, texture, shader, or decal projection logic
-- camera, controls, frustum, or clipping setup
-- pointer interaction, raycasting, drag logic, or DOM-to-canvas bridge
-- loading lifecycle, async race, disposal, or WebGL context behavior
-
-### 3. Trace The Real 3D State
-
-Inspect only what matters:
-
-- object hierarchy and local vs world transforms
-- scale, rotation, quaternion, and matrix conversion paths
-- material reuse, texture assignment, and shader assumptions
-- render loop subscriptions and camera/control updates
-- asset format differences such as OBJ vs GLTF/GLB
-
-### 4. Check Shared-Risk Areas
-
-Look for common 3D regression sources:
-
-- reused materials or shaders
-- merged geometry or portal-based decal projection
-- texture flip, color space, or normal map conventions
-- mirrored geometry, negative scale, or winding order
-- event listener leaks, RAF duplication, or missing disposal
-
-### 5. Form And Test A Narrow Hypothesis
-
-Test one likely cause at a time:
-
-- wrong local/world-space conversion
-- incorrect mesh target for decal or raycast
-- stale texture/material instance
-- asset orientation or scale mismatch
-- missed cleanup or duplicate render/update path
-
-### 6. Verify The Fix
-
-Re-check:
-
-- original bug path
-- nearby models or scenes using the same logic
-- mobile or low-end GPU behavior if relevant
-- memory or context stability if lifecycle changed
-
-### 2026: Advanced 3D Debugging and Diagnostics Tools
-
-- **WebGPU Debugging**: Use the native Chrome DevTools Shader Editor tab (available in Chrome 124+). This enables inspection of GPU pipelines, binding groups, and shader compilation errors natively without the need for external tooling.
-- **Spector.js for WebGL Diagnostics**: For WebGL-based pipelines, inject Spector.js in development builds. It records and replays draw calls frame-by-frame to identify state and binding issues. Ensure it is entirely disabled in production builds due to the significant performance overhead.
-- **React Three Fiber (R3F) DevTools**: Integrate the `@r3f/dev-tools` panel. This provides a real-time visual inspection of the scene graph, geometry vertex counts, material types, active shaders, and render call counts directly in the browser interface.
+1. **Define & Classify 3D Failure**: determine whether the symptom is visual, interactive, performance, or disposal/context lifecycle across scene graph transforms, geometry/normals/UVs, materials/shaders/decals, camera/frustum, or raycasting.
+2. **Trace Real 3D State & Shared Risks**: inspect local/world transforms, quaternion/matrix order, reused materials, decal portals, texture flip/color-space, winding/negative scale, and missing unmount `.dispose()` / RAF cleanup.
+3. **Form Narrow Hypothesis & Verify**: test one likely cause at a time and re-check the original flow, sibling assets, mobile/low-end GPU behavior, and unmount VRAM stability.
+4. **2026 3D Diagnostics Tooling**: use Chrome 124+ DevTools Shader Editor (**WebGPU**), dev-only **Spector.js** frame/draw-call capture (**WebGL**), and `@r3f/dev-tools` (**R3F**) for vertex/shader/draw-call inspection.
 
 ## Output Format
 
@@ -128,15 +70,22 @@ Outputs must summarize the root cause and mitigation, and if the debug involves 
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Guess shader or clipping fixes blindly without inspecting the live scene graph." | Trace transforms, bounding boxes, and WebGL draw calls via Spector.js / R3F DevTools first. |
+| "Blame the fragment shader when the real defect is wrong matrix order or raycast layers." | Verify coordinate spaces, near/far frustum clipping, and layer masks systematically. |
+| "Leave `webglcontextlost` unhandled or ignore leaked draw calls." | Diagnose GPU memory growth and frame drops with concrete frame-time/draw-call evidence. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Trial-and-error material tweaks without inspecting scene graph transforms
+- Unchecked raycast hit layer masks, frustum near/far ratios, or Z-fighting depths
+- Missing WebGL/WebGPU context loss and draw-call count measurements
+- Ignoring linear vs sRGB color space mismatches on loaded textures
+
 
 ## Failure Modes
 

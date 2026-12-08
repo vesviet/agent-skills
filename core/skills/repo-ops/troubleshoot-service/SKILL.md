@@ -97,7 +97,7 @@ Skip emission for trivial symptom captures that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
 | "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |

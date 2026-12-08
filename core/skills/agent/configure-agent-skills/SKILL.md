@@ -1,7 +1,7 @@
 ---
 name: configure-agent-skills
-description: Creates and manages the agentskills.io manifest index at `/.well-known/agent-skills/index.json`, exposing structured API capabilities for agent orchestrators and capability-routing infrastructure to auto-discover and invoke. Use when registering, updating, or validating the skill manifest after adding or deprecating API endpoints on a service.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+description: Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SHA-256 digests. Use when registering or updating discoverable API skills for automated agent orchestrators.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -85,21 +85,22 @@ The manifest itself is the primary discovery contract. When communicating manife
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Serve unhashed `/.well-known/agent-skills/index.json` manifests without SHA-256 digests." | RFC/agentskills.io discovery requires exact SHA-256 digests and consistent CORS/cache headers. |
+| "Expose internal draft/admin skills in the public discovery manifest by wildcard." | Publish only explicitly reviewed, public-safe skills obeying progressive disclosure. |
+| "Skip automated freshness checks when `SKILL.md` bytes change before deploy." | Recompute digests in CI whenever published skill files change. |
+
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+
+- Manifest entries missing SHA-256 integrity hashes or wrong URL paths
+- Leaking internal or privileged skills inside public `/.well-known/agent-skills/`
+- Missing `Content-Type` / CORS headers breaking remote agent discovery
+- Stale discovery manifest out of sync with live `SKILL.md` contents
+
 
 ## Failure Modes
 

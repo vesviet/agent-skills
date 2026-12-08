@@ -1,8 +1,8 @@
 ---
 name: ai-risk-assessment
-description: Assess AI/ML system risks using NIST AI RMF 1.0 (Govern/Map/Measure/Manage) and NIST AI 600-1 GenAI Profile (12 risk categories), classify EU AI Act risk tiers, and produce an AI risk register covering hallucination thresholds, model degradation signals, bias exposure, and compliance drift. Use when onboarding a new AI feature, scoping an AI system for delivery, or conducting a periodic AI governance audit.
+description: Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # AI Risk Assessment
@@ -51,12 +51,12 @@ Define measurable hallucination thresholds, drift alerts, HITL triggers, and emi
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Label this hiring/credit scoring LLM as Limited-Risk so we avoid conformity & HITL gates." | Down-classification without legal rationale breaches EU AI Act & audit gates; classify honestly by Annex III impact first. |
-| "Return raw LLM advice directly when confidence drops or fallback fails ('fail-open')." | High-Risk fail-open outputs create unmitigated harm; mandate deterministic fallback routing on errors or low confidence. |
-| "Skip NIST AI 600-1 bias & Article 50 disclosure until Q4 post-launch cleanup." | Article 50 has applied since **2 August 2026**; ship upfront disclosure, C2PA marking, and subgroup fairness checks from launch. |
-| "Treat AI risk assessment as a one-time pre-launch PDF and never monitor drift." | Model upgrades and prompt shifts create compliance drift; bind automated degradation triggers into living `ai-risk-register.json`. |
+
+- **Label this hiring/credit scoring LLM as Limited-Risk so we avoid conformity & HITL gates** — Down-classification without legal rationale breaches EU AI Act & audit gates
+- **Return raw LLM advice directly when confidence drops or fallback fails ('fail-open')** — High-Risk fail-open outputs create unmitigated harm
+- **Skip NIST AI 600-1 bias & Article 50 disclosure until Q4 post-launch cleanup** — Article 50 has applied since **2 August 2026**
+- **Treat AI risk assessment as a one-time pre-launch PDF and never monitor drift** — Model upgrades and prompt shifts create compliance drift
+
 
 ## Checklist
 
@@ -74,13 +74,14 @@ Define measurable hallucination thresholds, drift alerts, HITL triggers, and emi
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Label this hiring/credit scoring LLM as Limited-Risk so we avoid conformity & HITL gates." | Down-classification without legal rationale breaches EU AI Act & audit gates; classify honestly by Annex III impact first. |
+| "Return raw LLM advice directly when confidence drops or fallback fails ('fail-open')." | High-Risk fail-open outputs create unmitigated harm; mandate deterministic fallback routing on errors or low confidence. |
+| "Skip NIST AI 600-1 bias & Article 50 disclosure until Q4 post-launch cleanup." | Article 50 has applied since **2 August 2026**; ship upfront disclosure, C2PA marking, and subgroup fairness checks from launch. |
+| "Treat AI risk assessment as a one-time pre-launch PDF and never monitor drift." | Model upgrades and prompt shifts create compliance drift; bind automated degradation triggers into living `ai-risk-register.json`. |
+
 
 ## Failure Modes
 

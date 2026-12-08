@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -177,6 +178,11 @@ def validate_policies(
                 f"{rel_policy}: {name}: write_file is allowed but create_file is not"
                 " — a role that may overwrite files should be able to create them"
             )
+
+        # 7. Every action verb must be canonical snake_case (no free-text prose sentences)
+        for verb in sorted(classified):
+            if not re.match(r"^[a-z][a-z0-9_]*$", str(verb)):
+                errors.append(f"{rel_policy}: {name}: action verb {verb!r} must be lowercase snake_case")
 
     # 7. Every action referenced by the tool map exists somewhere in the policy
     known: Set[str] = set()

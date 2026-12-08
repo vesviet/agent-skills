@@ -1,6 +1,6 @@
 ---
 name: build-game-ui-ux
-description: Builds responsive game UI and HUD architectures featuring multi-resolution canvas scaling, 9-slice anchors, mobile and ultrawide safe-area margins, gamepad and keyboard focus navigation, and reactive dialogue or HUD overlays. Use when implementing game menus, HUD widgets, inventory grids, or controller-navigable interfaces.
+description: Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobile safe areas, and gamepad focus navigation. Use when implementing menus, HUD widgets, or controller UI.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---
@@ -46,7 +46,7 @@ When completing game UI and UX implementation, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
 | "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |

@@ -93,15 +93,22 @@ Outputs should include the scorecard specification table, validation metrics, an
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Accept a high-AUC XGBoost model without enforcing strict WOE monotonicity." | Non-monotonic scorecard bins violate regulatory explainability and fail PD audit. |
+| "Merge sparse risk buckets below minimum bin volume to boost IV artificially." | Every WOE bin must hold sufficient sample support (`>= 5%` population) and verified IV bands. |
+| "Promote correlated features or ignore PSI drift on out-of-time validation." | Multi-collinearity (`VIF`/`r`) and PSI `>= 0.25` invalidate PDO calibration. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Non-monotonic WOE curves across ordered risk bins
+- Bins violating minimum population volume thresholds or uncalibrated PDO scale
+- Features exceeding IV ceiling (leakage suspicion) or multi-collinearity ceiling
+- Missing out-of-time PSI drift stability verification
+
 
 ## Failure Modes
 

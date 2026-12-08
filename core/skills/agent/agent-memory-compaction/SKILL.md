@@ -79,6 +79,16 @@ Prevents context rot, KV-cache busting, artifact amnesia, and goal drift in mult
 
 ## Red Flags
 
+
+- **I'll write a quick prose summary instead of the 10-slot schema** — Always serialize into the anchored 10-slot `compact-working-state
+- **Let me summarize mid-edit to free tokens right now** — Apply Tier 1 observation masking (`--mask-observations --recent-turns 4`) first
+- **I already remember which files I edited** — Pass `--reconcile-git` so `files_modified_and_inspected
+- **Skip `--validate`; the checkpoint looks clean** — Always run `python3 core/scripts/compact-context
+
+
+## Common Rationalizations
+
+
 | Rationalization Thought | Positive Corrective Action |
 |---|---|
 | "I'll write a quick prose summary instead of the 10-slot schema." | Always serialize into the anchored 10-slot `compact-working-state.json` via `--merge`. |
@@ -86,15 +96,6 @@ Prevents context rot, KV-cache busting, artifact amnesia, and goal drift in mult
 | "I already remember which files I edited." | Pass `--reconcile-git` so `files_modified_and_inspected.modified` unions live `git status --porcelain`. |
 | "Skip `--validate`; the checkpoint looks clean." | Always run `python3 core/scripts/compact-context.py --validate` to verify schema compliance and zero secret leaks. |
 
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

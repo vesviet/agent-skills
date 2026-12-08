@@ -132,7 +132,7 @@ watch -n 10 'curl -s /health/ready | jq .flags.profile-write'
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "This feature is too small for flags" | Small features still break; flags cost nothing |
 | "We'll deploy all slices together" | Coupled deployment = coupled failure; deploy independently |

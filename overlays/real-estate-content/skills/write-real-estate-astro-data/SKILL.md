@@ -1,6 +1,6 @@
 ---
 name: write-real-estate-astro-data
-description: Draft or update Astro Content Collection Markdown/MDX for the Real Estate and HVAC portals. Use when editing files under `src/data` (paths relative to the workspace root).
+description: Author property listings, residential project pages, and regional housing guides in Astro MDX collections under src/data. Use when creating real-estate entries or validating property schemas.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
@@ -66,15 +66,22 @@ Check slugs, internal link paths, and ensure affiliate links use the `/go/partne
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Invent extra frontmatter fields inside MDX listings without updating `config.ts`." | Unregistered keys fail strict Zod schema validation in `src/content/config.ts`. |
+| "Publish property listings with missing price/area units, geolocation, or slugs." | Both real estate and HVAC Astro schemas require complete validated domain fields. |
+| "Skip `astro check` and image optimization checks before finishing." | Malformed MDX imports or schema mismatches break the static production build. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Frontmatter fields added outside `src/data` Astro Content Collection schemas
+- Missing mandatory real estate listing attributes (price unit, location, slug, cover)
+- Raw remote hotlinked images breaking local asset/R2 optimization
+- Unverified `astro check` or `astro build` exit status
+
 
 ## Failure Modes
 

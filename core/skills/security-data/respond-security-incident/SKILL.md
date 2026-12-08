@@ -1,6 +1,6 @@
 ---
 name: respond-security-incident
-description: Contain, scope, triage, and coordinate security incidents using NIST CSF 2.0 Govern (GV.RR) Containment-First authority, SPIFFE/SVID & Cilium eBPF microsegmentation, CVSS 4.0 x EPSS x CISA KEV SLA triage, CycloneDX 1.6 SBOM/VEX/CBOM blast-radius analysis, and EU CRA 24h ENISA/CSIRT reporting. Use when active exploitation, credential leaks, or critical CVEs occur.
+description: Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revocation, Cilium eBPF isolation, CVSS 4.0 x EPSS x KEV SLAs, VEX/SBOM/CBOM, and EU CRA 24h reports. Use when breached.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -42,12 +42,12 @@ Emit `contracts/schemas/incident-report.json` + `contracts/schemas/security-audi
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Wait for full root-cause proof before revoking the suspect SVID or isolating the pod." | Violates `NIST CSF 2.0 GV.RR`; isolate via eBPF/SVID revocation immediately, then perform forensics safely. |
-| "Explain the CVE exploit details inside the hotfix PR commit message." | Public commit leaks alert attackers before rollout finishes; enforce Controlled Disclosure Lock until verified deploy. |
-| "That CVE only scores CVSS 6.8, so ignore its CISA KEV and 35% EPSS listing." | Base score alone misleads; `CVSS 4.0 × EPSS × CISA KEV` mandates 24–48h remediation for active exploitation. |
-| "Notify ENISA after we finish the full postmortem next week." | EU CRA 24h early-warning clock starts upon awareness of active exploitation (`2026-09-11+`); file within 24 hours. |
+
+- **Wait for full root-cause proof before revoking the suspect SVID or isolating the pod** — Violates `NIST CSF 2
+- **Explain the CVE exploit details inside the hotfix PR commit message** — Public commit leaks alert attackers before rollout finishes
+- **That CVE only scores CVSS 6.8, so ignore its CISA KEV and 35% EPSS listing** — Base score alone misleads
+- **Notify ENISA after we finish the full postmortem next week** — EU CRA 24h early-warning clock starts upon awareness of active exploitation (`2026-09-11+`)
+
 
 ## Checklist
 
@@ -65,13 +65,14 @@ Emit `contracts/schemas/incident-report.json` + `contracts/schemas/security-audi
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Wait for full root-cause proof before revoking the suspect SVID or isolating the pod." | Violates `NIST CSF 2.0 GV.RR`; isolate via eBPF/SVID revocation immediately, then perform forensics safely. |
+| "Explain the CVE exploit details inside the hotfix PR commit message." | Public commit leaks alert attackers before rollout finishes; enforce Controlled Disclosure Lock until verified deploy. |
+| "That CVE only scores CVSS 6.8, so ignore its CISA KEV and 35% EPSS listing." | Base score alone misleads; `CVSS 4.0 × EPSS × CISA KEV` mandates 24–48h remediation for active exploitation. |
+| "Notify ENISA after we finish the full postmortem next week." | EU CRA 24h early-warning clock starts upon awareness of active exploitation (`2026-09-11+`); file within 24 hours. |
+
 
 ## Failure Modes
 

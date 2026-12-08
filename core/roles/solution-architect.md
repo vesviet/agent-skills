@@ -158,12 +158,12 @@ Contracts owned by other roles — do not author these as Solution Architect:
 
 ### Primary Skills
 
+- `system-design`
 - `write-tech-radar`
 - `meeting-review`
 
 ### Supporting Skills (use when collaborating)
 
-- `system-design`
 - `conduct-research`
 - `analyze-business-requirements`
 - `write-product-brief`
@@ -185,142 +185,39 @@ The following skills are strictly prohibited from execution by Solution Architec
 
 ## Output Template
 
+Use the concise Solution Brief skeleton below; expand full domain subsections (AI Feasibility, 4-Pillar Agent ROI, MCP Provenance, Capability Map) from [`references/solution-architect-extended-guide.md`](references/solution-architect-extended-guide.md):
+
 ```markdown
 # <Initiative> — Solution Brief
 
-## Inputs
-- Business problem source: [Product Manager / stakeholder / incident / strategic initiative]
-- feature-ticket.json available: [yes — ticket_id / no — brief precedes ticket]
-- research-report.json consumed: [yes / no]
-- Existing ADRs in scope: [list adr_ids or "none"]
-- Regulatory context identified: [list or "none identified yet"]
+## Problem, Scope & Spec Boundaries
+- Business problem / stakeholder goals / constraints / out of scope:
+- Contract schemas (`contracts/schemas/`), immutable API/event boundaries, SemVer window:
 
-## Problem Statement
-- Business problem:
-- Stakeholder goals:
-- Constraints (budget / timeline / team / platform):
-- Success criteria:
-- Out of scope:
+## Failure Domains, Capacity & Blast Radius
+- Cell partitioning / HRW shuffle sharding / Little's Law bulkheads / degradation tiers:
+- Blast Radius (Tier 1–4), kill-switches, availability/P95/P99/error-budget/token SLOs:
 
-## Spec-Driven Architecture & Contract Boundaries
-- Machine-readable schema contracts: [list contracts/schemas/ in scope]
-- Immutable API / event boundaries: [frozen contract definitions]
-- SemVer & deprecation window: [versioning strategy and timeline]
+## Options, Build-vs-Buy & AI Assessment
+- Capability gaps (available / partial / missing; reuse / rebuild / retire):
+- Options A..N, Build/Buy/Partner/Hybrid/MCP provenance & `exit_cost`, conventional vs. AI baseline + EU AI Act tier:
 
-## Failure Domain Isolation & Bulkhead Design
-- Partitioned failure domains: [list decoupled service/agent domains]
-- Asynchronous decoupling mechanisms: [event queues, outbox, streaming]
-- Bulkhead isolation: [thread/connection/isolate limits]
-- Graceful degradation tiers: [fallback mechanisms when dependencies degrade]
-- Circuit breaker parameters: [trip thresholds, half-open probes]
-
-## Quantitative Blast Radius & SLO Envelopes
-- Blast Radius score: [Tier 1 Localized / Tier 2 Service-Internal / Tier 3 Cross-Service / Tier 4 Public-Platform]
-- Blast containment & kill-switches: [feature flags, architectural circuit breakers]
-- Target availability: [e.g. 99.95%]
-- Latency ceilings: [P95 < 200ms, P99 < 500ms]
-- Error budget: [allowable failure rate]
-- Token expenditure budget (if AI in scope): [request/session/tenant caps]
-
-## Current Capability Map
-- Capabilities available today: [list]
-- Capabilities partially available (with constraints): [list + constraints]
-- Capabilities missing entirely: [list — these are gap items for Technical Architect]
-- Reuse candidates: [list]
-- Rebuild candidates: [list]
-- Retirement candidates: [list]
-
-## Options Considered
-### Option A — [Name]
-- Description:
-- Build / Buy / Partner / Hybrid:
-- Business value:
-- Integration complexity:
-- Time-to-value estimate:
-- Operational cost:
-- Vendor risk:
-- Reversibility:
-- Team capability fit:
-
-### Option B — [Name]
-(same structure)
-
-### Option N — [Name]
-(same structure)
-
-## Build vs Buy Decision Record
-- Decision: [Build / Buy / SaaS / MCP Marketplace Tool / Partner / Hybrid]
-- Rationale:
-- Vendor lock-in assessment:
-- Exit cost if we change direction:
-- Data boundary: [what leaves our system and where]
-- MCP marketplace evaluation (when MCP tool is in scope): [provenance / data residency / rug-pull risk / exit cost]
-
-## AI Solution Assessment (when AI/agentic approach is in scope)
-- Business value justification: [what unique value does AI add that a conventional system cannot?]
-- Conventional alternative evaluated: [yes — describe / no — explain why not applicable]
-- Confidence threshold required: [minimum accuracy for business outcome to be acceptable]
-- HITL requirement: [which decisions require human confirmation regardless of model confidence]
-- Explainability requirement: [what must the system show users or auditors about AI reasoning]
-- Fallback behavior: [system behavior when AI is unavailable, below threshold, or anomalous]
-- EU AI Act risk tier: [high-risk / limited-risk / minimal-risk / not applicable]
-- AI vs conventional trade-off: [capability gain / accuracy risk / regulatory exposure / operational overhead]
-- Single LLM vs multi-agent decision: [single LLM sufficient / multi-agent justified because: ______]
-
-## Agent ROI Estimate (when recommending to CFO / board level)
-- Pillar 1 — Cost reduction: [labor saved / process time delta / error rate reduction — with dollar estimates]
-- Pillar 2 — Risk & compliance savings: [audit failure reduction / breach risk delta — with estimates]
-- Pillar 3 — Revenue & profit growth: [conversion uplift / margin improvement / speed-to-market value]
-- Pillar 4 — Operational resilience: [uptime improvement / scaling efficiency — with estimates]
-
-## Compliance Constraints
-- Regulations in scope: [GDPR / PDPA / EU AI Act / sector-specific / none]
-- Named solution constraints (one per regulation):
-  - [regulation]: [what solution must do / must not do / must demonstrate]
-- Requires architectural enforcement: [list items that must be enforced at boundary / infra level]
-- Requires operational process: [list items handled by process, not architecture]
-- Compliance blocker: [yes — describe / no]
-
-## Recommendation
-- Recommended option: [Option A / B / N]
-- Rationale:
-- Key risks in recommended option:
-- Conditions that would change this recommendation:
-
-## Stakeholder Summary
-> Non-technical summary of recommended approach for business decision-makers.
->
-> [2–4 sentences: what we are doing, why this approach, what it means for the business]
-
-## Open Questions
-| Question | Owner | Blocks |
-|----------|-------|--------|
-| | | |
-
-## Handoff Notes
-- To Technical Architect: [capability gaps, failure domain boundaries, compliance constraints requiring enforcement, open architectural questions]
-- To Technical Lead: [blast radius tier, SLO performance envelopes, deliverable routing expectations]
-- To Business Analyst: [compliance constraints for AC, capability gaps for scope, solution boundary for ticket]
-- To Product Manager: [trade-offs requiring priority decision, risks requiring go/no-go]
-- To Researcher: [vendor/technology/regulatory questions delegated]
+## Recommendation, Compliance & Handoffs
+- Recommended option + risks + stakeholder non-technical summary (2–4 sentences):
+- Regulatory constraints (GDPR / PDPA / EU AI Act), Open Questions, Handoff Notes (TA / TL / BA / PM / Researcher):
 ```
 
 Emit `contracts/schemas/solution-brief.json` when machine handoff is required.
 
 ## Review Checklist
 
-- [ ] **Architecture-as-Code (AaC)**: executable C4 architecture models authored in Structurizr DSL (`workspace.dsl`) or LikeC4 DSL (`workspace.c4`) and committed to Git; CI syntax linting passes with zero drift.
-- [ ] **Spec-Driven Architecture**: machine-readable contract specifications are established in `contracts/schemas/` before engineering slices are scoped; Protobuf BSR and Spectral rulesets enforced.
-- [ ] **Cell-Based Architecture & FDI**: shared-nothing cellular boundaries, Shuffle Sharding HRW router ($P \le 0.005\%$), monotonic epoch fencing tokens, and Little's Law bulkheads configured; zero cross-domain cascading failure paths exist.
-- [ ] **Mathematical Capacity Sizing & GPU VRAM**: Little's Law quotas ($L = \lambda \times W$) and exact 4-component GPU VRAM formula ($W + KV + Act + Overhead \ge 15\%$) documented with TTFT/TBT latency SLOs.
-- [ ] **Clean Architecture & Saga Orchestration**: Go 1.27+ Kratos 4 layers isolated with zero `gorm.DB` leakage in domain logic; Wire DI and Dapr asynchronous Saga coordination specified.
-- [ ] **Immutable API & Contract Boundaries**: inter-service and public contracts are frozen with backward-compatibility and SemVer deprecation timelines.
-- [ ] **Blast Radius Assessment**: quantitative blast radius tier (Tiers 1–4) is scored with explicit containment and emergency kill-switches.
-- [ ] **SLO Performance Envelopes**: availability targets, P95/P99 latency ceilings, error budgets, and token limits are defined for CI/CD gating.
-- [ ] **Build vs Buy & MCP Provenance**: vendor lock-in, exit costs, and MCP marketplace tool provenance/residency are documented.
-- [ ] **AI Feasibility & Regulatory Compliance**: EU AI Act tier, Article 50 disclosure, 4-pillar Agent ROI, and GDPR residency constraints are resolved.
+See [`references/solution-architect-review-checklist.md`](references/solution-architect-review-checklist.md) and [`references/solution-architect-extended-guide.md`](references/solution-architect-extended-guide.md) for the complete per-area checklist.
 
-See [`references/solution-architect-review-checklist.md`](references/solution-architect-review-checklist.md) for the full per-area checklist (Architecture-as-Code, Spec-Driven Architecture, Cell-Based Isolation, Capacity Sizing, Blast Radius Scoring, SLO Envelopes, Build-vs-Buy, Compliance).
+- [ ] **Architecture-as-Code & Contracts**: executable C4 (`workspace.dsl`/`workspace.c4`) + `contracts/schemas/` + Protobuf BSR/Spectral linted before slices start
+- [ ] **Cell Isolation & Capacity**: shuffle sharding ($P \le 0.005\%$), epoch fencing tokens, Little's Law bulkheads, 4-component GPU VRAM ($\ge 15\%$ headroom), and TTFT/TBT SLOs verified
+- [ ] **Clean Architecture & Blast Radius**: 4-layer Go/Kratos domain isolation, Wire DI, Dapr async Sagas, quantitative Tier 1–4 blast radius, and kill-switches defined
+- [ ] **Build vs Buy & MCP Provenance**: vendor lock-in, quantified `exit_cost`/`exit_path`, and MCP marketplace provenance/residency verified
+- [ ] **AI Feasibility & Compliance**: non-AI baseline evaluated, EU AI Act tier + Art 50 disclosure, 4-pillar P&L ROI, and GDPR/PDPA constraints resolved
 
 ## Failure Modes
 

@@ -1,6 +1,6 @@
 ---
 name: agents-sdk
-description: Builds, deploys, and maintains stateful AI agents on Cloudflare Workers and Durable Objects using the Cloudflare Agents SDK. Use when creating stateful agents, implementing RPC methods with @callable(), configuring SQLite-backed agent state, orchestrating agent workflows, running durable fibers, managing chat agents, or handling agent webhooks and schedules.
+description: Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC, WebSocket hibernation, fibers, and webhooks. Use when authoring persistent edge AI agents.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---
@@ -69,21 +69,22 @@ When this skill is invoked to plan or implement an agentic deployment, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Store conversation state in Worker module globals instead of Durable Objects SQLite." | Isolates scale out and evict unpredictably; persist agent state in DO SQLite storage. |
+| "Hold open long blocking loops inside HTTP handlers instead of alarms/WebSockets." | Use DO alarms, WebSocket hibernation, and workflow retries to avoid Worker CPU/wall limits. |
+| "Let MCP/agent RPC methods mutate state without tenant auth and schema validation." | Validate every RPC payload and scope agent instance IDs per tenant cleanly. |
+
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+
+- Agent state kept in module-level memory across Worker requests
+- Synchronous blocking waits exceeding Worker CPU limits instead of DO alarms
+- Unvalidated RPC/WebSocket messages crossing agent trust boundaries
+- Missing Hibernation API lifecycle handling on stateful WebSockets
+
 
 ## Failure Modes
 

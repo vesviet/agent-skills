@@ -1,8 +1,8 @@
 ---
 name: manage-vietnam-accounting
-description: Prepare and review Vietnam accounting controls, accounting-regime evidence, reconciliations, invoice data, period-close workpapers, and retention records without executing filings or external accounting actions. Use when a Vietnamese entity needs an accounting-domain handoff, control review, or implementation-ready accounting rule clarification.
+description: Prepare and review Vietnam accounting controls, Vas/IFRS workpapers, reconciliations, e-invoice checks, and period-close evidence without external filings. Use when auditing Vietnam accounting workflows.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Manage Vietnam Accounting
@@ -56,7 +56,7 @@ Assemble B01-DN, B02-DN, B03-DN, B09-DN with balance equality checks. Emit SHA-2
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
 | "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |

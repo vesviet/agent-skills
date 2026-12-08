@@ -1,6 +1,6 @@
 ---
 name: configure-mcp
-description: Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.
+description: Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 version: 1.0.0
 ---
@@ -93,7 +93,7 @@ Skip emission for trivial local edits that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
@@ -137,3 +137,4 @@ Skip emission for trivial local edits that do not cross a role boundary.
 - **MCP08 No Audit/Telemetry**: emit structured audit events for every tool call (who, which tool, what scope, outcome).
 - **MCP09 Shadow MCP Servers**: maintain an inventory of all exposed MCP endpoints; alert on unregistered ones.
 - **MCP10 Context Over-Sharing**: return the minimum context required per tool call; strip tenant data not needed for the requested operation.
+- Companion reference: `references/2026-07-28-migration.md`

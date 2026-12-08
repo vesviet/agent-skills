@@ -2,7 +2,7 @@
 name: discernment-nudge
 description: Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---
 
 # discernment-nudge
@@ -38,21 +38,22 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Endorse a confident high-stakes plan without probing its hidden assumptions." | Surface 2-3 sharp Socratic questions testing unverified numbers, limits, and failure modes. |
+| "Ask broad generic questions like 'Have you tested everything?'." | Anchor every nudge to a concrete assumption, threshold, or single point of failure in the artifact. |
+| "Dump 10 minor nitpicks that dilute critical architectural or financial risks." | Cap nudges at the top 2-3 high-leverage falsifiable questions. |
+
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+
+- Rubber-stamping high-stakes plans without probing underlying assumptions
+- Generic checklist questions untethered from specific claims or numbers
+- Bloating feedback past 3 focused high-signal questions
+- Missing verification method or evidence bar for each challenged claim
+
 
 ## Failure Modes
 

@@ -1,0 +1,12 @@
+{
+  "name": "agent-skills",
+  "displayName": "Vesviet Agent Skills",
+  "version": "6.3.0",
+  "description": "40 engineering roles, 199 modular skills, 29 workflows, 63 data contracts, and policy hooks for Cursor.",
+  "repository": "https://github.com/vesviet/agent-skills",
+  "license": "MIT",
+  "rules": "./adapters/cursor",
+  "skills": "./core/skills",
+  "workflows": "./core/workflows",
+  "hooks": "./adapters/cursor/hooks.template.json"
+}

@@ -1,8 +1,8 @@
 ---
 name: elicit-requirements
-description: Elicit business requirements from stakeholders using Funnel Questioning (Open, Probing, Closed), the Colombo Method, and the 9 BABOK v3 requirement quality criteria. Use when scoping ambiguous business needs, conducting stakeholder interviews, uncovering tacit domain knowledge, or validating requirement quality before architecture handoff.
+description: Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 quality criteria. Use when scoping ambiguous business needs or uncovering tacit rules before architecture handoff.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Elicit Requirements
@@ -62,12 +62,12 @@ Review candidate requirements against the anti-rationalization checklist. Flag r
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "The stakeholder probably meant X — fill in the business rule so engineering can start." | Unverified guessing causes expensive rework; run System 2 pause and emit an explicit Open Question instead of inventing rules. |
-| "Just send closed yes/no questions immediately to move faster." | Skipping Open & Probing funnel phases misses hidden batch jobs, tacit exceptions, and real workflow bottlenecks. |
-| "Words like 'fast', 'intuitive', and 'robust' are standard stakeholder phrasing — keep them." | Subjective adjectives fail BABOK Unambiguity and Testability; convert every qualifier into a quantitative SLA/threshold. |
-| "Specify which DB table and button dropdown to use so developers don't have to think." | Prescribing implementation details violates BA boundaries and blocks better architecture choices; specify observable outcomes only. |
+
+- **The stakeholder probably meant X — fill in the business rule so engineering can start** — Unverified guessing causes expensive rework
+- **Just send closed yes/no questions immediately to move faster** — Skipping Open & Probing funnel phases misses hidden batch jobs, tacit exceptions, and real workflow bottlenecks
+- **Words like 'fast', 'intuitive', and 'robust' are standard stakeholder phrasing — keep them** — Subjective adjectives fail BABOK Unambiguity and Testability
+- **Specify which DB table and button dropdown to use so developers don't have to think** — Prescribing implementation details violates BA boundaries and blocks better architecture choices
+
 
 ## Checklist
 
@@ -89,10 +89,14 @@ Skip emission for discovery-only interviews that produce no requirement baseline
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "The stakeholder probably meant X — fill in the business rule so engineering can start." | Unverified guessing causes expensive rework; run System 2 pause and emit an explicit Open Question instead of inventing rules. |
+| "Just send closed yes/no questions immediately to move faster." | Skipping Open & Probing funnel phases misses hidden batch jobs, tacit exceptions, and real workflow bottlenecks. |
+| "Words like 'fast', 'intuitive', and 'robust' are standard stakeholder phrasing — keep them." | Subjective adjectives fail BABOK Unambiguity and Testability; convert every qualifier into a quantitative SLA/threshold. |
+| "Specify which DB table and button dropdown to use so developers don't have to think." | Prescribing implementation details violates BA boundaries and blocks better architecture choices; specify observable outcomes only. |
+
 
 ## Failure Modes
 

@@ -1,6 +1,6 @@
 ---
 name: audit-technical-article
-description: Audit a technical article or series part on authority-blog/learn against the 7 Technical Content Gates 2027 (answer-first, production-grade code, quantitative depth, Mermaid, production failure, trade-off framing, verifiable claims) and emit an seo-audit-report. Use when reviewing or upgrading technical posts and series parts before publish.
+description: Audit authority-blog/learn technical posts against all 7 Technical Content Gates 2027 (answer-first, runnable code, quantitative depth, Mermaid, failure modes) emitting seo-audit-report.json. Use when reviewing posts.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
@@ -39,15 +39,22 @@ Produce `contracts/schemas/seo-audit-report.json` with per-gate scores, projecte
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Approve an article at 1,800 words because the topic is narrow." | Flagship authority pieces must satisfy all 7 Technical Content Gates including quantitative depth. |
+| "Skip Mermaid diagram validation or runnable Go/SQL code verification." | Broken Mermaid syntax and pseudocode fail Gate 2 and Gate 4 outright. |
+| "Let English anchor posts link outbound to Vietnamese learn mirror posts." | Strict one-way authority flow allows `learn -> vesviet` links only, never `vesviet -> learn`. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Missing single-line 48-62 word Answer-First lead blockquote (Gate 1)
+- Pseudocode placeholders or unverified multi-language code blocks (Gate 2)
+- Fewer than 2 valid Mermaid diagrams or invalid diagram syntax (Gate 4)
+- Reversed outbound authority leaks from English anchor articles to mirror sites
+
 
 ## Failure Modes
 

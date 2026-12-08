@@ -1,0 +1,9 @@
+{
+  "name": "agent-skills",
+  "version": "6.3.0",
+  "description": "Gemini CLI extension for @vesviet/agent-skills engineering roles, skills, workflows, and policy validators.",
+  "contextFileName": "AGENTS.md",
+  "skillsDir": "core/skills",
+  "commandsDir": "adapters/claude/commands",
+  "excludeTools": []
+}

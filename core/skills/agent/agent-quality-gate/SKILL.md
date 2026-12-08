@@ -1,6 +1,6 @@
 ---
 name: agent-quality-gate
-description: Run and interpret repository quality gates for agent-delivered changes, including validators, lint, tests, build checks, diff sanity checks, and phase-exit evidence. Use when reporting completion, advancing a bug or feature to the next phase, or declaring a pack, role, workflow, or code change ready.
+description: Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---
@@ -56,67 +56,20 @@ When evaluating autonomous agents, generative features, or RAG pipelines:
 
 ## Suggested Process
 
-### 1. Identify Required Gates
-Inspect the repo for applicable checks:
-- validation scripts and linters
-- unit, integration, and contract tests
-- AI evaluation benchmarks and trajectory DAG checks
-- OpenTelemetry trace assertions and database query counts
-- consumer and provider contracts via Pact Broker
-- build commands, schema diffs, and formatters
+See [`references/quality-gate-execution-guide.md`](references/quality-gate-execution-guide.md) for gate matching and failure-triage checklists.
 
-### 2. Match Gates To Change Risk
-- run narrow checks for documentation or isolated tests
-- enforce T1–T3 trust tiers and adversarial diff reviews for AI-generated code
-- verify reproduction evidence, preserved behavior, and impact radius for bug fixes
-
-### 3. Run Checks Safely
-- use repo-local commands without inventing unapproved workflows
-- run calibrated evals, trace assertions, and contract tests in isolated environments
-- explain trade-offs transparently if skipping any environment-dependent check
-
-### 4. Interpret Failures
-When a check fails:
-- isolate whether the failure was introduced by the current change
-- identify root cause (e.g. N+1 query loop, judge disagreement, broken contract, lint error)
-- fix local failures and rerun checks; reopen prior phase if assumptions are invalidated
-- rerun trace-based span assertions to verify N+1 query resolution
-- re-verify Pact matrix after provider contract updates before phase exit
-
-### 5. Report Evidence
-Summarize:
-- exact checks run and pass/fail status
-- skipped checks and residual risk
-- whether the current phase may close and required human sign-off
+1. **Identify & Match Gates**: map applicable repo checks (validators, linters, tests, AI evals, trajectory DAGs, OTel spans, query counts, Pact contracts, schema diffs) to change risk (`T1–T3` trust tiers for AI diffs; reproduction + preserved behavior for fixes).
+2. **Execute & Triage Safely**: run clean repo-local commands without inventing workflows; isolate whether failures come from the current change (e.g., N+1 loops, judge disagreement, broken contract), fix, and re-verify before phase exit.
+3. **Report Evidence**: publish exact commands, pass/fail outcomes, skipped checks, explicit `Unverified scope:`, residual risk, and sign-off decision (`Advance | Rework | Escalate`).
 
 ## Output Format
 
 ```markdown
 ## Quality Gate Result
-
-Phase under review:
-- ...
-
-Checks run:
-- ...
-
-Results:
-- ...
-
-Skipped checks:
-- ...
-
-Unverified scope:
-- Explicit list of behaviors, environments, or checks not verified after the last edit + exact command to settle them
-
-Residual risk:
-- ...
-
-Phase exit decision:
-- Advance | Rework | Escalate
-
-Risk acceptance owner if needed:
-- ...
+- Phase under review / Checks run / Results (fresh exit codes):
+- Skipped checks & Residual risk:
+- Unverified scope: [Explicit behaviors/checks not verified post-edit + exact command to settle]
+- Phase exit decision: Advance | Rework | Escalate (Risk acceptance owner: ___)
 ```
 
 ## Checklist
@@ -135,6 +88,16 @@ Risk acceptance owner if needed:
 
 ## Red Flags
 
+
+- **Targeted test passed, so full CI is fine** — Match gate scope to risk tier (`T1`–`T3`) and run the full repo validator and test suite before declaring done
+- **It is only a docs or checklist tweak** — Run repo validators and regression tests
+- **Lint is clean, so behavior is safe** — Verify runtime behavior, exit codes, and side effects directly before closing the phase
+- **Skip the failing test; it looks unrelated** — Reproduce and isolate root cause first
+
+
+## Common Rationalizations
+
+
 | Rationalization Thought | Positive Corrective Action |
 |---|---|
 | "Targeted test passed, so full CI is fine." | Match gate scope to risk tier (`T1`–`T3`) and run the full repo validator and test suite before declaring done. |
@@ -142,15 +105,6 @@ Risk acceptance owner if needed:
 | "Lint is clean, so behavior is safe." | Verify runtime behavior, exit codes, and side effects directly before closing the phase. |
 | "Skip the failing test; it looks unrelated." | Reproduce and isolate root cause first; record any unresolvable blocker explicitly instead of hiding skips. |
 
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 

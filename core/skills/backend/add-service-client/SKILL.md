@@ -45,7 +45,7 @@ Skip emission for trivial local wrappers that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
 | "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
@@ -83,84 +83,17 @@ Skip emission for trivial local wrappers that do not cross a role boundary.
 
 ## Suggested Process
 
-### 1. Inspect Existing Client Patterns
+See [`references/resilient-client-circuit-breaker-specs.md`](references/resilient-client-circuit-breaker-specs.md) for bulkhead, circuit-breaker, and timeout math.
 
-Look for:
-
-- current client wrappers
-- config patterns
-- auth or credential handling
-- timeout and retry conventions
-- test doubles or fixtures already used
-
-### 2. Define The Narrow Interface
-
-Decide the smallest API the local code actually needs:
-
-- request shape
-- response shape
-- error conditions
-- fallback behavior if applicable
-
-### 3. Implement The Integration
-
-Add or update:
-
-- client construction
-- config wiring
-- request mapping
-- response mapping
-- error normalization
-
-### 4. Check Operational Safety
-
-Verify:
-
-- timeout values are sensible
-- retries are safe and bounded
-- sensitive data is not leaked in logs
-- startup behavior is acceptable if the dependency is unavailable
-
-### 5. Add Tests
-
-Use skill: `write-tests`
-
-Cover:
-
-- successful call path
-- downstream error path
-- timeout or unavailable dependency behavior
-- response-mapping edge cases
+1. **Inspect Existing Client Patterns & Define Narrow Interface**: audit existing wrappers, config, auth, timeout/retry conventions, and fixtures; define the smallest request/response shapes, errors, and fallback behavior needed.
+2. **Implement Integration & Check Operational Safety**: wire client config, auth, request/response normalization, sensible timeouts, bounded safe retries, scrubbed logs, and dependency-unavailable startup behavior.
+3. **Add Tests** (`write-tests`): cover happy paths, downstream errors, timeouts/unavailable behavior, and mapping edge cases.
 
 ## 2026 Inter-Service Communication Patterns
 
-### 2026: Connect Protocol for Inter-service RPC
-
-The Connect Protocol serves as the preferred inter-service RPC framework due to its flexibility and performance characteristics:
-- **Dual Compatibility**: Connect operates seamlessly over both HTTP/1.1 and HTTP/2 transport layers, making it highly robust in environments with varying network capabilities.
-- **Client Ecosystem**: Utilize `connectrpc/connect-go` for Go-based services and `connectrpc/connect-es` for TypeScript/JavaScript applications.
-- **Protocol Negotiation**: It supports native gRPC, gRPC-Web, and the Connect protocol itself via dynamic content-type negotiation, enabling browser access without custom proxies.
-
-### 2026: mTLS for Zero-Trust Identity
-
-Zero-trust service-to-service communication relies on Mutual TLS (mTLS) to establish cryptographically verifiable identities without API keys or JWTs:
-- **SPIFFE/SPIRE Integration**: Issue dynamic client certificates via a trusted internal CA managed by SPIFFE/SPIRE for automatic identity rotation.
-- **Authentication Decision Table**:
-  * mTLS: Best for internal, low-latency, zero-trust backend communications where network control and client identity verification are required.
-  * OIDC Workload Identity: Best for cross-cloud or cloud-native platform integrations (e.g., AWS EKS to Google Cloud Run) leveraging cloud-provider IAM.
-  * JSON Web Tokens (JWT): Best for user-delegated context propagation or stateless edge-to-service authentication.
-
-### 2026: xDS Proxyless Load Balancing
-
-Proxyless load balancing allows services to communicate directly with control planes for routing without relying on sidecar proxies:
-- **xDS Control Plane**: Configure gRPC clients in Go and Java to query the xDS API directly to retrieve dynamic endpoint routing tables.
-- **Performance Benefits**: Eliminates sidecar hop latency, lowers CPU/memory footprints, and simplifies container configurations.
-
-### 2026: Model Context Protocol (MCP) Client Integrations
-
-When service clients interact with external or internal Model Context Protocol (MCP) tool servers, they must enforce standard reliability patterns:
-- **Transport Reliability**: Wrap MCP clients with explicit timeouts, exponential backoff retries, and circuit breakers using libraries like Sentinel or Go's resilient round-trippers.
-- **Secure Authentication**: Ensure all outbound requests to tool servers include correct auth payloads (such as API keys, Bearer tokens, or OAuth client credentials) mapped safely from secret stores.
+- **Connect Protocol RPC**: use `connectrpc/connect-go` or `connect-es` over HTTP/1.1 + HTTP/2 for unified gRPC / gRPC-Web / Connect negotiation.
+- **Zero-Trust Identity & xDS**: prefer SPIFFE/SPIRE mTLS internally (OIDC Workload Identity cross-cloud; JWT for user delegation) and xDS proxyless load balancing where sidecar latency matters.
+- **Resilient MCP Client Integrations**: wrap outbound MCP tool calls with timeouts, exponential backoff, circuit breakers, and secret-store-backed auth headers.
 
 ## Checklist
 

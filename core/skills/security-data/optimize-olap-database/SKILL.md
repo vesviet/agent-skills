@@ -1,8 +1,8 @@
 ---
 name: optimize-olap-database
-description: Design high-throughput OLAP schemas for Iceberg v3, tune ClickHouse/DuckDB columnar engines, configure 8192-row sparse index granules, govern partition key cardinality, enable MinMax data skipping, implement streaming micro-batch buffering, profile query execution plans, enforce native table encryption (KMS), and prepare for Spark 4.2+/Flink 2.3. Use when designing, tuning, or troubleshooting high-throughput columnar databases and analytical storage engines.
+description: Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 partition governance, MinMax skipping, micro-batch buffering, and EXPLAIN profiling. Use when tuning OLAP performance.
 version: 2.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests]
 ---
 
 # Optimize OLAP Database
@@ -90,7 +90,7 @@ When emitting OLAP database specifications and performance audit results, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
 | "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |

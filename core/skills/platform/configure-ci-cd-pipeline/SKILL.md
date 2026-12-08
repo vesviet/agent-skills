@@ -48,12 +48,12 @@ Run `audit_workflow_pinning.py` against all `.github/workflows/*.yml` files clea
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Pinning `@v4` is official and easier to read than a 40-char SHA." | Compromised upstream tags silently inject malware into every CI run and secret. | Pin full 40-char commit SHA with a human version comment (`# v4.x`). |
-| "Default `GITHUB_TOKEN` permissions save YAML lines." | Grants write access across code, packages, and checks on compromised steps. | Declare explicit `permissions: contents: read` at top level. |
-| "Use `pull_request_target` so fork PRs can run deploy previews with secrets." | Untrusted PR code executes inside privileged runner and exfiltrates secrets. | Keep fork builds unprivileged under `pull_request` with zero write tokens. |
-| "Ignore failing cache or secret-scan steps with `continue-on-error: true`." | Leaks credentials or broken builds directly to `main`. | Make security, pinning, and test gates fail-closed (`continue-on-error: false`). |
+
+- **Pinning `@v4` is official and easier to read than a 40-char SHA** — Compromised upstream tags silently inject malware into every CI run and secret
+- **Default `GITHUB_TOKEN` permissions save YAML lines** — Grants write access across code, packages, and checks on compromised steps
+- **Use `pull_request_target` so fork PRs can run deploy previews with secrets** — Untrusted PR code executes inside privileged runner and exfiltrates secrets
+- **Ignore failing cache or secret-scan steps with `continue-on-error: true`** — Leaks credentials or broken builds directly to `main`
+
 
 ## Output Contracts
 
@@ -63,13 +63,14 @@ When pipeline changes cross DevOps/Release or Security boundaries, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Pinning `@v4` is official and easier to read than a 40-char SHA." | Compromised upstream tags silently inject malware into every CI run and secret. |
+| "Default `GITHUB_TOKEN` permissions save YAML lines." | Grants write access across code, packages, and checks on compromised steps. |
+| "Use `pull_request_target` so fork PRs can run deploy previews with secrets." | Untrusted PR code executes inside privileged runner and exfiltrates secrets. |
+| "Ignore failing cache or secret-scan steps with `continue-on-error: true`." | Leaks credentials or broken builds directly to `main`. |
+
 
 ## Failure Modes
 

@@ -69,7 +69,7 @@ When the assessment result is handed off to a gradebook, LMS, student, or cross-
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
 

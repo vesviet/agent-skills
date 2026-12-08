@@ -112,13 +112,34 @@ def format_text_table(data: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _self_test() -> int:
+    sample = {
+        "file": "sample.pdf",
+        "page_count": 2,
+        "is_fillable": True,
+        "field_count": 1,
+        "fields": [{"name": "tax_id", "type": "Text", "required": True, "read_only": False}],
+    }
+    rendered = format_text_table(sample)
+    assert "tax_id" in rendered and "REQ" in rendered
+    assert FIELD_TYPE_MAP["/Sig"] == "Signature"
+    print("check_fillable_fields.py --self-test PASSED.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inspect interactive AcroForm fields in a PDF.")
-    parser.add_argument("pdf_path", type=Path, help="Path to input PDF file")
+    parser.add_argument("pdf_path", nargs="?", default=None, type=Path, help="Path to input PDF file")
     parser.add_argument("--json", action="store_true", help="Emit output as JSON")
     parser.add_argument("--strict", action="store_true", help="Exit 2 if no fillable fields exist")
     parser.add_argument("-o", "--output", type=Path, default=None, help="Save report to file")
+    parser.add_argument("--self-test", action="store_true", help="Run offline self-test and exit 0")
     args = parser.parse_args()
+
+    if args.self_test:
+        return _self_test()
+    if args.pdf_path is None:
+        parser.error("the following arguments are required: pdf_path")
 
     try:
         report = inspect_pdf_fields(args.pdf_path)

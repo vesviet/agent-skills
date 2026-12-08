@@ -34,7 +34,7 @@ Use this skill when a team needs a technology radar, adoption note, or concise e
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
 | "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |

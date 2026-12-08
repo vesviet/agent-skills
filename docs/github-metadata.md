@@ -1,6 +1,6 @@
 # GitHub Repository Metadata Proposal
 
-Prepared metadata values for `@vesviet/agent-skills` (`6.0.0`) aligned with live repository catalog counts (`199 skills`, `40 roles`, `29 workflows`, `63 data contracts`).
+Prepared metadata values for `@vesviet/agent-skills` (`6.3.0`) aligned with live repository catalog counts (`199 skills`, `40 roles`, `29 workflows`, `63 data contracts`).
 
 ## Recommended Description
 

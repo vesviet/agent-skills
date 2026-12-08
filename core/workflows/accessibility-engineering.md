@@ -32,7 +32,7 @@ Run comprehensive automated scans across all pages and critical paths:
 
 #### 2. MANUAL VERIFICATION
 
-Role: **QA Engineer**, **Frontend Developer**
+Role: **QA Engineer**, **Frontend Developer**, **UI/UX Designer**
 
 Use skill: `accessibility-review`
 

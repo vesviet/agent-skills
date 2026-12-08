@@ -1,6 +1,6 @@
 # Non-Interactive Agent & CLI Installation Guide
 
-Install `@vesviet/agent-skills` (`6.0.0`) non-interactively into any repository or coding environment without prompts.
+Install `@vesviet/agent-skills` (`6.3.0`) non-interactively into any repository or coding environment without prompts.
 
 ## Paste-to-Agent Non-Interactive Setup
 
@@ -8,10 +8,10 @@ Copy and run one of the following blocks inside the target workspace (requires N
 
 ```bash
 # 1. Install the npm CLI package
-npm install --no-audit --no-fund @vesviet/agent-skills@6.0.0
+npm install --no-audit --no-fund @vesviet/agent-skills@6.3.0
 
 # 2. Install a scoped preset directly into your agent skills directory
-npx --yes @vesviet/agent-skills@6.0.0 install --target claude --preset backend-api --json
+npx --yes @vesviet/agent-skills@6.3.0 install --target claude --preset backend-api --json
 ```
 
 If you are running directly from a cloned `agent-skills` repository:
@@ -92,6 +92,6 @@ Run the local verification suite after installation or configuration changes:
 python core/scripts/validate-all.py --parallel --format json
 python core/scripts/validate-policies.py --strict --format json
 node scripts/check-npm-version-sync.mjs
-node --test tests/npm/*.test.mjs
+node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs
 python -m pytest tests/ -q
 ```

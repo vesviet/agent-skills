@@ -1,8 +1,8 @@
 ---
 name: design-caching-and-locking
-description: Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protection (singleflight / XFetch), and hot-spot key mitigation without split-brain or race conditions. Use when building distributed locks, inventory reservations, rate limiters, session/JTI caches, or flash-sale hot-key pipelines.
+description: Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetch), and hot-key mitigation. Use when building locks, rate limiters, inventory holds, or session caches.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Design Caching and Locking
@@ -48,12 +48,12 @@ Use skill: `write-tests`. Simulate parallel checkout bursts, expired lease takeo
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "`GET` then `DECR` in app code is fast enough in Redis." | Concurrent requests interleave and oversell negative inventory under load. | Move check + decrement + TTL inside one atomic Lua script. |
-| "`SET NX EX 30` is all we need for mutual exclusion." | Process pause > 30s lets stale holder overwrite newer lock holder's write. | Issue monotonic fencing token and enforce `fence >= current` in storage. |
-| "Skip TTL on permanent deny keys or let eviction handle it." | Unbounded key growth exhausts Redis `maxmemory` and evicts active locks. | Set explicit TTL equal to token/reservation lifetime plus skew margin. |
-| "Let all 5,000 misses query PostgreSQL directly when cache expires." | Stampede saturates DB connections and cascades into full outage. | Coalesce misses via `singleflight`, stagger TTL jitter, and pre-warm hot keys. |
+
+- **`GET` then `DECR` in app code is fast enough in Redis** — Concurrent requests interleave and oversell negative inventory under load
+- **`SET NX EX 30` is all we need for mutual exclusion** — Process pause > 30s lets stale holder overwrite newer lock holder's write
+- **Skip TTL on permanent deny keys or let eviction handle it** — Unbounded key growth exhausts Redis `maxmemory` and evicts active locks
+- **Let all 5,000 misses query PostgreSQL directly when cache expires** — Stampede saturates DB connections and cascades into full outage
+
 
 ## Output Contracts
 
@@ -63,13 +63,14 @@ When caching or locking alters cross-service contracts or rollout configuration,
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "`GET` then `DECR` in app code is fast enough in Redis." | Concurrent requests interleave and oversell negative inventory under load. |
+| "`SET NX EX 30` is all we need for mutual exclusion." | Process pause > 30s lets stale holder overwrite newer lock holder's write. |
+| "Skip TTL on permanent deny keys or let eviction handle it." | Unbounded key growth exhausts Redis `maxmemory` and evicts active locks. |
+| "Let all 5,000 misses query PostgreSQL directly when cache expires." | Stampede saturates DB connections and cascades into full outage. |
+
 
 ## Failure Modes
 

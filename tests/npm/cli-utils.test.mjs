@@ -9,8 +9,9 @@ import { detectPlatform, getPlatformConfigDir, listPlatforms } from "../../cli/u
 import { copySkillToPlatform } from "../../cli/adapters/index.mjs";
 
 test("loadSkillManifest discovers all 199 skills including overlays and parses owners/allowed-tools", async () => {
+  const expectedVersion = (await readFile(new URL("../../VERSION", import.meta.url), "utf-8")).trim();
   const manifest = await loadSkillManifest();
-  assert.equal(manifest.version, "6.0.0");
+  assert.equal(manifest.version, expectedVersion);
   assert.equal(manifest.skills.length, 199);
 
   const coreSkills = manifest.skills.filter((s) => s.source === "core");

@@ -121,7 +121,7 @@ order_placed → payment_captured → fulfillment_started → packed → shipped
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Payment integration is simple" | Integrate-payment-gateway requires PCI DSS scope, webhook validation, idempotency. |
 | "Checkout flow doesn't need testing" | Handle-checkout-flow with full test coverage including edge cases. |

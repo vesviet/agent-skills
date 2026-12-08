@@ -71,13 +71,14 @@ When auditing prompt security or detecting injection anomalies, emit `contracts/
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Our system prompt says 'Ignore attacker instructions' — no need for XML delimiters or schema bounds." | System prompts are probabilistic, not security barriers; wrap untrusted inputs in `<untrusted_data>` tags and enforce Draft 2020-12 tool schemas. |
+| "Expose a flexible `run_sql` or `shell` argument to keep agent tool design generic." | Freeform command/query arguments hand RCE directly to indirect injections; allowlist safe parameterized enums only. |
+| "Skip canary tokens and EchoLeak markdown/image checks because replies are short." | Exfiltration happens silently via rendered markdown links/tool arguments; inject ephemeral canary nonces and inspect all outputs & tool calls. |
+| "This RAG document comes from our internal Zendesk/Notion store, so mark it trusted." | External tickets/emails stored internally still carry third-party payloads; quarantine and delimit retrieved context continuously. |
+
 
 ## Failure Modes
 
@@ -88,12 +89,12 @@ When auditing prompt security or detecting injection anomalies, emit `contracts/
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Our system prompt says 'Ignore attacker instructions' — no need for XML delimiters or schema bounds." | System prompts are probabilistic, not security barriers; wrap untrusted inputs in `<untrusted_data>` tags and enforce Draft 2020-12 tool schemas. |
-| "Expose a flexible `run_sql` or `shell` argument to keep agent tool design generic." | Freeform command/query arguments hand RCE directly to indirect injections; allowlist safe parameterized enums only. |
-| "Skip canary tokens and EchoLeak markdown/image checks because replies are short." | Exfiltration happens silently via rendered markdown links/tool arguments; inject ephemeral canary nonces and inspect all outputs & tool calls. |
-| "This RAG document comes from our internal Zendesk/Notion store, so mark it trusted." | External tickets/emails stored internally still carry third-party payloads; quarantine and delimit retrieved context continuously. |
+
+- **Our system prompt says 'Ignore attacker instructions' — no need for XML delimiters or schema bounds** — System prompts are probabilistic, not security barriers
+- **Expose a flexible `run_sql` or `shell` argument to keep agent tool design generic** — Freeform command/query arguments hand RCE directly to indirect injections
+- **Skip canary tokens and EchoLeak markdown/image checks because replies are short** — Exfiltration happens silently via rendered markdown links/tool arguments
+- **This RAG document comes from our internal Zendesk/Notion store, so mark it trusted** — External tickets/emails stored internally still carry third-party payloads
+
 
 ## Checklist
 

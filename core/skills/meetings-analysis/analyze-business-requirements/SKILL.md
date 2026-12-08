@@ -2,7 +2,7 @@
 name: analyze-business-requirements
 description: Analyze and write business requirements by making actors, business rules, state transitions, exceptions, preserved behavior, and downstream process impact explicit. Use when a feature, policy change, or bug fix needs implementation-ready requirements and testable acceptance criteria.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Analyze Business Requirements
@@ -100,12 +100,12 @@ Scenario: [Happy path scenario]
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "AI outputs can't be tested cleanly anyway, so just write 'responds accurately' as the AC." | Probabilistic features require statistical thresholds over $N$ samples, an evaluation judge, and degradation triggers — never binary pass/fail fluff. |
-| "Combine 'submits and confirms and notifies' in one `When` step to save lines." | Chained actions hide intermediate failures and break BDD atomicity; enforce the Single-Action Invariant cleanly. |
-| "Security/HITL rules belong in ops docs later, not inside the feature ticket." | High-stakes AI decisions without HITL SLAs or MCP forbidden zones create unreviewed liability; specify them before sprint lock. |
-| "Skip preserved behavior — we're only adding a new flow." | Omitting preserved behavior guarantees silent regressions; enumerate unchanged invariants explicitly. |
+
+- **AI outputs can't be tested cleanly anyway, so just write 'responds accurately' as the AC** — Probabilistic features require statistical thresholds over $N$ samples, an evaluation judge, and degradation triggers — never binary pass/fail fluff
+- **Combine 'submits and confirms and notifies' in one `When` step to save lines** — Chained actions hide intermediate failures and break BDD atomicity
+- **Security/HITL rules belong in ops docs later, not inside the feature ticket** — High-stakes AI decisions without HITL SLAs or MCP forbidden zones create unreviewed liability
+- **Skip preserved behavior — we're only adding a new flow** — Omitting preserved behavior guarantees silent regressions
+
 
 ## Checklist
 
@@ -135,9 +135,14 @@ Scenario: [Happy path scenario]
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Meeting notes are sufficient" | Analyze-business-requirements extracts structured requirements; meeting-review for decisions. |
+| "AI outputs can't be tested cleanly anyway, so just write 'responds accurately' as the AC." | Probabilistic features require statistical thresholds over $N$ samples, an evaluation judge, and degradation triggers — never binary pass/fail fluff. |
+| "Combine 'submits and confirms and notifies' in one `When` step to save lines." | Chained actions hide intermediate failures and break BDD atomicity; enforce the Single-Action Invariant cleanly. |
+| "Security/HITL rules belong in ops docs later, not inside the feature ticket." | High-stakes AI decisions without HITL SLAs or MCP forbidden zones create unreviewed liability; specify them before sprint lock. |
+| "Skip preserved behavior — we're only adding a new flow." | Omitting preserved behavior guarantees silent regressions; enumerate unchanged invariants explicitly. |
+
 
 ## Failure Modes
 

@@ -82,7 +82,7 @@ When context optimization produces structured task dispatches or plans, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Agent evaluation is optional" | Agent-evaluation with golden benchmarks and blind bakeoff required. |
 | "Context optimization is premature" | Context-optimization and memory-hygiene prevent token bloat. |

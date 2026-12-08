@@ -1,0 +1,33 @@
+rig_name: "feature-delivery-cross-harness"
+schema_version: "1.0"
+state_db: ".agent/rig-state.db"
+
+budget:
+  max_total_usd: 15.00
+  require_hitl_over_usd: 10.00
+
+workers:
+  - id: "architect-claude"
+    harness: "claude"
+    role: "technical-architect"
+    scope: "core/contracts/"
+    preset: "architect"
+    max_usd: 3.50
+  - id: "builder-codex"
+    harness: "codex"
+    role: "backend-developer"
+    scope: "core/scripts/"
+    preset: "core-10"
+    max_usd: 5.00
+  - id: "ui-cursor"
+    harness: "cursor"
+    role: "frontend-developer"
+    scope: "src/components/"
+    preset: "frontend-ui"
+    max_usd: 3.50
+  - id: "verifier-antigravity"
+    harness: "antigravity"
+    role: "reviewer"
+    scope: "tests/"
+    preset: "review"
+    max_usd: 3.00

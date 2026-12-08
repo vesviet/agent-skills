@@ -1,6 +1,6 @@
 ---
 name: deploy-aws-eks-workloads
-description: Deploy, scale, and govern cloud-native application workloads on Amazon EKS using SOTA 2026-2027 AWS standards. Use when configuring Karpenter v1.0+ declarative NodePools, EKS Pod Identity associations, AWS VPC Lattice Gateway API routes, ADOT telemetry pipelines, ECR image verification, and GitOps delivery pipelines on AWS.
+description: Deploy Amazon EKS workloads with Karpenter v1.0+ NodePools, EKS Pod Identity, VPC Lattice Gateway API routes, ADOT telemetry, ECR scanning, and ArgoCD GitOps. Use when shipping production EKS services.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---
@@ -31,97 +31,13 @@ Use this skill when deploying, configuring, and governing production Kubernetes 
 
 ## Suggested Process
 
-### 1. Configure EKS Pod Identity
-Bind the target Kubernetes ServiceAccount to an AWS IAM Role via EKS Pod Identity:
-```bash
-aws eks create-pod-identity-association \
-  --cluster-name production-eks-cluster \
-  --namespace checkout \
-  --service-account checkout-service-sa \
-  --role-arn arn:aws:iam::123456789012:role/CheckoutServiceWorkloadRole
-```
+Use the full YAML/CLI templates (`aws eks create-pod-identity-association`, Karpenter `NodePool`, `ExternalSecret`, Gateway API `HTTPRoute`) in `references/aws-eks-workload-guide.md`:
 
-### 2. Declare Karpenter v1.0 NodePool & EC2NodeClass
-Define workload compute provisioning with automated consolidation and disruption limits:
-```yaml
-apiVersion: karpenter.sh/v1
-kind: NodePool
-metadata:
-  name: checkout-workloads
-spec:
-  template:
-    spec:
-      nodeClassRef:
-        group: karpenter.k8s.aws
-        kind: EC2NodeClass
-        name: default-al2023
-      requirements:
-        - key: karpenter.sh/capacity-type
-          operator: In
-          values: ["on-demand", "spot"]
-        - key: kubernetes.io/arch
-          operator: In
-          values: ["arm64", "amd64"]
-        - key: karpenter.k8s.aws/instance-family
-          operator: In
-          values: ["c8g", "m8g", "c7g", "m7g"]
-  disruption:
-    consolidationPolicy: WhenEmptyOrUnderutilized
-    consolidateAfter: 1m
-    budgets:
-      - nodes: 10%
-```
-
-### 3. Synchronize Secrets via External Secrets Operator
-Declare an `ExternalSecret` retrieving credentials from AWS Secrets Manager using the Pod Identity-backed SecretStore:
-```yaml
-apiVersion: external-secrets.io/v1beta1
-kind: ExternalSecret
-metadata:
-  name: checkout-database-credentials
-  namespace: checkout
-spec:
-  refreshInterval: 1h
-  secretStoreRef:
-    name: aws-secretsmanager-pod-id
-    kind: ClusterSecretStore
-  target:
-    name: checkout-db-secret
-    creationPolicy: Owner
-  data:
-    - secretKey: DB_PASSWORD
-      remoteRef:
-        key: production/checkout/database
-        property: password
-```
-
-### 4. Deploy Workload via GitOps & ArgoCD
-Commit Kustomize overlays and workload manifests to the GitOps repository. Deploy via ArgoCD enforcing Server-Side Apply (`syncOptions: [ServerSideApply=true]`).
-
-### 5. Expose Workload via VPC Lattice HTTPRoute
-Expose microservice endpoints across VPCs without sidecars using Kubernetes Gateway API:
-```yaml
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
-metadata:
-  name: checkout-route
-  namespace: checkout
-spec:
-  parentRefs:
-    - name: vpc-lattice-gateway
-      sectionName: http
-  rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /api/v1/checkout
-      backendRefs:
-        - name: checkout-service
-          port: 8080
-```
-
-### 6. Verify Deployment & Observability
-Check pod status, Pod Identity credential mounts (`AWS_CONTAINER_CREDENTIALS_FULL_URI`), ADOT trace exports in AWS X-Ray, and CloudWatch Application Signals SLO metrics.
+1. **Configure EKS Pod Identity**: bind the workload `ServiceAccount` directly to its IAM Role via `aws eks create-pod-identity-association` (zero legacy IRSA OIDC annotations).
+2. **Declare Karpenter v1.0 `NodePool` & `EC2NodeClass`**: enable multi-architecture Graviton4 (`arm64`/`amd64`), Spot/On-Demand consolidation (`WhenEmptyOrUnderutilized`), and disruption budgets (`10%`).
+3. **Synchronize Secrets via External Secrets Operator (ESO)**: point `ExternalSecret` at `ClusterSecretStore` (`aws-secretsmanager-pod-id`) backed by Pod Identity.
+4. **Deploy via ArgoCD GitOps & Expose via VPC Lattice**: commit Kustomize overlays with `syncOptions: [ServerSideApply=true]` and expose cross-VPC routes via Kubernetes Gateway API `HTTPRoute` (`vpc-lattice-gateway`).
+5. **Verify Runtime & Telemetry**: confirm `AWS_CONTAINER_CREDENTIALS_FULL_URI` mounts, ADOT trace delivery to AWS X-Ray, and CloudWatch Application Signals SLOs.
 
 ## Checklist
 
@@ -142,7 +58,7 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
 | "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |

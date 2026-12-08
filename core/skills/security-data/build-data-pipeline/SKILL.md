@@ -1,6 +1,6 @@
 ---
 name: build-data-pipeline
-description: Design and implement transactional lakehouse pipelines (Iceberg v3/Delta 4.4), enforce ODCS v3.2.0 data contracts, execute Write-Audit-Publish (WAP) on isolated snapshot branches, route malformed records to DLQ with circuit breaker wired to contract SLA fields, enforce S3 prefix hashing, implement Iceberg REST protocol (scan planning, ETag, Idempotency-Key, credential vending), native table encryption (KMS), and OpenLineage explicit lineage. Use when building or maintaining reliable, contract-governed lakehouse data pipelines.
+description: Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snapshot branches, DLQ circuit breakers, S3 prefix hashing, KMS encryption, and OpenLineage. Use when building pipelines.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---
@@ -118,7 +118,7 @@ When emitting pipeline specifications for downstream consumers, orchestrators, o
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
 | "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |

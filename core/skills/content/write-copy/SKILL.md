@@ -1,6 +1,6 @@
 ---
 name: write-copy
-description: Craft high-conversion direct-response marketing copy, landing pages, sales funnels, email sequences, and value propositions using proven persuasion frameworks (AIDA, PAS, BAB, FAB, Hook-Story-Offer), ethical behavioral psychology triggers, and humanized authentic voice. Use when drafting conversion-focused landing page copy, value propositions, email campaigns, objection-handling blocks, or direct-response CTAs without robotic AI cliches or manipulative dark patterns.
+description: Write high-conversion direct-response landing pages, email sequences, and CTAs using AIDA, PAS, BAB, and authentic voice rules. Use when drafting marketing conversion copy without AI slop or dark patterns.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---
@@ -81,7 +81,7 @@ Skip emission for quick ad-hoc micro-copy tweaks or button labels that do not cr
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
 | "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |

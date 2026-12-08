@@ -54,7 +54,7 @@ class TestProfileScoping(unittest.TestCase):
         data = json.loads(PRESETS_PATH.read_text(encoding="utf-8"))
         self.assertEqual(data.get("schema_version"), "1.0")
         presets = data.get("presets", {})
-        expected = {"review", "security-audit", "debug", "backend-api", "frontend-ui", "architect", "full"}
+        expected = {"review", "security-audit", "debug", "backend-api", "frontend-ui", "architect", "full", "core-10", "frontier-minimal"}
         self.assertEqual(set(presets.keys()), expected)
 
         catalog = self.mod.discover_catalog(REPO_ROOT)
@@ -91,7 +91,7 @@ class TestProfileScoping(unittest.TestCase):
         self.assertEqual(res_lp.returncode, 0, res_lp.stderr)
         payload = json.loads(res_lp.stdout)
         self.assertEqual(payload["total_catalog_skills"], 199)
-        self.assertEqual(len(payload["presets"]), 7)
+        self.assertEqual(len(payload["presets"]), 9)
 
         res_ba = _run([sys.executable, str(PROFILE_SCOPE_SCRIPT), "--preset", "backend-api", "--resolve", "--json"])
         self.assertEqual(res_ba.returncode, 0, res_ba.stderr)

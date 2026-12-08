@@ -964,10 +964,10 @@ class TestVietnamLegalAgentCardAndPolicy:
         assert "bypass_ai_guardrail" in denied, "bypass_ai_guardrail must be strictly denied"
 
         # 5. Domain-specific legal guardrails
-        assert "direct unauthorized litigation representation in court without power of attorney" in denied
-        assert "executing binding corporate contracts without legal representative authorization" in denied
-        assert "issuing binding legal opinions to third parties" in requires_approval
-        assert "filing regulatory reports to government agencies (e.g. A05 MPS)" in requires_approval
+        assert "represent_litigation_without_poa" in denied
+        assert "execute_binding_contract_unauthorized" in denied
+        assert "issue_binding_legal_opinion" in requires_approval
+        assert "file_regulatory_report" in requires_approval
 
 
 # ==============================================================================

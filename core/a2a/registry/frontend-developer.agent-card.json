@@ -4,7 +4,7 @@
   "name": "frontend-developer",
   "description": "build reliable, accessible, high-craft user interfaces that faithfully implement product behavior and `DESIGN.md` / `ux-flow-spec.json` intent without AI engineering slop (no `useEffect` derived-state waterfalls, no boolean-prop soup, no unauthenticated Server Actions, no dead mock handlers, no layout-thrashing animations). In 2026–2027, this covers compound components (`Root`/`Trigger`/`Content`, `asChild` / Base UI 'render', React 19 'ref' prop + `use()`), intentional rendering strategies (SSR/CSR/ISR/Islands/Edge RSC), Core Web Vitals budgets (`INP < 200ms`, `LCP < 2.5s`, `CLS < 0.1`), native CSS/React 19 `<ViewTransition>`, sandboxed previews (OWASP ASI05), DOMPurify + Trusted Types sanitization, automated 'axe-core' WCAG 2.2 AA CI gates, and EU AI Act Article 50 disclosure UI.",
   "url": "pack://agent-skills/core/roles/frontend-developer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "accessibility-review",
       "name": "Accessibility Review",
-      "description": "Audit UI for keyboard navigation, focus order, screen-reader labels, color contrast, motion preferences, and ARIA correctness against WCAG 2.2 criteria (including Focus Not Obscured 2.4.11, Target Size 2.5.8, Accessible Authentication 3.3.8, Dragging Movements 2.5.7, Redundant Entry 3.3.7). Use automated CI gates via @axe-core/playwright for regression detection alongside manual screen-reader testing. Use when validating user-facing flows before release, after design specs land, or when fixing reported a11y defects.",
+      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.",
       "tags": [
         "foundation",
         "pack"
@@ -184,7 +184,7 @@
     {
       "id": "implement-ai-disclosure",
       "name": "Implement Ai Disclosure",
-      "description": "Implement EU AI Act Article 50 transparency components - AIDisclosureBanner, data-ai-generated attributes, C2PA metadata embedding for AI media, and DOMPurify sanitization. Use when deploying user-facing AI features, chatbots, generative content requiring EU AI Act compliance (effective 2 August 2026).",
+      "description": "Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2PA media metadata, and DOMPurify sanitization. Use when shipping user-facing generative AI UI (Aug 2026 mandate).",
       "tags": [
         "frontend",
         "pack"

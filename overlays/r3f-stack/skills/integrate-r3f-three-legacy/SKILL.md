@@ -1,6 +1,6 @@
 ---
 name: integrate-r3f-three-legacy
-description: Integrate or migrate between React Three Fiber and legacy imperative Three.js code by controlling scene ownership, render loops, loaders, interaction state, and cleanup boundaries. Use when a 3D web app mixes R3F with older Three.js modules, global bridge state, or imperative scene utilities and needs safe coexistence or staged migration.
+description: Bridge React Three Fiber with imperative Three.js modules by governing Canvas ownership, useFrame zero-allocation loops, loaders, and unmount disposal. Use when migrating or isolating legacy 3D code.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---
@@ -123,15 +123,22 @@ Re-check:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Instantiate separate imperative `THREE.WebGLRenderer` instances inside React subtrees." | React Three Fiber v9 must own the single Canvas/WebGL context lifecycle. |
+| "Mix legacy mutation loops directly inside React state setters inside `useFrame`." | Never call `setState` inside `useFrame`; mutate refs with zero heap allocations. |
+| "Port legacy Three.js scripts without wrapping `.dispose()` in `useEffect` cleanup." | Every bridged imperative geometry, texture, and event listener needs deterministic cleanup. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Duplicate WebGL contexts or competing animation loops outside R3F `useFrame`
+- Calling React state updates or allocating objects inside per-frame ticks
+- Legacy imperative Three.js objects missing unmount `.dispose()` cleanup
+- Version mismatch between Three.js peer deps and R3F v9 hooks
+
 
 ## Failure Modes
 

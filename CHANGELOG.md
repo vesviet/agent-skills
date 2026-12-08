@@ -2,6 +2,37 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [6.3.0] - 2026-12-08
+
+Ecosystem parity and runtime efficiency release preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.
+
+### Distribution & Ergonomic Entrypoints
+- Added native plugin/extension manifests across 7 discovery targets: `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, and `gemini-extension.json`, verified in `core/scripts/validate-version-sync.py`
+- Added lean onboarding presets `core-10` (10 skills) and `frontier-minimal` (5 skills) to `core/policies/harness-presets.json`
+- Added 7 delivery lifecycle slash commands in `adapters/claude/commands/` (`spec`, `plan`, `build`, `test`, `qa`, `ship`, `evolve`)
+- Fixed Windows Node 20 test wildcard compatibility across CI, Release, `package.json`, and documentation by specifying explicit test module paths (`tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs`)
+
+### Verification, Context Economics & Policy Benchmarking
+- Added `core/scripts/build-pr-evidence.py` for SHA-256 anchored, tokenized PR proof bundles, plus optional Cross-Model 2nd-Opinion Review guidance in `code-review.md` and `feature-delivery.md`
+- Added `core/scripts/compress-tool-output.py` (with full-log spillover) and lean context profiles (`core/prompts/contexts/terse.md`, `frontier-minimal.md`)
+- Added mtime-keyed `_POLICY_CACHE` in `core/scripts/hooks/check-policy.py`, PowerShell/Unix destructive command rules in `core/policies/mcp-tool-map.yaml`, 276-case evaluation corpus `tests/evals/destructive-commands-corpus.jsonl`, and `core/scripts/bench-policy-guard.py` (`recall=1.0`, `fpr=0.0`)
+- Published `docs/skill-evidence-scorecard.md` and `docs/cut-skills.md` governance ledger
+
+### Self-Evolution, Multi-Harness Control Plane & Visual QA
+- Added `core/scripts/evolve-harness.py` (`analyze`, `propose`, `verify`) synthesizing `.agent/traces/` telemetry into HITL-gated proposals while rejecting `eval`/`exec`/`shell=True` and guardrail weakening
+- Added SQLite-backed multi-harness control plane `core/scripts/rig-runner.py`, `core/policies/rig.example.yaml`, and `docs/multi-harness-rig.md`
+- Upgraded `anti-ui-slop-finish-gate/SKILL.md` with structured Design Critique Vocabulary (`polish`, `bolder`, `critique`, `audit`) and updated `browser-testing-with-devtools.md` Step 5 with visual diff loop gates
+
+### Role Governance & Toolbox Hardening
+- Resolved structural and policy issues across all 40 roles: normalized `vietnam-legal-counsel` policy verbs to lowercase `snake_case`, moved over-privileged infrastructure actions (`configure_ai_infra`, `configure_network`, `configure_os`) to `requires_approval`, hardened `core/scripts/validate-policies.py` and `core/scripts/validate-roles.py`, and wired `compliance-report.json` on `agent-discovery-engineer`
+- Rebalanced `Primary`/`Supporting` skill ownership across 6 roles (`seo-analyst`, `reviewer`, `mobile-engineer`, `task-planner`, `solution-architect`, `prompt-engineer`) and integrated orphaned roles into 6 existing workflows (`29` workflows preserved)
+- Extracted extended reference guides for `devops-engineer`, `qa-engineer`, `data-engineer`, and `solution-architect` under `core/roles/references/` (`0` roles exceeding `50 KB`) and expanded behavioral pressure scenarios from `26` (`11` roles) to `35` (`20` roles, `6` axes)
+
+### Skill Catalog Hardening
+- Excluded `__pycache__` and `*.pyc` files from `npm pack` via `package.json` (`1132` packaged files) with automated regression coverage in `tests/npm/cli.test.mjs`
+- Tightened least-privilege `allowed-tools` across 46 advisory/review/planning skills, added `Output Contracts` schemas to `write-use-cases` and `prioritize-roadmap`, and linked all 45 unreferenced companion files across 20 skills
+- Deduplicated 49 dual rationalization tables, replaced 40 cross-domain boilerplate blocks with domain-specific tables and red flags, standardized `Rationalization Thought` across all 199 skills, trimmed all 14 near-cap skills below 185 lines (`max 184L`), compressed 88 verbose frontmatter descriptions to `<= 280` chars (`max cosine 0.5493 < 0.72`), added offline `--self-test` coverage to all 26 companion Python scripts, and hardened `core/scripts/validate-skill-sections.py`
+
 ## [6.0.0] - 2026-12-06
 
 Comprehensive upgrade to 199 skills (185 core + 14 overlay), 40 roles, with governance hardening, cross-platform CLI, and platform adapter expansion.

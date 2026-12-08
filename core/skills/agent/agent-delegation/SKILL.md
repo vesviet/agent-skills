@@ -1,6 +1,6 @@
 ---
 name: agent-delegation
-description: Delegate scoped sub-tasks from a supervisor agent to specialist worker agents using structured A2A task contracts, validate returned artifacts against output schemas, and handle delegation failures. Use when a task exceeds one agent's role boundary, requires parallel specialist work, or benefits from isolated context to reduce hallucination risk.
+description: Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against schemas, and triage failures. Use when work crosses role boundaries or benefits from isolated worker context.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---
@@ -49,82 +49,24 @@ The delegating agent acts as a **Supervisor**: it plans the work, breaks it into
 
 ## Suggested Process
 
-### 1. Decide Whether To Delegate
+See [`references/delegation-process-and-security.md`](references/delegation-process-and-security.md) for the full 6-step delegation & zero-trust verification protocol.
 
-Delegate when:
-
-- the sub-task requires a different role's expertise
-- the sub-task would benefit from an isolated, focused context
-- parallel execution would speed up the workflow
-- the current context is too large for reliable single-agent handling
-
-Do not delegate when:
-
-- the task is simple enough for the current agent to handle directly
-- the delegation overhead exceeds the benefit
-- the sub-task requires the full conversation history
-
-### 2. Compose The A2A Task
-
-Use schema: `contracts/schemas/a2a-task.json`
-
-Include:
-
-- a unique task ID
-- the delegator's identity
-- the required assignee role
-- a self-contained task description (assume the worker has zero prior context)
-- all input data the worker needs
-- reference to the output schema the result must conform to
-- explicit success criteria
-- constraints and boundaries
-- risk tier (vibe, agentic, or engineering)
-
-### 3. Dispatch And Monitor
-
-- send the task to the worker agent
-- if streaming is available, monitor progress updates
-- enforce the timeout specified in the task
-
-### 4. Validate The Returned Artifact
-
-Use schema: `contracts/schemas/a2a-artifact.json`
-
-Check:
-
-- status is `completed`
-- the result field conforms to the referenced output schema
-- all success criteria are satisfied by the evidence
-- no unresolved blockers remain
-
-### 5. Handle Failures
-
-If the artifact status is `failed`, `blocked`, or `partial`:
-
-- review the failure reasons and blockers
-- decide: retry with clarified input, escalate to a different role, or accept partial results with documented risk
-- never silently accept a failed delegation
-
-### 6. 2026: Secure Inter-Agent Delegation
-
-To satisfy the 2026 security requirements:
-
-- **Confused Deputy Prevention**: Before dispatching a task, verify that the required permissions and data scopes do not exceed what the delegator currently holds. The receiving agent must perform scope-validation on the task payload during the handoff phase.
-- **Task-Scoped Credentials**: Generate a unique, short-lived cryptographic credential for the specific delegation leg. Avoid reusing authorization keys or sharing persistent tokens.
-- **Transitive Trust Chain Verification**: When an agent delegates a task that was itself delegated (multi-hop delegation, e.g., A→B→C), package a verifiable delegation chain. The final worker must validate the signatures and scopes of all preceding agents in the path.
-- **Zero-Trust Communication**: Treat every interaction as untrusted. Authenticate and authorize every API call, status poll, or streaming update message independently.
-- **Data Minimization**: Pass only the specific data subsets required for the sub-task; avoid leaking entire session history or broad PII to specialized workers.
-- **Attestation Hooks**: Require workers to sign a hardware-backed attestation (if available) confirming their environment state before trusting sensitive payloads.
+1. **Decide Whether To Delegate**: isolate distinct role expertise, focused contexts, or parallelizable slices; handle trivial single-step tasks directly.
+2. **Compose A2A Task (`contracts/schemas/a2a-task.json`)**: include task ID, delegator identity, assignee role, self-contained description, explicit inputs, output schema ref, measurable success criteria, constraints, and risk tier (`vibe`/`agentic`/`engineering`).
+3. **Dispatch & Monitor**: deliver self-contained inputs only (data minimization), authenticate polls/streams, and enforce timeouts.
+4. **Validate Artifact (`contracts/schemas/a2a-artifact.json`)**: verify `completed` status, schema conformance, and concrete evidence; handle `failed`/`blocked`/`partial` explicitly without silent acceptance.
+5. **Enforce 2026 Zero-Trust Chain Controls**: prevent confused-deputy scope escalation, issue task-scoped short-lived credentials, verify multi-hop `A->B->C` signatures, and require attestation on restricted payloads.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Let me pause and ask the user if I should run task 2." | Continue executing the approved plan; log minor calls as `Ruling: <what> — <why> — <cost>` and stop only on the 4 hard stop conditions. |
+| "The worker can infer context from my full chat history." | Craft a fresh, self-contained task brief with exact files, spec excerpts, and verification commands. |
+| "Re-dispatch the reviewer immediately after the fix." | Confirm the fix report includes covering tests, the exact command executed, and raw exit-code-0 output first. |
+| "Kill the worker now to clean up; I'll grab its diff later." | Merge or cherry-pick edits from `share`/`branch` workspaces and verify on root before calling `kill`. |
+
 
 ## Failure Modes
 
@@ -163,12 +105,12 @@ Skip emission for advisory conversations that do not cross a role boundary.
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "Let me pause and ask the user if I should run task 2." | Continue executing the approved plan; log minor calls as `Ruling: <what> — <why> — <cost>` and stop only on the 4 hard stop conditions. |
-| "The worker can infer context from my full chat history." | Craft a fresh, self-contained task brief with exact files, spec excerpts, and verification commands. |
-| "Re-dispatch the reviewer immediately after the fix." | Confirm the fix report includes covering tests, the exact command executed, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later." | Merge or cherry-pick edits from `share`/`branch` workspaces and verify on root before calling `kill`. |
+
+- **Let me pause and ask the user if I should run task 2** — Continue executing the approved plan
+- **The worker can infer context from my full chat history** — Craft a fresh, self-contained task brief with exact files, spec excerpts, and verification commands
+- **Re-dispatch the reviewer immediately after the fix** — Confirm the fix report includes covering tests, the exact command executed, and raw exit-code-0 output first
+- **Kill the worker now to clean up; I'll grab its diff later** — Merge or cherry-pick edits from `share`/`branch` workspaces and verify on root before calling `kill`
+
 
 ## Security Guardrails (OWASP ASI)
 

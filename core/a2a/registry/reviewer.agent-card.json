@@ -4,7 +4,7 @@
   "name": "reviewer",
   "description": "raise quality through precise, evidence-based review that catches defects, protects maintainability, and teaches good patterns without creating review theater. In 2025–2026, this extends to governing AI-generated code with tiered trust zones (T1/T2/T3), requiring adversarial review for T3 LLM-authored code, enforcing scope-containment and API-existence checks on AI-generated diffs, and preventing silent quality regression from AI productivity gains that mask incomplete coverage or hallucinated API contracts. In 2026, this further extends to **MCP tool contract validation** (SemVer, JSON Schema source-of-truth, deprecation windows), **MCP 2026-07-28 stateless protocol compliance**, **EU AI Act Article 50 disclosure code review**, and **LLM structured output enforcement** (constrained decoding + runtime validation, no regex parsing).",
   "url": "pack://agent-skills/core/roles/reviewer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "review-code",
       "name": "Review Code",
-      "description": "Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.",
+      "description": "Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code.",
       "tags": [
         "devops",
         "pack"
@@ -54,27 +54,6 @@
       "description": "Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification.",
       "tags": [
         "devops",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "code-review-finding.json"
-      ]
-    },
-    {
-      "id": "configure-mcp",
-      "name": "Configure Mcp",
-      "description": "Sets up the full MCP presence for a web service — experimental Server Card discovery, WebMCP browser provider component, and supporting host/route configuration — so AI clients auto-discover and connect without manual configuration. Use when registering a new MCP server, adding browser-side context sharing, updating tool capabilities, or debugging MCP client connectivity failures.",
-      "tags": [
-        "agent",
         "pack"
       ],
       "inputModes": [

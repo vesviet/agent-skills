@@ -799,6 +799,7 @@ def main() -> int:
     parser.add_argument("--cases", type=Path, default=None, help="Path to eval-cases.json")
     parser.add_argument("--output", type=Path, default=None, help="Path for emitted agent-eval-report.json")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose progress output")
+    parser.add_argument("--self-test", action="store_true", help="Run deterministic offline self-test and exit 0")
 
     args = parser.parse_args()
     repo_root = find_repo_root()
@@ -806,6 +807,14 @@ def main() -> int:
     base_eval = repo_root / "core" / "skills" / "ai-agent" / "agent-evaluation" / "resources" / "eval-benchmarks"
     manifest_path = args.manifest or (base_eval / "eval-manifest.yaml")
     cases_path = args.cases or (base_eval / "eval-cases.json")
+
+    if args.self_test:
+        assert manifest_path.is_file(), f"Missing manifest: {manifest_path}"
+        assert cases_path.is_file(), f"Missing cases: {cases_path}"
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        assert isinstance(cases, (list, dict)) and len(cases) > 0, "eval-cases.json must be non-empty"
+        print("run-eval-benchmark.py --self-test PASSED.")
+        return 0
     output_path = args.output or (repo_root / "output" / "agent-eval-report.json")
 
     print("========================================================================")

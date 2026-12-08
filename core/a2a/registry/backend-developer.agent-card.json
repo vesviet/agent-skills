@@ -4,7 +4,7 @@
   "name": "backend-developer",
   "description": "build correct, maintainable, testable backend behavior across APIs, business logic, data access, and integrations while preserving business rules and avoiding regressions when fixes alter contracts, data flow, or side effects. In 2025–2026, this extends to governing AI-generated code with tiered trust validation, designing APIs that are consumable by both humans and AI agents, and ensuring all integration points are instrumented with structured observability (OpenTelemetry) from the first commit.",
   "url": "pack://agent-skills/core/roles/backend-developer.md",
-  "version": "6.0.0",
+  "version": "6.3.0",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -53,7 +53,7 @@
     {
       "id": "add-event-handler",
       "name": "Add Event Handler",
-      "description": "Add or modify event publishers, consumers, or subscriber flows by following the repo's event contract, delivery semantics, idempotency rules, and rollout constraints. Use when publishing or consuming events, implementing Transactional Outbox patterns, enforcing deduplication, or extending event-driven service workflows.",
+      "description": "Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery guarantees per repo contracts. Use when extending event-driven messaging workflows safely.",
       "tags": [
         "backend",
         "pack"
@@ -329,7 +329,7 @@
     {
       "id": "design-caching-and-locking",
       "name": "Design Caching And Locking",
-      "description": "Design distributed caching tiers, atomic Redis 7.4+ Lua fencing-token locks, cache-stampede protection (singleflight / XFetch), and hot-spot key mitigation without split-brain or race conditions. Use when building distributed locks, inventory reservations, rate limiters, session/JTI caches, or flash-sale hot-key pipelines.",
+      "description": "Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetch), and hot-key mitigation. Use when building locks, rate limiters, inventory holds, or session caches.",
       "tags": [
         "backend",
         "pack"

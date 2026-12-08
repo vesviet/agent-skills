@@ -1,7 +1,7 @@
 ---
 name: design-procedural-generation
-description: Designs deterministic procedural content generation (PCG) pipelines using seeded PRNG streams, multi-octave Perlin and Simplex noise, cellular automata cave shaping, and graph-based dungeon room layouts. Use when generating procedural levels, terrain heightmaps, roguelike dungeons, or seeded loot tables.
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
+description: Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Perlin/Simplex noise, cellular automata, and connected dungeon graphs. Use when generating levels, terrain, or seeded loot.
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---
 
@@ -48,21 +48,22 @@ When completing procedural generation implementation, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Call global `Math.random()` inside map generation steps — seed doesn't matter for testing." | Global PRNG destroys replayability and co-op sync; isolate named seeded streams per subsystem. |
+| "Ship cellular-automata caves or rooms without flood-fill reachability checks." | Unverified layouts strand players in disconnected pockets; assert 100% path connectivity. |
+| "Run full chunk generation synchronously on the main gameplay frame." | Time-slice heavy noise/Poisson passes inside strict per-frame ms budgets. |
+
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+
+- Unseeded or shared global PRNG calls breaking deterministic replay
+- Missing flood-fill/graph connectivity validation leaving unreachable rooms
+- Synchronous chunk generation spiking frame times above target budget
+- Loot/difficulty tables lacking monotonicity or min/max boundary clamps
+
 
 ## Failure Modes
 

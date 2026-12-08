@@ -1,8 +1,8 @@
 ---
 name: review-code
-description: Review a diff along separate Standards and Spec axes without reranking, catching silent error swallowing, resource leaks, supply-chain bugs, and enforcing mandatory finding triage (accept/reject/defer) and solo self-challenge. Use when performing PR reviews, 'review since X' audits, local change reviews, adversarial anti-slop checks, or pre-merge gates.
+description: Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---
 
 # Review Code
@@ -80,12 +80,12 @@ Present findings side by side under `## Standards` and `## Spec` headings withou
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
-|---|---|
-| "Diff is small and CI is green — LGTM." | Probe for phantom validations, silent error swallowing, resource leaks, and spec drift before approving. |
-| "Merge Standards and Spec into one prioritized list." | Report `## Standards` and `## Spec` side by side with `file:line` citations and zero cross-axis reranking. |
-| "The reviewer suggested X, so I'll apply it blindly." | Verify every incoming review comment against live code and spec; push back with technical evidence if it breaks an invariant. |
-| "I'll narrate the diff instead of citing evidence." | Anchor every finding to exact `file:line`, violated rule/spec clause, and concrete remediation. |
+
+- **Diff is small and CI is green — LGTM** — Probe for phantom validations, silent error swallowing, resource leaks, and spec drift before approving
+- **Merge Standards and Spec into one prioritized list** — Report `## Standards` and `## Spec` side by side with `file:line` citations and zero cross-axis reranking
+- **The reviewer suggested X, so I'll apply it blindly** — Verify every incoming review comment against live code and spec
+- **I'll narrate the diff instead of citing evidence** — Anchor every finding to exact `file:line`, violated rule/spec clause, and concrete remediation
+
 
 ## Output Contracts
 
@@ -98,10 +98,14 @@ Skip emission for informal exploratory walkthroughs that do not gate a merge.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Positive Corrective Action |
 |---|---|
-| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
-| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+| "Diff is small and CI is green — LGTM." | Probe for phantom validations, silent error swallowing, resource leaks, and spec drift before approving. |
+| "Merge Standards and Spec into one prioritized list." | Report `## Standards` and `## Spec` side by side with `file:line` citations and zero cross-axis reranking. |
+| "The reviewer suggested X, so I'll apply it blindly." | Verify every incoming review comment against live code and spec; push back with technical evidence if it breaks an invariant. |
+| "I'll narrate the diff instead of citing evidence." | Anchor every finding to exact `file:line`, violated rule/spec clause, and concrete remediation. |
+
 
 ## Failure Modes
 
@@ -129,3 +133,4 @@ Skip emission for informal exploratory walkthroughs that do not gate a merge.
 - **write-tests**: Add or improve coverage for reviewed behavior
 - **troubleshoot-service**: Investigate a suspected bug before reviewing the fix
 - **commit-code**: Prepare reviewed changes for delivery
+- Companion detail: `references/supply-chain-and-migration-safety.md` · `references/two-axis-review.md` · `examples/adversarial-two-axis-pr-review.md` · `examples/ai-vibe-slop-remediation.md`

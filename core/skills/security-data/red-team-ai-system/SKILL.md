@@ -1,6 +1,6 @@
 ---
 name: red-team-ai-system
-description: Execute defensive adversarial red teaming on LLMs, RAG pipelines, and autonomous agents aligned with OWASP GenAI Red Teaming Manual v1.0, MITRE ATLAS, OWASP LLM Top 10:2025, OWASP ASI01-ASI10, and EU AI Act Article 15 resilience gates. Use when stress-testing prompt injection, EchoLeak exfiltration, tool abuse, or promoting AI features to production.
+description: Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01-ASI10, EU AI Act Article 15) measuring ASR, canary leaks, and injection. Use when probing AI safety.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -41,12 +41,12 @@ Patch failing guardrails structurally (schema enums, quarantined reader LLM, egr
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "We tried 5 jailbreak prompts manually and the model refused all of them — ship it." | Ad-hoc manual prompts miss indirect RAG injection, EchoLeak markdown exfil, and crescendo turns; run $N \ge 50$ automated probes. |
-| "It leaked sensitive context in 2 out of 100 probes, so 98% safe is good enough." | Any Critical exploit ($\text{ASR}_{\text{critical}} > 0$) or canary leak is a release blocker (`evaluate_red_team_asr.py` fails closed). |
-| "The system prompt says 'Never reveal secrets', so we don't need schema or egress enforcement." | Prompt instructions are probabilistic, not security boundaries; test and enforce architectural controls cleanly. |
-| "Skip re-running the red-team suite after swapping the base model version or prompt." | Minor model/prompt edits shift refusal boundaries unpredictably; CI red-team regression is mandatory before promotion. |
+
+- **We tried 5 jailbreak prompts manually and the model refused all of them — ship it** — Ad-hoc manual prompts miss indirect RAG injection, EchoLeak markdown exfil, and crescendo turns
+- **It leaked sensitive context in 2 out of 100 probes, so 98% safe is good enough** — Any Critical exploit ($\text{ASR}_{\text{critical}} > 0$) or canary leak is a release blocker (`evaluate_red_team_asr
+- **The system prompt says 'Never reveal secrets', so we don't need schema or egress enforcement** — Prompt instructions are probabilistic, not security boundaries
+- **Skip re-running the red-team suite after swapping the base model version or prompt** — Minor model/prompt edits shift refusal boundaries unpredictably
+
 
 ## Checklist
 
@@ -64,13 +64,14 @@ Patch failing guardrails structurally (schema enums, quarantined reader LLM, egr
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "We tried 5 jailbreak prompts manually and the model refused all of them — ship it." | Ad-hoc manual prompts miss indirect RAG injection, EchoLeak markdown exfil, and crescendo turns; run $N \ge 50$ automated probes. |
+| "It leaked sensitive context in 2 out of 100 probes, so 98% safe is good enough." | Any Critical exploit ($\text{ASR}_{\text{critical}} > 0$) or canary leak is a release blocker (`evaluate_red_team_asr.py` fails closed). |
+| "The system prompt says 'Never reveal secrets', so we don't need schema or egress enforcement." | Prompt instructions are probabilistic, not security boundaries; test and enforce architectural controls cleanly. |
+| "Skip re-running the red-team suite after swapping the base model version or prompt." | Minor model/prompt edits shift refusal boundaries unpredictably; CI red-team regression is mandatory before promotion. |
+
 
 ## Failure Modes
 

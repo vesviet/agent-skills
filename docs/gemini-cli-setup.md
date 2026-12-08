@@ -4,7 +4,7 @@
 
 ```bash
 # 1. Install scoped skills into ~/.gemini/skills (or project .gemini/skills)
-npx --yes @vesviet/agent-skills@6.0.0 install --path ~/.gemini/skills --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.0 install --path ~/.gemini/skills --preset backend-api
 
 # 2. Copy AGENTS.md as GEMINI.md at project root
 cp AGENTS.md /path/to/your/project/GEMINI.md

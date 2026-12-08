@@ -1,6 +1,6 @@
 ---
 name: author-agent-skills
-description: Author, refactor, and audit SKILL.md skill bundles under 200 lines using Red-Green-Refactor skill TDD, agentskills.io 3-tier progressive disclosure, frontmatter readiness, near-miss routing collision checks, and pure-stdlib AST hygiene. Use when creating a new skill, shrinking an oversized SKILL.md, or fixing routing gaps.
+description: Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier progressive disclosure, routing collision checks, and pure-stdlib AST hygiene. Use when building or auditing skills.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 version: 1.0.0
 ---
@@ -29,7 +29,7 @@ Create modular, high-leverage `SKILL.md` capabilities that survive adversarial p
 3. **Pure-Stdlib & Zero AST / Lethal Trifecta Violations**:
    - Companion helper scripts MUST run offline using safe Python stdlib modules (`argparse`, `hashlib`, `hmac`, `json`, `math`, `pathlib`, `re`, `sys`) with `--self-test` coverage and zero `eval`, `exec`, `compile`, or unapproved network calls.
 4. **Cross-Harness Portability & Contract Readiness**:
-   - Keep `allowed-tools` aligned with owning role `action-boundaries.yaml`; audit candidate bundles via `python core/scripts/` validators and `scripts/audit_skill_readiness.py <skill_dir>`.
+   - Keep `allowed-tools` aligned with owning role `action-boundaries.yaml`; audit candidate bundles via `python core/scripts/` validators and `scripts/audit_skill_readiness.py` (`<skill_dir>`).
 
 ## Suggested Process
 
@@ -49,27 +49,28 @@ When finalizing a new or refactored skill package for pack inclusion, emit:
 - [ ] Red-Green-Refactor pressure scenario documented and targeted by `## Red Flags`
 - [ ] `SKILL.md` frontmatter contains valid `name`, SemVer `version`, `"Use when"` trigger clause, and safe `allowed-tools`
 - [ ] `SKILL.md` stays strictly `< 200` lines and `< 20 KB`; heavy detail pushed to `references/` and `examples/`
-- [ ] Companion `scripts/*.py` pass `--self-test` using safe stdlib with zero AST hazards
+- [ ] Companion `scripts/` Python helpers (e.g. `scripts/audit_skill_readiness.py`) pass `--self-test` using safe stdlib with zero AST hazards
 - [ ] Owning role toolbox, `core/skills/README.md`, aliases, and generated indexes updated and verified
 
 ## Red Flags
 
-| Rationalization Thought | Positive Corrective Action |
+
+- **Put every example and reference table directly inside SKILL.md** — Keep `SKILL
+- **Skip the pressure scenario and write instructions from memory** — Capture concrete failure rationalizations (RED) first so every rule in `## Red Flags` closes a real loophole
+- **Write a quick helper script using subprocess or eval** — Use pure stdlib logic only so `validate-skill-security
+- **Adding a few extra trigger keywords won't hurt sibling skills** — Run `validate-routing-collisions
+
+
+## Common Rationalizations
+
+
+| Rationalization Thought | Reality |
 |---|---|
 | "Put every example and reference table directly inside SKILL.md." | Keep `SKILL.md` under 200 lines; offload long tables and examples to `references/` and `examples/`. |
 | "Skip the pressure scenario and write instructions from memory." | Capture concrete failure rationalizations (RED) first so every rule in `## Red Flags` closes a real loophole. |
 | "Write a quick helper script using subprocess or eval." | Use pure stdlib logic only so `validate-skill-security.py` reports zero AST/Lethal Trifecta violations. |
 | "Adding a few extra trigger keywords won't hurt sibling skills." | Run `validate-routing-collisions.py` to keep pairwise description similarity `< 0.72` and near-miss recall high. |
 
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
 
 ## Failure Modes
 
@@ -88,5 +89,6 @@ When finalizing a new or refactored skill package for pack inclusion, emit:
 - **agent-evaluation**: Benchmark trigger accuracy and blind A/B skill lift (`score_blind_bakeoff.py`).
 - **agent-quality-gate**: Enforce Prove-It post-edit checks before publishing skills.
 - **configure-agent-skills**: Expose skills via web discovery endpoints (`/.well-known/`).
+- Companion detail: `references/skill-tdd-and-agentskills-spec.md` · `examples/new-skill-red-green-checklist.md`
 
 Last updated: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 name: agent-a2a-protocol
-description: Implement the full A2A 1.0 task lifecycle including Agent Card discovery, JSON-RPC invoke/stream, task get/list/cancel, SSE progress events, and Antigravity-compatible handoffs. Use when integrating multi-agent systems, exposing agent services, or operating as Antigravity with structured agent-to-agent communication.
+description: Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progress) and Antigravity handoffs. Use when integrating multi-agent systems or structured agent-to-agent endpoints.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---
@@ -88,7 +88,7 @@ Emit `agent-trace-span.json` records (or JSONL via Cursor hooks) for material op
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
@@ -136,3 +136,4 @@ Skip emission when executing local internal commands with no cross-agent coordin
 - **agent-graph-orchestration**: Phase graphs and parallel merge
 - **agent-tool-orchestration**: Policy checks before tools
 - **agent-observability**: trace_id and token_usage on artifacts
+- Companion reference: `references/a2a-spec.md`

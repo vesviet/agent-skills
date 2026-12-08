@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Review code, configuration, and service behavior for security risks by checking trust boundaries, secret handling, auth, validation, and operational exposure, applying OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting focused security reviews of changes, pre-deployment audits, or full-service risk assessments.
+description: Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting security audits or pre-release checks.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -89,12 +89,12 @@ When an active CVE is identified:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Just scan the modified file — skip upstream auth and downstream trust boundaries." | Partial-diff audits miss lateral privilege escalation; enumerate full trust boundaries before scoping. |
-| "Skip CVSS 4.0 + EPSS/KEV triage and label everything Medium so release stays green." | Severity softening hides active exploitability (`ASI09`); score accurately via `CVSS 4.0 × EPSS × CISA KEV` and lead with blockers. |
-| "Skip OWASP ASI / MAESTRO / PQC checks because the web endpoints already use HTTPS." | HTTPS doesn't stop agent goal hijack, MCP poisoning, or 2030 quantum harvesting; verify `X25519MLKEM768`, CBOM, and ASI01–10. |
-| "Paste a short snippet of the leaked key/token into the audit report so devs find it fast." | Secret values inside user-visible audit artifacts create a second leak; emit redacted identifier/file-line references only. |
+
+- **Just scan the modified file — skip upstream auth and downstream trust boundaries** — Partial-diff audits miss lateral privilege escalation
+- **Skip CVSS 4.0 + EPSS/KEV triage and label everything Medium so release stays green** — Severity softening hides active exploitability (`ASI09`)
+- **Skip OWASP ASI / MAESTRO / PQC checks because the web endpoints already use HTTPS** — HTTPS doesn't stop agent goal hijack, MCP poisoning, or 2030 quantum harvesting
+- **Paste a short snippet of the leaked key/token into the audit report so devs find it fast** — Secret values inside user-visible audit artifacts create a second leak
+
 
 ## Checklist
 
@@ -113,13 +113,14 @@ When an active CVE is identified:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Just scan the modified file — skip upstream auth and downstream trust boundaries." | Partial-diff audits miss lateral privilege escalation; enumerate full trust boundaries before scoping. |
+| "Skip CVSS 4.0 + EPSS/KEV triage and label everything Medium so release stays green." | Severity softening hides active exploitability (`ASI09`); score accurately via `CVSS 4.0 × EPSS × CISA KEV` and lead with blockers. |
+| "Skip OWASP ASI / MAESTRO / PQC checks because the web endpoints already use HTTPS." | HTTPS doesn't stop agent goal hijack, MCP poisoning, or 2030 quantum harvesting; verify `X25519MLKEM768`, CBOM, and ASI01–10. |
+| "Paste a short snippet of the leaked key/token into the audit report so devs find it fast." | Secret values inside user-visible audit artifacts create a second leak; emit redacted identifier/file-line references only. |
+
 
 ## Failure Modes
 

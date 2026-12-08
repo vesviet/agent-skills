@@ -1,8 +1,8 @@
 ---
 name: threat-model-system
-description: Conduct shift-left threat modeling using STRIDE-per-Element on trust-boundary DFDs, CSA MAESTRO 7-Layer Agentic Threat Modeling, OWASP MCP Top 10 (MCP01-MCP10) audits, blast-radius quantification, and CBOM/PQC FIPS 203-205 readiness checks. Use when designing new services, reviewing AI/agentic architectures, onboarding MCP servers, or signing off pre-build security models.
+description: Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP Top 10 (MCP01-MCP10), blast-radius math, and PQC/CBOM readiness. Use when modeling trust boundaries.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Threat Model System
@@ -42,12 +42,12 @@ Publish `contracts/schemas/security-audit.json` alongside `adr-spec.json` / `arc
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "We already ran standard web STRIDE — skip MAESTRO and MCP checks." | Deterministic STRIDE misses RAG memory poisoning, agent goal hijack, and MCP rug pulls; assess all 7 MAESTRO layers cleanly. |
-| "Just finish the sprint first and do threat modeling right before production deploy." | Retrofitting auth, SPIFFE mTLS, or privilege isolation post-build costs 10x and delays release; freeze threat model before ADR sign-off. |
-| "Internal sub-agents and local MCP servers sit inside our VPC, so auth is optional." | Violates Agentic Zero Trust (`ASI07`, `MCP07`); enforce OAuth 2.1 PKCE, SPIFFE SVID attestation, and per-invocation checks. |
-| "Evaluate each MCP tool individually — don't worry about combined tool chains." | Read-private + read-untrusted + outbound-send chains form the Lethal Trifecta (`AST03`); model composite multi-tool blast radius. |
+
+- **We already ran standard web STRIDE — skip MAESTRO and MCP checks** — Deterministic STRIDE misses RAG memory poisoning, agent goal hijack, and MCP rug pulls
+- **Just finish the sprint first and do threat modeling right before production deploy** — Retrofitting auth, SPIFFE mTLS, or privilege isolation post-build costs 10x and delays release
+- **Internal sub-agents and local MCP servers sit inside our VPC, so auth is optional** — Violates Agentic Zero Trust (`ASI07`, `MCP07`)
+- **Evaluate each MCP tool individually — don't worry about combined tool chains** — Read-private + read-untrusted + outbound-send chains form the Lethal Trifecta (`AST03`)
+
 
 ## Checklist
 
@@ -65,13 +65,14 @@ Publish `contracts/schemas/security-audit.json` alongside `adr-spec.json` / `arc
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "We already ran standard web STRIDE — skip MAESTRO and MCP checks." | Deterministic STRIDE misses RAG memory poisoning, agent goal hijack, and MCP rug pulls; assess all 7 MAESTRO layers cleanly. |
+| "Just finish the sprint first and do threat modeling right before production deploy." | Retrofitting auth, SPIFFE mTLS, or privilege isolation post-build costs 10x and delays release; freeze threat model before ADR sign-off. |
+| "Internal sub-agents and local MCP servers sit inside our VPC, so auth is optional." | Violates Agentic Zero Trust (`ASI07`, `MCP07`); enforce OAuth 2.1 PKCE, SPIFFE SVID attestation, and per-invocation checks. |
+| "Evaluate each MCP tool individually — don't worry about combined tool chains." | Read-private + read-untrusted + outbound-send chains form the Lethal Trifecta (`AST03`); model composite multi-tool blast radius. |
+
 
 ## Failure Modes
 

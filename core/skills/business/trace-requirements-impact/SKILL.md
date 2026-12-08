@@ -1,8 +1,8 @@
 ---
 name: trace-requirements-impact
-description: Build Requirements Traceability Matrices (RTM), run BFS change-request impact analysis across requirements to test cases, and prioritize backlogs using BABOK v3 models (MoSCoW, WSJF, Impact/Effort, Timeboxing). Use when assessing change requests, evaluating regression blast radiuses, prioritizing sprint scope, or maintaining end-to-end compliance audit trails.
+description: Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3 prioritization (MoSCoW, WSJF). Use when assessing change-request blast radius or audit traceability.
 version: 1.0.0
-allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
+allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---
 
 # Trace Requirements Impact
@@ -55,12 +55,12 @@ Produce a structured Change Impact Assessment containing: blast radius summary t
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "This change is tiny — only check Hop 1 sibling stories, skip schemas and tests." | Truncated BFS misses Hop 2 schema contracts and Hop 3 compliance suites; always traverse all 3 hops before recommending Accept. |
-| "Wait to check latency/retention NFRs until performance testing after build." | Functional-only impact checks greenlight changes that breach p99 or GDPR constraints; check NFR registry in every CR. |
-| "Skip backward traceability — engineering already added helpful extra flags." | Unlinked features are gold-plating debt; verify every artifact traces backward to an approved Business Need. |
-| "Use gut feel for Cost of Delay so we can publish the WSJF table fast." | Hand-waved CoD invalidates economic ordering; score Value, Time Criticality, and Risk Reduction with stated evidence. |
+
+- **This change is tiny — only check Hop 1 sibling stories, skip schemas and tests** — Truncated BFS misses Hop 2 schema contracts and Hop 3 compliance suites
+- **Wait to check latency/retention NFRs until performance testing after build** — Functional-only impact checks greenlight changes that breach p99 or GDPR constraints
+- **Skip backward traceability — engineering already added helpful extra flags** — Unlinked features are gold-plating debt
+- **Use gut feel for Cost of Delay so we can publish the WSJF table fast** — Hand-waved CoD invalidates economic ordering
+
 
 ## Checklist
 
@@ -82,10 +82,14 @@ Skip emission for read-only RTM health checks with no change request under revie
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "This change is tiny — only check Hop 1 sibling stories, skip schemas and tests." | Truncated BFS misses Hop 2 schema contracts and Hop 3 compliance suites; always traverse all 3 hops before recommending Accept. |
+| "Wait to check latency/retention NFRs until performance testing after build." | Functional-only impact checks greenlight changes that breach p99 or GDPR constraints; check NFR registry in every CR. |
+| "Skip backward traceability — engineering already added helpful extra flags." | Unlinked features are gold-plating debt; verify every artifact traces backward to an approved Business Need. |
+| "Use gut feel for Cost of Delay so we can publish the WSJF table fast." | Hand-waved CoD invalidates economic ordering; score Value, Time Criticality, and Risk Reduction with stated evidence. |
+
 
 ## Failure Modes
 

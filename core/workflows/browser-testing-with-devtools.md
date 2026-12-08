@@ -90,7 +90,7 @@ Use skill: `web-perf`
 Verify fix in browser and run regression suite:
 
 - Reload page via DevTools MCP, re-trigger user flow.
-- Capture screenshot after fix → `screenshot-after.png`; visual diff vs. baseline.
+- Capture screenshot after fix → `screenshot-after.png`; visual diff vs. baseline (`screenshot-before.png` vs `screenshot-after.png` with critique pass: polish, bolder, critique, audit per `anti-ui-slop-finish-gate`).
 - Verify console clean (no new errors/warnings) → `console-after.json`.
 - Run full E2E test suite (Playwright/Cypress) → `test-report.json`.
 - Core Web Vitals check: LCP < 2.5s, INP < 200ms, CLS < 0.1 → `performance-audit.json`.

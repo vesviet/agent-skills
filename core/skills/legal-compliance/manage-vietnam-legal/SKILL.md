@@ -55,7 +55,7 @@ Assemble workpaper findings, validate against schema, enforce Human-in-the-Loop 
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
 | "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |

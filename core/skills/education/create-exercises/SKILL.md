@@ -69,7 +69,7 @@ When the exercise set crosses a role boundary or is handed off to an LMS, tutori
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
 

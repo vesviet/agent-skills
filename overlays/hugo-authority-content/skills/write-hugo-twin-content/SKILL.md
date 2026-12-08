@@ -61,15 +61,22 @@ Confirm `draft` flag, schema completeness, zero orphan status, and `rel="sponsor
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Publish the Vietnamese learn post first without an English anchor slug." | Twin authority rules require clean canonical linkage and zero `vesviet -> learn` back-leaks. |
+| "Leave frontmatter `mermaid: true`, FAQ shortcodes, or prerequisites implicit." | Both Hugo twin builds require complete frontmatter, prerequisite blocks, and FAQPage JSON-LD. |
+| "Paste translated filler rather than matching SHA-256 parity rules on knowledge docs." | Shared knowledge artifacts require strict twin parity and dual `hugo --minify` pass. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Frontmatter missing `mermaid: true`, prerequisite callout, or valid date/slug
+- Missing FAQ shortcodes or broken internal series/hub cross-links
+- Forbidden outbound link from `vesviet` English post back to `learn`
+- Skipping dual `hugo --minify` verification after drafting
+
 
 ## Failure Modes
 

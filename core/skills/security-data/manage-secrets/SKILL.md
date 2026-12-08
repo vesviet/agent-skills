@@ -47,13 +47,14 @@ Skip emission for trivial secret lookups that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Keep a temporary static `AKIA` key in CI variables until OIDC federation is wired later." | Long-lived keys never stay temporary and double AI-assisted leakage risk; enforce OIDC workload federation / SPIFFE immediately. |
+| "Base64-encode or commit the `.env` template with one staging token, then delete it tomorrow." | Secret history persists in Git; encrypt strictly via SOPS + `age`/KMS and treat any committed secret as P0 immediate revocation. |
+| "Use a `ClusterSecretStore` across Kubernetes namespaces so every service reads cleanly." | Cluster-wide wildcard secret stores violate least privilege; scope `SecretStore` strictly per namespace. |
+| "Skip validating runtime consumers and rollback after rotating — secret update succeeded." | Broken mounts trigger cascading outages; confirm old/new tolerance, consumer smoke check, and tested rollback before closing. |
+
 
 ## Failure Modes
 
@@ -130,12 +131,12 @@ Confirm without exposing values:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Required Action |
-| :--- | :--- |
-| "Keep a temporary static `AKIA` key in CI variables until OIDC federation is wired later." | Long-lived keys never stay temporary and double AI-assisted leakage risk; enforce OIDC workload federation / SPIFFE immediately. |
-| "Base64-encode or commit the `.env` template with one staging token, then delete it tomorrow." | Secret history persists in Git; encrypt strictly via SOPS + `age`/KMS and treat any committed secret as P0 immediate revocation. |
-| "Use a `ClusterSecretStore` across Kubernetes namespaces so every service reads cleanly." | Cluster-wide wildcard secret stores violate least privilege; scope `SecretStore` strictly per namespace. |
-| "Skip validating runtime consumers and rollback after rotating — secret update succeeded." | Broken mounts trigger cascading outages; confirm old/new tolerance, consumer smoke check, and tested rollback before closing. |
+
+- **Keep a temporary static `AKIA` key in CI variables until OIDC federation is wired later** — Long-lived keys never stay temporary and double AI-assisted leakage risk
+- **Base64-encode or commit the `.env` template with one staging token, then delete it tomorrow** — Secret history persists in Git
+- **Use a `ClusterSecretStore` across Kubernetes namespaces so every service reads cleanly** — Cluster-wide wildcard secret stores violate least privilege
+- **Skip validating runtime consumers and rollback after rotating — secret update succeeded** — Broken mounts trigger cascading outages
+
 
 ## Checklist
 

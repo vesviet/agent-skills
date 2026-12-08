@@ -1,6 +1,6 @@
 ---
 name: configure-llms-txt
-description: Create and maintain the llms.txt and llms-full.txt files for a domain or project, making documentation and content discoverable by AI agents, LLMs, and automated tools per the llmstxt.org specification. Use when a site or API has AI agent interfaces, when optimizing for Generative Engine Optimization (GEO) and Agentic SEO (A-SEO), or when implementing the dual-audience documentation standard required by technical-writer role.
+description: Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent discovery links. Use when exposing machine-readable docs for AI agents or dual-audience documentation.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---
@@ -52,73 +52,12 @@ Use this skill to implement the `llms.txt` standard for any domain that serves d
 - [MCP Server](https://example.com/.well-known/mcp/server-card.json): MCP server card
 ```
 
-### `llms-full.txt` (companion file)
-
-Full-text version: concatenate all primary documentation pages in Markdown format. Used by LLMs that can ingest large context in a single request.
-
-```bash
-# Auto-generate llms-full.txt from docs directory
-find docs/ -name "*.md" | sort | while read f; do
-  echo "# File: $f"
-  cat "$f"
-  echo ""
-  echo "---"
-done > public/llms-full.txt
-```
+See [`references/llms-txt-and-llms-full-txt-standard.md`](references/llms-txt-and-llms-full-txt-standard.md) for the unabridged `llms-full.txt` generation script, Astro/Next.js/Cloudflare Workers/Hugo snippets, and GitHub Actions refresh workflow.
 
 ## Suggested Process
 
-### Astro
-```javascript
-// astro.config.mjs — static llms.txt
-// Place llms.txt in public/ directory
-// Astro serves public/ directly at root
-// public/llms.txt → example.com/llms.txt
-```
-
-### Next.js
-```javascript
-// app/llms.txt/route.ts
-export async function GET() {
-  const content = generateLlmsTxt(); // dynamic generation from content index
-  return new Response(content, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-  });
-}
-```
-
-### Workers (Cloudflare)
-```typescript
-// In worker handler
-if (url.pathname === '/llms.txt') {
-  return new Response(LLMS_TXT_CONTENT, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-  });
-}
-```
-
-### Static sites (Hugo, Jekyll)
-Place in the `static/` directory (Hugo) or root (Jekyll). CI auto-generates via build script.
-
-## CI Automation (keep llms.txt fresh)
-
-```yaml
-# .github/workflows/update-llms-txt.yml
-name: Update llms.txt
-on:
-  push:
-    paths: ['docs/**', 'content/**', 'src/pages/**']
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Regenerate llms.txt
-        run: node scripts/generate-llms-txt.js
-      - name: Commit if changed
-        run: |
-          git diff --exit-code public/llms.txt || (git add public/llms.txt && git commit -m "chore: update llms.txt")
-```
+1. **Generate `llms.txt` & Optional `llms-full.txt`**: author curated `public/llms.txt` at the domain root linking raw `.md` docs + agent endpoints (A2A, RFC 9727, MCP), and optionally concatenate Markdown sources into `public/llms-full.txt` (`Content-Type: text/plain; charset=utf-8`).
+2. **Serve per Stack & Automate Refresh**: serve statically (`public/` for Astro/Next.js, `static/` for Hugo/Jekyll) or via route/Worker handler (`/llms.txt`), and trigger CI regeneration whenever `docs/**` or `content/**` change.
 
 ## Checklist
 
@@ -141,7 +80,7 @@ jobs:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
 | "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |

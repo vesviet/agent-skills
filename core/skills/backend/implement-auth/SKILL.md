@@ -70,13 +70,14 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "`code_challenge_method=plain` or omitting PKCE simplifies client SDK setup." | Authorization code interception leaks session grants to malicious apps. |
+| "Old refresh tokens just expire naturally — family revocation is overkill." | Stolen refresh token replay goes undetected alongside legitimate sessions. |
+| "Filtering `WHERE tenant_id = ?` in ORM code makes RLS unnecessary." | One missed raw query or job helper exposes cross-tenant production PII. |
+| "Storing auth user context on a container singleton is fast in FrankenPHP/ASGI." | Persistent worker runtimes bleed User A's session into User B's request. |
+
 
 ## Failure Modes
 
@@ -94,12 +95,12 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "`code_challenge_method=plain` or omitting PKCE simplifies client SDK setup." | Authorization code interception leaks session grants to malicious apps. | Enforce PKCE with `S256` and high-entropy `code_verifier` (`43–128` chars). |
-| "Old refresh tokens just expire naturally — family revocation is overkill." | Stolen refresh token replay goes undetected alongside legitimate sessions. | Rotate single-use refresh tokens and revoke the entire family on reuse. |
-| "Filtering `WHERE tenant_id = ?` in ORM code makes RLS unnecessary." | One missed raw query or job helper exposes cross-tenant production PII. | Enforce `FORCE ROW LEVEL SECURITY` with transactional `set_config(..., true)`. |
-| "Storing auth user context on a container singleton is fast in FrankenPHP/ASGI." | Persistent worker runtimes bleed User A's session into User B's request. | Use `contextvars` / request-scoped containers flushed on request termination. |
+
+- **`code_challenge_method=plain` or omitting PKCE simplifies client SDK setup** — Authorization code interception leaks session grants to malicious apps
+- **Old refresh tokens just expire naturally — family revocation is overkill** — Stolen refresh token replay goes undetected alongside legitimate sessions
+- **Filtering `WHERE tenant_id = ?` in ORM code makes RLS unnecessary** — One missed raw query or job helper exposes cross-tenant production PII
+- **Storing auth user context on a container singleton is fast in FrankenPHP/ASGI** — Persistent worker runtimes bleed User A's session into User B's request
+
 
 ## Related Skills
 

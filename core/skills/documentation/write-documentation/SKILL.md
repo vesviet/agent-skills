@@ -45,7 +45,7 @@ Skip emission for trivial inline edits that do not cross a role boundary.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization Thought | Reality |
 |---|---|
 | "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
 | "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |

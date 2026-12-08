@@ -46,15 +46,22 @@ Run `npm run check` before commit; fix type, Astro, and lint errors until clean.
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Hand-edit a quick gallery JSON entry without updating the schema." | Schema drift breaks Astro v5 collection builds and product filtering. |
+| "Skip SEO meta or copy voice checks on niche landing pages." | Every B2B golf page requires canonical metadata and verified niche voice. |
+| "Push directly to Cloudflare Pages without checking R2 image paths." | Broken R2 asset keys and missing alt text fail visual verification. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Hand-edited `src/data/` JSON/MDX entries outside Astro content schema
+- Broken or hardcoded R2 media URLs in gallery or catalog components
+- Missing canonical SEO metadata or wrong B2B golf apparel positioning
+- Unverified Astro build output before handoff
+
 
 ## Failure Modes
 

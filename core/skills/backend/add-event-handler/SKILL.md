@@ -1,6 +1,6 @@
 ---
 name: add-event-handler
-description: Add or modify event publishers, consumers, or subscriber flows by following the repo's event contract, delivery semantics, idempotency rules, and rollout constraints. Use when publishing or consuming events, implementing Transactional Outbox patterns, enforcing deduplication, or extending event-driven service workflows.
+description: Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery guarantees per repo contracts. Use when extending event-driven messaging workflows safely.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---
@@ -99,13 +99,14 @@ Cover:
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "Calling `kafka.Produce()` inside the DB transaction keeps things simple." | Broker slowness exhausts DB connections; DB rollback after publish corrupts state. |
+| "Events rarely arrive twice, so consumer dedupe is over-engineering." | At-least-once brokers and agent retries trigger duplicate billing/inventory ops. |
+| "Malformed payloads can just log a warning and return OK." | Silent poison-pill drops create invisible ledger and inventory drift. |
+| "Agent-emitted events won't loop back to themselves." | Unbounded producer-consumer feedback floods queues and token budgets. |
+
 
 ## Failure Modes
 
@@ -133,12 +134,12 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 ## Red Flags
 
-| Rationalization Thought | Reality & Risk | Positive Corrective Action |
-| :--- | :--- | :--- |
-| "Calling `kafka.Produce()` inside the DB transaction keeps things simple." | Broker slowness exhausts DB connections; DB rollback after publish corrupts state. | Persist to `outbox_events` in `InTx` and relay via `SKIP LOCKED`. |
-| "Events rarely arrive twice, so consumer dedupe is over-engineering." | At-least-once brokers and agent retries trigger duplicate billing/inventory ops. | Key idempotency on immutable CloudEvents `id` inside atomic storage. |
-| "Malformed payloads can just log a warning and return OK." | Silent poison-pill drops create invisible ledger and inventory drift. | Route schema/handler failures to a monitored DLQ with trace context. |
-| "Agent-emitted events won't loop back to themselves." | Unbounded producer-consumer feedback floods queues and token budgets. | Declare explicit termination bounds and register schemas before publishing. |
+
+- **Calling `kafka.Produce()` inside the DB transaction keeps things simple** — Broker slowness exhausts DB connections
+- **Events rarely arrive twice, so consumer dedupe is over-engineering** — At-least-once brokers and agent retries trigger duplicate billing/inventory ops
+- **Malformed payloads can just log a warning and return OK** — Silent poison-pill drops create invisible ledger and inventory drift
+- **Agent-emitted events won't loop back to themselves** — Unbounded producer-consumer feedback floods queues and token budgets
+
 
 ## Related Skills
 

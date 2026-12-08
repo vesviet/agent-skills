@@ -45,7 +45,7 @@ Commands:
   install   Copy selected skills into an agent platform skills directory
 
 Options:
-  --preset <name>    Select a task-first preset (e.g. review, security-audit, debug, backend-api, frontend-ui, architect, full)
+  --preset <name>    Select a task-first preset (e.g. review, security-audit, debug, backend-api, frontend-ui, architect, full, core-10, frontier-minimal)
   --presets          List available task-first presets (alias: --list-presets)
   --list-presets     List available task-first presets
   --config <path>    Path to .agent-skills.yaml (auto-discovers ./.agent-skills.yaml if present)

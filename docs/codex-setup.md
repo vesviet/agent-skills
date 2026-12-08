@@ -4,7 +4,7 @@
 
 ```bash
 # Install a scoped preset into ~/.codex/skills
-npx --yes @vesviet/agent-skills@6.0.0 install --target codex --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.0 install --target codex --preset backend-api
 
 # Copy AGENTS.md and Codex config template into your project
 cp AGENTS.md /path/to/your/project/AGENTS.md

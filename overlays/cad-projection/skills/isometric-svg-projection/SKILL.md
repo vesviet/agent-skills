@@ -92,15 +92,22 @@ Outputs should include the generated SVG document and an engineering metadata br
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+
+| Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
+| "Eyeball 30-degree isometric angles instead of using the exact projection matrix." | Visual estimation introduces seam gaps and non-parallel CAD axes. |
+| "Mix px screen units with millimeter CAD coordinates or flatten stroke tiers." | CAD diagrams must obey millimeter coordinate space and ISO 128 4-tier stroke hierarchy. |
+| "Skip hidden-line dash array standards on cutaway assemblies." | Inconsistent dash arrays destroy engineering readability. |
+
 
 ## Red Flags
 
-- Starting to write code without any written requirements
-- Asking "should I just start building?" before clarifying what "done" means
+
+- Approximate manual coordinates instead of isometric transformation matrix math
+- Mixed CSS pixel units inside millimeter CAD SVG viewBoxes
+- Missing ISO 128 / ISO 5456 4-tier stroke hierarchy or dash arrays
+- Overlapping text labels or unclipped isometric projection paths
+
 
 ## Failure Modes
 
