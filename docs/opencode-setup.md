@@ -4,7 +4,7 @@
 
 ```bash
 # 1. Install scoped skills into ~/.opencode/skills (or project .opencode/skills)
-npx --yes @vesviet/agent-skills@6.3.0 install --path ~/.opencode/skills --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.1 install --path ~/.opencode/skills --preset backend-api
 
 # 2. Copy AGENTS.md to OpenCode config or project root
 cp AGENTS.md /path/to/your/project/AGENTS.md

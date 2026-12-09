@@ -8,9 +8,9 @@ Operational verification gates for `@3d-graphics-engineer` deliverables across T
 
 - [ ] **Scene Archetype Classified**: explicitly tagged as `Product Configurator` (`frameloop="demand"`), `Spatial Showcase` (lazy-loaded + `MOTION_INTENSITY` synced), `Real-Time Game/Sim` (`frameloop="always"` + instancing), or `3DGS Scan Viewer`.
 - [ ] **Clean Backend & Post-Processing Pairing**:
-  - *WebGPU path*: `WebGPURenderer` + `MeshStandardNodeMaterial` / TSL + Three.js node `PostProcessing` + WGSL compute; inspected via **Chrome DevTools Shader Editor** (never WebGL-only `Spector.js`).
-  - *WebGL2 fallback/path*: `WebGLRenderer` + `pmndrs/postprocessing` `EffectComposer` + `Spector.js` (dev-only, stripped in prod).
-  - *R3F v9 alignment*: uses `useThree((s) => s.renderer)` instead of legacy `s.gl`.
+  - *WebGPU path*: Three.js `r187+` `three/webgpu` `WebGPURenderer` (with **automatic WebGL 2 fallback** across Chrome, Edge, Safari 26 macOS/iOS, Firefox Windows/Apple Silicon) + `MeshStandardNodeMaterial` / TSL + Three.js node `PostProcessing` + WGSL compute; inspected via **Chrome DevTools Shader Editor** (never WebGL-only `Spector.js`).
+  - *WebGL2 / legacy path*: `WebGLRenderer` (or **R3F v10 beta** `@react-three/fiber/legacy`) + `pmndrs/postprocessing` `EffectComposer` + `Spector.js` (dev-only, stripped in prod) when retaining GLSL `ShaderMaterial` or `onBeforeCompile`.
+  - *R3F v9/v10 alignment*: R3F v9 uses `useThree((s) => s.renderer)` instead of legacy `s.gl`; R3F v10 beta defaults `<Canvas>` to `WebGPURenderer` with a concurrent frame-loop scheduler.
 - [ ] **Deterministic Context Recovery**: `webglcontextlost`/`webglcontextrestored` and WebGPU `device.lost` handlers reinitialize GPU resources without requiring full page reload.
 
 ---
@@ -114,3 +114,14 @@ function disposeSceneNode(node: THREE.Object3D): void {
 - [ ] **Escalation to `@frontend-developer` / `@ui-ux-designer`**: flag any DOM overlay Z-index collision, canvas pointer-event capture conflict, or missing `DESIGN.md` motion/density dial before merging.
 - [ ] **Escalation to `@qa-engineer` / `@sre`**: require cross-GPU verification (Apple Silicon WebGPU, Intel/AMD Windows WebGL2, mid-tier mobile GPU) whenever custom shaders, KTX2 transcoding, or 3DGS renderers change.
 - [ ] **Zero Production Debug Leaks**: verify `Stats.js`, `Spector.js`, `r3f-perf`, wireframe helpers, and `console.log` inside `useFrame` are stripped from production bundles.
+
+---
+
+### 9. 2026-12 Modernization Gates (Three.js r187+ WebGPU, R3F v10 Legacy Bridge, glTF 3DGS/SPZ & Dispersion)
+
+| Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
+| :--- | :--- | :--- | :--- |
+| **Three.js `r187+` WebGPU + Fallback** | Single `three/webgpu` build runs natively on Chrome/Edge/Safari 26/Firefox WebGPU and falls back cleanly to WebGL 2 | Cross-browser GPU test matrix | Zero shader errors on native WebGPU and automatic WebGL 2 fallback |
+| **R3F v9 vs v10 GLSL Guard** | Legacy GLSL `ShaderMaterial` / `onBeforeCompile` uses `@react-three/fiber/legacy` or migrates to TSL | Vite/TSC build + `WebGPURenderer` smoke check | Zero broken GLSL passes under `WebGPURenderer` |
+| **glTF 3DGS (`KHR_gaussian_splatting` / SPZ)** | Standardized glTF 3DGS payload uses SPZ compression (~90% smaller than `.ply`) with sparse point-cloud fallback | `gltf-validator` + splat VRAM counter | `<= 400k` mobile / `<= 1.2M` desktop splats; `<= 250 MB` VRAM |
+| **Refractive Dispersion (`KHR_materials_dispersion`)** | Chromatic dispersion glass/liquids validated via physical Abbe number without tanking fill-rate | Chrome DevTools Shader Editor + mobile FPS check | `>= 60 FPS` on target mobile GPU profile |

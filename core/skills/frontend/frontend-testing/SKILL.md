@@ -67,19 +67,18 @@ See `references/frontend-testing-patterns.md` for extended core rules, test scop
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Add `waitForTimeout(1000)` to stop this Playwright test from flaking." | Fixed sleeps bake race conditions into CI and slow suites down; use web-first auto-waiting assertions. |
+| "Mock `fetch` ad-hoc in each test file instead of updating MSW v2 handlers." | Scattered mocks bypass `onUnhandledRequest: 'error'` and diverge from real API/OpenAPI shapes. |
+| "90% unit line coverage proves the checkout flow is safe." | Isolated unit coverage misses broken ARIA semantics, modal focus escapes, and route integration failures. |
+| "Skip `@axe-core/playwright` on this slice; QA checks contrast manually." | Manual spot-checks miss regressions on dynamic loading/error states; keep axe-core as a hard CI gate. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Fixed `sleep()` / `waitForTimeout()` calls in E2E specs instead of auto-waiting assertions
+- Unintercepted external network calls or MSW configured without `onUnhandledRequest: 'error'`
+- Tests asserting internal implementation details instead of accessible roles/states (`toMatchAriaSnapshot`)
+- Shipping interactive/AI slices without `@axe-core/playwright` zero-violation checks or AI error/stream matrices
+- Missing mutation score (`>= 75%`) checks on critical client state machines
 
 ## Failure Modes
 

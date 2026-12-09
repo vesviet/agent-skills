@@ -13,12 +13,12 @@ Your knowledge of Wrangler CLI flags, config fields, and subcommands may be outd
 
 ## When to Use
 
-- setting up a new Worker project or migrating from Pages to Workers + Static Assets
-- deploying to staging or production environments using canary or versioned rollouts
+- setting up a new **Workers + Static Assets** project (`assets.directory`, `run_worker_first`) or migrating from legacy Pages
+- deploying to staging or production environments using versioned rollouts (`wrangler versions upload` / `wrangler deployments create`)
+- managing isolated per-branch **Worker Previews** (`npx wrangler preview`) with project-local Wrangler `4.145.0+`
 - managing versioned secrets, environment variables, and binding declarations
 - generating up-to-date TypeScript declarations via `wrangler types`
-- configuring bindings (KV, R2, D1, DO, Hyperdrive, Vectorize, Queues, Workflows, AI)
-- managing preview environments with project-local Wrangler 4.135.0+
+- configuring bindings (KV, R2, D1, DO, Hyperdrive, Vectorize, Queues, Workflows, Containers, Assets, AI Gateway)
 
 ## Core Rules
 
@@ -30,7 +30,7 @@ Your knowledge of Wrangler CLI flags, config fields, and subcommands may be outd
 - **SECRET-VERSIONING**: In Wrangler v4, `wrangler secret put` immediately creates a new deployment version; never pass secret values via CLI command flags.
 - **LOCAL-DEV-DEFAULT**: In Wrangler v4, `wrangler dev` defaults to local emulation; use `--remote` explicitly when binding against real cloud resources.
 - **VERSION-THEN-DEPLOY**: Upload a new Version independently (`wrangler versions upload`), then promote separately (`wrangler deployments create`) for rolling canary splits and instant rollback.
-- **PREVIEW-ISOLATION**: Previews require project-local Wrangler 4.135.0+; configure resource isolation so preview workers do not mutate production databases.
+- **PREVIEW-ISOLATION**: Isolated branch previews (`npx wrangler preview`) require project-local Wrangler `4.145.0+`; configure resource isolation so preview workers never mutate production D1/R2/KV databases.
 
 ## Retrieval Sources
 
@@ -43,11 +43,11 @@ Your knowledge of Wrangler CLI flags, config fields, and subcommands may be outd
 
 ## Suggested Process
 
-1. Verify Wrangler CLI installation (`wrangler --version`) and project-local dependency resolution ($\ge 4.135.0$).
-2. Author or update `wrangler.jsonc` declaring required bindings, dual observability, and pinned compatibility date.
+1. Verify Wrangler CLI installation (`wrangler --version`) and project-local dependency resolution ($\ge 4.145.0$).
+2. Author or update `wrangler.jsonc` declaring `assets` (for Workers + Static Assets), required bindings, dual observability, and pinned compatibility date.
 3. Generate up-to-date TypeScript bindings using `wrangler types`.
-4. Run the local development server using `wrangler dev` (or `wrangler dev --remote` for real resource verification).
-5. For production rollouts, run `wrangler versions upload`, inspect preview URLs, and promote via `wrangler deployments create`.
+4. Run local development via `wrangler dev` (or `wrangler dev --remote`), or spin up an isolated branch environment via `npx wrangler preview`.
+5. For production rollouts, run `wrangler versions upload`, verify preview URLs, and promote via `wrangler deployments create`.
 
 ## Checklist
 

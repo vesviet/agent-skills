@@ -1,6 +1,6 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `6.3.0` (A2A 1.0 + Antigravity)
+> **Location:** `core/` & `overlays/` | **Version:** `6.3.1` (A2A 1.0 + Antigravity)
 > **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
 
 ---
@@ -43,7 +43,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@aws-engineer`** | AWS Engineer | `@aws`, `@cloud` | `aws-infrastructure`, `setup-deployment`, `add-telemetry-instrumentation` | [`core/roles/aws-engineer.md`](./core/roles/aws-engineer.md) |
 | **`@backend-developer`** | Backend Developer | `@backend`, `@be`, `@backend-dev` | `add-api-endpoint`, `add-event-handler`, `add-service-client` *(+12 more)* | [`core/roles/backend-developer.md`](./core/roles/backend-developer.md) |
 | **`@business-analyst`** | Business Analyst | `@ba`, `@business` | `analyze-business-requirements`, `elicit-requirements`, `write-use-cases` *(+3 more)* | [`core/roles/business-analyst.md`](./core/roles/business-analyst.md) |
-| **`@cloudflare-engineer`** | Cloudflare Engineer | `@cloudflare`, `@cf`, `@workers` | `wrangler`, `durable-objects`, `agents-sdk` *(+11 more)* | [`core/roles/cloudflare-engineer.md`](./core/roles/cloudflare-engineer.md) |
+| **`@cloudflare-engineer`** | Cloudflare Engineer | `@cloudflare`, `@cf`, `@workers` | `wrangler`, `durable-objects`, `agents-sdk` *(+7 more)* | [`core/roles/cloudflare-engineer.md`](./core/roles/cloudflare-engineer.md) |
 | **`@content-manager`** | Content Manager | `@content-mgr`, `@content-lead` | `design-content-strategy`, `audit-content` | [`core/roles/content-manager.md`](./core/roles/content-manager.md) |
 | **`@content-writer`** | Content Writer | `@writer`, `@copywriter`, `@author`, `@article-writer`, `@blog-writer` | `write-article`, `write-copy`, `repurpose-content` *(+1 more)* | [`core/roles/content-writer.md`](./core/roles/content-writer.md) |
 | **`@data-analyst`** | Data Analyst | `@da`, `@data-analytics` | `analyze-data`, `query-analytical-engine`, `xlsx` | [`core/roles/data-analyst.md`](./core/roles/data-analyst.md) |
@@ -384,7 +384,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@configure-ci-cd-pipeline`** | Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, ... | [`core/skills/platform/configure-ci-cd-pipeline/SKILL.md`](./core/skills/platform/configure-ci-cd-pipeline/SKILL.md) |
 | **`@debug-runtime-platform`** | Investigate deployment, environment, runtime, and rollout issues that are not purely application-cod... | [`core/skills/platform/debug-runtime-platform/SKILL.md`](./core/skills/platform/debug-runtime-platform/SKILL.md) |
 | **`@debug-workers-edge`** | Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy fa... | [`core/skills/platform/debug-workers-edge/SKILL.md`](./core/skills/platform/debug-workers-edge/SKILL.md) |
-| **`@deploy-aws-eks-workloads`** | Deploy Amazon EKS workloads with Karpenter v1.0+ NodePools, EKS Pod Identity, VPC Lattice Gateway AP... | [`core/skills/platform/deploy-aws-eks-workloads/SKILL.md`](./core/skills/platform/deploy-aws-eks-workloads/SKILL.md) |
+| **`@deploy-aws-eks-workloads`** | Deploy Amazon EKS workloads with EKS Auto Mode or Karpenter v1.x NodePools, EKS Pod Identity, VPC La... | [`core/skills/platform/deploy-aws-eks-workloads/SKILL.md`](./core/skills/platform/deploy-aws-eks-workloads/SKILL.md) |
 | **`@durable-objects`** | Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, W... | [`core/skills/platform/durable-objects/SKILL.md`](./core/skills/platform/durable-objects/SKILL.md) |
 | **`@orchestrate-chaos-experiment`** | Plan, execute, and verify controlled chaos engineering experiments and game days. Use when validatin... | [`core/skills/platform/orchestrate-chaos-experiment/SKILL.md`](./core/skills/platform/orchestrate-chaos-experiment/SKILL.md) |
 | **`@sandbox-sdk`** | Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with... | [`core/skills/platform/sandbox-sdk/SKILL.md`](./core/skills/platform/sandbox-sdk/SKILL.md) |

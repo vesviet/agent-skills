@@ -117,4 +117,9 @@ histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by 
 ```
 - **Contract & Sandbox Verification**: Validate emitted `implementation-result.json`, `api-contract-spec.json`, and `schema-migration.json` against Draft 2020-12 schemas and confirm tests pass inside network-isolated sandboxes (`--network=none`).
 
-Last updated: 2026-11-27
+### 2026-12 Modernization Gates
+- **Runtime & PostgreSQL 19 Currency Gate**: Go 1.27+ (generic methods, redesigned `encoding/json`), Python 3.14+/3.15 (PEP 810 native lazy imports, PEP 799 Tachyon profiler), PHP 8.5+/8.6 (partial function application, `clamp()`), Node.js 26 LTS (Temporal API enabled by default), and PostgreSQL 18 / 19 GA (released 2026-11-19; never adopt a day-one `.0` release in production without soak validation).
+- **MCP 2026-07-28 Stateless HTTP & OTel Gate**: Zero in-memory `Mcp-Session-Id` or `initialize`/`initialized` handshake reliance; carry `_meta["io.modelcontextprotocol/protocolVersion"]`, expose `server/discover`, manage multi-step state via explicit server-minted handles, set `Mcp-Method` and `Mcp-Name` gateway headers, propagate W3C traceparent/tracestate/baggage via `params._meta`, and enforce OAuth 2.1 PKCE + CIMD (`clientIdMetadataDocumentEnabled`) on remote HTTP servers.
+- **Idempotency Key Monotonicity Gate**: Prefer time-ordered `UUIDv7` (or UUID v4 where index locality is non-critical) for persisted `Idempotency-Key` tables to prevent random B-tree page splits.
+
+Last updated: 2026-12-09

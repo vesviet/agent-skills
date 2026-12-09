@@ -119,19 +119,18 @@ Construct isolated, scratch-route component workbenches featuring URL search-par
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Add `if (NODE_ENV === 'test')` fixture switches inside the real component instead of a scratch route." | Production bundles absorb mock logic and diverge from real data paths; keep all workbench fixtures isolated under `app/scratch/`. |
+| "Push `?__state=` changes via `router.push()` so URL updates cleanly." | `router.push()` floods browser history on every arrow-key toggle; use `window.history.replaceState` instead. |
+| "Vary layout structure, density, and emphasis together in one 9-card grid." | Multi-axis variation mixes confound design reviews; vary strictly one axis with 3 variants per pass. |
+| "Leave the `H` key listener global so testers can toggle anywhere." | Typing `h` inside an `<input>` or `<textarea>` triggers switcher flicker unless `e.target` input guards bail out early. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Scratch fixtures or `NODE_ENV === 'test'` branches leaking into production component modules
+- Using `router.push()` instead of shallow `window.history.replaceState` for `?__state=` switches
+- Mixing multiple variation axes or exceeding 3 variants in one workbench picker pass
+- Missing input/textarea guard on `H` and arrow hotkeys, or omitting `default` fallback on unknown slugs
+- Workbench switcher inheriting tested theme tokens instead of fixed `rgb(20 20 20 / 0.92)` overlay styling
 
 ## Failure Modes
 

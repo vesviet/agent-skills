@@ -70,19 +70,18 @@ When completing motion performance implementations, emit `contracts/schemas/impl
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Animate `height` and `top` directly so the accordion pushes siblings cleanly." | Animating layout geometry triggers main-thread reflows and drops frame rates; animate composited `transform` and `opacity` only. |
+| "Add `will-change: transform` to every row so the whole list stays GPU-fast." | Unbounded `will-change` causes VRAM layer explosion and crashes mobile browsers; scope only to active surfaces and clean up. |
+| "Give springs extra bounce (`damping` low) so the UI feels playful." | Underdamped oscillations (`zeta < 0.80`) delay clicks and trigger vestibular discomfort. |
+| "60fps looks smooth on desktop — skip `prefers-reduced-motion` and LoAF tracing." | Vestibular-safe reduced-motion overrides and `< 10ms` LoAF budgets in DevTools Performance traces are release-blocking. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Animating layout properties (`width`, `height`, `top`, `left`, `margin`) or reading DOM geometry inside `rAF`
+- Global `will-change` across large lists causing GPU layer exhaustion
+- Underdamped spring physics (`zeta < 0.80`) or settling times exceeding `400ms`
+- Missing `@media (prefers-reduced-motion: reduce)` silence/instant-state fallbacks
+- Claiming 60/120fps compliance without a recorded DevTools Performance trace showing zero LoAF
 
 ## Failure Modes
 

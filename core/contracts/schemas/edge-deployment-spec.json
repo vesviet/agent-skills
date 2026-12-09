@@ -20,11 +20,12 @@
     "deployment_target": {
       "type": "string",
       "enum": [
-        "pages",
+        "workers_static_assets",
         "workers",
-        "workers_for_platforms"
+        "workers_for_platforms",
+        "pages"
       ],
-      "description": "Primary Cloudflare deploy surface."
+      "description": "Primary Cloudflare deploy surface (workers_static_assets is greenfield default; pages is legacy)."
     },
     "version": {
       "type": "string",
@@ -56,6 +57,18 @@
               "service",
               "queue",
               "analytics_engine",
+              "durable_object",
+              "ai",
+              "vectorize",
+              "hyperdrive",
+              "workflow",
+              "assets",
+              "container",
+              "ratelimit",
+              "send_email",
+              "browser",
+              "images",
+              "pipeline",
               "other"
             ]
           },
@@ -370,6 +383,71 @@
       ],
       "documentation_deltas": [],
       "residual_risks": []
+    },
+    {
+      "contract_type": "edge-deployment-spec",
+      "platform": "cloudflare",
+      "project_ref": "example-org/edge-ai-worker",
+      "deployment_target": "workers_static_assets",
+      "version": "v2026.12.0",
+      "environments": [
+        "preview",
+        "production"
+      ],
+      "wrangler_config_path": "wrangler.jsonc",
+      "bindings": [
+        {
+          "type": "ai",
+          "binding_name": "AI"
+        },
+        {
+          "type": "durable_object",
+          "binding_name": "SANDBOX"
+        },
+        {
+          "type": "assets",
+          "binding_name": "ASSETS"
+        }
+      ],
+      "deploy_steps": [
+        {
+          "order": 1,
+          "action": "npx wrangler preview",
+          "is_destructive": false,
+          "owner": "cloudflare-engineer"
+        },
+        {
+          "order": 2,
+          "action": "npx wrangler versions upload && npx wrangler deployments create",
+          "is_destructive": false,
+          "owner": "cloudflare-engineer"
+        }
+      ],
+      "rollback_plan": {
+        "strategy": "previous_deployment",
+        "estimated_time_mins": 2,
+        "data_loss_risk": "none"
+      },
+      "edge_ai_integration": {
+        "enabled": true,
+        "gateway_id": "default",
+        "model_naming": "provider/model",
+        "model_first_routing": "pilot"
+      },
+      "runtime_capabilities": {
+        "containers": true,
+        "sandbox_sdk": "stable",
+        "durable_objects_sqlite": true,
+        "dynamic_workers": true,
+        "access_for_workers": true,
+        "worker_size_limit_mib": 64
+      },
+      "mcp_handler": {
+        "pattern": "createMcpHandler",
+        "oauth_provider": "workers-oauth-provider (clientIdMetadataDocumentEnabled=true)",
+        "header_routing": true,
+        "registry_published": true
+      }
     }
   ]
 }

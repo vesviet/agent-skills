@@ -12,12 +12,12 @@ Use this skill to create standard-compliant MCP servers that expose system capab
 ## Core Rules
 
 - **Schema-First**: Define all tool inputs and outputs using Zod or Pydantic schemas as the absolute source of truth; generate JSON Schema 2020-12 from these definitions for protocol compliance
-- **Stateless Server Guarantee** (July 2026 MCP spec): MCP server instances must not store in-memory session state — all context must be passed in the request or persisted externally (Redis, Durable Objects); this enables deployment on serverless edge runtimes (Cloudflare Workers, AWS Lambda)
-- **Transport Selection**: Use **Streamable HTTP** for remote/cloud deployments; use **stdio** exclusively for local IDE/CLI tools — in stdio mode, `stdout` is strictly reserved for JSON-RPC 2.0 frames; all logs must route to `stderr`
+- **Stateless Server Guarantee** (MCP 2026-07-28 spec): Remove stateful `initialize`/`initialized` handshakes and `Mcp-Session-Id` sticky sessions; carry protocol version in `_meta["io.modelcontextprotocol/protocolVersion"]`, expose `server/discover` for stateless capability discovery, and pass cross-call state via explicit server-minted handles (persisted in Redis/Durable Objects) so servers scale to zero on serverless runtimes
+- **Transport Selection**: Use **Streamable HTTP** (`Accept: text/event-stream`) for remote/cloud deployments; use **stdio** exclusively for local IDE/CLI tools — in stdio mode, `stdout` is strictly reserved for JSON-RPC 2.0 frames; all logs must route to `stderr`
 - **Header-Based Routing**: Pass tool method and name in HTTP headers (`Mcp-Method: tools/call`, `Mcp-Name: create_invoice`) to enable API gateway rate limiting and authorization without body parsing
 - **Versioning**: Apply SemVer 2.0 to tool names; treat tool names as immutable public contracts — breaking schema changes require major version increments with dual-version deprecation windows
-- **Security**: Implement OAuth 2.1 with PKCE Bearer token validation for HTTP-transport servers; apply tenant scoping and **least-privilege mutation gating** — destructive tools (write, delete, send) require explicit authorization and confirmation tokens; read-only tools may be open by default
-- **Telemetry**: Emit an OTel span for every `tools/call` execution with `mcp.tool_name`, `mcp.transport_type`, duration, and outcome; never log sensitive payload data or auth credentials in trace attributes
+- **Security**: Enforce OAuth 2.1 with PKCE Bearer validation and CIMD (`clientIdMetadataDocumentEnabled`) on remote HTTP servers; apply tenant scoping and **least-privilege mutation gating** — destructive tools (write, delete, send) require explicit authorization and confirmation tokens; read-only tools may be open by default
+- **Telemetry**: Emit an OTel GenAI span for every `tools/call` execution with `mcp.tool_name`, `mcp.transport_type`, duration, and outcome, and propagate unprefixed W3C `traceparent`, `tracestate`, and `baggage` keys via `params._meta`; never log sensitive payload data or auth credentials in trace attributes
 
 ## Suggested Process
 
@@ -31,8 +31,8 @@ Identify the capabilities, resources, and tools the MCP server will provide. For
 ### 2. Scaffold Server Runtime & Transport
 
 Initialize the MCP server using the official SDK (`@modelcontextprotocol/sdk` or `mcp` Python package):
-- Configure standard transports: stdio for local agent execution, streamable HTTP with SSE headers (`Accept: text/event-stream`) for remote service deployment.
-- Declare server metadata (`name`, `version`) and capabilities (`tools`, `resources`, `prompts`).
+- Expose `server/discover` for stateless capability discovery and route `stdio` logs strictly to `stderr` so `stdout` carries only JSON-RPC frames.
+- Configure Streamable HTTP (`Accept: text/event-stream`) with `Mcp-Method`/`Mcp-Name` routing headers, `_meta["io.modelcontextprotocol/protocolVersion"]`, and explicit state handles (zero `Mcp-Session-Id`).
 
 ### 3. Implement Tool Handlers & Boundary Validation
 
@@ -44,7 +44,7 @@ Wire tool registration and execution logic:
 ### 4. Enforce Security & Authorization Middleware
 
 Protect sensitive operations:
-- For HTTP-transport servers, enforce OAuth 2.1 with PKCE or JWT bearer token validation.
+- For HTTP-transport servers, enforce OAuth 2.1 with PKCE and CIMD (`clientIdMetadataDocumentEnabled`) Bearer validation.
 - Decode tenant and user claims from the authentication context and inject them into execution context.
 - Apply rate limiting and action whitelisting to prevent runaway agent execution loops.
 
@@ -65,19 +65,19 @@ Use skill: `write-tests`
 
 | Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "Store `Mcp-Session-Id` in a process Map for speed — it's one container." | Horizontal autoscaling and serverless scale-to-zero drop in-memory sessions; MCP 2026-07-28 mandates stateless self-describing requests and explicit handles. |
+| "Skip `server/discover` and let clients call `initialize` first." | Modern stateless MCP clients fetch structural capabilities via `server/discover` without opening a session handshake. |
+| "Log debug messages with `console.log()` in our stdio MCP server." | Any non-JSON-RPC output written to `stdout` corrupts the stdio wire stream; route all diagnostics to `stderr`. |
+| "Internal VPC network protects our HTTP MCP server, so skip OAuth 2.1." | Prompt-injected or compromised clients become confused deputies without OAuth 2.1 PKCE, CIMD, and least-privilege mutation scopes. |
+| "Put raw arguments and stack traces in OTel spans for debugging." | Trace attributes can expose PII, tenant tokens, and internal topology unless scrubbed at the tool boundary. |
 
 ## Red Flags
 
-- No boundary validation on API endpoints
-- Skipping auth/authorization checks
-- Implicit API contracts without schema validation
-- Missing migration scripts for schema changes
-- No blast radius assessment for shared module changes
+- Stateful in-memory sessions or `Mcp-Session-Id` / `initialize` handshake reliance
+- Missing `server/discover` endpoint or empty `inputSchema` tool definitions
+- Writing application logs to `stdout` instead of `stderr` on stdio servers
+- HTTP MCP endpoints missing OAuth 2.1 PKCE/CIMD or mutation gating
+- Unscrubbed payloads or raw stack traces leaked in MCP responses or OTel spans
 
 ## Failure Modes
 

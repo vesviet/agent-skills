@@ -60,19 +60,18 @@ Use skill: `write-tests`
 
 | Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "A quick regex or `.split('```json')` handles markdown fences cleanly." | Regex JSON extraction breaks silently on nested strings, escapes, and truncations in production. |
+| "Structured decoding adds latency — just prompt the model for JSON." | Only provider-native constrained decoding (`json_schema` strict / XGrammar) guarantees token-level syntax adherence. |
+| "Strict JSON Schema guarantees all domain rules, so runtime Pydantic/Zod checks are redundant." | JSON Schema cannot express cross-field invariants, business bounds, or `refusal` handling without dual-layer validation. |
+| "Keep retrying validation errors until the LLM gets the schema right." | Unbounded repair loops spike token spend and latency; cap targeted diff retries at 2 attempts before failing cleanly. |
 
 ## Red Flags
 
-- No boundary validation on API endpoints
-- Skipping auth/authorization checks
-- Implicit API contracts without schema validation
-- Missing migration scripts for schema changes
-- No blast radius assessment for shared module changes
+- Regex or string-splitting used to extract JSON from raw LLM outputs
+- Unconstrained free-form prompting where `json_schema` strict decoding is available
+- Skipping Zod `safeParse` / Pydantic `TypeAdapter.validate_json` dual-layer validation
+- Unbounded repair loops (`> 2` retries) or un-handled provider `refusal` payloads
+- Direct vendor SDK calls bypassing the centralized LLM gateway budget and safety filters
 
 ## Failure Modes
 

@@ -70,19 +70,16 @@ Document snapshot maintenance procedures:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Capture baselines on macOS laptops; Linux CI renders fonts basically the same." | Subpixel font aliasing differs across OSes; capture reference snapshots inside official `mcr.microsoft.com/playwright` containers. |
+| "Loosen `maxDiffPixelRatio` to `0.05` so animations and clock drift stop failing CI." | Loose thresholds let genuine layout regressions slip through; disable animations, mask dynamic clocks, wait for `document.fonts.ready`, and cap component diff at `0.002`. |
+| "Skip Chromatic/Playwright baseline updates on this urgent component tweak and review locally." | Un-baselined UI changes bypass the hard CI visual gate and hide broken focus/hover/mobile states. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Capturing baselines on host OSes instead of containerized Linux Playwright runners
+- Tolerances looser than `maxDiffPixelRatio: 0.002` (components) / `<= 0.01` (masked full-page routes)
+- Snapshotting before `document.fonts.ready` or with active CSS animations / unmasked timestamps
+- Merging UI modifications that lack dual-viewport (desktop + mobile) baseline sign-off
 
 ## Failure Modes
 

@@ -91,7 +91,7 @@ This reference checklist provides detailed engineering, validation, and security
 - No native npm modules (.node binaries) in RSC bundle
 - Streaming via Web Streams API (TransformStream), not Node.js stream
 - Durable Objects used for stateful coordination (not in-isolate memory)
-- Bundle size within Cloudflare Workers 10MB limit
+- Bundle size within Cloudflare Workers limits (<= 64 MiB uncompressed ceiling since 2026-09-04; <= 10 MiB compressed Paid / <= 3 MiB compressed Free)
 
 ### PWA & Service Workers (when SW-based agentic features are in scope)
 - Service Worker does not execute LLM inference directly; inference delegated to cloud
@@ -113,7 +113,7 @@ This reference checklist provides detailed engineering, validation, and security
 - `<AIDisclosureBanner>` rendered before or during the first meaningful AI interaction (Article 50 legal requirement since 2 Aug 2026)
 - Disclosure uses plain language ("You are interacting with an AI system"), not buried in terms
 - `data-ai-generated="true"` attributes present on all AI-rendered text containers
-- C2PA content credentials or equivalent machine-readable marking on AI-generated media
+- C2PA cryptographic content credentials actively enforced (since 2 Dec 2026) on all AI-generated image, audio, and video media
 - No AI-generated content injected into DOM via `.innerHTML` or `dangerouslySetInnerHTML`; DOMPurify + Trusted Types sanitization applied
 - Component Registry pattern used for any agent-rendered structured output; no arbitrary JSX/HTML from agents
 - HITL `<AgentActionApprovalModal>` in place for all agent-triggered irreversible mutations
@@ -127,3 +127,11 @@ This reference checklist provides detailed engineering, validation, and security
 - Drag-and-drop interactions have single-pointer alternative (WCAG 2.5.7)
 - Multi-step flows auto-populate previously entered data (WCAG 3.3.7)
 - Authentication does not require cognitive function tests; CAPTCHA choice is compliant (WCAG 3.3.8)
+
+### 2026-12 Modernization Gates
+- **React 19.2 & Compiler 1.0+ Gate**: `<Activity />` visibility state preservation, `useEffectEvent` for non-reactive effect reads, React Compiler 1.0+ auto-memoization (no speculative manual `useMemo`/`useCallback`/`React.memo` without profiler bailout evidence), and re-authenticated + Zod-validated `"use server"` actions.
+- **Tooling & Edge Delivery Gate**: Vite 8 (Rolldown) / Next.js 16 (`"use cache"`, Turbopack) / Astro 6–7 targeting Cloudflare Workers + Static Assets (no greenfield Pages), Tailwind CSS v4 `@theme` (zero `tailwind.config.js`), TypeScript 6 strict cleanliness, and `<= 64 MiB uncompressed` / `<= 10 MiB compressed (Paid)` bundle ceilings.
+- **View Transitions Level 2 & WebMCP Gate**: MPA `@view-transition { navigation: auto; }` + `:active-view-transition-type(...)` with `prefers-reduced-motion` fallback; feature-detected `navigator.modelContext` with default-deny allowlist, strict `inputSchema`, HttpOnly cookie isolation, and fail-closed HITL confirmation modal.
+- **EU AI Act Article 50 & Active C2PA Gate**: Upfront `<AIDisclosureBanner>`, `data-ai-generated="true"`, DOMPurify + Trusted Types enforcement, and C2PA cryptographic media provenance (actively enforced since 2 Dec 2026).
+
+Last updated: 2026-12-09

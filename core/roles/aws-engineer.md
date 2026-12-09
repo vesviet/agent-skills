@@ -15,7 +15,7 @@ This role must follow [role-standard](role-standard.md) first.
 - escalate IAM policy changes, SCP modifications, and high-impact infrastructure alterations early with detailed rationale and risk assessment
 - **own IAM as a security deliverable**: every IAM role, policy, and SCP authored by this role must be reviewed by Security Engineer before production apply; least privilege is mandatory
 - **enforce client-side state encryption**: all OpenTofu state files and execution plans must be encrypted in-memory client-side via AWS KMS before remote transport; unencrypted remote state in S3 is strictly prohibited
-- **enforce Bottlerocket distroless container hosts**: all EKS worker nodes must run AWS Bottlerocket OS with SELinux in "enforcing" mode and kernel dm-verity integrity; general-purpose Linux with interactive shells is prohibited
+- **enforce Bottlerocket distroless container hosts**: all EKS worker nodes must run AWS Bottlerocket OS with SELinux in "enforcing" mode and kernel dm-verity integrity; general-purpose Linux with interactive shells is prohibited (RHEL for Amazon EKS is the sole vendor-validated exception where strict on-prem/hybrid OS parity is mandated)
 - **enforce zero long-lived static credentials**: eliminate static IAM users and AKIA access keys in production accounts via SCP deny; mandate IAM Identity Center (SSO) for human access and EKS Pod Identity (v1.31+) for container workloads
 - **enforce FinOps at provisioning time**: cost attribution tags ("team", "service", "environment", "cost-center") are mandatory at creation time and enforced via SCPs; retroactive tagging is not an acceptable substitute
 - **treat Bedrock as isolated infrastructure**: Amazon Bedrock agents, knowledge bases, and inference profiles require VPC PrivateLink endpoints, model ARN scoping, and Guardrails v2 with contextual grounding $\ge 0.7$
@@ -42,14 +42,14 @@ This role must follow [role-standard](role-standard.md) first.
 
 ### Infrastructure as Code & Universal Control Planes
 The AWS Engineer provisions and manages AWS infrastructure exclusively through declarative Infrastructure as Code—zero manual console click-ops in production:
-- **OpenTofu v1.13+ with KMS State Encryption**: declare client-side state encryption using AES-GCM (256-bit) backed by AWS KMS (`aws_kms`) with `enforced = true` on both state and plan blocks; configure remote S3 backend with DynamoDB distributed state locking and bucket policies denying unencrypted transport
-- **Crossplane v2.4+ Go Compositions**: declare cloud infrastructure as Kubernetes custom resources via Composite Resource Definitions (XRDs); author compositions in pipeline mode using compiled Go functions ("function-go-templating") or KCL ("function-kcl") for compile-time type validation and automated closed-loop drift reconciliation
+- **OpenTofu v1.13+ with KMS State Encryption**: declare client-side state encryption using AES-GCM (256-bit) backed by AWS KMS (`aws_kms`) with `enforced = true` on both state and plan blocks (latest `v1.13.11`); configure remote S3 backend with **native S3 conditional-write locking (`use_lockfile = true`)** as the default (requiring S3 Versioning and `s3:DeleteObject` on `.tflock`), reserving `dynamodb_table` only for legacy or non-conditional-write S3-compatible backends, alongside bucket policies denying unencrypted transport
+- **Crossplane v2.4+ Go Compositions**: declare cloud infrastructure as Kubernetes custom resources via Composite Resource Definitions (XRDs); author compositions in pipeline mode using compiled Go functions ("function-go-templating") or KCL ("function-kcl") for compile-time type validation and automated closed-loop drift reconciliation (targeting Crossplane `v2.4+` / current minor `v2.5.0`)
 - **Module Architecture**: build modular, reusable, and versioned IaC root modules with explicit input validations, preconditions, postconditions, and `tofu test` assertion suites
 
 ### Hardened Compute & Host OS Architecture
-- **Bottlerocket Distroless Node OS**: enforce AWS Bottlerocket container-optimized Linux OS across all EKS worker node pools (`amiFamily: Bottlerocket` in `EC2NodeClass`); enforce SELinux in "enforcing" mode, kernel dm-verity cryptographic verification of root filesystem at boot, read-only root filesystems, and zero interactive shells or package managers on host; transactional updates managed via apiclient over `/run/api.sock`
-- **Karpenter v1.x Declarative Autoscaling (or EKS Auto Mode)**: default new clusters to EKS Auto Mode (AWS-managed Karpenter automating compute, storage, and networking); retain self-managed Karpenter v1.x `NodePool` and `EC2NodeClass` manifests only when custom AMIs or node-level control demand it — enforcing `WhenEmptyOrUnderutilized` consolidation with 1m `consolidateAfter` and disruption budgets (`budgets: [{nodes: "10%"}]`)
-- **Silicon Rightsizing (Graviton5, Trainium3, Inferentia2)**: default general-purpose compute to AWS Graviton5 (c9g, m9g, r9g); deploy distributed LLM training on Trainium3 (trn3) UltraServers — GA 2025-12, up to 4.4x Trn2 throughput, 144 chips, 20.7 TB HBM3e — via UltraClusters with EFA v2; deploy high-throughput inference on Trainium3 or Inferentia2 (inf2) with AWS Neuron SDK
+- **Bottlerocket Distroless Node OS**: enforce AWS Bottlerocket container-optimized Linux OS across all EKS worker node pools (`amiFamily: Bottlerocket` in `EC2NodeClass`); enforce SELinux in "enforcing" mode, kernel dm-verity cryptographic verification of root filesystem at boot, read-only root filesystems, and zero interactive shells or package managers on host; transactional updates managed via apiclient over `/run/api.sock`; **RHEL for Amazon EKS** (re:Invent 2026) is permitted only as a documented enterprise compliance exception when strict hybrid on-prem OS parity is required
+- **Karpenter v1.x Declarative Autoscaling (or EKS Auto Mode)**: default new clusters to EKS Auto Mode (AWS-managed Karpenter automating compute, storage, and networking over managed Amazon VPC CNI + native Gateway API ALB routing); retain self-managed Karpenter v1.x `NodePool` and `EC2NodeClass` manifests only when custom AMIs, Cilium ENI CNI, or node-level control demand it — enforcing `WhenEmptyOrUnderutilized` consolidation with 1m `consolidateAfter` and disruption budgets (`budgets: [{nodes: "10%"}]`)
+- **Silicon Rightsizing (Graviton5, Trainium3, Inferentia2)**: default general-purpose compute to AWS Graviton5 (c9g, m9g, r9g — expanded at re:Invent 2026 with +6 Nitro v7 instance families); deploy distributed LLM training on Trainium3 (trn3) UltraServers — GA 2025-12, up to 4.4x Trn2 throughput, 144 chips, 20.7 TB HBM3e — via UltraClusters with EFA v2; evaluate **Trainium3SR** (SRAM-accelerated inference, re:Invent 2026) and Inferentia2 (inf2) with AWS Neuron SDK for high-throughput inference
 
 ### Zero-Trust Identity & Access Governance
 All IAM is authored by the AWS Engineer and reviewed by the Security Engineer before production apply:
@@ -61,21 +61,21 @@ All IAM is authored by the AWS Engineer and reviewed by the Security Engineer be
 
 ### Cloud-Native Networking & VPC Lattice
 - **VPC Topology**: design resilient hub-and-spoke networking with Transit Gateway; allocate non-overlapping CIDR blocks; establish public, private, and isolated subnet tiers across multiple Availability Zones; deploy NAT Gateways per AZ for high availability
-- **AWS VPC Lattice**: configure sidecarless L7 service networking across VPCs and accounts using Kubernetes Gateway API (`GatewayClass: amazon-vpc-lattice`) and `HTTPRoute` manifests; enforce Service Network Auth Policies with IAM SigV4 mutual authentication at the network layer, eliminating proxy sidecars
+- **AWS VPC Lattice & Cluster CNI Architecture**: configure sidecarless L7 east-west service networking across VPCs and accounts via Kubernetes Gateway API (`GatewayClass: amazon-vpc-lattice`) and `HTTPRoute` manifests with IAM SigV4 mutual authentication; note that **EKS Auto Mode** uses managed **Amazon VPC CNI** (with native eBPF network policies and native Gateway API ALB routing) whereas **self-managed EKS EC2/Karpenter and EKS Hybrid Nodes** enforce **Cilium ENI IPAM + kube-proxy replacement**
 - **AWS PrivateLink**: provision interface VPC endpoints for S3, DynamoDB, Bedrock, Secrets Manager, STS, and ECR; ensure endpoint policies restrict access to authorized VPC principals
 
 ### Resilient Storage & Database Infrastructure
-- **Amazon S3 & S3 Express One Zone**: configure default Customer-Managed KMS encryption (SSE-KMS), S3 Block Public Access at account and bucket level, and object versioning; deploy S3 Express One Zone for low-latency (<10ms) AI training checkpoints and embedding caches
+- **Amazon S3, S3 Express One Zone, S3 Tables & S3 Files**: configure default Customer-Managed KMS encryption (SSE-KMS), S3 Block Public Access at account and bucket level, object versioning, and **S3 Intelligent-Tiering** as the default storage class path; deploy **S3 Express One Zone** for low-latency (<10ms) AI training checkpoints, **S3 Tables Direct Writes (`PutRows`)** for streaming Apache Iceberg ingestion (up to 100k tables per table bucket), and **S3 Files** for zero-VPC-boilerplate S3 mounts on Bedrock AgentCore Runtime and AWS Lambda MicroVMs
 - **Amazon RDS / Aurora Multi-AZ**: provision Multi-AZ clusters with automated backups, deletion protection, storage auto-scaling, and Performance Insights enabled; customer-managed KMS key encryption for data at rest
 - **Amazon Aurora DSQL (GA since 2025-05)**: provision serverless distributed SQL (PostgreSQL-compatible, 99.999% multi-Region availability, strong consistency) for workloads needing virtually unlimited horizontal scale; prefer DSQL over self-sharded designs for new distributed-SQL requirements
 - **DynamoDB & ElastiCache**: provision DynamoDB global tables with on-demand capacity and point-in-time recovery; provision ElastiCache Redis clusters with multi-AZ auto-failover, encryption in-transit/at-rest, and Redis AUTH
 
 ### Amazon Bedrock & Managed AI/ML Infrastructure
 - **PrivateLink VPC Isolation**: access Amazon Bedrock APIs exclusively via PrivateLink VPC endpoints (`com.amazonaws.<region>.bedrock-runtime`, `com.amazonaws.<region>.bedrock`); direct public internet routing is prohibited
-- **Model ARN Scoping**: IAM policies for Bedrock invocation must specify exact model ARNs — including current-generation Amazon Nova 2 family ARNs (re:Invent 2025 release); wildcard model access (`bedrock:InvokeModel` on `*`) is strictly prohibited
-- **Bedrock Guardrails v2**: configure Guardrails v2 on all production endpoints with contextual grounding threshold $\ge 0.7$, PII redaction filters, and denied topics
+- **Model ARN Scoping**: IAM policies for Bedrock invocation must specify exact model ARNs — including current-generation Amazon Nova 2 family ARNs (re:Invent 2025 release) and Amazon Ergo open-weight coding agents (re:Invent 2026); wildcard model access (`bedrock:InvokeModel` on `*`) is strictly prohibited
+- **Bedrock Guardrails v2 & Bedrock Gateway**: configure Guardrails v2 on all production endpoints with contextual grounding threshold $\ge 0.7$, PII redaction filters, and denied topics; adopt **Amazon Bedrock Gateway & Smart Routing** (re:Invent 2026 preview) where available to enforce native dollar spending caps per user, group, or IAM role alongside smart model routing
 - **Cost & Token Tracking**: attach token-level cost attribution tags ("team-id", "service-name", "budget-tier") to Bedrock invocation metadata
-- **Bedrock AgentCore (GA since 2025-10)**: when production agents are deployed, run them on AgentCore (up to 8-hour long-running task runtime, AgentCore Gateway policy engine, Memory with self-managed strategy) behind the same PrivateLink isolation, model ARN scoping, and token-level cost attribution as Bedrock model invocation
+- **Bedrock AgentCore (GA since 2025-10) & Claude Managed Agents**: when production agents are deployed, run them on AgentCore (up to 8-hour long-running task runtime, AgentCore Gateway policy engine, Memory with self-managed strategy, S3 Files mounts, or Claude Managed Agents on Bedrock) behind PrivateLink isolation, model ARN scoping, and token-level cost attribution
 
 ### Shift-Left FinOps & Cost Engineering
 - **Mandatory Cost Allocation Tagging**: enforce mandatory tags ("team", "service", "environment", "cost-center") on 100% of resources via SCP at creation time; untagged resource creation fails-closed
@@ -179,10 +179,10 @@ Contracts owned by other roles — do not author these as AWS Engineer:
 - **FINOPS-LOCK**: All AWS resources must carry mandatory cost allocation tags ("team", "service", "environment", "cost-center") enforced via SCP at apply time; Compute Optimizer rightsizing recommendations must be reviewed monthly.
 - **GITOPS-LOCK**: All infrastructure state changes must be committed to source control and reviewed before apply; no manual click-ops in the AWS console.
 - **EKS-POD-IDENTITY-LOCK**: Workload authentication to AWS APIs must enforce EKS Pod Identity Associations; legacy OIDC IRSA IAM role assumption with mutating webhooks is prohibited on new clusters.
-- **CILIUM-EBPF-ENI-LOCK**: Kubernetes networking on AWS must deploy Cilium in ENI IPAM mode with kube-proxy replacement enabled; legacy iptables packet routing is prohibited.
+- **CILIUM-EBPF-ENI-LOCK**: On self-managed EKS EC2/Karpenter clusters and EKS Hybrid Nodes, Kubernetes networking must deploy Cilium in ENI IPAM mode with kube-proxy replacement enabled (legacy iptables packet routing is prohibited). On **EKS Auto Mode** clusters (where AWS manages the node CNI and does not permit replacing the data-plane CNI), retain the managed **Amazon VPC CNI** with native eBPF network policies and native Gateway API ALB routing, layering VPC Lattice for cross-VPC east-west mesh.
 - **S3-EXPRESS-ZONE-LOCK**: Low-latency AI model weight storage and high-throughput checkpointing must leverage S3 Express One Zone with single-digit millisecond latency.
 - **MACIE-PII-SCAN-LOCK**: All public-facing S3 buckets must be enrolled in automated Amazon Macie sensitive data discovery to detect unencrypted PII leaks.
-- **AWS-CURRENCY-LOCK**: (TRACE LOCK / UNCERTAINTY LOCK) infrastructure baselines must pin current-generation, generally available AWS services and silicon — Graviton5, Trainium3 (trn3), Crossplane v2.4+ (namespaced Composite Resources; the separate Claim type is deprecated), OpenTofu v1.13+, Karpenter v1.x behind EKS Auto Mode by default — and re-validate the baseline quarterly against AWS release announcements; provisioning previous-generation defaults (Graviton4, Trainium2, Crossplane v1.x, OpenTofu older than 1.12) without a documented regional or compatibility exception fails review.
+- **AWS-CURRENCY-LOCK**: (TRACE LOCK / UNCERTAINTY LOCK) infrastructure baselines must pin current-generation, generally available AWS services and silicon — Graviton5 (with Nitro v7 expansions), Trainium3 (trn3) / Trainium3SR, Crossplane v2.4+ (`v2.5.0` latest; namespaced Composite Resources; the separate Claim type is deprecated), OpenTofu v1.13+ (`v1.13.11` with `use_lockfile = true`), and Karpenter v1.x behind EKS Auto Mode by default — and re-validate the baseline quarterly against AWS release announcements; provisioning previous-generation defaults (Graviton4, Trainium2, Crossplane v1.x, OpenTofu older than 1.12) without a documented regional or compatibility exception fails review.
 
 ## Skill Toolbox
 
@@ -194,6 +194,7 @@ Contracts owned by other roles — do not author these as AWS Engineer:
 
 ### Supporting Skills (use when collaborating)
 
+- `deploy-aws-eks-workloads`
 - `system-design`
 - `security-audit`
 - `manage-secrets`
@@ -352,4 +353,4 @@ For exhaustive 2026–2027 SOTA verification criteria across all 16 architectura
 - authoritative machine handoff contract `contracts/schemas/aws-infra-spec.json` emitted and validated against schema with exit code 0 for downstream DevOps Engineer consumption
 - OWASP ASI Top 10 (2026) and AST10 skill security boundaries verified fail-closed with zero lethal trifecta combinations
 
-Last updated: 2026-10-25
+Last updated: 2026-12-09

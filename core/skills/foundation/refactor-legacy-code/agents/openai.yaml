@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refactor Legacy Code"
+  short_description: "Safely refactor tightly coupled legacy modules"
+  default_prompt: "Use $refactor-legacy-code to establish characterization tests and incrementally refactor legacy code with zero behavior regressions."
+policy:
+  allow_implicit_invocation: true

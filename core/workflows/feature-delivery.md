@@ -43,13 +43,13 @@ Author automated verification tests strictly against the frozen specification pr
 
 #### 3. Implementation (Green Stage)
 
-Role: **Backend Developer**, **Frontend Developer**
+Role: **Backend Developer**, **Frontend Developer**, **3D Graphics Engineer**
 
 Use skill: `commit-code`
 
 Implement the minimal deterministic code necessary to satisfy the failing tests:
 
-- Write targeted business logic and component code until all Red tests transition to PASS (Green Gate).
+- Write targeted business logic, UI, and 3D WebGPU/Three.js scene slices (`render-webgl-threejs`, verifying VRAM disposal and `implementation-result.json` when 3D is in scope) until all Red tests transition to PASS (Green Gate).
 - Follow anti-vibe-slop principles: avoid redundant wrappers, unneeded dependencies, or hallucinated edge-case workarounds.
 - Perform safe refactoring while ensuring all tests continue passing without regression.
 - Maintain contract immutability: do not alter frozen schemas to accommodate convenient shortcuts.

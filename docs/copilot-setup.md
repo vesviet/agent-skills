@@ -9,7 +9,7 @@ cp .github/copilot-instructions.md /path/to/your/project/.github/copilot-instruc
 cp AGENTS.md /path/to/your/project/AGENTS.md
 
 # Install scoped skills into project .github/skills
-npx --yes @vesviet/agent-skills@6.3.0 install --path /path/to/your/project/.github/skills --preset review
+npx --yes @vesviet/agent-skills@6.3.1 install --path /path/to/your/project/.github/skills --preset review
 ```
 
 ## Detailed Steps

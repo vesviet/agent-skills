@@ -7,7 +7,7 @@
 cp AGENTS.md /path/to/your/project/AGENTS.md
 
 # Install scoped skills into Windsurf workspace rules/skills directory
-npx --yes @vesviet/agent-skills@6.3.0 install --path /path/to/your/project/.windsurf/skills --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.1 install --path /path/to/your/project/.windsurf/skills --preset backend-api
 ```
 
 ## Detailed Steps

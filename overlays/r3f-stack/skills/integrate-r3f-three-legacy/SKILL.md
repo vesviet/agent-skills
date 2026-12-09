@@ -28,7 +28,7 @@ Use this skill when a 3D frontend mixes React Three Fiber with older imperative 
 
 When AI tools generate R3F components or Three.js bridge code, apply these additional checks:
 
-- **Context ownership & R3F v9 alignment:** verify that AI-generated R3F components use `useThree()` context correctly (`state.renderer` in R3F v9, not legacy `state.gl`) and do not create a second `<Canvas>` renderer that conflicts with the active scene context.
+- **Context ownership & R3F v9/v10 alignment:** verify that AI-generated R3F components use `useThree()` context correctly (`state.renderer` in R3F v9, not legacy `state.gl`), separate **R3F v9** (React 19, WebGL default) from **R3F v10 beta** (WebGPU default + `@react-three/fiber/legacy` escape hatch for legacy GLSL `ShaderMaterial`/`onBeforeCompile`), and never spawn a conflicting second `<Canvas>`.
 - **Disposal and cleanup correctness:** AI-generated 3D components frequently omit `useEffect` cleanup or only call `material.dispose()` while leaking textures — verify geometries, materials, **all attached texture maps**, and render targets are disposed on unmount.
 - **Animation frame loop & zero-allocation ownership:** verify `useFrame` callbacks do not accumulate subscriptions across renders, never call React `setState()`, and never allocate `new THREE.Vector3()` / `.clone()` per frame.
 - **Generative 3D asset pipeline gate:** for AI-generated 3D meshes (Meshy AI, Tripo, Rodin), validate polygon density (`<= 10k` triangles per standard interactive prop; `> 50k` requires 3-tier LOD), UV correctness, `NoColorSpace` on normal/ORM maps, and material attribution before integrating into the R3F/Three.js scene.
@@ -152,8 +152,8 @@ Re-check:
 
 When this skill produces a structured handoff, emit:
 
-- **`contracts/schemas/api-contract-spec.json`** when the integration introduces a new public API or props surface that other roles will consume.
-- For human-readable handoff, use the R3F Legacy Integration Brief template in the existing Output Format block.
+- **`contracts/schemas/implementation-result.json`** — primary handoff for 3D R3F/Three.js slice completion (scene/bridge file changes, disposal assertions, and runtime verification).
+- **`contracts/schemas/api-contract-spec.json`** — supplementary contract only when the bridge introduces a new shared props/store interface consumed by Frontend/Backend roles.
 
 Skip structured emission for trivial wrappers that do not cross a role boundary.
 ## Security Guardrails (OWASP ASI)

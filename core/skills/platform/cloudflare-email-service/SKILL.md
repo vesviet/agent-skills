@@ -138,27 +138,21 @@ Read the reference that matches your situation. You don't need all of them.
 
 When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
-- **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
-
-Skip emission for solo refactor work where no downstream handoff is expected.
+- **`contracts/schemas/edge-deployment-spec.json`** — capture `send_email` bindings, verified sending domain, DNS/SPF/DKIM/DMARC records, and rollback plan (`produced_by_role: cloudflare-engineer`).
 
 ## Common Rationalizations
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Start sending prod mail before SPF, DKIM, and DMARC `p=reject` verify." | Major providers reject unauthenticated mail; verify all three DNS records before prod sends. |
+| "Reuse Worker `email`/`replyTo` field names on the REST API endpoint." | REST requires `from.address` and `reply_to`; mixing schemas fails silently or bounces. |
+| "Send newsletter campaigns through Cloudflare Email Service." | Email Service is strictly transactional; bulk marketing traffic belongs on a dedicated ESP. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Sending from an unverified domain or missing SPF/DKIM/DMARC `p=reject` records
+- Calling `message.raw` twice in inbound `email()` handlers without buffering first
+- Mixing REST `address`/`reply_to` with Worker `email`/`replyTo` or hardcoded API tokens
 
 ## Failure Modes
 

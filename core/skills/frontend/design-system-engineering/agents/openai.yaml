@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design System Engineering"
+  short_description: "Engineers Two-Tier OKLCH/DTCG 2025.10 token systems, concentric radii, and APCA contrast tables."
+  default_prompt: "Use $design-system-engineering to architect or audit design tokens and contrast tables."

@@ -1,19 +1,19 @@
 {
   "name": "vesviet-agent-skills",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "owner": {
     "name": "vesviet",
     "url": "https://github.com/vesviet"
   },
   "metadata": {
     "description": "Vesviet Agent-Skills Pack marketplace manifest (40 roles, 199 skills, 29 workflows, 63 data contracts).",
-    "version": "6.3.0"
+    "version": "6.3.1"
   },
   "plugins": [
     {
       "name": "agent-skills",
       "source": "./",
-      "version": "6.3.0",
+      "version": "6.3.1",
       "description": "Portable engineering harness pack with deterministic validators, policy guardrails, and A2A contracts.",
       "category": "engineering",
       "tags": ["agent-skills", "harness", "workflows", "security", "a2a"]

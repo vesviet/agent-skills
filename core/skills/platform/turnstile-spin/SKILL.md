@@ -89,7 +89,8 @@ implementation is in
 
 When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
-- **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
+- **`contracts/schemas/edge-deployment-spec.json`** — for Cloudflare siteverify Worker/Pages/Static Assets deployments (`produced_by_role: cloudflare-engineer`; prefer `wrangler.jsonc` over legacy `templates/worker/wrangler.toml`).
+- **`contracts/schemas/deployment-plan.json`** — when multi-cloud/non-Cloudflare deployment orchestration requires `infrastructure_changes[]`, `config_updates[]`, and `validation_run`.
 
 Skip emission for solo refactor work where no downstream handoff is expected.
 

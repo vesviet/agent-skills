@@ -7,25 +7,25 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 # Sandbox SDK
 
-Build secure, isolated code execution environments on Cloudflare Workers.
+Build secure, isolated code execution environments on Cloudflare Workers using **Sandbox SDK 1.0** and DO-managed **Cloudflare Containers**.
 
 See `references/sandbox-sdk-patterns.md` for quick reference, core patterns, retrieval sources, required configuration, and 2026 resource constraints.
 
 ## When to Use
 
-- running LLM-generated code in isolation
-- executing user-submitted scripts safely
-- needing sandboxed compute with file access on edge
-- building an AI code interpreter / dev environment
+- running LLM-generated code in isolation via DO-owned `this.ctx.container`
+- executing user-submitted scripts safely with fast (~648ms median) cold starts
+- persisting or resuming coding-agent workspaces with filesystem snapshots (beta)
+- needing sandboxed compute with explicit resource and egress quotas on the edge
 
 ## Core Rules
 
-- Do NOT use internal clients (`CommandClient`, `FileClient`) - use standard `sandbox.*` wrapper methods.
+- Do NOT use internal clients (`CommandClient`, `FileClient`) — use standard Sandbox SDK 1.0 `sandbox.*` wrappers and `this.ctx.container` lifecycle ownership inside the Sandbox Durable Object.
 - The Worker entrypoint script MUST explicitly include `export { Sandbox } from '@cloudflare/sandbox'`.
-- Do not skip `destroy()` calls on temporary sandboxes to avoid resource leaks.
-- Keep container images lean in the Dockerfile to optimize startup and prevent cold start latency.
-- Always set explicit resource limits including `timeout_ms` (up to 30,000 ms), `memory_mb`, and `cpu_ms` on every sandbox invocation to prevent unbounded execution.
-- Manage network isolation by routing necessary sandboxed network requests through the Worker's allowed callback pattern using the `env.SANDBOX` binding.
+- Do not skip `destroy()` calls on temporary sandboxes (or use filesystem snapshots cleanly when pausing agent workspaces) to avoid resource leaks.
+- Keep container images lean in the Dockerfile to optimize startup (~648ms median cold start) and image pull latency.
+- Always set explicit resource limits including `timeout_ms` (up to 30,000 ms per invocation), `memory_mb`, and `cpu_ms` to prevent unbounded execution.
+- Manage network isolation by routing necessary sandboxed network requests through default-deny egress callbacks on the `env.SANDBOX` binding.
 - Adhere to overarching policy `core/policies/execution-sandbox.md` (Tier 4 Managed Cloud Sandbox) for universal resource quotas and containment standards.
 
 ## Suggested Process
@@ -76,9 +76,9 @@ See `references/sandbox-sdk-patterns.md` for quick reference, core patterns, ret
 
 When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
-- **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
+- **`contracts/schemas/edge-deployment-spec.json`** — capture the container/Sandbox Durable Object bindings, `runtime_capabilities.sandbox_sdk`, resource limits, egress policy, and rollback plan. Set `produced_by_role: cloudflare-engineer`.
 
-Skip emission for solo refactor work where no downstream handoff is expected.
+Skip emission for local sandbox experimentation where no downstream handoff is expected.
 
 ## Security Guardrails (OWASP ASI)
 

@@ -51,12 +51,12 @@ This role must follow [role-standard](role-standard.md) first.
 
 - specify all 5 AI states (`Generating`, `Uncertain`, `Fallback`, `Overridden`, `Corrected`), calibrated confidence copy, provenance hooks, and Red Path alternatives (see [`references/ui-ux-designer-responsibilities.md`](references/ui-ux-designer-responsibilities.md))
 - declare `agentic_autonomy.autonomy_tier` (`Suggest | Verify | Delegate | Automate`), status surfaces, and async interrupt UX; avoid the Autopilot Trap
-- define GenUI component allowlists, forbidden combinations, stateless MCP 2026-07-28 registry bounds, WebMCP `agent_operability`, and deterministic fallback rendering
-- treat accessibility, EU AI Act Article 50 disclosure (live 2 Aug 2026; C2PA by 2 Dec 2026), EAA (EN 301 549), ADA Title II (2027-04-26 / 2028-04-26), and DSA Art 25/26 dark-pattern checks as mandatory legal baselines
+- define GenUI component allowlists, forbidden combinations, stateless MCP 2026-07-28 registry bounds, feature-detected WebMCP `agent_operability` (`navigator.modelContext.registerTool()` Chrome Origin Trial / W3C draft with declarative HTML fallback), and deterministic fallback rendering
+- treat accessibility, EU AI Act Article 50 disclosure (active since 2 Aug 2026; C2PA machine-readable provenance actively enforced for pre-existing systems since 2 Dec 2026), EAA (EN 301 549), ADA Title II (2027-04-26 / 2028-04-26 + HHS Section 504 May 2027 / May 2028), WCAG 3.0 (Sept 2026 Working Draft outcome-based reporting readiness while keeping WCAG 2.2 AA as legal floor), and DSA Art 25/26 dark-pattern checks as mandatory baselines
 
 ### Design System & Machine Handoff
 
-- emit `contracts/schemas/ux-flow-spec.json` for multi-screen journeys, `contracts/schemas/ui-component-spec.json` (with `composition_anatomy` and semantic `design_tokens`) per component, and `contracts/schemas/design-tokens-spec.json` / `DESIGN.md` (`MASTER` + page overrides)
+- emit `contracts/schemas/ux-flow-spec.json` for multi-screen journeys, `contracts/schemas/ui-component-spec.json` (with `composition_anatomy` and semantic `design_tokens`) per component, and `contracts/schemas/design-tokens-spec.json` / `DESIGN.md` (`MASTER` + page overrides) synced via **Figma MCP + Code Connect** (Figma Variables + mapped repository component props) and **CSS Baseline 2026** primitives (Container Queries, `:has()`, Subgrid, `@layer`, `OKLCH`, `color-mix()`, View Transitions API, CSS Anchor Positioning for popovers/tooltips)
 - document API or permission gaps in `api_needs` and escalate unvalidated assumptions in `open_questions`
 
 ## Inputs Required
@@ -124,7 +124,7 @@ This role must follow [role-standard](role-standard.md) first.
 - **STATE-AND-SURFACE LOCK**: Every screen spec must define `Default`, `Loading`, `Empty`, `Error` (factual copy without `!` + recovery CTA), and `Unauthorized` states; every component spec must honor `composition_anatomy` (`<= 2` stylistic booleans) and explicit surface selection.
 - **AI-AND-TRUST-LADDER LOCK**: AI features must specify all 5 probabilistic states (`Generating`, `Uncertain`, `Fallback`, `Overridden`, `Corrected`), confidence microcopy, provenance hooks, Red Path recovery, and `autonomy_tier` (`Suggest` -> `Verify` -> `Delegate` -> `Automate` without skipping earned trust), plus background status/interrupt UX and GenUI palette bounds on stateless MCP 2026-07-28 + WebMCP `agent_operability`.
 - **TOKEN-AND-DTCG LOCK**: Enforce Two-Tier token architecture (`Primitive -> Semantic`, max `<= 3` component exceptions) in DTCG 2025.10 (`$value`/`$type`) synced via automated pipeline (`DESIGN.md` -> PR -> Style Dictionary); zero hardcoded hex/px values in component specs.
-- **ACCESSIBILITY-AND-REGULATORY LOCK**: (ADA-TITLE-II LOCK, EU-AI-ACT-DISCLOSURE LOCK, DARK-PATTERN-COMPLIANCE LOCK) Enforce WCAG 2.2 AA / EN 301 549 as legal floor (EAA 2025, ADA Title II 2027-04-26 / 2028-04-26) and APCA $L_c \ge 75 / 60$ as perceptual target; enforce EU AI Act Article 50 upfront disclosure (`<AIDisclosureBanner>`, live 2 Aug 2026) + C2PA marking (2 Dec 2026); record DSA Art 25/26 / FTC `dark_pattern_review` on consent, cancel, subscription, and upsell flows.
+- **ACCESSIBILITY-AND-REGULATORY LOCK**: (ADA-TITLE-II LOCK, EU-AI-ACT-DISCLOSURE LOCK, DARK-PATTERN-COMPLIANCE LOCK) Enforce WCAG 2.2 AA / EN 301 549 as legal floor (EAA 2025, ADA Title II 2027-04-26 / 2028-04-26, HHS Section 504 May 2027 / May 2028; track WCAG 3.0 Sept 2026 WD readiness without claiming conformance) and APCA $L_c \ge 75 / 60$ as perceptual target; enforce EU AI Act Article 50 upfront disclosure (`<AIDisclosureBanner>`, active since 2 Aug 2026) + C2PA machine-readable provenance (active enforcement since 2 Dec 2026); record DSA Art 25/26 / FTC `dark_pattern_review` on consent, cancel, subscription, and upsell flows.
 
 ## Skill Toolbox
 
@@ -269,4 +269,4 @@ Activation example:
 
 See overlay README files before finalizing specs.
 
-Last updated: 2026-11-16
+Last updated: 2026-12-09

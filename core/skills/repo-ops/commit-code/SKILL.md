@@ -49,15 +49,16 @@ Skip emission for single-commit local changes that do not cross a role boundary.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
-| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+| "Only comments or docs changed, so skip re-running local lint/tests before committing." | Stale builds and broken doc/contract references still slip in; always run full local verification before preparing a commit. |
+| "Commit approval implies we should `git push` and tag the release too." | Commit, push, tag, and publish are separate irreversible gates requiring explicit user confirmation per action. |
+| "Hand-tweak the generated index or commit `.dev.vars` temporarily for this deploy." | Hand-editing generated outputs causes immediate regeneration drift and committing local env files exposes secrets. |
 
 ## Red Flags
 
-- Rubber-stamp code reviews
-- Non-conventional commit messages
-- Missing service navigation context
-- No troubleshooting runbooks
+- Creating a commit, push, or tag without explicit in-session user approval
+- Committing with skipped/failing local lint, tests, or builds
+- Staging `.env`, `.dev.vars`, uncleaned scratch files, or high-entropy secrets
+- Hand-editing generated files or leaving AI/internal workflow chatter in commit messages
 
 ## Failure Modes
 

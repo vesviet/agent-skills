@@ -24,7 +24,7 @@ See `references/mcp-configuration-patterns.md` for 2026 production patterns, ext
 - **Multi-Tenant Scoping**: Enforce strict tenant isolation by routing all tool requests through a validation layer that decodes tenant-scoped JWTs and applies gateway-level rate limiting.
 - Validate the server card against the current MCP spec revision before deploy; reject schema-drifted cards (OWASP ASI04)
 - Treat every tool request as untrusted: re-validate the JWT, the tenant scope, and the tool manifest at every invocation; never trust cached identity (OWASP ASI03 / ASI07)
-- After the 2026-07-28 migration, every request must carry `_meta.protocol_version` and the `MCP-Protocol-Version` header; reject requests that omit them
+- After the 2026-07-28 migration, every request must carry `_meta["io.modelcontextprotocol/protocolVersion"]`, `_meta["io.modelcontextprotocol/clientCapabilities"]`, and the `MCP-Protocol-Version` header; reject requests that omit them
 - The `initialize`/`initialized` handshake and `Mcp-Session-Id` no longer exist in the core path: implement the mandatory **`server/discover`** RPC (returns supported versions, capabilities, identity) and rely on `_meta` per-request negotiation; servers needing cross-call state must mint **explicit state handles** passed as ordinary tool arguments (SEP-2567) — never implicit sessions
 - Replace `resources/subscribe` with **`subscriptions/listen`**; implement **MRTR** (Multi-Round-Trip Requests): server-initiated interactions return `resultType: "complete" | "input_required"` instead of server-initiated requests
 - Do not build on deprecated features (12-month removal windows per SEP-2596): Roots, Sampling, Logging, HTTP+SSE transport, RFC 7591 Dynamic Client Registration, the `iss` parameter, JSON Schema 2020-12, and OTel trace propagation — pass paths via tool params/resources, call LLM APIs directly, log via stderr/OTel out-of-band
@@ -95,23 +95,23 @@ Skip emission for trivial local edits that do not cross a role boundary.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Keep `McpAgent` sessions and `Mcp-Session-Id` sticky headers instead of migrating." | MCP `2026-07-28` requires stateless HTTP, `server/discover`, and explicit SEP-2567 state handles. |
+| "Serve only `/.well-known/mcp/server-card.json` and omit the extension path." | Serve both `/.well-known/mcp-server-card` and `/.well-known/mcp/server-card.json` consistently. |
+| "Skip OAuth 2.1 PKCE and CIMD (`clientIdMetadataDocumentEnabled`) for internal MCP tools." | Public/edge HTTP MCP servers require OAuth 2.1 PKCE and CIMD ahead of DCR removal. |
+| "Call `navigator.modelContext.provideContext()` directly without feature-detection." | WebMCP is experimental; feature-detect first and mount safely in the global root layout. |
+| "Log full tool inputs and outputs in Worker logs to speed up debugging." | Classify outputs with `data-classification.yaml` and redact PII/restricted fields before logging. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Requests missing `_meta["io.modelcontextprotocol/protocolVersion"]` or `MCP-Protocol-Version`
+- Stateful `initialize` / `Mcp-Session-Id` assumptions or deprecated `resources/subscribe`
+- Static shared tokens or missing OAuth 2.1 PKCE / CIMD configuration in Server Cards
+- Missing `server/discover` RPC handler or shadow unregistered MCP endpoints
+- Unredacted tool arguments or tenant data leaking across JWT tenant boundaries
 
 ## Failure Modes
 
-- **Stale `mcp_version`**: the server card lists an old MCP revision after the 2026-07-28 migration. Mitigation: bump `mcp_version` in the same change that adopts the stateless request shape; CI must reject cards that lack `_meta` or `MCP-Protocol-Version`.
+- **Stale `mcp_version`**: the server card lists an old MCP revision after the 2026-07-28 migration. Mitigation: bump `mcp_version` in the same change that adopts the stateless request shape; CI must reject cards that lack `_meta["io.modelcontextprotocol/protocolVersion"]` or `MCP-Protocol-Version`.
 - **Server Card path confusion**: the served path does not match the extension. Mitigation: serve both `/.well-known/mcp-server-card` (extension) and `/.well-known/mcp/server-card.json` (compatibility); never serve only one.
 - **WebMCP component missing on some routes**: the provider is mounted on a sub-layout and skips others. Mitigation: mount in the global root layout; verify on every route via e2e test.
 - **Tenant leak**: a tool request is served against the wrong tenant context. Mitigation: decode the JWT at the gateway and inject tenant context into every downstream call; never derive tenant from URL path alone.

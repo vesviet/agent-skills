@@ -72,15 +72,15 @@ Structure service overviews as: 1) Service purpose, 2) Entrypoints & primary flo
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Code review is a formality" | Review-code requires evidence-based findings; review-service for service-level. |
-| "Commit messages don't matter" | Commit-code with conventional commits; navigate-service for context. |
+| "Assume standard `controllers/` + `models/` layout and start editing right away." | Repository boundaries vary widely; unmapped edits break hidden entrypoints, consumers, or shared contracts. |
+| "Trust the AI code search summary without opening the underlying handler file." | AI navigation tools can misattribute call sites; verify every symbol and entrypoint directly in source before recording facts. |
+| "Record unverified runtime behavior as a confirmed fact so planning moves faster." | Mixing assumptions with verified facts corrupts downstream architecture and bug-fix plans. |
 
 ## Red Flags
 
-- Rubber-stamp code reviews
-- Non-conventional commit messages
-- Missing service navigation context
-- No troubleshooting runbooks
+- Editing files before mapping service boundaries, entrypoints, and persistence dependencies
+- Trusting AI search locations without verifying exact symbols in source files
+- Recording unverified guesses as confirmed facts or leaking secret values into service maps
 
 ## Failure Modes
 

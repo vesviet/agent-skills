@@ -81,6 +81,34 @@
         "vpc_lattice_sn_id": {
           "type": "string",
           "description": "VPC Lattice Service Network identifier."
+        },
+        "eks_auto_mode_enabled": {
+          "type": "boolean",
+          "description": "Whether AWS EKS Auto Mode is enabled on the cluster."
+        },
+        "cni_mode": {
+          "type": "string",
+          "enum": [
+            "aws_vpc_cni_auto_mode",
+            "cilium_eni_ebpf",
+            "aws_vpc_cni_standard"
+          ],
+          "description": "Active cluster CNI architecture (Auto Mode uses managed VPC CNI; self-managed/hybrid uses Cilium ENI)."
+        },
+        "aurora_dsql_cluster_arn": {
+          "type": "string",
+          "description": "Amazon Aurora DSQL cluster ARN when distributed SQL is provisioned."
+        },
+        "bedrock_privatelink_endpoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "PrivateLink VPC endpoint IDs for Amazon Bedrock isolation."
+        },
+        "bedrock_agentcore_runtime_arn": {
+          "type": "string",
+          "description": "Amazon Bedrock AgentCore runtime ARN when production agents are hosted."
         }
       },
       "required": [
@@ -179,6 +207,14 @@
         "module_path": {
           "type": "string",
           "description": "Relative module path within the repository."
+        },
+        "state_locking": {
+          "type": "string",
+          "enum": [
+            "s3_use_lockfile",
+            "dynamodb_table"
+          ],
+          "description": "Remote S3 state locking mechanism (s3_use_lockfile preferred on OpenTofu 1.13+)."
         }
       }
     }
@@ -210,6 +246,8 @@
         "eks_cluster_name": "prod-us-east-1-cluster",
         "eks_cluster_endpoint": "https://A1B2C3D4E5F6G7H8I9J0.gr7.us-east-1.eks.amazonaws.com",
         "eks_pod_identity_enabled": true,
+        "eks_auto_mode_enabled": true,
+        "cni_mode": "aws_vpc_cni_auto_mode",
         "ecr_repository_uris": {
           "checkout_service": "123456789012.dkr.ecr.us-east-1.amazonaws.com/checkout-service"
         },
@@ -238,10 +276,11 @@
       },
       "iac_reference": {
         "engine": "opentofu",
-        "version": "1.8.2",
+        "version": "1.13.11",
         "state_encryption": "aws_kms",
         "repository": "github.com/org/aws-infrastructure",
-        "module_path": "modules/eks-cluster"
+        "module_path": "modules/eks-cluster",
+        "state_locking": "s3_use_lockfile"
       }
     }
   ]

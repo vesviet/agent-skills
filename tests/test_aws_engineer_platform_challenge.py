@@ -311,7 +311,7 @@ class TestAWSEngineerRoleInvariants(unittest.TestCase):
     def test_06_footer_maintenance_date(self):
         """Role must have authoritative maintenance date."""
         self.assertTrue(
-            "Last updated: 2026-10-05" in self.role_content or "Last updated: 2026-10-17" in self.role_content or "Last updated: 2026-10-25" in self.role_content
+            "Last updated: 2026-12-09" in self.role_content or "Last updated: 2026-10-25" in self.role_content
         )
 
 
@@ -482,6 +482,41 @@ class TestAWSEngineerModernization202610(unittest.TestCase):
         self.assertIn("### 16. 2026-10 Modernization Gates", self.checklist)
         for gate in ("Silicon-Currency Gate", "Crossplane-2.x Gate", "OpenTofu-1.13 Gate", "Auto-Mode-Aware Autoscaling Gate", "Bedrock-AgentCore Gate", "Aurora-DSQL Gate"):
             self.assertIn(gate, self.checklist)
+
+
+class TestAWSEngineerModernization202612(unittest.TestCase):
+    """2026-12 re:Invent & Architecture Reconciliation gates (Auto Mode vs Cilium, S3 use_lockfile, S3 Tables/Files, Bedrock Gateway)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.role = (ROLES_DIR / "aws-engineer.md").read_text(encoding="utf-8")
+        cls.checklist = (ROLES_DIR / "references" / "aws-engineer-review-checklist.md").read_text(encoding="utf-8")
+        cls.skill = (SKILLS_DIR / "platform" / "aws-infrastructure" / "SKILL.md").read_text(encoding="utf-8")
+        cls.eks_skill = (SKILLS_DIR / "platform" / "deploy-aws-eks-workloads" / "SKILL.md").read_text(encoding="utf-8")
+        cls.schema = json.loads((CONTRACTS_DIR / "aws-infra-spec.json").read_text(encoding="utf-8"))
+
+    def test_01_auto_mode_vs_cilium_reconciled(self):
+        self.assertIn("Amazon VPC CNI", self.role)
+        self.assertIn("EKS Auto Mode", self.role)
+        self.assertIn("CILIUM-EBPF-ENI-LOCK", self.role)
+        self.assertIn("Auto-Mode-vs-Cilium Reconciliation Gate", self.checklist)
+
+    def test_02_opentofu_native_s3_lockfile_and_schema_version(self):
+        self.assertIn("use_lockfile = true", self.role)
+        self.assertIn("use_lockfile = true", self.checklist)
+        self.assertIn("use_lockfile = true", self.skill)
+        ver = self.schema["examples"][0]["iac_reference"]["version"]
+        self.assertTrue(ver.startswith("1.13"), f"Expected OpenTofu 1.13+ in schema example, got {ver}")
+
+    def test_03_reinvent_2026_additions_and_eks_skill_currency(self):
+        self.assertIn("### 17. 2026-12 re:Invent & Architecture Reconciliation Gates", self.checklist)
+        self.assertIn("Bedrock Gateway", self.role)
+        self.assertIn("PutRows", self.role)
+        self.assertIn("S3 Files", self.role)
+        self.assertIn("Trainium3SR", self.role)
+        self.assertIn("Graviton5", self.eks_skill)
+        self.assertNotIn("Graviton4 (c8g, m8g)", self.eks_skill)
+        self.assertNotIn("trn2", self.eks_skill)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
   "name": "agent-skills-pack",
   "description": "Agent Skills Pack — multi-role engineering skill pack for AI-assisted delivery",
   "url": "pack://agent-skills",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -58,7 +58,7 @@
     {
       "id": "cloudflare-engineer",
       "name": "Cloudflare Engineer",
-      "description": "own Cloudflare edge delivery — Wrangler, Pages/Workers deploy paths, runtime bindings, DNS/cache/Turnstile configuration"
+      "description": "own Cloudflare edge delivery — Wrangler v4, **Workers + Static Assets** (sole greenfield target; legacy Pages maintenanc"
     },
     {
       "id": "content-manager",

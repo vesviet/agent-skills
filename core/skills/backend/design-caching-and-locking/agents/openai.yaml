@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design Caching and Locking"
+  short_description: "Design Redis Lua fencing locks and stampede guards"
+  default_prompt: "Use $design-caching-and-locking to implement Redis Lua fencing-token locks, singleflight/XFetch anti-stampede caching, and hot-key mitigation."
+policy:
+  allow_implicit_invocation: true

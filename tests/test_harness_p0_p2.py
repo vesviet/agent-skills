@@ -136,7 +136,7 @@ class TestHarnessEngineeringP0P2(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
             if "--format" in extra:
                 report = json.loads(res.stdout)
-                self.assertEqual(report["total_scenarios"], 35)
+                self.assertGreaterEqual(report["total_scenarios"], 37)
                 self.assertTrue(report["passed"])
 
         # Replay test using all 35 validated scenarios with compliant vs rationalizing records

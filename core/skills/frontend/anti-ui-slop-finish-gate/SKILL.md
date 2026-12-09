@@ -144,11 +144,10 @@ Invoke structured critique actions before issuing sign-off:
 
 ## Red Flags
 
-
-- **Visual layout looks clean, so copy placeholders can wait** — Run `lint_copy_slop
-- **Friendly exclamation points make errors feel warmer** — Replace `"Oops!
-- **Mobile 375px looks fine; skip 320px and 200% zoom** — Test 320px width and 200% browser zoom
-- **Do another 4 polish passes just in case** — Cap self-QA revisions at 2 passes and evaluate objectively against all 6 states and 13 triggers
+- Placeholder copy (`Lorem ipsum`, `TBD`, `UNREVIEWED`) or exclamation-point error spam (`Oops!`) failing `lint_copy_slop.py`
+- Missing `empty`, `loading`, `error`, `hover`, `active`, or `focus-visible` interaction state coverage
+- Unchecked `320px` horizontal overflow, `200%` browser zoom clipping, or APCA contrast below $L_c 75 / 60$
+- Fabricated SVG swirl logos, fake testimonials, or ungrounded precision stats bypassing the 2-pass self-QA cap
 
 
 ## Security Guardrails (OWASP ASI)
@@ -163,3 +162,4 @@ Invoke structured critique actions before issuing sign-off:
 - **design-system-engineering**: Token formulas and perceptual color scales.
 - **frontend-micro-polish**: Optical padding offsets and micro-interactions.
 - **accessibility-review**: WCAG AA/AAA audit and assistive tech verification.
+- Companion script: `scripts/lint_copy_slop.py` (`--self-test`)

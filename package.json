@@ -1,6 +1,6 @@
 {
   "name": "@vesviet/agent-skills",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "description": "Engineering skill pack for AI-assisted delivery: 199 skills, 40 roles, 29 workflows, 63 data contracts, with a cross-platform CLI to install skills into your agent platform.",
   "license": "Apache-2.0",
   "type": "module",

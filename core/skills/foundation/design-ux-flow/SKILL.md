@@ -33,7 +33,7 @@ Use this skill with the **UI/UX Designer** role when user-facing behavior must b
 - select interaction surfaces deliberately (**Inline** vs **Popover** vs **Drawer/Sheet** vs **Modal Dialog** vs **Dedicated Route**) and serialize filter, tab, pagination, and drawer state into URL query params (`URL-as-state`)
 - specify composition-ready component contracts (`composition_anatomy`: compound subcomponents `Root/Trigger/Content`, slots, explicit variants, `<= 2` stylistic booleans) aligned with `component-composition`
 - use Figma Variables (linked to DTCG Design Tokens Format Module 2025.10 tokens via Tokens Studio, `$value`/`$type` syntax) OR an `interactive-component-workbench` scratch route to validate dynamic real-data states (long names, empty states, errors); require an interactive prototype or workbench verification for any flow with more than 2 screens
-- design dual-audience operability when AI agents operate the UI alongside human users: declare `agent_operability` (agent entry points, machine-readable affordances, agent courtesy rules) in ux-flow-spec.json (Agents-as-Users, NN/g 2026)
+- design dual-audience operability when AI agents operate the UI alongside human users: declare `agent_operability` (feature-detected WebMCP `navigator.modelContext.registerTool()` entry points, machine-readable affordances, agent courtesy rules, and EU AI Act Article 50 + C2PA 2 Dec 2026 provenance markers when AI media applies) in ux-flow-spec.json (Agents-as-Users, NN/g 2026)
 - run a dark-pattern compliance review on every flow: check nagging, obstruction, sneaking, forced action, confirmshaming, and trick questions against DSA Art 25/26 and FTC standards; record findings in ux-flow-spec.json `dark_pattern_review`
 
 
@@ -134,5 +134,5 @@ Skip emission for low-fidelity conceptual sketches prior to UX alignment.
 ### 2026: Agent UX and Prototyping
 
 - **Agent UX flow patterns:** When the agent IS the primary actor (not the user), design for delegation confirmation screens, agent progress indicators, and recoverable interrupt states. Users need to understand what the agent is doing and be able to stop it at any point.
-- **Figma Variables for flow prototyping:** Use Figma Variables (number/string/color types) to simulate dynamic data in prototypes — avoid static placeholder text. Show real-data states (long names, empty states, error messages) in the prototype before implementation.
+- **Figma Variables & MCP Code Connect**: Use Figma Variables (DTCG 2025.10 tokens) and Figma MCP + Code Connect prop mappings alongside interactive prototypes to test dynamic states (long names, empty states, validation errors) before handoff.
 - **Progressive disclosure in flow design:** Reveal complexity in stages. The first action should be obvious with no learning curve. Advanced options should appear contextually after the primary action is taken. Apply this pattern for all flows with more than 3 user decisions.

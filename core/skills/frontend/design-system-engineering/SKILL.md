@@ -91,11 +91,9 @@ Engineer scalable design token architectures, calculate concentric border radii 
 
 ## Output Contracts
 
-When producing design system specifications, emit `contracts/schemas/ui-component-spec.json`:
-- `component_name`: Semantic name of the design system component or token group.
-- `props`: Defined variant axes (density, emphasis, color mode).
-- `tokens`: Validated semantic token mappings (Tier 2 tokens only).
-- `accessibility`: APCA contrast ratings ($L_c$) and concentric radius formulas verified.
+When producing design system specifications, emit:
+- **`contracts/schemas/design-tokens-spec.json`**: Authoritative Two-Tier OKLCH DTCG `2025.10` token set (`spec_id`, `tier_architecture`, `dtcg_format`, `color_palette`, `typography_hierarchy`, `border_radii`, `spacing_units`, `elevation_shadows`, `compliance_checks`).
+- **`contracts/schemas/ui-component-spec.json`**: Component-level semantic token bindings (`component_name`, `props`, `tokens`, `accessibility` APCA $L_c$ & concentric radius checks).
 
 ## Common Rationalizations
 

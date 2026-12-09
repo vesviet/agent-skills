@@ -4,7 +4,7 @@
 
 ```bash
 # Install scoped skills into ~/.kiro/skills (or project-local .kiro/skills)
-npx --yes @vesviet/agent-skills@6.3.0 install --path ~/.kiro/skills --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.1 install --path ~/.kiro/skills --preset backend-api
 
 # Copy existing Kiro steering file from this repository
 mkdir -p /path/to/your/project/.kiro/steering

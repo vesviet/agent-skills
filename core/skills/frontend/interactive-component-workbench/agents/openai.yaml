@@ -1,0 +1,6 @@
+interface:
+  display_name: "Interactive Component Workbench"
+  short_description: "Build scratch-route multi-state UI workbenches"
+  default_prompt: "Use $interactive-component-workbench to create an isolated scratch-route workbench with URL search-param state and variant switchers."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Frontend Micro Polish"
+  short_description: "Apply micro-typography, optical padding, and tap craft"
+  default_prompt: "Use $frontend-micro-polish to apply optical icon offsets, 16px mobile input zoom guards, unitless leading, and 3-layer elevation shadows."
+policy:
+  allow_implicit_invocation: true

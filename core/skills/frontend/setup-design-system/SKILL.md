@@ -58,19 +58,18 @@ Skip emission for solo design system experiments that do not cross a role bounda
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Keep `tailwind.config.js` alongside `@theme` during migration." | Maintaining dual config sources splits token precedence and breaks Tailwind v4 CSS-first builds. |
+| "Add `dark:bg-slate-900` directly in components — faster than token aliases." | Manual `dark:` overrides diverge from `:root`/`.dark` semantic variables and break theme switching. |
+| "Raw hex codes and `--color-blue-500` are fine for one-off surfaces." | Hardcoded primitives bypass OKLCH perceptual lightness guarantees and WCAG AA contrast validation. |
+| "Drop the generated v0/Copilot component straight into the app — it looks clean." | Unvetted GenUI markup ships shadow CSS leakage, wrong tokens, and broken ARIA until passing the GenUI gate. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Retaining `tailwind.config.js` in Tailwind v4 CSS-first projects
+- Hardcoded `#hex` / raw `px` values or `--color-blue-500` primitives in component JSX
+- Manual `dark:*` surface utility overrides instead of semantic CSS variable theming
+- Missing W3C DTCG `{ "$value", "$type" }` export or unverified OKLCH/WCAG AA contrast pairs
+- Black-box NPM UI bundles or AI-generated components bypassing the GenUI conformance gate
 
 ## Failure Modes
 

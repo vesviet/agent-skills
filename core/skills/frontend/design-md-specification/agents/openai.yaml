@@ -1,0 +1,4 @@
+interface:
+  display_name: "DESIGN.md Specification"
+  short_description: "Authors machine-readable DESIGN.md master + page-override specs with YAML frontmatter tokens."
+  default_prompt: "Use $design-md-specification to create or audit a machine-readable DESIGN.md specification."

@@ -121,7 +121,8 @@ Tool: Chrome DevTools MCP | Lighthouse | CrUX
 
 When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
-- **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
+- **`contracts/schemas/edge-deployment-spec.json`** — when edge cache/streaming tuning changes Cloudflare Workers routes, `cache_and_security` rules, or speculation rules (`produced_by_role: cloudflare-engineer`).
+- **`contracts/schemas/deployment-plan.json`** — Required fields: `infrastructure_changes[]`, `config_updates[]`, and `validation_run`. Set `produced_by_role` to the emitting role.
 
 Skip emission for solo refactor work where no downstream handoff is expected.
 

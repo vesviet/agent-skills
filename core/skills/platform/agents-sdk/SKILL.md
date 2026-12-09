@@ -44,7 +44,7 @@ Your knowledge of the Agents SDK and Cloudflare runtime APIs may be outdated. **
 
 ## Suggested Process
 
-1. Install `@cloudflare/agents` and configure `wrangler.jsonc` with DO binding and `new_sqlite_classes` migration.
+1. Install `agents` (`npm i agents`; companion UI components live in `@cloudflare/agents-ui`) and configure `wrangler.jsonc` with DO binding and `new_sqlite_classes` migration.
 2. Define the agent class extending `Agent<Env>` or `AIChatAgent<Env>`, implementing schema setup in constructor if needed.
 3. Decorate client-accessible methods with `@callable()` and implement state mutations via `this.setState()` and `this.sql.exec()`.
 4. Implement background tasks or multi-step execution using `this.runFiber()` or `AgentWorkflow`.

@@ -95,19 +95,18 @@ Skip emission for trivial local experiments that do not cross a role boundary.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "`navigator.modelContext` is present in Chromium, so call it directly." | SSR, WebViews, and non-supporting browsers crash without feature detection (`'modelContext' in navigator`) and polyfill guards. |
+| "Use `{ type: 'object' }` for `inputSchema` so the agent has flexibility." | Unspecified schemas cause malformed arguments and goal hijacking; every registered tool needs strict property types, enums, and required fields. |
+| "Put everything in one `runAction` tool with an open action string." | Default-deny action allowlists prevent unauthorized clicks, DOM leaks, and confused-deputy escalations. |
+| "Skip HITL modal confirmations for checkout or account updates to stay frictionless." | Non-idempotent or financial actions executed without explicit fail-closed user approval violate OWASP ASI09. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Calling `navigator.modelContext` without SSR and feature-detection guards
+- Registering tools with empty `{ type: "object" }` schemas or dynamic runtime allowlist widening
+- Exposing HttpOnly cookies, auth tokens, or unsanitized PII inside `provideContext()`
+- Executing payment, deletion, or privilege mutations without fail-closed HITL confirmation
+- Returning raw server stack traces instead of structured JSON error codes
 
 ## Failure Modes
 
@@ -139,4 +138,4 @@ Skip emission for trivial local experiments that do not cross a role boundary.
 - Companion reference: `references/webmcp-architecture-and-hitl-security.md`
 - Companion example: `examples/webmcp-provider-and-hitl-modal.tsx`
 
-Last updated: 2026-11-08
+Last updated: 2026-12-09

@@ -28,6 +28,7 @@ Use this skill to implement, optimize, and audit native view transitions, route-
 - **Apply `default="none"` Discipline**: all named and type-keyed `<ViewTransition>` boundaries must specify `default="none"`, explicitly opting into only the transitions they are intended to handle
 - **Precede DOM Nodes**: in React, `<ViewTransition>` must wrap content *before any DOM nodes* to activate enter/exit transitions; never wrap `<ViewTransition>` inside an un-animated host `<div>`
 - **Enforce Global Uniqueness for Transition Names**: `view-transition-name` (or the `name` prop on `<ViewTransition>`) must be globally unique across active elements; suffix list and entity elements with dynamic IDs (`hero-image-${item.id}`)
+- **View Transitions Level 2 (MPA & Typed Routing)**: for multi-page cross-document transitions, configure `@view-transition { navigation: auto; }` with `:active-view-transition-type(...)` allowlisted transition classes (`nav-forward`, `nav-back`) and reduced-motion suppression
 - **Isolate Persistent Elements**: persistent headers, sidebars, and sticky controls must be pulled out of the `root` transition group by assigning unique `viewTransitionName` identifiers and suppressing their animations
 - **Mandate Reduced Motion Fallback**: every view transition stylesheet must declare an `@media (prefers-reduced-motion: reduce)` block disabling or instant-fading animations
 - detailed recipes, motion tables, and physics specifications: [`references/view-transitions-and-motion-specs.md`](references/view-transitions-and-motion-specs.md) and [`../ui-ux-designer-anti-slop-standards.md`](../ui-ux-designer-anti-slop-standards.md)
@@ -73,25 +74,25 @@ Measure Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS) under 
 - [ ] harmonic spring physics: mass 1.0, damping 0.75-0.85
 - [ ] single smooth-scroll engine (Lenis or native CSS) — not both
 - [ ] security: `view-transition-name` sanitized; transition types allowlisted
+- [ ] MPA cross-document transitions (Level 2) declare `@view-transition { navigation: auto; }` and allowlisted `:active-view-transition-type(...)` rules
 - [ ] `performance-audit.json` and `implementation-result.json` emitted and validated
 
 ## Common Rationalizations
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Animate `width` and `height` during card morphs for an exact fit." | Layout-geometry animations force reflows on every frame and break 60fps / INP (< 200ms) budgets. |
+| "Leave `<ViewTransition>` without `default='none'` so every route transition animates automatically." | Omitting `default="none"` causes accidental global crossfades on background Suspense revalidations. |
+| "Reuse `view-transition-name: hero` across list items; only one navigates at a time." | Duplicate active names across list cards immediately abort browser view transitions. |
+| "Reduced-motion users rarely hit route animations anyway." | Vestibular safety is a WCAG 2.2 AA release gate; every transition rule needs `@media (prefers-reduced-motion: reduce)`. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Animating `width`, `height`, `top`, `left`, or `margin` in `::view-transition-*`
+- Omitting `default="none"` or nesting `<ViewTransition>` inside un-animated host wrappers
+- Duplicate static `view-transition-name` values on repeated list/grid items
+- DOM callbacks exceeding 50ms without `React.startTransition` / `scheduler.yield()`
+- Missing `@media (prefers-reduced-motion: reduce)` instant-fade overrides
 
 ## Failure Modes
 
@@ -125,4 +126,4 @@ When this skill is invoked as part of a coordinated frontend slice, emit:
 - **frontend-testing**: Assert route navigation, snapshot stability, and DOM state integrity
 - **setup-design-system**: Define design tokens, easing curves, and duration variables
 
-Last updated: 2026-09-25
+Last updated: 2026-12-09

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloudflare Agents SDK"
+  short_description: "Builds stateful Cloudflare AI agents atop Durable Objects SQLite with @callable() RPC and fibers."
+  default_prompt: "Use $agents-sdk to build or review stateful Cloudflare Agents SDK workflows."

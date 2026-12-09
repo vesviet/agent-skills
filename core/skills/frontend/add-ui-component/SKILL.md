@@ -29,6 +29,7 @@ Use this skill when a frontend change needs a new reusable component or a meanin
 - keep accessibility, semantics, and keyboard behavior explicit
 - keep styling and state responsibilities narrow and understandable
 - consider performance impact: bundle size, lazy loading, and layout shift (CLS)
+- prefer React 19.2 idioms (`<Activity />` for hidden state preservation, `useEffectEvent` for non-reactive reads, direct `ref` prop) and rely on React Compiler 1.0+ automatic memoization unless profiling proves a compiler bailout
 - prefer React 19 form actions and `useActionState` for standard form mutations over heavy client-side form wrappers
 - update visual or interaction tests when the component contract changes
 - if any code in this change was AI-generated, validate it per the risk tier defined in the frontend-developer role before accepting
@@ -122,19 +123,18 @@ Cover:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Just add an `isCompactIcon` boolean prop — faster than a compound slot." | Overlapping boolean props (`> 2`) multiply invalid UI state combinations; decompose via `component-composition`. |
+| "Write a quick `onKeyDown` modal focus trap instead of pulling Radix/Base UI." | Hand-rolled focus traps miss screen-reader announcements, inert backdrops, and trigger focus restoration. |
+| "Track scroll/pointer coordinates in `useState` for this hover tilt." | Continuous `useState` updates stall main-thread renders; drive continuous motion through `motion/react` `useMotionValue`. |
+| "Add `useMemo`/`useCallback` around every object and handler just in case." | React Compiler 1.0+ auto-memoizes components; speculative memoization clutters code and breaks Rules of React analysis. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Components accumulating `> 2` stylistic or layout-branching boolean props
+- Hand-rolled modal focus traps or raw `<div onClick>` instead of headless primitives
+- Missing `Loading`, `Empty`, `Error`, or `Disabled` component state coverage
+- Continuous scroll/pointer values stored in `useState`, or hand-rolled SVG icons / `h-screen` hero wrappers
+- Merging AI-generated components without token conformance, `axe-devtools`, CSS cleanup, and visual baselines
 
 ## Failure Modes
 
@@ -180,4 +180,4 @@ Skip emission for solo exploratory UI work with no planned handoff.
 - Companion reference: `references/react19-component-standards-and-anti-slop.md`
 - Companion example: `examples/compound-dialog-and-form-actions.tsx`
 
-Last updated: 2026-11-08
+Last updated: 2026-12-09

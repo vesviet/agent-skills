@@ -92,19 +92,17 @@ Skip emission for ad-hoc local edits.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Inject a third-party domain URL into a `Link` header as a shortcut." | Every `Link` target must stay under the operator's own domain to block agent phishing (ASI01). |
+| "Set discovery `Link` headers only on the backend app, not at the edge." | Edge Workers / `_headers` must emit them across cached and static routes consistently. |
+| "Expose internal admin `.well-known` drafts before scanner validation." | Serve only publicly allowlisted `rel` targets and verify with `curl -I` and `isitagentready.com`. |
+| "Reuse generic cacheable headers with session tokens inside." | `Link` headers are public; never place credentials, tokens, or PII inside header values. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Third-party URLs in `Link` headers (`rel="mcp-server-card"` or `agent-card`)
+- Non-IANA `rel` strings or schema drift between declared `Link` and served JSON
+- Discovery headers stripped by CDN or absent from root `GET /` responses
+- Internal-only endpoints or sensitive metadata leaked in public `_headers`
 
 ## Failure Modes
 

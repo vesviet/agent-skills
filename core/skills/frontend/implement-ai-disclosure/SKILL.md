@@ -27,7 +27,7 @@ Implement EU AI Act Article 50 transparency components for legal compliance in E
 | Biometric Notification | 50(3) | Notify individuals of emotion/biometric systems |
 | Deepfake Disclosure | 50(4) | Disclose deepfakes depicting real persons/places |
 
-### C2PA Metadata (deadline 2 Dec 2026)
+### C2PA Metadata (actively enforced since 2 Dec 2026)
 
 - Apply to AI-generated image, audio, video content
 - Requires cryptographic metadata embedding
@@ -91,7 +91,7 @@ export function ChatInterface({ aiOutputHtml }: { aiOutputHtml: string }) {
 - [ ] Banner is accessible (ARIA, screen reader)
 - [ ] data-ai-generated attribute applied
 - [ ] DOMPurify sanitization implemented
-- [ ] C2PA planned for media (Dec 2026)
+- [ ] C2PA cryptographic provenance embedded for AI-generated media (actively enforced since 2 Dec 2026)
 - [ ] Compliance documented
 
 ## Output Contracts
@@ -102,25 +102,24 @@ export function ChatInterface({ aiOutputHtml }: { aiOutputHtml: string }) {
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Put AI disclosure inside footer terms so the UI stays clean." | EU AI Act Article 50(1) requires clear disclosure before first meaningful interaction. |
+| "Ship AI images first and add C2PA signing next quarter." | C2PA machine-readable provenance is actively enforced since 2 Dec 2026; unsigned AI media violates Article 50(2). |
+| "Our LLM returns safe markdown, so DOMPurify + Trusted Types is overkill." | Indirect prompt injection in AI outputs causes DOM-XSS without DOMPurify and Trusted Types enforcement. |
+| "`data-ai-generated` isn't needed if users can tell it's a chatbot." | Downstream assistive tech, crawlers, and Article 50 audits require machine-readable `data-ai-generated="true"` markers. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Hiding `<AIDisclosureBanner>` in footer links or post-interaction modals
+- Shipping AI-generated image, audio, or video without active C2PA cryptographic provenance
+- Rendering AI text via `.innerHTML` or `dangerouslySetInnerHTML` without DOMPurify + Trusted Types
+- Omitting `data-ai-generated="true"` machine-readable markers on generated DOM containers
+- Missing ARIA live status announcements or screen-reader disclosure labels
 
 ## Failure Modes
 
 - Missing disclosure: Add CI/CD gate, verify before release
-- XSS from AI content: Always sanitize with DOMPurify
-- C2PA deadline miss: Track as separate work item
+- XSS from AI content: Always sanitize with DOMPurify and Trusted Types
+- Missing C2PA provenance: Block release of AI-generated media until C2PA manifest signing is verified (enforced since 2 Dec 2026)
 
 ## Security Guardrails (OWASP ASI)
 
@@ -134,4 +133,4 @@ export function ChatInterface({ aiOutputHtml }: { aiOutputHtml: string }) {
 - **frontend-testing**: Test disclosure rendering before interaction and DOMPurify sanitization
 - **design-ux-flow**: Design transparent AI states and Article 50 user flows around disclosure
 
-Last updated: 2026-11-16
+Last updated: 2026-12-09

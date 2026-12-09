@@ -46,14 +46,14 @@ terraform {
 
 ## Core Rules
 
-- **OPENTOFU-KMS-LOCK**: All IaC state and plans must be client-side encrypted in-memory via OpenTofu v1.13+ using AWS KMS (AES-GCM) with `enforced = true`; unencrypted remote state in S3 is prohibited.
-- **CROSSPLANE-COMPOSITION-LOCK**: Universal cloud control planes must use Crossplane v2.4+ Compositions powered by compiled Go functions (`function-go-templating`) or KCL; unstructured YAML patch-and-transform is banned.
-- **BOTTLEROCKET-LOCK**: EKS node pools must run AWS Bottlerocket distroless container OS (`amiFamily: Bottlerocket` in `EC2NodeClass`) with SELinux enforcing and dm-verity integrity; general-purpose Linux with shells is prohibited.
+- **OPENTOFU-KMS-LOCK**: All IaC state and plans must be client-side encrypted in-memory via OpenTofu v1.13+ (`v1.13.11`) using AWS KMS (AES-GCM) with `enforced = true`, paired with native S3 state locking (`use_lockfile = true`, S3 Versioning enabled); unencrypted remote state in S3 is prohibited.
+- **CROSSPLANE-COMPOSITION-LOCK**: Universal cloud control planes must use Crossplane v2.4+ (`v2.5.0` latest) Compositions powered by compiled Go functions (`function-go-templating`) or KCL; unstructured YAML patch-and-transform is banned.
+- **BOTTLEROCKET-LOCK**: EKS node pools must run AWS Bottlerocket distroless container OS (`amiFamily: Bottlerocket` in `EC2NodeClass`) with SELinux enforcing and dm-verity integrity (RHEL for Amazon EKS only with a documented hybrid OS parity exception); general-purpose Linux with shells is prohibited.
 - **AWS-IAM-ZERO-TRUST-LOCK**: Enforce IAM Identity Center for humans and EKS Pod Identity (v1.31+) with `pods.eks.amazonaws.com` for workloads; ban static IAM users and long-lived AKIA keys via root SCP.
-- **KARPENTER-AUTOSCALING-LOCK**: Compute autoscaling must use EKS Auto Mode (managed Karpenter, default for new clusters) or self-managed Karpenter v1.x `NodePool` manifests with `WhenEmptyOrUnderutilized` consolidation and disruption budgets; static node groups are prohibited.
-- **GRAVITON5-FIRST-LOCK**: Default compute to AWS Graviton5 (c9g, m9g, r9g — all GA by 2026-08; Graviton4 only where a Graviton5 family lacks regional availability); Trainium3 (trn3) for AI training and Inferentia2 (inf2) for inference; enforce multi-architecture images (`linux/arm64,linux/amd64`) in CI/CD.
+- **KARPENTER-AUTOSCALING-LOCK**: Compute autoscaling must use EKS Auto Mode (managed Karpenter + managed Amazon VPC CNI + native Gateway API ALB, default for new clusters) or self-managed Karpenter v1.x `NodePool` manifests (Cilium ENI IPAM mode when self-managed/hybrid) with `WhenEmptyOrUnderutilized` consolidation and disruption budgets; static node groups are prohibited.
+- **GRAVITON5-FIRST-LOCK**: Default compute to AWS Graviton5 (c9g, m9g, r9g with Nitro v7 expansions; Graviton4 only where a Graviton5 family lacks regional availability); Trainium3 (trn3) / Trainium3SR for AI training/inference alongside Inferentia2 (inf2); enforce multi-architecture images (`linux/arm64,linux/amd64`) in CI/CD.
 - **VPC-LATTICE-LOCK**: Cross-VPC and cross-account service networking must route through AWS VPC Lattice via Gateway API (`amazon-vpc-lattice`) with IAM SigV4 auth; proxy sidecars are prohibited.
-- **BEDROCK-ISOLATION-LOCK**: Bedrock endpoints must route exclusively through PrivateLink VPC endpoints; enforce Guardrails v2 with contextual grounding >= 0.7 and token-level cost attribution.
+- **BEDROCK-ISOLATION-LOCK**: Bedrock endpoints (including AgentCore and Claude Managed Agents, plus S3 Files mounts / S3 Tables `PutRows`) must route exclusively through PrivateLink VPC endpoints; enforce Guardrails v2 (grounding >= 0.7), Bedrock Gateway spending limits, and token-level cost attribution.
 - **FINOPS-LOCK**: Apply mandatory cost allocation tags (`team`, `service`, `environment`, `cost-center`) enforced via SCP at creation time; review Compute Optimizer rightsizing monthly.
 - **GITOPS-LOCK**: All infrastructure state changes must be committed and reviewed before apply; zero console click-ops.
 
@@ -69,7 +69,7 @@ Configure multi-account landing zone SCPs, IAM Identity Center, VPC subnets, Pri
 Author customer-managed IAM roles with EKS Pod Identity trust policies (`pods.eks.amazonaws.com`). Submit IAM definitions to Security Engineer and validate with IAM Access Analyzer.
 
 ### Step 4: Provision Compute, Storage & Managed AI via IaC
-Deploy OpenTofu v1.13+ modules with KMS state encryption or Crossplane Go compositions. Configure Bottlerocket EKS clusters, Karpenter Graviton4 NodePools, Aurora Multi-AZ, and Bedrock PrivateLink endpoints.
+Deploy OpenTofu v1.13+ modules with KMS state encryption (`use_lockfile = true`) or Crossplane v2.4+ Go compositions. Configure Bottlerocket EKS clusters, EKS Auto Mode or Karpenter Graviton5 NodePools, Aurora Multi-AZ / Aurora DSQL, S3 Intelligent-Tiering / S3 Tables, and Bedrock PrivateLink endpoints.
 
 ### Step 5: Validate, Verify & Emit Machine Contract
 Verify CIS benchmarks via AWS Config and telemetry via ADOT/CloudWatch. Emit `contracts/schemas/aws-infra-spec.json` for downstream DevOps Engineer consumption.
@@ -90,8 +90,7 @@ Verify CIS benchmarks via AWS Config and telemetry via ADOT/CloudWatch. Emit `co
 
 When provisioning or updating AWS cloud infrastructure as part of a multi-role delivery, emit:
 
-- **`contracts/schemas/aws-infra-spec.json`** — Emitted upon IaC specification and staging verification to document provisioned cloud resources, endpoints, IAM roles, and FinOps cost allocation tags. Set `produced_by_role: aws-engineer`.
-- **`contracts/schemas/deployment-plan.json`** — Emitted when infrastructure modifications require an ordered rollout plan, documenting infrastructure changes, configuration updates, and validation runs.
+- **`contracts/schemas/aws-infra-spec.json`** — Emitted upon IaC specification and staging verification to document provisioned cloud resources, endpoints, IAM roles, and FinOps cost allocation tags. Set `produced_by_role: aws-engineer`. Downstream **DevOps Engineer** consumes this artifact to author `contracts/schemas/deployment-plan.json`.
 
 Skip emission for local sandbox experimentation where no cloud resources are provisioned.
 
@@ -99,19 +98,19 @@ Skip emission for local sandbox experimentation where no cloud resources are pro
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Grant `Resource: '*'` with `Action: '*'` temporarily to unblock staging." | Wildcard IAM and unreviewed policies violate zero-trust; scope concrete ARNs and pass Access Analyzer first. |
+| "Mint a static AKIA access key because EKS Pod Identity setup takes longer." | Static IAM access keys create permanent leak risk; use `pods.eks.amazonaws.com` and IAM Identity Center. |
+| "Disable OpenTofu client-side KMS state encryption (`enforced = true`) to debug faster." | Remote state holds secrets; client-side AES-GCM KMS encryption with `enforced = true` is non-negotiable. |
+| "Patch an urgent security group or tag manually in the AWS Console." | Console click-ops creates unrecoverable drift; declare every mutation in OpenTofu/Crossplane GitOps. |
+| "Skip mandatory FinOps tags and backfill cost allocation next sprint." | SCPs must fail-closed on missing `team`, `service`, `environment`, and `cost-center` at creation time. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Wildcard IAM permissions (`Resource: "*"` or `Action: "*"`) or static `AKIA*` keys
+- S3 remote state missing OpenTofu client-side KMS encryption (`enforced = true`) or locking
+- General-purpose Linux nodes with shells instead of Bottlerocket (`dm-verity`, SELinux enforcing)
+- Public Amazon Bedrock invocation paths bypassing PrivateLink or Guardrails v2
+- Untagged AWS resources or ad-hoc AWS Console changes outside declarative IaC
 
 ## Failure Modes
 

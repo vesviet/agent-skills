@@ -45,7 +45,7 @@ Operational verification gates for `@ui-ux-designer` deliverables (`DESIGN.md`, 
 - [ ] **Contrast Dual Gate**:
   - *Legal Floor (WCAG 2.2 AA)*: $CR \ge 4.5:1$ normal text, $\ge 3.0:1$ large text and UI controls/focus rings.
   - *Perceptual Target (APCA)*: $L_c \ge 75$ body text, $L_c \ge 60$ headlines/controls, verified in both light and dark modes.
-- [ ] **Accessibility & Regulatory Scope**: EAA (`WCAG 2.2 AA / EN 301 549`) and US ADA Title II (`WCAG 2.1 AA`, `2027-04-26` / `2028-04-26` / HHS May 2026) targets flagged when in scope; focus ring visible (`>= 2px` offset, 2.4.11 Focus Not Obscured); WCAG 3.0 never claimed as conformance target.
+- [ ] **Accessibility & Regulatory Scope**: EAA (`WCAG 2.2 AA / EN 301 549`) and US ADA Title II (`WCAG 2.1 AA`, `2027-04-26` / `2028-04-26` / HHS Section 504 `May 2027` & `May 2028`) targets flagged when in scope; focus ring visible (`>= 2px` offset, 2.4.11 Focus Not Obscured); WCAG 3.0 (Sept 2026 Working Draft outcome-based reporting) tracked for readiness without claiming legal conformance.
 - [ ] **Dark-Pattern Review**: `dark_pattern_review` recorded in `ux-flow-spec.json` checking all 6 classes (nagging, obstruction, sneaking, forced action, confirmshaming, trick questions) per DSA Art 25/26 & FTC.
 
 ---
@@ -53,7 +53,7 @@ Operational verification gates for `@ui-ux-designer` deliverables (`DESIGN.md`, 
 ### 5. AI, Agentic UX & GenUI Gate (when in scope)
 
 - [ ] **5 AI States & Red Path**: `Generating`, `Uncertain`, `Fallback`, `Overridden`, `Corrected` specified; calibrated microcopy + `"Why am I seeing this?"` provenance + preview-before-apply + primary undo.
-- [ ] **EU AI Act Article 50**: upfront `<AIDisclosureBanner>` before first meaningful interaction (live 2 Aug 2026) and C2PA metadata spec for AI media (2 Dec 2026).
+- [ ] **EU AI Act Article 50**: upfront `<AIDisclosureBanner>` before first meaningful interaction (active since 2 Aug 2026) and C2PA machine-readable provenance spec for AI media (active enforcement since 2 Dec 2026).
 - [ ] **Trust Ladder & Background UX**: `agentic_autonomy.autonomy_tier` declared (`<=` earned user trust); status surface, notification contract, async interrupt, and completion handoff specified for background agents.
 - [ ] **GenUI & Dual-Audience**: component allowlist + forbidden combinations + deterministic fallback defined on stateless MCP 2026-07-28; `agent_operability` declared when browser agents operate the UI (WebMCP).
 
@@ -99,13 +99,28 @@ Operational verification gates for `@ui-ux-designer` deliverables (`DESIGN.md`, 
 
 ---
 
+### 10. CSS Baseline 2026 & Figma MCP / Code Connect Gate
+
+- [ ] **CSS Baseline 2026 Primitives**: responsive components favor Container Queries, `:has()`, Subgrid, `@layer`, `OKLCH`, `color-mix()`, View Transitions API, and CSS Anchor Positioning (for popovers/tooltips) instead of brittle JS measurement loops, with clean fallbacks where required.
+- [ ] **Figma MCP & Code Connect Parity**: Figma MCP + Code Connect mappings bind inspected frames directly to verified repository component props and semantic tokens (`DESIGN.md`) rather than hallucinated visual overrides.
+
+---
+
+### 11. 2026-12 Enforcement & Dual-Audience WebMCP Gate
+
+- [ ] **Article 50 & C2PA Active Provenance (2 Dec 2026)**: synthetic audio/image/video/text outputs declare machine-readable C2PA provenance / SynthID markers alongside upfront disclosure banners.
+- [ ] **WebMCP Progressive Operability**: browser agent actions (`navigator.modelContext.registerTool()` / declarative HTML tool attributes, W3C draft & Chrome Origin Trial) are strictly feature-detected alongside standard accessible human DOM controls.
+- [ ] **WCAG 3.0 Sept 2026 WD Readiness**: accessibility reports note outcome-based test findings cleanly while targeting WCAG 2.2 AA legal floor and ADA Title II / HHS Section 504 (`May 2027` / `May 2028`) deadlines.
+
+---
+
 ### 12. 2026-10 Modernization Gates (DTCG 2025.10, Dark Patterns, ADA Title II, Agents-as-Users)
 
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
 | **DTCG Format Conformance** | Token files use Format Module 2025.10 `$value`/`$type` | DTCG format validator / Style Dictionary v4 DTCG mode | 0 legacy `{value}` syntax mixed in; files validate before pipeline adoption |
 | **Dark-Pattern Review** | Consent / cancellation / subscription / upsell flows reviewed | `ux-flow-spec.json` `dark_pattern_review` | 6 classes checked (nagging, obstruction, sneaking, forced action, confirmshaming, trick questions); findings recorded |
-| **ADA Title II (US public sector)** | WCAG 2.1 AA target + deadline stated | Flow spec accessibility notes | `2027-04-26` (≥50k) / `2028-04-26` (<50k) / HHS May-2026 flagged when in scope |
+| **ADA Title II (US public sector)** | WCAG 2.1 AA target + deadline stated | Flow spec accessibility notes | `2027-04-26` (≥50k) / `2028-04-26` (<50k) / HHS Section 504 `May 2027` / `May 2028` flagged when in scope |
 | **Agents-as-Users Operability** | `agent_operability` declared when agents operate the UI | `ux-flow-spec.json` `agent_operability` | Entry points + machine-readable affordances + courtesy rules present |
 | **Autonomy Tier Declaration** | `agentic_autonomy.autonomy_tier` enum-conformant | `ux-flow-spec.json` `agentic_autonomy` | Tier declared for every agentic feature; tier ≤ earned trust (Autopilot Trap guard) |
 | **Usability Evidence Source** | Real-participant evidence for blocking decisions | Review notes / `research-report.json` | Synthetic-user results marked hypothesis-only; AI-moderated interviews admissible with tool + participant count recorded |

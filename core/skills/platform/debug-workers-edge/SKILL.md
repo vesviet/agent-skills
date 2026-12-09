@@ -82,27 +82,26 @@ Run smoke_tests from edge-deployment-spec; update residual_risks for SRE/DevOps.
 
 When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
-- **contracts/schemas/deployment-plan.json** — Required fields: infrastructure_changes[], config_updates[], and validation_run. Set produced_by_role to the emitting developer role.
+- **`contracts/schemas/edge-deployment-spec.json`** — for Wrangler/binding/route configuration fixes and verified rollback state (`produced_by_role: cloudflare-engineer`).
+- **`contracts/schemas/incident-report.json`** — when diagnosing production 5xx/outages for SRE and DevOps handoff (capture Worker logs, request IDs, and smoke-test verification).
 
-Skip emission for solo refactor work where no downstream handoff is expected.
+Skip emission for isolated local diagnosis where no shared state changes.
 
 ## Common Rationalizations
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Assume `wrangler dev` hits remote staging data and skip `--remote`." | Wrangler v4 defaults `wrangler dev` to local emulation; pass `--remote` explicitly to reproduce binding issues. |
+| "Guess the cause of an edge 5xx from the HTTP status code without trace logs." | Require `"observability": { "enabled": true, "traces": { "enabled": true } }` and inspect request IDs first. |
+| "Purge the entire Cloudflare zone cache to clear one stale route." | Narrow cache purges to the affected prefix; full-zone purges require explicit approval and origin capacity checks. |
+| "Quick-fix bindings in the Cloudflare Dashboard without updating `wrangler.jsonc`." | Dashboard-only edits drift immediately on next deploy; update `wrangler.jsonc` and run `wrangler types`. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Running `wrangler tail` or diagnosing prod 5xx without `"observability": { "enabled": true }` in `wrangler.jsonc`
+- Full-zone cache purges or production DNS edits without explicit approval
+- Pasting secret values (not just names) into debug notes or incident tickets
+- Reporting an incident fixed without confirming rollback artifact availability and deployed smoke tests
 
 ## Failure Modes
 

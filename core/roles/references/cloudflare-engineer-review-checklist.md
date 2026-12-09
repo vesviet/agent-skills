@@ -93,11 +93,12 @@ This reference checklist provides operational architecture, edge computing, serv
 
 ### 6. Stateless Edge MCP 2026-07-28 Protocol (`MCP-STATELESS LOCK` / `MCP-REGISTRY LOCK`)
 - **Stateless HTTP Architecture**:
-  - edge MCP servers strictly implement stateless HTTP transport complying with the MCP 2026-07-28 specification
-  - long-lived stateful WebSockets or stdio session dependencies eliminated; session continuity externalized to Durable Objects, D1, or KV
-  - protocol headers verified on every request (`_meta.protocol_version`, `MCP-Protocol-Version: 2026-07-28`)
+  - edge MCP servers implement stateless HTTP transport using `createMcpHandler` on plain Workers (eliminating obsolete `McpAgent` wrappers unless Durable Objects state is truly required)
+  - long-lived `Mcp-Session-Id` or stdio session dependencies eliminated; implement mandatory `server/discover` RPC, `subscriptions/listen`, MRTR (`requestState`, SEP-2322), and explicit SEP-2567 state handles (or Durable Objects/D1/KV)
+  - protocol metadata verified on every request: `_meta["io.modelcontextprotocol/protocolVersion"]`, `_meta["io.modelcontextprotocol/clientCapabilities"]`, `MCP-Protocol-Version: 2026-07-28`, plus `Mcp-Method`/`Mcp-Name` headers for WAF/rate-limit routing
+  - Workers OAuth Provider configures `clientIdMetadataDocumentEnabled` (CIMD) ahead of summer 2027 DCR removal
 - **Tool Registry Allowlist & Provenance Check**:
-  - all edge MCP tools verified against the organization tool map; tools advertising unmapped mutations or dangerous shells rejected fail-closed
+  - all edge MCP tools verified against the organization tool map and published to the Official MCP Registry (`server.json` with reverse-DNS namespace verification); tools advertising unmapped mutations or dangerous shells rejected fail-closed
 
 ### 7. Edge Data Fabric (Hyperdrive, Vectorize, D1 & R2)
 - **Hyperdrive Accelerated Database Pooling**:
@@ -130,9 +131,9 @@ This reference checklist provides operational architecture, edge computing, serv
   - staging preview environments (`*.<project>.workers.dev` or preview branch domains) verified with hermetic smoke tests before promoting versions to production custom domains
 
 ### 10. Performance SLAs & V8 Isolate Optimization (`web-perf`)
-- **Cold Start Elimination & CPU Limits**:
-  - worker bundle size optimized via Tree-shaking and minification; uncompressed bundle size strictly capped ($\le 1\text{MB}$ for standard Workers, $\le 5\text{MB}$ for Workers with WASM)
-  - V8 isolate initialization time verified at $\le 5\text{ms}$
+- **Cold Start Elimination, Bundle Ceilings & CPU Limits**:
+  - worker bundle size optimized via Tree-shaking and minification; strictly enforce the **64 MiB uncompressed** Worker size ceiling (all plans since `2026-09-04`, aligned with `edge-deployment-spec.json`) alongside compressed bundle budgets ($\le 3\text{MiB}$ Free / $\le 10\text{MiB}$ Paid)
+  - V8 isolate initialization time verified at $\le 5\text{ms}$ (and Cloudflare Containers cold starts benchmarked around ~648ms when Sandbox SDK 1.0 containers are attached)
 - **Streaming Responses & Smart Placement**:
   - large HTML or JSON payloads streamed via `TransformStream` to minimize Time-to-First-Byte (TTFB); `await response.text()` on unbounded data prohibited
   - Smart Placement enabled for database-heavy Workers to execute workloads geographically adjacent to backend database instances
@@ -148,5 +149,11 @@ This reference checklist provides operational architecture, edge computing, serv
 | **Hyperdrive Latency** | P95 latency $< 15\text{ms}$ | Cloudflare GraphQL Analytics API | P95 $< 15\text{ms}$ on cache hit |
 | **Canary Error Gate** | Error rate $< 0.5\%$ | Cloudflare Dashboard Deployments | Automatic rollback on breach |
 | **Turnstile Validation** | Server-side verification | `curl -X POST .../siteverify` | Success true, hostname match |
-| **Bundle Size Cap** | Bundle size $\le 1\text{MB}$ | `wrangler deploy --dry-run --outdir dist` | Output file $\le 1048576$ bytes |
+| **Bundle Size Cap** | Uncompressed $\le 64\text{MiB}$; compressed in plan limit | `wrangler deploy --dry-run --outdir dist` | Uncompressed $\le 64\text{MiB}$ ($\le 10\text{MiB}$ compressed Paid) |
 | **Vectorize Index** | Dimensions == 768 | `wrangler vectorize get my-index` | Metric: cosine, dim: 768 |
+
+### 12. 2026-12 Modernization Gates
+- **Workers + Static Assets Greenfield Gate**: all new web/Astro projects target **Cloudflare Workers + Static Assets** (`assets.directory`, `run_worker_first`) rather than Cloudflare Pages (maintenance-only since 2025-04); legacy Pages migrations map `pages_build_output_dir` to `assets.directory`.
+- **Unified Cloudflare AI Gateway Gate**: `env.AI.run(...)` calls route through `{ gateway: { id: 'default' } }` (unified control plane since 2026-08) logging `provider/model` cost tags and enforcing per-tenant token caps.
+- **Sandbox SDK 1.0 & Containers Gate**: edge code-execution workloads use Sandbox SDK 1.0 (`this.ctx.container`, DO-owned lifecycle, optional filesystem snapshots beta) with strict CPU/memory/timeout bounds and default-deny egress callbacks.
+- **Wrangler 4.145+ & Per-Branch Preview Gate**: projects pin `wrangler` $\ge 4.145.0$ locally, validate isolated branch previews via `npx wrangler preview` (or Artifacts / `wrangler versions upload`), and pass Astro v6/v7 direct `env` checks without `Astro.locals.runtime.env`.

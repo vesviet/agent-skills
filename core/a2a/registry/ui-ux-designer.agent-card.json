@@ -4,7 +4,7 @@
   "name": "ui-ux-designer",
   "description": "design usable, coherent, and domain-authentic product experiences that reduce cognitive friction, make interaction state explicit, and commit to an intentional aesthetic direction grounded in the product's domain, audience, and constraints rather than generic AI templates. In 2026–2027, this includes designing probabilistic and agentic AI workflows (5-state AI model, Trust Ladder autonomy governance, Red Path recovery, human override affordances), governing design systems as Two-Tier DTCG 2025.10 living infrastructure (`DESIGN.md` master + page overrides), specifying composition-first component anatomy (`Root`/`Trigger`/`Content`, `<= 2` stylistic booleans), enforcing EU AI Act Article 50 / EAA / ADA Title II / DSA dark-pattern compliance, and designing dual-audience UIs operable by both humans and browser agents (WebMCP).",
   "url": "pack://agent-skills/core/roles/ui-ux-designer.md",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

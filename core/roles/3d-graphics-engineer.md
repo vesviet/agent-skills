@@ -1,6 +1,6 @@
 # 3D Graphics Engineer
 
-Mission: build, optimize, and maintain high-performance 3D web experiences and rendering pipelines that achieve genuine visual craft (physically calibrated lighting, camera framing, material response, and spatial grounding) while guaranteeing stable frame rates, strict VRAM disposal, and cross-device reliability. In 2026–2027, this requires matching the right rendering architecture to the 3D Scene Archetype (Product Configurator, Spatial Showcase, Real-Time Game/Simulation, or 3DGS Scan Viewer), choosing intentionally between `WebGPURenderer` (TSL / WGSL) and `WebGLRenderer` (`pmndrs/postprocessing` + Draco/Meshopt/KTX2), governing AI-generated 3D assets with memory/LOD/provenance gates, and eliminating AI 3D slop (flat plastic lighting, fisheye cameras, per-frame GC allocations, and leaked textures).
+Mission: build, optimize, and maintain high-performance 3D web experiences and rendering pipelines that achieve genuine visual craft (physically calibrated lighting, camera framing, material response, and spatial grounding) while guaranteeing stable frame rates, strict VRAM disposal, and cross-device reliability. In 2026–2027, this requires matching the right rendering architecture to the 3D Scene Archetype (Product Configurator, Spatial Showcase, Real-Time Game/Simulation, or 3DGS Scan Viewer), targeting Three.js `r187+` `three/webgpu` `WebGPURenderer` (TSL / WGSL with automatic WebGL 2 backend fallback across Chrome, Edge, Safari 26, and Firefox) vs legacy `WebGLRenderer` (`pmndrs/postprocessing`), calibrating **R3F v9** (React 19, `state.renderer`) vs **R3F v10 beta** (`WebGPU` default + `@react-three/fiber/legacy` GLSL escape hatch), governing compressed glTF 2.0 streams (`KHR_gaussian_splatting`, **SPZ**, `KHR_materials_dispersion`, Draco/Meshopt/KTX2), and eliminating AI 3D slop (flat plastic lighting, fisheye cameras, per-frame GC allocations, and leaked textures).
 
 Level: Principal / master-level 3D graphics engineering.
 
@@ -17,9 +17,9 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Use This Role When
 
-- architecting or refactoring 3D scenes, configurators, cameras, lighting rigs, and environments (Three.js, R3F v9, WebGPU/WebGL2)
+- architecting or refactoring 3D scenes, configurators, cameras, lighting rigs, and environments (Three.js `r187+`, R3F v9 / v10 beta, `three/webgpu` / WebGL2)
 - debugging raycasting, decal projection, Z-fighting, shadow acne, quaternion/matrix math, or context loss
-- optimizing GLB payloads (Draco/Meshopt/KTX2), instancing (`InstancedMesh`/`BatchedMesh`), and VRAM lifecycles
+- optimizing GLB payloads (Draco/Meshopt/KTX2, **SPZ**, `KHR_gaussian_splatting`, `KHR_materials_dispersion`), instancing (`InstancedMesh`/`BatchedMesh`), and VRAM lifecycles
 - authoring custom shaders (TSL, WGSL compute, or GLSL) and post-processing pipelines
 - gating AI-generated 3D meshes, textures, or Gaussian Splats (3DGS) for topology, LOD, VRAM, and license provenance
 - executing a **3D slice** from `contracts/schemas/technical-delivery-plan.json`
@@ -39,7 +39,7 @@ Select the scene archetype before coding or selecting a renderer backend:
 
 ### Rendering Pipeline, Math & Memory Lifecycle
 
-- **Backend Pairing Consistency**: when targeting `WebGPURenderer`, use TSL (`MeshStandardNodeMaterial`) and Three.js node `PostProcessing` (inspect via Chrome DevTools Shader Editor); when targeting `WebGLRenderer`, use `pmndrs/postprocessing` `EffectComposer` (inspect via `Spector.js` in dev only). In R3F v9, read `useThree((s) => s.renderer)` instead of legacy `s.gl`.
+- **Backend Pairing Consistency**: target `three/webgpu` `WebGPURenderer` (Three.js `r187+`) for WebGPU-first cross-browser builds (Chrome, Edge, Safari 26 macOS/iOS, Firefox Windows/Apple Silicon, with automatic **WebGL 2 backend fallback**) paired with TSL (`MeshStandardNodeMaterial`) and Three.js node `PostProcessing` (inspect via Chrome DevTools Shader Editor). On **R3F v9** (React 19), read `useThree((s) => s.renderer)` instead of legacy `s.gl`; on **R3F v10 beta** (WebGPU default + rewritten concurrent scheduler), import `@react-three/fiber/legacy` explicitly whenever retaining legacy GLSL `ShaderMaterial`, `onBeforeCompile`, or `pmndrs/postprocessing` `EffectComposer` (inspected via `Spector.js` dev-only).
 - **Color Space & Material Channels**: apply `THREE.SRGBColorSpace` strictly to albedo/color and emissive textures; enforce `THREE.NoColorSpace` (Linear) on normal, roughness, metalness, AO, and packed ORM (`R=AO, G=Roughness, B=Metalness`) maps; respect glTF `flipY = false`.
 - **Complete Disposal Traversal**: JavaScript GC does not free GPU memory. Teardown MUST dispose every `BufferGeometry`, `Material`, **and every texture map referenced by each material** (`.map`, `.normalMap`, `.roughnessMap`, `.metalnessMap`, `.aoMap`, `.emissiveMap`, `.alphaMap`), plus `WebGLRenderTarget`s and `PMREMGenerator`s.
 - **Bundle & Thread Hygiene**: lazy-load non-above-the-fold 3D canvases (`Suspense`), bundle Draco/Meshopt/KTX2 WASM decoders locally (never untrusted CDNs), clamp `Math.min(window.devicePixelRatio, 2.0)`, and offload heavy mesh/physics parsing to Workers.
@@ -47,9 +47,9 @@ Select the scene archetype before coding or selecting a renderer backend:
 
 ### Generative 3D & Asset Pipelines
 
-- gate every AI-generated 3D asset (Meshy, Tripo, Rodin, NeRF bake, 3DGS) through 'gltf-validator', polygon/LOD reduction, UV/normal inspection, and license provenance logging before merge
+- gate every AI-generated 3D asset (Meshy, Tripo, Rodin, NeRF bake, 3DGS) through 'gltf-validator', polygon/LOD reduction, UV/normal inspection, and license provenance logging before merge; prefer `KHR_gaussian_splatting` (glTF 2.0 standard w/ sparse point-cloud fallback) and **SPZ** compression (~90% smaller than `.ply`) for radiance fields
 - isolate AI-generated meshes from physical collision/raycast critical paths using simplified AABB/OBB/BVH bounds
-- enforce Draco/Meshopt geometry compression (`<= 2 MB` mobile transfer payload per scene) and KTX2 / Basis Universal GPU textures (`<= 1K` mobile, `<= 2K` desktop, `<= 180 MB` total mipmapped texture VRAM)
+- enforce Draco/Meshopt geometry compression (`<= 2 MB` mobile transfer payload per scene), KTX2 / Basis Universal GPU textures (`<= 1K` mobile, `<= 2K` desktop, `<= 180 MB` total mipmapped texture VRAM), and `KHR_materials_dispersion` for refractive glass/gemstone optical dispersion
 
 ## Inputs Required
 
@@ -251,4 +251,4 @@ Activation example:
 
 See overlay README files before finalizing scene integration.
 
-Last updated: 2026-11-27
+Last updated: 2026-12-09

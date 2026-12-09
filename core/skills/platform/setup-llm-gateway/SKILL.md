@@ -12,7 +12,7 @@ Use this skill to implement an AI infrastructure gateway (e.g., LiteLLM, Portkey
 ## Core Rules
 
 - **Centralized Choke Point**: All LLM traffic MUST route through the gateway. Direct calls to provider APIs using raw keys are prohibited.
-- **Failover Routing**: Configure multi-provider fallback logic (e.g., primary: Claude 3.5 Sonnet → secondary: GPT-4o → fallback: Llama 3) to guarantee inference uptime.
+- **Failover Routing**: Configure multi-provider fallback logic across virtual aliases (e.g., `primary-reasoning` → `secondary-frontier` → `open-weight-fallback`) to guarantee inference uptime.
 - **Cost Attribution**: Enforce mandatory metadata tags (e.g., `team_id`, `project_id`) on all requests to track token budgets accurately.
 - **Rate Limiting**: Apply token and request rate limits per user/tenant to prevent abusive spikes or accidental infinite loops from autonomous agents.
 - **Credential Vaulting**: Secure provider master API keys in a dedicated secrets manager; never expose upstream keys to client applications.
@@ -26,7 +26,7 @@ Use this skill to implement an AI infrastructure gateway (e.g., LiteLLM, Portkey
 
 Evaluate and select the LLM gateway engine based on technical requirements:
 - LiteLLM Proxy for Python/Kubernetes native environments supporting 100+ LLM providers.
-- Portkey or Cloudflare AI Gateway for edge-deployed, managed caching and routing pipelines.
+- **Cloudflare AI Gateway (Unified Control Plane)**: Use `env.AI.run(..., { gateway: { id: 'default' } })` on Workers (logging `provider/model` cost tags) for edge caching, failover, and per-tenant token caps; use Portkey/LiteLLM when orchestrating multi-cloud origin workloads.
 - Agent Router (formerly Envoy AI Gateway; renamed 2026-09) for Kubernetes-native inference-aware routing via Gateway API Inference Extension (InferencePool, endpoint picking for KV/prefix-aware routing) when the gateway fronts self-hosted vLLM/SGLang fleets.
 - Verify support for streaming responses, function/tool calling passthrough, and structured JSON output constraints.
 
@@ -75,19 +75,17 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Call the upstream provider API directly from a service to save one hop." | Direct provider calls bypass gateway token budgets, failover, OTel GenAI tracing, and key vaulting. |
+| "Configure fallback models in YAML without testing HTTP 429/500 failover." | Inject 429/500 fault tests in CI; untested failover chains silently fail during real outages. |
+| "Omit `x-team-id` and `prompt_template_version` until billing review." | Reject requests missing cost attribution metadata fail-closed at the gateway boundary. |
+| "Run autonomous agent loops without a per-session token circuit breaker." | Cap each agent session at <= 10% of daily budget to prevent runaway loop spend. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Upstream LLM provider API keys embedded outside Secrets Manager / Vault or leaked in client bundles
+- Direct outbound calls to provider endpoints bypassing LiteLLM, Agent Router, or Cloudflare AI Gateway
+- Missing per-session circuit breaker or unalerted > 80% monthly token budget exhaustion
+- Requests lacking `x-team-id` / `prompt_template_version` metadata or OTel GenAI telemetry spans
 
 ## Failure Modes
 

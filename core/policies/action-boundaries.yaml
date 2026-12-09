@@ -410,6 +410,7 @@ roles:
         - read_logs
         - run_build
         - run_deployment_preview
+        - run_linter
         - run_tests
         - search_code
         - write_file
@@ -418,6 +419,7 @@ roles:
       requires_approval:
         - delegate_task
         - delete_cloudflare_resource
+        - delete_file
         - modify_dns_production
         - modify_environment_config
         - modify_secrets
@@ -425,6 +427,8 @@ roles:
         - push_to_production
         - rollback_deployment
         - run_deployment
+        - run_migration
+        - run_migrations
         - spill_context_disk
         - git_push
       denied:
@@ -444,13 +448,10 @@ roles:
         - shipping_label_generation
         - terminate_instance
         - write_database
-        - delete_file
-        - run_migration
         - export_data
         - verify_svid_token
         - load_jit_skill
         - export_data_egress
-        - run_migrations
     content-writer:
       allowed:
         - create_file
@@ -1611,13 +1612,16 @@ roles:
         - create_file
         - read_file
         - run_dev_server
+        - run_linter
         - search_code
         - write_file
         - emit_ocsf_audit
+        - execute_stateless_mcp
       requires_approval:
         - delegate_task
         - delete_file
         - run_build
+        - spill_context_disk
       denied:
         - bypass_ai_guardrail
         - clear_agent_memory
@@ -1644,8 +1648,6 @@ roles:
         - write_database
         - export_data
         - verify_svid_token
-        - execute_stateless_mcp
-        - spill_context_disk
         - load_jit_skill
         - export_data_egress
         - run_migrations

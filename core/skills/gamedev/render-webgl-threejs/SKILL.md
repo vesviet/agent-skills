@@ -11,7 +11,7 @@ Build high-framerate WebGL2 and WebGPU interactive 3D scenes with compressed ass
 
 ## Core Rules
 
-- **Archetype & Backend Pairing**: Match renderer and post-processing to the scene archetype — `WebGPURenderer` + TSL (`MeshStandardNodeMaterial` / `THREE.PostProcessing`) for WebGPU-first pipelines, or `WebGLRenderer` + `pmndrs/postprocessing` `EffectComposer` for WebGL2 compatibility, handling `webglcontextlost`/`webglcontextrestored` and `device.lost` deterministically. Use `frameloop="demand"` + `invalidate()` for idle product configurators and `useThree((s) => s.renderer)` in R3F v9.
+- **Archetype & Backend Pairing**: Match renderer and post-processing to the scene archetype — Three.js `r187+` `three/webgpu` `WebGPURenderer` + TSL (`MeshStandardNodeMaterial` / `THREE.PostProcessing`) for WebGPU-first pipelines (automatic WebGL 2 fallback across Chrome, Edge, Safari 26, and Firefox), or `WebGLRenderer` (R3F v10 `@react-three/fiber/legacy`) + `pmndrs/postprocessing` `EffectComposer` when retaining GLSL `ShaderMaterial`/`onBeforeCompile`, handling `webglcontextlost`/`webglcontextrestored` and `device.lost` deterministically. Use `frameloop="demand"` + `invalidate()` for idle configurators and `useThree((s) => s.renderer)` in R3F v9+.
 - **Anti-AI-3D-Slop Visual & Loop Craft**: Never ship flat `ambientLight` + single white `directionalLight` on `#000000` voids or fisheye `fov 75` `[0,0,5]` cameras. Calibrate PMREM HDRI + 3-point lighting, `AgX`/`ACESFilmic` tone mapping, bounding-sphere camera framing (`fov 35–45`), tight `near`/`far` frustum, grounded contact shadows, and **zero per-frame heap allocations** (`new THREE.Vector3()`, `.clone()`, `setState()`) inside `useFrame`/RAF loops.
 - **Color-Space & Compressed Streaming**: Apply `THREE.SRGBColorSpace` strictly to albedo/emissive maps and `THREE.NoColorSpace` (Linear) to normal, roughness, metalness, AO, and packed ORM maps (`flipY = false` for glTF). Enforce Draco/Meshopt geometry compression + KTX2/Basis Universal GPU textures with local bundled WASM decoders.
 - **Explicit Full VRAM Disposal**: JavaScript GC and `material.dispose()` do NOT free attached textures. Traverse every node on unmount to dispose every `BufferGeometry`, `Material`, **all texture map properties** (`map`, `normalMap`, `roughnessMap`, `metalnessMap`, `aoMap`, `emissiveMap`), `RenderTarget`s, and `PMREMGenerator`s.
@@ -54,19 +54,19 @@ When completing WebGL and Three.js rendering implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Allocate temporary `new THREE.Vector3()` or call `setState()` inside `useFrame` for convenience." | Per-frame heap allocations and React state updates trigger mobile GC stalls; hoist scratch vectors outside ticks. |
+| "Call `material.dispose()` on unmount and let JS GC collect textures." | `material.dispose()` does NOT release GPU `Texture` objects; recursively dispose every texture map and `RenderTarget`. |
+| "Skip clamping `devicePixelRatio` or testing WebGL fallback because desktop WebGPU runs at 120 FPS." | Unclamped `DPR > 2.0` destroys mobile fill-rate and missing WebGL2 fallback breaks legacy hardware. |
+| "Fetch Draco/KTX2 WASM decoders from a public CDN URL to keep the bundle small." | External runtime decoder fetches introduce ASI04/ASI05 RCE risks; bundle pinned WASM decoders locally. |
+| "Mix custom GLSL `ShaderMaterial` nodes straight into `WebGPURenderer`." | `WebGPURenderer` requires TSL / WGSL node materials; use `@react-three/fiber/legacy` if WebGL GLSL must stay. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Unclamped `devicePixelRatio` (`> 2.0`) or `new THREE.Vector3()` / `setState()` inside `useFrame`
+- Calling `material.dispose()` without recursively disposing `.map`, `.normalMap`, `.roughnessMap`, `.orm`, and `RenderTarget`s
+- `SRGBColorSpace` applied to normal, roughness, metalness, or packed ORM maps instead of `NoColorSpace`
+- Unbundled external WASM CDN URLs for Draco/Meshopt/KTX2 or flat `#000000` void lighting (`fov 75` `[0,0,5]`)
+- Mixing raw GLSL `ShaderMaterial` / `onBeforeCompile` directly onto `WebGPURenderer` without TSL or legacy Canvas fallback
 
 ## Failure Modes
 
@@ -76,7 +76,7 @@ When completing WebGL and Three.js rendering implementation, emit:
 - **Draw call explosion**: repeated props, foliage, and projectiles are rendered as individual meshes, blowing the draw call budget. Mitigation: convert repeated static meshes to `THREE.InstancedMesh`/`BatchedMesh` to collapse them into single GPU submissions.
 - **Main-thread decode stall**: uncompressed GLTF geometry and textures decode on the main thread, freezing interaction for seconds during streaming. Mitigation: enforce Draco/Meshopt geometry compression and KTX2/Basis textures so assets stay compressed and decode off the main thread.
 - **Post-process blit chain**: bloom, vignette, and grading run as separate full-screen passes, exhausting the fragment budget. Mitigation: merge effects into a single `EffectComposer` `EffectPass` instead of chained render-target blits.
-- **Color space mismatch**: linear colors are written to an sRGB-expecting display (or tone mapping is missing), washing out or darkening PBR output. Mitigation: set `outputColorSpace = SRGBColorSpace` with `ACESFilmicToneMapping` and calibrate PMREM environment lighting against them.
+- **Color space mismatch**: linear colors are written to an sRGB-expecting display (or tone mapping is missing), washing out or darkening PBR output. Mitigation: set `outputColorSpace = SRGBColorSpace` with `AgXToneMapping` or `ACESFilmicToneMapping` and calibrate PMREM environment lighting against them.
 
 ## Security Guardrails (OWASP ASI)
 

@@ -115,19 +115,18 @@ Cover:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Fetch page data inside `useEffect` on mount — simpler than server loaders." | Client fetch-on-mount creates request waterfalls, loading flashes, and elevated CLS/LCP. |
+| "Read `searchParams` straight from URL strings — TypeScript casts are enough." | Unvalidated URL parameters crash parsers or enable parameter injection; enforce Zod `.catch()` defaults. |
+| "Route middleware guards the UI, so the Server Action doesn't need authz." | Every `"use server"` export is an internet-reachable HTTP POST endpoint requiring independent auth and validation. |
+| "Put `'use client'` at the page root so children don't complain about hooks." | Top-level client directives defeat RSC streaming and balloon client JavaScript bundles. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Primary route data fetched via `useEffect` on mount instead of loaders/Server Functions
+- Unvalidated raw `searchParams` without Zod `.catch()` boundary schemas
+- `"use server"` actions or route loaders lacking explicit authz checks and cache invalidation
+- Hoisting `"use client"` to page layouts or crossing boundaries with non-serializable props
+- Missing `Loading`, `Empty`, `Error`, `Unauthorized`, or SEO/OG route metadata states
 
 ## Failure Modes
 
@@ -171,4 +170,4 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - Companion reference: `references/rsc-routing-and-view-transitions.md`
 - Companion example: `examples/streaming-rsc-page-with-view-transition.tsx`
 
-Last updated: 2026-11-08
+Last updated: 2026-12-09

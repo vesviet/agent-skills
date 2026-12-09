@@ -2,6 +2,23 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [6.3.1] - 2026-12-09
+
+2026-12 standards currency, doc-drift enforcement, and untrusted source delimiter hardening release preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.
+
+### Cloud & Platform Standards (`aws-engineer`, `cloudflare-engineer`)
+- Upgraded Cloudflare delivery to Wrangler v4 and Workers + Static Assets (`createMcpHandler`, MCP `2026-07-28` `server/discover` & CIMD OAuth, unified AI Gateway `env.AI.run`, Sandbox SDK 1.0, `64 MiB` uncompressed limit, `19`-binding `edge-deployment-spec.json`)
+- Reconciled AWS EKS Auto Mode vs self-managed `CILIUM-EBPF-ENI-LOCK`, OpenTofu `v1.13.11` native S3 lockfile, Crossplane `v2.5.0`, Graviton5 / Bedrock Gateway / S3 Tables & Files updates, and synchronized `action-boundaries.yaml` and platform challenge tests (`ps-36`, `ps-37`)
+
+### Doc-Drift Guard & Prompt-Injection Defense
+- Added AST-verified `core/scripts/audit-doc-drift.py` + `tests/test_docs_symbol_integrity.py` enforcing `HARNESS_CARD.md` `file:line` locators, CLI flags, AST symbols, and live scenario counts
+- Added `core/skills/security-data/prompt-injection-defense/scripts/wrap_untrusted_source.py`, universal chat-template sentinel defanging, and `chat_template_sentinel` scanning in `core/scripts/audit-git-diff.py` (`tests/test_prompt_injection_delimiters.py`)
+
+### UI/UX, 3D Graphics, Backend & Frontend 2026-12 Upgrades
+- Upgraded `ui-ux-designer` and `3d-graphics-engineer` (CSS Baseline 2026, Figma MCP + Code Connect, WebMCP, active C2PA enforcement since 2 Dec 2026, Three.js `r187+` `three/webgpu` fallback, R3F v10 beta, `KHR_gaussian_splatting`/SPZ, `design-tokens-spec.json`, `ps-38`, `ps-39`)
+- Upgraded `backend-developer` and `frontend-developer` (PostgreSQL 19 GA, PHP 8.6 GA, Python 3.15 PEP 810/799, Go 1.27+, Node.js 26 LTS Temporal, UUIDv7, MCP `2026-07-28`, React 19.2 & Compiler 1.0+, Vite 8/Rolldown, Next.js 16 `"use cache"`, Astro 6–7 Workers + Static Assets, View Transitions Level 2)
+- Added missing `agents/openai.yaml` metadata across 9 primary skills, replaced cross-domain rationalization/red-flag boilerplate, expanded pressure scenarios from `39` to `41` (`ps-36`..`ps-41`), added balanced routing triggers `tune-13`..`tune-18` and `holdout-13`..`holdout-18`, and updated `HARNESS_CARD.md` pack count (`1142` packaged files)
+
 ## [6.3.0] - 2026-12-08
 
 Ecosystem parity and runtime efficiency release preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.

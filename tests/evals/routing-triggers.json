@@ -93,6 +93,42 @@
       "expect": "prioritize-roadmap"
     },
     {
+      "id": "tune-13",
+      "set": "tune",
+      "text": "Provision an AWS multi-account VPC, Bottlerocket EKS cluster via OpenTofu KMS client-side state encryption, Pod Identity, and Bedrock PrivateLink endpoints",
+      "expect": "aws-infrastructure"
+    },
+    {
+      "id": "tune-14",
+      "set": "tune",
+      "text": "Configure wrangler.jsonc bindings for Cloudflare Workers + Static Assets, run wrangler types, and promote a versioned canary deployment",
+      "expect": "wrangler"
+    },
+    {
+      "id": "tune-15",
+      "set": "tune",
+      "text": "Engineer a Two-Tier OKLCH color ramp with DTCG 2025.10 tokens, calculate concentric border radii, and verify APCA Lc contrast pairs",
+      "expect": "design-system-engineering"
+    },
+    {
+      "id": "tune-16",
+      "set": "tune",
+      "text": "Build an interactive WebGPURenderer and Three.js scene with Draco KTX2 compressed GLTF streaming, InstancedMesh batching, and full VRAM disposal",
+      "expect": "render-webgl-threejs"
+    },
+    {
+      "id": "tune-17",
+      "set": "tune",
+      "text": "Scaffold a stateless 2026-07-28 MCP HTTP server with Zod schemas, server/discover endpoint, Mcp-Method routing headers, OAuth 2.1 PKCE, and OTel spans",
+      "expect": "build-mcp-server"
+    },
+    {
+      "id": "tune-18",
+      "set": "tune",
+      "text": "Ship EU AI Act Article 50 AIDisclosureBanner, data-ai-generated HTML attributes, C2PA media manifests, and DOMPurify Trusted Types sanitization",
+      "expect": "implement-ai-disclosure"
+    },
+    {
       "id": "holdout-01",
       "set": "holdout",
       "text": "Map trust boundaries and unmitigated Critical threats for an autonomous A2A tool gateway using MAESTRO and MCP10 prior to architecture freeze",
@@ -163,6 +199,42 @@
       "set": "holdout",
       "text": "Run 4-phase systematic root cause analysis with a minimal red reproduction test before touching production source code",
       "expect": "systematic-debugging"
+    },
+    {
+      "id": "holdout-13",
+      "set": "holdout",
+      "text": "Design a single-writer Cloudflare Durable Object using embedded SQLite transactionSync, deterministic getByName routing, and alarms",
+      "expect": "durable-objects"
+    },
+    {
+      "id": "holdout-14",
+      "set": "holdout",
+      "text": "Execute untrusted LLM-generated Python scripts inside an isolated Cloudflare Sandbox SDK container with CPU timeout, memory limits, and default-deny egress",
+      "expect": "sandbox-sdk"
+    },
+    {
+      "id": "holdout-15",
+      "set": "holdout",
+      "text": "Map multi-screen product UX states, URL-as-state transitions, dark-pattern compliance review, and dual-audience WebMCP operability into ux-flow-spec",
+      "expect": "design-ux-flow"
+    },
+    {
+      "id": "holdout-16",
+      "set": "holdout",
+      "text": "Shrink bloated 4K GLTF meshes with Blender Decimate LOD tiers, KTX2 BasisU GPU textures, SPZ splat compression, and sRGB vs linear validation",
+      "expect": "optimize-3d-assets"
+    },
+    {
+      "id": "holdout-17",
+      "set": "holdout",
+      "text": "Tune Supavisor transaction pooling statement_cache_size=0, fix EXPLAIN ANALYZE BUFFERS disk spills, add lock_timeout 2s with CREATE INDEX CONCURRENTLY, and branch Neon DB",
+      "expect": "optimize-postgres"
+    },
+    {
+      "id": "holdout-18",
+      "set": "holdout",
+      "text": "Mount a browser-native navigator.modelContext WebMCP provider with a default-deny action allowlist, strict inputSchema, HttpOnly cookie isolation, and HITL modal approval",
+      "expect": "implement-webmcp"
     }
   ]
 }

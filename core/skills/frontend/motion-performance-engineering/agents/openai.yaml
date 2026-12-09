@@ -1,0 +1,6 @@
+interface:
+  display_name: "Motion Performance Engineering"
+  short_description: "Engineer 60/120fps composited animations and springs"
+  default_prompt: "Use $motion-performance-engineering to implement GPU-composited transform/opacity animations, calibrated springs, and prefers-reduced-motion fallbacks."
+policy:
+  allow_implicit_invocation: true

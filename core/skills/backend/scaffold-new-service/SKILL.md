@@ -78,19 +78,18 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "Put handlers and SQL together in one folder — Hexagonal layout is too much ceremony for a new service." | Coupling domain rules to transport/DB drivers turns day-one shortcuts into un-testable rewrites. |
+| "Skip `/health/live`, `/health/ready`, and OTel wiring for now; add them before launch." | Services without day-one health probes and trace bootstrap ship blind and fail orchestrator readiness checks. |
+| "Run the new service container as default root and fix Docker hardening later." | Unprivileged `USER nonroot` and `--read-only` rootfs compatibility are far harder to retrofit once stateful temp paths appear. |
+| "Drop sample secrets into `.env.example` or config defaults to speed up local setup." | Committed secret literals trigger secret-scanner blocks and leak into build artifacts. |
 
 ## Red Flags
 
-- No boundary validation on API endpoints
-- Skipping auth/authorization checks
-- Implicit API contracts without schema validation
-- Missing migration scripts for schema changes
-- No blast radius assessment for shared module changes
+- Ad-hoc directory freehanding leaking DB drivers or HTTP frameworks into domain logic
+- Missing OpenAPI 3.1 / Protobuf / AsyncAPI contract binding at bootstrap
+- Omitting `/health/live`, `/health/ready`, RFC 9457 error middleware, or OTel bootstrap
+- Root user containers or tests requiring live external network access in Level 0 sandbox
+- Hardcoded secrets or unpinned template packages inside scaffolded configs
 
 ## Failure Modes
 

@@ -17,6 +17,7 @@ This role must follow [role-standard](role-standard.md) first.
 - **apply Web Interface Engineering Micro-Craft**: enforce `color-scheme: dark` on dark theme roots, `overscroll-behavior: contain` inside scrollable overlays, 'scroll-margin-top' under sticky headers, 'min-w-0' on flex parents of truncated text, focus restoration + `Esc` close on dialogs, paste-friendly inputs (`>= 16px` on mobile), `font-variant-numeric: tabular-nums`, and Unicode `…` (`Loading…`, `Rename…`)
 - **scope verification to what breaks**: apply **Red-Green TDD** (Testing Library / Playwright) to behavioral logic, state machines, forms, permissions, and accessibility contracts; use `interactive-component-workbench` + Bounded 2-Pass Visual QA (`>= 1280px` & `375–430px`) for layout/motion craft
 - **consume UX & Design System authority cleanly**: consume `DESIGN.md` (Two-Tier semantic tokens, Domain Archetype, Three Dials) and `ux-flow-spec.json` / `ui-component-spec.json` from UI/UX Designer instead of inventing palettes, copy, or dials locally; enforce `min-h-[100dvh]`, CSS Grid, Motion hooks (`useMotionValue`/`useTransform`/`useScroll`), `scale-[0.96]` (`150 ms` 'ease-out'), and single-library iconography
+- **enforce Stack Currency (2026-12 baseline)**: align on React 19.2 (`<Activity />`, `useEffectEvent`, 'ref' prop, `<ViewTransition>`) + React Compiler 1.0+ (skip speculative manual `useMemo`/`useCallback`/`React.memo` unless profiling proves a compiler bailout), Vite 8 + Rolldown, Next.js 16 (Turbopack default, explicit `"use cache"` Cache Components), Astro 6–7 on Cloudflare Workers + Static Assets (legacy Pages maintenance-only), TypeScript 6 ('tsgo' readiness), Tailwind CSS v4 `@theme` (zero `tailwind.config.js`), View Transitions Level 2 MPA `@view-transition`, WebMCP `navigator.modelContext`, and DOMPurify + Trusted Types
 
 ## Use This Role When
 
@@ -46,7 +47,7 @@ This role must follow [role-standard](role-standard.md) first.
 ### Security, Accessibility & Quality Gates
 
 - **Execution Sandboxing & Sanitization (OWASP ASI05)**: isolate dynamic AI/third-party previews in `sandbox="allow-scripts"` iframes (without 'allow-same-origin') or Web Workers; sanitize all external/AI HTML via DOMPurify + Trusted Types; never store auth tokens where untrusted scripts can read them; route all LLM calls through backend proxies
-- **WCAG 2.2 AA & Article 50**: enforce 'axe-core' zero-violation CI gates, `aria-live="polite"` + `role="log"` on AI streams, focus management after agent actions, `24×24px` (`44×44px` mobile) targets, and upfront `<AIDisclosureBanner>` + `data-ai-generated` + C2PA metadata
+- **WCAG 2.2 AA & Article 50**: enforce 'axe-core' zero-violation CI gates, `aria-live="polite"` + `role="log"` on AI streams, focus management after agent actions, `24×24px` (`44×44px` mobile) targets, and upfront `<AIDisclosureBanner>` + `data-ai-generated` + C2PA cryptographic provenance (actively enforced since 2 Dec 2026)
 - **Core Web Vitals**: treat `INP < 200ms`, `LCP < 2.5s`, `CLS < 0.1`, and per-route JS bundle budgets as release-blocking CI gates
 
 ## Inputs Required
@@ -248,8 +249,8 @@ See [`references/frontend-developer-responsibilities.md`](references/frontend-de
 | Overlay | When |
 | ------- | ---- |
 | `overlays/ui-design-system` | Consuming project UX flow + component spec handoffs |
-| `overlays/astro-cloudflare` | Astro SSR/SSG + Cloudflare Pages/Workers edge constraints |
+| `overlays/astro-cloudflare` | Astro 6–7 SSR/SSG + Cloudflare Workers Static Assets edge constraints (legacy Pages maintenance-only) |
 | `overlays/laravel-ecommerce` | Laravel Blade/Livewire storefront UI patterns |
 | `overlays/livestream-web` | Low-latency livestream web UI conventions |
 
-Last updated: 2026-11-27
+Last updated: 2026-12-09

@@ -22,7 +22,7 @@ Use this skill when a service must call another internal service, external API, 
 - keep transport details out of business logic; never let gRPC status codes, HTTP 4xx/5xx, or SDK error types leak past the client boundary — normalize to local domain errors
 - make **timeouts explicit per call** (connect timeout ≤ 2 s, read timeout per SLA); never inherit infinite-wait defaults
 - mandate **circuit breakers** for all external dependency calls — an unhealthy dependency must not cascade to callers; use half-open probe periods to detect recovery; mandate a **single-canary probe lock** during the `HALF-OPEN` state to prevent thundering herd crashes when downstream services recover
-- implement **exponential backoff with full jitter** for transient errors ($Sleep = \text{random}(0, \min(M, B \times 2^{\text{attempt}}))$); never retry non-idempotent mutations (POST, DELETE) without explicit client-side UUID v4 idempotency keys
+- implement **exponential backoff with full jitter** for transient errors ($Sleep = \text{random}(0, \min(M, B \times 2^{\text{attempt}}))$); never retry non-idempotent mutations (POST, DELETE) without explicit client-side UUIDv7 (indexable, time-ordered; or UUID v4) idempotency keys
 - authenticate outbound calls per the 2026 zero-trust model: **SPIFFE/SPIRE mTLS** for internal service-to-service, **OIDC workload identity** for cross-cloud, **JWT bearer** for user-delegated context
 - emit an **OTel span** for every outbound call with `peer.service`, `http.method`, `http.status_code`, and error attributes; propagate W3C `traceparent` headers
 - never log request/response bodies containing PII, secrets, or card data in outbound call tracing
@@ -47,19 +47,19 @@ Skip emission for trivial local wrappers that do not cross a role boundary.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "API contract can be implicit" | Implicit contracts cause drift; all interfaces must be validated and frozen (OpenAPI 3.1/JSON Schema/Protobuf). |
-| "I'll write the tests after the implementation" | Red tests must exist in sandbox before green implementation (Gate 2). |
-| "Database schema changes don't need migration scripts" | Expand-Contract pattern requires 3 phases: Expand → Migrate → Contract. |
-| "This endpoint is simple, no auth needed" | All endpoints require auth boundary validation per action-boundaries.yaml. |
-| "Performance optimization can wait" | Blast radius and regression risk matrix must be evaluated per slice. |
+| "The SDK has good defaults, so explicit timeouts aren't necessary." | Unbounded or overly generous defaults exhaust worker threads and pile up upstream queues during brownouts. |
+| "Retries fix transient glitches; circuit breakers are overengineering." | Blind retries without full jitter and half-open single-canary probes amplify outages into thundering herds. |
+| "Just forward the downstream HTTP/gRPC error directly to callers." | Leaking third-party status codes and SDK exceptions couples business logic to transport internals. |
+| "Service-to-service inside the VPC can use a shared static API key." | Zero-trust architecture requires SPIFFE/SPIRE mTLS internally and OIDC workload identity cross-cloud. |
+| "Log full request/response bodies to trace downstream failures fast." | Unredacted payloads leak PII, secrets, and auth headers into OTel collectors. |
 
 ## Red Flags
 
-- No boundary validation on API endpoints
-- Skipping auth/authorization checks
-- Implicit API contracts without schema validation
-- Missing migration scripts for schema changes
-- No blast radius assessment for shared module changes
+- Missing explicit connect timeout ($\le 2\text{s}$) or per-SLA read timeout
+- Retrying non-idempotent POST/DELETE mutations without an idempotency key
+- Absent circuit breaker or missing single-canary `HALF-OPEN` probe lock
+- Static API keys used for internal service-to-service calls instead of SPIFFE/SPIRE mTLS
+- Unscrubbed PII or raw transport errors leaking past the client boundary
 
 ## Failure Modes
 

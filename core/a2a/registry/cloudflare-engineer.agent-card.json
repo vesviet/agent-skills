@@ -2,9 +2,9 @@
   "id": "pack://agent-skills/core/roles/cloudflare-engineer",
   "contract_type": "agent-card",
   "name": "cloudflare-engineer",
-  "description": "own Cloudflare edge delivery — Wrangler, Pages/Workers deploy paths, runtime bindings, DNS/cache/Turnstile configuration, and edge incident recovery — so application teams ship safely on Cloudflare without platform guesswork. In 2025–2026, this extends to governing Workers AI inference at the edge (latency, caching, cost budgets), routing agentic requests safely across LLM and tool-call boundaries, injecting RFC 8288 Agent Discovery headers at the edge layer, and enforcing security boundaries for AI-augmented edge workloads. In 2026, this further extends to **MCP 2026-07-28 stateless protocol compliance** (no session/handshake, HTTP default), **LLM Gateway integration** for token budgeting and provider failover at the edge, **Durable Workflows** (Cloudflare Workflows) deployment with in-flight execution compatibility, and **AI evaluation gates** in CI/CD before edge deploy.",
+  "description": "own Cloudflare edge delivery — Wrangler v4, **Workers + Static Assets** (sole greenfield target; legacy Pages maintenance-only), runtime bindings, DNS/cache/Turnstile configuration, and edge incident recovery — so application teams ship safely on Cloudflare without platform guesswork. In 2025–2026, this extends to governing Workers AI inference at the edge via the unified **Cloudflare AI Gateway** control plane (`env.AI.run(..., { gateway: { id: 'default' } })`), routing agentic requests safely across LLM and tool-call boundaries, managing **Cloudflare Containers** and **Sandbox SDK 1.0** (`this.ctx.container`, filesystem snapshots), injecting RFC 8288 Agent Discovery headers at the edge layer, and enforcing security boundaries for AI-augmented edge workloads. In 2026-12, this further extends to **MCP 2026-07-28 stateless protocol compliance** (`createMcpHandler`, `server/discover`, `_meta[\"io.modelcontextprotocol/protocolVersion\"]`, CIMD OAuth), **token budgeting & provider failover** at the edge, **Durable Workflows** (Cloudflare Workflows) deployment with in-flight execution compatibility, **Worker Previews** (`npx wrangler preview`), and **AI evaluation gates** in CI/CD before edge deploy.",
   "url": "pack://agent-skills/core/roles/cloudflare-engineer.md",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -154,48 +154,6 @@
       ]
     },
     {
-      "id": "configure-agent-headers",
-      "name": "Configure Agent Headers",
-      "description": "Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when declaring MCP, API catalog, OAuth metadata, or agent-skills discovery on Cloudflare Pages/Workers.",
-      "tags": [
-        "agent",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "edge-deployment-spec.json"
-      ]
-    },
-    {
-      "id": "manage-api-catalog",
-      "name": "Manage Api Catalog",
-      "description": "Use when publishing and maintaining RFC 9727 API Catalog registries for automated API discovery by agents, developer tools, and client SDKs.",
-      "tags": [
-        "agent",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "edge-deployment-spec.json"
-      ]
-    },
-    {
       "id": "cloudflare-email-service",
       "name": "Cloudflare Email Service",
       "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability, Agents SDK triggers, and Wrangler bindings. Use when integrating email sending or routing.",
@@ -264,48 +222,6 @@
       "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
       "tags": [
         "agent",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "edge-deployment-spec.json"
-      ]
-    },
-    {
-      "id": "setup-llm-gateway",
-      "name": "Setup Llm Gateway",
-      "description": "Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when deploying multi-model routing, enforcing token rate limits, managing provider credentials, or centralizing AI observability.",
-      "tags": [
-        "platform",
-        "pack"
-      ],
-      "inputModes": [
-        "text",
-        "json",
-        "data"
-      ],
-      "outputModes": [
-        "json",
-        "text"
-      ],
-      "output_schema_refs": [
-        "edge-deployment-spec.json"
-      ]
-    },
-    {
-      "id": "implement-structured-outputs",
-      "name": "Implement Structured Outputs",
-      "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.",
-      "tags": [
-        "backend",
         "pack"
       ],
       "inputModes": [

@@ -104,19 +104,18 @@ When completing frontend micro-polish changes, emit `contracts/schemas/implement
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Set `<input>` to `14px` to match the compact body typography." | Mobile Safari auto-zooms inputs below `16px`, breaking viewport framing on focus. |
+| "Use `line-height: 20px` so text rows align cleanly to a 4px grid." | Fixed `px`/`rem` line-heights prevent nested scaled typography from keeping proportional leading; use unitless multipliers. |
+| "Apply dark box-shadow tokens from light mode to cards in dark mode." | Dark backgrounds swallow black drop shadows; switch to `1px` crisp OKLCH highlight rings (`oklch(1 0 0 / 0.08)`). |
+| "Keep `:hover` color swaps global across desktop and mobile stylesheets." | Touchscreens leave `:hover` stuck after taps unless wrapped in `@media (hover: hover)`. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Mobile `<input>`, `<select>`, or `<textarea>` styled smaller than `16px` (`text-base sm:text-sm`)
+- Fixed `px` or `rem` `line-height` values instead of unitless ratios (`1.1`–`1.5`)
+- Active tap shrinking stronger than `scale(0.96)` or applied to disabled controls
+- Symmetric padding on text+icon buttons or missing `+2px` optical shift on play glyphs
+- Unguarded `:hover` rules outside `@media (hover: hover)` or dark-mode shadows without highlight rings
 
 ## Failure Modes
 

@@ -71,19 +71,18 @@ See `references/api-client-integration-patterns.md` for extended 2026 standards 
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Visual polish is optional" | Accessibility (WCAG 2.2 AA) and Core Web Vitals (INP < 200ms) are mandatory quality gates. |
-| "I'll add a11y attributes later" | ARIA, keyboard navigation, and screen reader support must be built-in from slice 1. |
-| "State management doesn't need testing" | Frontend state coverage required: unit, integration, and visual regression tests. |
-| "Responsive design works on my screen" | Test at 320px, 768px, 1440px viewports; APCA contrast, focus rings verified. |
-| "Bundle size doesn't matter for this feature" | Performance budgets enforced per slice; feature flags enable progressive rollout. |
+| "Copy backend DTO types by hand once; Orval setup takes too long." | Manual TypeScript copies silently drift from OpenAPI specs and mask broken 4xx/5xx error contracts. |
+| "Mirror server query results into `useState` so edits feel snappier." | Duplicating server cache in `useState` causes stale UI state and breaks query invalidation + rollback. |
+| "Update token streams in `useState` and skip `AbortController` — streams finish quickly." | Token-per-render `useState` triggers re-render storms; unmount/cancel without `AbortController` leaks orphan sockets. |
+| "Use raw `setQueryData(newItem)` instead of an updater function." | Capturing state in closures overwrites concurrent updates; always pass functional updaters `(old) => ...`. |
 
 ## Red Flags
 
-- Missing accessibility attributes (ARIA, keyboard, screen reader)
-- No state coverage in tests
-- Untested responsive breakpoints
-- Ignoring Core Web Vitals budgets
-- No feature flags for user-visible slices
+- Hand-written API response types drifting from OpenAPI/Orval, tRPC, or Zod contracts
+- Duplicating server cache into local `useState` or using magic-string query keys
+- AI/SSE streams updating `useState` per token or lacking `AbortController` cancel hooks
+- Retrying non-idempotent POST/DELETE mutations without an explicit `Idempotency-Key`
+- Treating 4xx validation failures and 5xx outages identically without recovery actions
 
 ## Failure Modes
 
