@@ -41,7 +41,14 @@ def _connect(db_path: Path) -> Iterator[sqlite3.Connection]:
 def _strip_yaml_comment(raw: str) -> str:
     """Strip inline `#` comments outside single/double quotes."""
     in_quote: str | None = None
+    escaped = False
     for idx, ch in enumerate(raw):
+        if escaped:
+            escaped = False
+            continue
+        if in_quote == '"' and ch == "\\":
+            escaped = True
+            continue
         if ch in ('"', "'"):
             if in_quote is None:
                 in_quote = ch

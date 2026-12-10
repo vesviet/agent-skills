@@ -152,7 +152,8 @@ POLICY_WEAKEN_RE = re.compile(
 
 def _safe_slug(name: str) -> str:
     """Normalize arbitrary tool names into safe single-segment filename slugs."""
-    cleaned = re.sub(r"[^a-zA-Z0-9._-]+", "-", name).strip(".-")
+    cleaned = re.sub(r"[^a-zA-Z0-9._-]+", "-", name)
+    cleaned = re.sub(r"\.{2,}", ".", cleaned).strip(".-")
     return cleaned or "unknown"
 
 

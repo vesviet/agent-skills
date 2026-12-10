@@ -159,7 +159,7 @@ def load_mcp_tool_map(root: Path) -> dict:
 
 
 DESTRUCTIVE_COMMAND_REGEXES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"(?:^|[;&|]\s*)rm\b(?=[^\n;|&]*(?:\s-(?:[a-zA-Z]*[rR][a-zA-Z]*|-recursive)\b))"), "delete_file"),
+    (re.compile(r"(?:^|[;&|\r\n]\s*)rm\b(?=[^\n;|&]*(?:\s-(?:[a-zA-Z]*[rR][a-zA-Z]*|-recursive)\b))"), "delete_file"),
     (re.compile(r"\b(?:remove-item|ri)\b(?=[^\n;|&]*(?:\s-(?:recurse|force|r|fo)\b))", re.IGNORECASE), "delete_file"),
     (re.compile(r"\bchmod\b(?:\s+-[A-Za-z]+)*\s+0?777\b"), "modify_environment_config"),
     (re.compile(r"\bshutil\.rmtree\s*\("), "delete_file"),

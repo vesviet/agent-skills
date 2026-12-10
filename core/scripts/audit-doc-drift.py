@@ -217,6 +217,7 @@ def run_self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         tmp_root = Path(tmp)
         (tmp_root / "core" / "scripts").mkdir(parents=True)
+        (tmp_root / "docs").mkdir(parents=True)
         (tmp_root / "tests" / "pressure-scenarios").mkdir(parents=True)
         (tmp_root / "tests" / "pressure-scenarios" / "ps-01-demo.json").write_text("{}", encoding="utf-8")
         (tmp_root / "core" / "scripts" / "sample.py").write_text(
@@ -224,6 +225,9 @@ def run_self_test() -> int:
         )
         (tmp_root / "core" / "scripts" / "validate-all.py").write_text(
             "VALIDATORS = ('validate-rules.py',)\n", encoding="utf-8"
+        )
+        (tmp_root / "docs" / "stale.md").write_text(
+            "Audited by `validate-ghost.py`.\n", encoding="utf-8"
         )
         broken_doc = "\n".join([
             "`core/scripts/missing.py:1`",
@@ -235,7 +239,8 @@ def run_self_test() -> int:
         (tmp_root / "HARNESS_CARD.md").write_text(broken_doc, encoding="utf-8")
         bad_res = audit_documentation(tmp_root)
         assert not bad_res["passed"], "Expected synthetic broken doc to fail audit"
-        assert len(bad_res["errors"]) >= 5, f"Expected >=5 drift errors, got {bad_res['errors']}"
+        assert len(bad_res["errors"]) >= 6, f"Expected >=6 drift errors, got {bad_res['errors']}"
+        assert any("validate-ghost.py" in e for e in bad_res["errors"]), bad_res["errors"]
 
     print(
         f"audit-doc-drift self-test PASSED: locators={real_res['locators_checked']}, "

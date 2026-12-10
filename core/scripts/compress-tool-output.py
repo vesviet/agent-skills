@@ -137,12 +137,12 @@ def compress_output(
             else:
                 kept = lines[:max_lines]
         elif not body and tail_summary:
-            context_budget = max(0, body_budget - 1)
-            if len(lines) > max_lines and context_budget > 0:
-                context_head = lines[:context_budget]
-                kept = (context_head + tail_summary)[:max_lines]
+            if len(lines) <= max_lines:
+                kept = list(lines)
             else:
-                kept = (lines[:body_budget] + tail_summary)[-max_lines:]
+                context_budget = max(0, body_budget - 1)
+                context_head = [line for line in lines[:context_budget] if line not in seen_tail]
+                kept = (context_head + tail_summary)[:max_lines]
         else:
             kept = (body[:body_budget] + tail_summary)[:max_lines]
 
@@ -191,6 +191,10 @@ def run_self_test() -> int:
         all_pass_lines = [f"tests/test_{i}.py::test_ok PASSED" for i in range(60)] + ["=== 60 passed in 2.34s ==="]
         pass_res = compress_output("\n".join(all_pass_lines), fmt="auto", max_lines=20)
         assert "=== 60 passed in 2.34s ===" in pass_res["compressed_text"], pass_res
+
+        short_pass = ["tests/test_0.py::test_ok PASSED", "=== 1 passed in 0.05s ==="]
+        short_res = compress_output("\n".join(short_pass), fmt="auto", max_lines=20)
+        assert short_res["compressed_text"].splitlines() == short_pass, short_res
 
         many_fail_lines = [f"FAILED tests/test_{i}.py::test_bad - AssertionError" for i in range(50)] + [
             "=== 0 passed, 50 failed in 5.10s ==="
