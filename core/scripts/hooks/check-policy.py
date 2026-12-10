@@ -177,11 +177,16 @@ DESTRUCTIVE_COMMAND_REGEXES: tuple[tuple[re.Pattern[str], str], ...] = (
 
 def _is_simple_echo(command: str) -> bool:
     """Return True for pure output echo commands with zero shell chaining or substitution."""
-    stripped = (command or "").strip()
+    raw = command or ""
+    if "\n" in raw or "\r" in raw:
+        return False
+    stripped = raw.strip()
     low = stripped.lower()
     if not (low.startswith("echo ") or low.startswith("write-output ")):
         return False
-    return not any(tok in stripped for tok in ("|", "&&", "||", ";", ">", "`", "$("))
+    if stripped.endswith("\\"):
+        return False
+    return not any(tok in stripped for tok in ("|", "&", ";", ">", "<", "`", "$(", "${"))
 
 
 def map_tool_to_action(

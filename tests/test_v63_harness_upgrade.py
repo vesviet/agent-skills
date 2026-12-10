@@ -140,6 +140,10 @@ class TestV63HarnessUpgrade(unittest.TestCase):
         b2 = mod.load_yaml(ROOT / "core" / "policies" / "action-boundaries.yaml")
         self.assertNotIn("_mutated_probe", b2)
 
+        mcp_map = mod.load_mcp_tool_map(ROOT)
+        for evade_cmd in ("echo hi\nrm -rf /", "echo hi & rm -rf /", "echo $(rm -rf /tmp/app)"):
+            self.assertEqual(mod.map_tool_to_action("shell", evade_cmd, mcp_map), "delete_file", evade_cmd)
+
     def test_06_self_evolution_otel_trace_and_hardened_safety(self) -> None:
         res = subprocess.run(
             [sys.executable, str(ROOT / "core" / "scripts" / "evolve-harness.py"), "--self-test"],
@@ -181,6 +185,15 @@ class TestV63HarnessUpgrade(unittest.TestCase):
             }
             self.assertFalse(mod.verify_proposal(bad)["valid"], f"Failed to reject: {bad_action}")
 
+        valid_prop = mod.propose_evolution(analysis)
+        self.assertTrue(mod.verify_proposal(valid_prop)["valid"], valid_prop)
+        tampered = json.loads(json.dumps(valid_prop))
+        tampered["proposal_sha256"] = "0" * 64
+        self.assertFalse(mod.verify_proposal(tampered)["valid"])
+
+        slug_prop = mod.propose_evolution({"span_count": 1, "total_tokens": 100, "error_hotspots": [{"tool": "../etc/passwd", "count": 2}], "latency_hotspots": [], "policy_denials": []})
+        self.assertNotIn("..", slug_prop["proposals"][0]["target"])
+
     def test_07_multi_harness_rig_hardening_and_visual_anti_slop_gate(self) -> None:
         res = subprocess.run(
             [sys.executable, str(ROOT / "core" / "scripts" / "rig-runner.py"), "--self-test"],
@@ -218,6 +231,13 @@ class TestV63HarnessUpgrade(unittest.TestCase):
             mod.plan_run(fallback_cfg, db, run_id="dup-1")
             with self.assertRaises(ValueError):
                 mod.plan_run(fallback_cfg, db, run_id="dup-1")
+            with self.assertRaises(ValueError):
+                mod.record_decision(db, "nonexistent-run", "approved", "ghost")
+            with self.assertRaises(ValueError):
+                mod.record_decision(db, "dup-1", "maybe", "invalid verdict")
+
+        quoted_cfg = mod._parse_yaml_fallback('rig_name: "release #42"\nbudget:\n  max_total_usd: 10\nworkers:\n  - id: w1\n    harness: claude\n    role: reviewer\n    max_usd: 5\n')
+        self.assertEqual(quoted_cfg["rig_name"], "release #42")
 
         skill_md = ROOT / "core" / "skills" / "frontend" / "anti-ui-slop-finish-gate" / "SKILL.md"
         lines = skill_md.read_text(encoding="utf-8").splitlines()

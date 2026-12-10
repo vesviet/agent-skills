@@ -14,7 +14,7 @@ A skill is flagged as a **Cut / Merge Candidate** when any two of the following 
 ## 2. Two-Stage Removal Protocol
 
 - **Stage 1 (Deprecate & Alias)**: Mark `deprecated: true` in `SKILL.md` frontmatter, add migration pointer (`superseded_by: <target-skill>`), and log in `CHANGELOG.md` without breaking existing installers mid-minor release.
-- **Stage 2 (Archive & Update Pins)**: Move retired directory to `docs/archived-skills/` or remove at the next major release (`semver` major bump), update `AGENTS.md` / `CLAUDE.md` counts, and regenerate `INDEX.md` + `tier1-index.json`.
+- **Stage 2 (Archive & Update Pins)**: Move retired directory to `docs/archived-skills/` or remove at the next major release (`semver` major bump), update `AGENTS.md` / `CLAUDE.md` counts, and regenerate `INDEX.md` + `adapters/antigravity/INDEX_TIER1.json`.
 
 ## 3. Current Consolidation Watchlist (`v6.3.0`)
 

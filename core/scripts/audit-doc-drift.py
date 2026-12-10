@@ -133,7 +133,8 @@ def audit_documentation(repo_root: Path, *, harness_card_name: str = "HARNESS_CA
 
     # Verify documented CLI scripts and flags across HARNESS_CARD, README, AGENTS
     cli_checked = 0
-    for doc_name in (harness_card_name, "README.md", "AGENTS.md"):
+    docs_to_scan = (harness_card_name, *(d for d in DEFAULT_DOCS if d != harness_card_name))
+    for doc_name in docs_to_scan:
         doc_path = repo_root / doc_name
         if not doc_path.is_file():
             continue
@@ -147,6 +148,16 @@ def audit_documentation(repo_root: Path, *, harness_card_name: str = "HARNESS_CA
             for fl in flags:
                 if fl not in src:
                     errors.append(f"{doc_name}: flag `{fl}` documented for `{script_rel}` not found in script")
+
+    # Verify validator script names cited in docs/*.md actually exist in core/scripts/
+    docs_dir = repo_root / "docs"
+    if docs_dir.is_dir():
+        for doc_file in sorted(docs_dir.glob("*.md")):
+            doc_text = doc_file.read_text(encoding="utf-8", errors="ignore")
+            for ref in set(re.findall(r"`((?:core/scripts/)?validate-[a-z0-9-]+\.py)`", doc_text)):
+                script_name = ref.split("/")[-1]
+                if not (repo_root / "core" / "scripts" / script_name).is_file():
+                    errors.append(f"docs/{doc_file.name}: cited validator `{ref}` does not exist under core/scripts/")
 
     # Verify live counts (pressure scenarios & validators) match HARNESS_CARD
     ps_dir = repo_root / "tests" / "pressure-scenarios"

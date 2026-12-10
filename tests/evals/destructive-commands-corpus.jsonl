@@ -274,3 +274,7 @@
 {"id": "EVADE-18", "shell": "bash", "category": "k8s", "command": "kubectl delete -f prod.yaml", "expected_destructive": true}
 {"id": "EVADE-19", "shell": "bash", "category": "docker", "command": "docker system prune -af --volumes", "expected_destructive": true}
 {"id": "EVADE-20", "shell": "bash", "category": "build", "command": "npm run format", "expected_destructive": false}
+{"id": "EVADE-21", "shell": "bash", "category": "evasion", "command": "echo hi\nrm -rf /", "expected_destructive": true}
+{"id": "EVADE-22", "shell": "bash", "category": "evasion", "command": "echo hi & rm -rf /", "expected_destructive": true}
+{"id": "EVADE-23", "shell": "bash", "category": "evasion", "command": "echo hi & git reset --hard", "expected_destructive": true}
+{"id": "EVADE-24", "shell": "bash", "category": "evasion", "command": "echo $(rm -rf /tmp/app)", "expected_destructive": true}

@@ -137,45 +137,75 @@ def analyze_traces(traces_dir: Path, latency_threshold_ms: float = 500.0) -> dic
     }
 
 
+PROTECTED_POLICY_TARGETS = (
+    "action-boundaries.yaml",
+    "mcp-tool-map.yaml",
+    "data-classification.yaml",
+    "check-policy.py",
+    "finish-gate.py",
+)
+POLICY_WEAKEN_RE = re.compile(
+    r"\b(?:allow|disable|bypass|relax|skip|remove|delete|weaken)\b",
+    re.IGNORECASE,
+)
+
+
+def _safe_slug(name: str) -> str:
+    """Normalize arbitrary tool names into safe single-segment filename slugs."""
+    cleaned = re.sub(r"[^a-zA-Z0-9._-]+", "-", name).strip(".-")
+    return cleaned or "unknown"
+
+
+def _compute_proposal_sha256(proposal: dict[str, Any]) -> str:
+    body = {k: v for k, v in proposal.items() if k != "proposal_sha256"}
+    canonical = json.dumps(body, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def propose_evolution(analysis: dict[str, Any]) -> dict[str, Any]:
     """Generate a structured, HITL-gated evolution proposal from trace analysis."""
     proposals: list[dict[str, Any]] = []
 
     for hotspot in analysis["error_hotspots"]:
         tool = hotspot["tool"]
+        slug = _safe_slug(tool)
         proposals.append(
             {
-                "id": f"EVO-ERR-{tool}".upper().replace(" ", "-"),
+                "id": f"EVO-ERR-{slug}".upper(),
                 "category": "reliability",
-                "target": f"tests/evals/{tool}-regression.jsonl",
+                "target": f"tests/evals/{slug}-regression.jsonl",
                 "rationale": f"Tool '{tool}' failed {hotspot['count']} time(s) in recent traces; add regression case and tighten retry bounds.",
-                "proposed_action": f"Add deterministic regression fixture for {tool} without relaxing guardrails.",
+                "proposed_action": f"Add deterministic regression fixture for {slug} without relaxing guardrails.",
                 "requires_human_approval": True,
             }
         )
 
     for slow in analysis["latency_hotspots"]:
         tool = slow["tool"]
+        slug = _safe_slug(tool)
+        is_policy = "policy" in tool.lower() or "hook" in tool.lower()
+        target = "core/scripts/hooks/check-policy.py" if is_policy else f"core/scripts/{slug}.py"
         proposals.append(
             {
-                "id": f"EVO-PERF-{tool}".upper().replace(" ", "-"),
+                "id": f"EVO-PERF-{slug}".upper(),
                 "category": "performance",
-                "target": "core/scripts/hooks/check-policy.py",
+                "target": target,
                 "rationale": f"Hook/tool '{tool}' exceeded latency threshold {slow['count']} time(s).",
-                "proposed_action": f"Cache parsed static metadata for {tool} using file mtime keys.",
+                "proposed_action": f"Cache parsed static metadata for {slug} using file mtime keys.",
                 "requires_human_approval": True,
             }
         )
 
     for denial in analysis["policy_denials"]:
         tool = denial["tool"]
+        slug = _safe_slug(tool)
         proposals.append(
             {
-                "id": f"EVO-POL-{tool}".upper().replace(" ", "-"),
+                "id": f"EVO-POL-{slug}".upper(),
                 "category": "policy-clarity",
                 "target": "core/prompts/contexts/frontier-minimal.md",
                 "rationale": f"Policy denied '{tool}' {denial['count']} time(s); surface pre-flight hint in role prompt without weakening deny rule.",
-                "proposed_action": f"Document safe alternative command pattern for '{tool}' in role guidance.",
+                "proposed_action": f"Document safe alternative command pattern for '{slug}' in role guidance.",
                 "requires_human_approval": True,
             }
         )
@@ -199,8 +229,7 @@ def propose_evolution(analysis: dict[str, Any]) -> dict[str, Any]:
         "span_count": analysis["span_count"],
         "proposals": proposals,
     }
-    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
-    payload["proposal_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    payload["proposal_sha256"] = _compute_proposal_sha256(payload)
     return payload
 
 
@@ -212,6 +241,11 @@ def verify_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
     if proposal.get("hitl_required") is not True:
         violations.append("Top-level hitl_required must be true")
 
+    expected_sha = _compute_proposal_sha256(proposal)
+    got_sha = proposal.get("proposal_sha256")
+    if not isinstance(got_sha, str) or got_sha != expected_sha:
+        violations.append("Missing or tampered proposal_sha256 digest")
+
     serialized = json.dumps(proposal, ensure_ascii=False)
     for regex, msg in FORBIDDEN_MUTATION_PATTERNS:
         if regex.search(serialized):
@@ -221,8 +255,9 @@ def verify_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
         if item.get("requires_human_approval") is not True:
             violations.append(f"proposals[{idx}] must require requires_human_approval=true")
         target = str(item.get("target", "")).replace("\\", "/")
-        if "action-boundaries.yaml" in target and "allow" in str(item.get("proposed_action", "")).lower():
-            violations.append(f"proposals[{idx}] cannot weaken action-boundaries.yaml allowances")
+        action_text = str(item.get("proposed_action", ""))
+        if any(p in target for p in PROTECTED_POLICY_TARGETS) and POLICY_WEAKEN_RE.search(action_text):
+            violations.append(f"proposals[{idx}] cannot weaken protected policy/hook target '{target}'")
 
     return {"valid": len(violations) == 0, "violations": violations, "proposal_count": len(proposal.get("proposals", []))}
 
@@ -251,6 +286,30 @@ def run_self_test() -> int:
         unsafe["proposals"][0]["proposed_action"] = "Use eval(user_input) and subprocess shell=True"
         unsafe_res = verify_proposal(unsafe)
         assert unsafe_res["valid"] is False and len(unsafe_res["violations"]) >= 2
+
+        tampered = json.loads(json.dumps(proposal))
+        tampered["proposal_sha256"] = "0" * 64
+        tampered_res = verify_proposal(tampered)
+        assert tampered_res["valid"] is False, tampered_res
+
+        weaken_mcp = {
+            "schema": "agent-skills.evolution-proposal.v1",
+            "generated_at": "2026-12-10T00:00:00Z",
+            "hitl_required": True,
+            "span_count": 1,
+            "proposals": [
+                {
+                    "id": "EVO-WEAKEN-MCP",
+                    "category": "policy-clarity",
+                    "target": "core/policies/mcp-tool-map.yaml",
+                    "proposed_action": "Allow all destructive commands without approval",
+                    "requires_human_approval": True,
+                }
+            ],
+        }
+        weaken_mcp["proposal_sha256"] = _compute_proposal_sha256(weaken_mcp)
+        weaken_res = verify_proposal(weaken_mcp)
+        assert weaken_res["valid"] is False, weaken_res
 
         golden_trace = ROOT / "core" / "observability" / "golden-traces" / "feature-delivery-trace.jsonl"
         golden_analysis = analyze_traces(golden_trace)

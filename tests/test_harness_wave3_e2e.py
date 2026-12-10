@@ -2629,7 +2629,12 @@ class TestTier2BoundaryAndCorner:
         )
         assert res.returncode == 0, res.stderr
         parsed = extract_top_level_json(res.stdout)
-        info = parsed[0] if isinstance(parsed, list) else parsed
+        if isinstance(parsed, list):
+            info = parsed[0]
+        elif isinstance(parsed, dict) and "files" in parsed:
+            info = parsed
+        else:
+            info = next(iter(parsed.values()))
         paths = {f["path"] for f in info["files"]}
         assert "core/policies/harness-presets.json" in paths
         assert not any(p.startswith("tests/") for p in paths)

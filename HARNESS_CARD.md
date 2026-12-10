@@ -12,7 +12,7 @@
 |---|---|---|
 | **Control** | Deterministic rules, fail-closed policy boundaries, externalized contracts, scoped skill subsets, and static/CI invariants | `core/rules/code.md:9`, `core/policies/action-boundaries.yaml:1903`, `core/policies/data-classification.yaml:19`, `core/contracts/task-contract.schema.json:7`, `core/scripts/task-contract.py:88`, `core/scripts/profile-scope.py:429`, `core/scripts/deterministify.py:19`, `core/scripts/validate-all.py:26` |
 | **Agency** | Bounded role toolboxes, HITL approval escalations, A2A 1.0 contracts, AST skill-safety vetting, anti-poisoning memory lineage, and context compaction | `core/roles/role-standard.md:16`, `core/scripts/validate-policies.py:48`, `core/scripts/validate-skill-security.py:149`, `core/scripts/manage-memory-vault.py:186`, `core/scripts/compact-context.py:21`, `adapters/antigravity/ANTIGRAVITY.md:30` |
-| **Runtime** | Pre/post-tool policy gates, spend & circuit-breaker rails, stop-time evidence verification, sandboxed command execution, OTel GenAI trace replay, commit diff auditing, and multi-platform CLI delivery | `core/scripts/hooks/session-start.py:35`, `core/scripts/hooks/check-policy.py:1039`, `core/scripts/hooks/log-trace-span.py:160`, `core/scripts/hooks/suggest-compact.py:110`, `core/scripts/hooks/finish-gate.py:544`, `core/scripts/audit-git-diff.py:643`, `core/scripts/replay-trace-gate.py:542`, `core/scripts/eval-skill-lift.py:325`, `core/scripts/sandbox-exec.py:174`, `bin/agent-skills.mjs:20` |
+| **Runtime** | Pre/post-tool policy gates, spend & circuit-breaker rails, stop-time evidence verification, sandboxed command execution, OTel GenAI trace replay, commit diff auditing, and multi-platform CLI delivery | `core/scripts/hooks/session-start.py:35`, `core/scripts/hooks/check-policy.py:1044`, `core/scripts/hooks/log-trace-span.py:160`, `core/scripts/hooks/suggest-compact.py:110`, `core/scripts/hooks/finish-gate.py:544`, `core/scripts/audit-git-diff.py:643`, `core/scripts/replay-trace-gate.py:542`, `core/scripts/eval-skill-lift.py:325`, `core/scripts/sandbox-exec.py:174`, `bin/agent-skills.mjs:20` |
 
 ---
 
@@ -32,7 +32,7 @@
 
 ### Runtime — Hooks, Spend Rails, Sandbox, Replay, Diff Audit & CLI
 - **Runtime Hooks Wiring**: `.cursor/hooks.json:4` and `adapters/claude/settings.template.json:5` wire `SessionStart` (`core/scripts/hooks/session-start.py:35`), `PreToolUse` (`core/scripts/hooks/check-policy.py`), `PostToolUse` (`core/scripts/hooks/log-trace-span.py:160`), and `Stop` (`core/scripts/hooks/finish-gate.py:544`).
-- **Spend Rails & Circuit Breaker**: `core/scripts/hooks/check-policy.py:1039` enforces `max_tool_calls`, `max_tokens`, `max_cost_usd`, `max_consecutive_failures`, and `max_missing_progress_steps` from active OTel spans (exit `1` deny / exit `2` HITL escalation), plus protected-config guards (`core/scripts/hooks/check-policy.py:499`) and git-hook bypass detection (`core/scripts/hooks/check-policy.py:575`).
+- **Spend Rails & Circuit Breaker**: `core/scripts/hooks/check-policy.py:1044` enforces `max_tool_calls`, `max_tokens`, `max_cost_usd`, `max_consecutive_failures`, and `max_missing_progress_steps` from active OTel spans (exit `1` deny / exit `2` HITL escalation), plus protected-config guards (`core/scripts/hooks/check-policy.py:504`) and git-hook bypass detection (`core/scripts/hooks/check-policy.py:580`).
 - **Stop-Time Finish Gate**: `core/scripts/hooks/finish-gate.py:544` cross-checks git working-tree modifications against TaskContract `owns`/`forbidden_paths` and verifies post-edit verification spans (`core/scripts/hooks/finish-gate.py:29`) with `exit_code == 0`, preserving pass-through compatibility when no contract or trace exists.
 - **Commit-Time Diff Auditor & Replay/Eval Gates**: `core/scripts/audit-git-diff.py:643` detects out-of-scope edits, blind edits without prior read spans, prompt-injection/secret markers, and emits optional HMAC-SHA256 chained OCSF 99001 logs (`core/scripts/audit-git-diff.py:466`) via [`adapters/git/pre-commit.template`](adapters/git/pre-commit.template) (`adapters/git/pre-commit.template:33`) without touching `.git/hooks/`. `core/scripts/replay-trace-gate.py:542` and `core/scripts/eval-skill-lift.py:325` verify golden traces and paired `no-skill` vs `with-skill` lift.
 - **Execution Isolation & Cross-Platform CLI**: `core/scripts/sandbox-exec.py:174` enforces tokenized argv (no `shell=True`), mount/env isolation, and Docker/container hardening; `bin/agent-skills.mjs:20` installs scoped presets across `antigravity`, `claude`, `cursor`, `codex`, `zcode`, and `generic` (`README.md:22`, `docs/agent-install.md:25`).
@@ -70,9 +70,9 @@
 | D25 | Session Bootstrap & Post-Compaction Anchor | Runtime | `< 2500`-byte startup/clear/compact protocol re-anchor | `core/scripts/hooks/session-start.py:35` | Wired in `.cursor/hooks.json` & Claude template |
 | D26 | Strategic Compaction Threshold Advisory | Runtime | Tracks tool-call cadence & recommends phase compaction | `core/scripts/hooks/suggest-compact.py:110` | Non-blocking exit `0` on `preToolUse` |
 | D27 | MCP Tool-to-Action Classification | Runtime | Regex prefix & pattern mapping for MCP tool risk routing | `core/policies/mcp-tool-map.yaml:10` | `validate-policies.py --strict` exit `0` |
-| D28 | Protected Config Tamper Guard | Runtime | Blocks mutating protected policy/hook/rule basenames | `core/scripts/hooks/check-policy.py:499` | `check-policy.py --self-test` pass |
-| D29 | Git Hook Bypass Prevention | Runtime | Blocks `--no-verify`, `--hooks-path`, clustered `-n` flags | `core/scripts/hooks/check-policy.py:575` | `check-policy.py --self-test` pass |
-| D30 | Spend Rails & Failure Circuit Breaker | Runtime | Enforces `max_tool_calls`, tokens/USD, consecutive failures | `core/scripts/hooks/check-policy.py:1039` | Exit `1` deny / exit `2` HITL escalation |
+| D28 | Protected Config Tamper Guard | Runtime | Blocks mutating protected policy/hook/rule basenames | `core/scripts/hooks/check-policy.py:504` | `check-policy.py --self-test` pass |
+| D29 | Git Hook Bypass Prevention | Runtime | Blocks `--no-verify`, `--hooks-path`, clustered `-n` flags | `core/scripts/hooks/check-policy.py:580` | `check-policy.py --self-test` pass |
+| D30 | Spend Rails & Failure Circuit Breaker | Runtime | Enforces `max_tool_calls`, tokens/USD, consecutive failures | `core/scripts/hooks/check-policy.py:1044` | Exit `1` deny / exit `2` HITL escalation |
 | D31 | Stop-Time Finish Gate & Evidence Freshness | Runtime | Checks git edits vs `owns` + post-edit verify `exit_code == 0` | `core/scripts/hooks/finish-gate.py:544` | `finish-gate.py --self-test` pass |
 | D32 | OTel GenAI Span Telemetry & Cost Accounting | Runtime | Emits schema-validated JSONL spans with token/USD costs | `core/scripts/hooks/log-trace-span.py:160` | `log-trace-span.py --self-test` pass |
 | D33 | OCSF 99001 Audit Trail & HMAC Chaining | Runtime | Emits OCSF 99001 events + HMAC-SHA256 chained diff logs | `core/scripts/audit-git-diff.py:466` | `audit-git-diff.py --self-test` pass |
@@ -96,7 +96,7 @@
 
 ## 5. Locally Measured Proof (`6.3.1`)
 
-All checks below were executed directly in `d:\myproject\agent-skills`:
+All checks below were executed directly in the repository root:
 
 | Check / Command | Measured Result | Scope / Key Output |
 |---|---|---|
@@ -107,7 +107,7 @@ All checks below were executed directly in `d:\myproject\agent-skills`:
 | `python core/scripts/validate-golden-evals.py` & `run-pressure-evals.py --self-test` | **PASS** (`exit 0`) | `17` golden assets (`178` case pairs) + `41` pressure scenarios (`23` roles, `6` axes) |
 | `python core/scripts/profile-scope.py --list-presets --json` | **PASS** (`exit 0`) | `9` presets: `review` (`8/199`, `-96.0%`), `security-audit` (`11/199`, `-94.5%`), `debug` (`10/199`, `-95.0%`), `backend-api` (`15/199`, `-92.5%`), `frontend-ui` (`18/199`, `-91.0%`), `architect` (`14/199`, `-93.0%`), `full` (`199/199`, `0.0%`), `core-10` (`10/199`, `-95.0%`), `frontier-minimal` (`5/199`, `-97.5%`) |
 | `python core/scripts/replay-trace-gate.py --format json` | **PASS** (`exit 0`) | `traces_checked: 1`, `failed_traces: 0`, `6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans |
-| Core & `v6.3.0` `--self-test` scripts (`17/17`) | **PASS** (`exit 0`) | 11 Wave 3 scripts (`finish-gate.py`, `task-contract.py`, `check-policy.py`, `log-trace-span.py`, `audit-git-diff.py`, `replay-trace-gate.py`, `eval-skill-lift.py`, `profile-scope.py`, `manage-memory-vault.py`, `deterministify.py`, `sandbox-exec.py`) + 6 harness checks (`diagnose-session.py`, `build-pr-evidence.py`, `compress-tool-output.py`, `bench-policy-guard.py`, `evolve-harness.py`, `rig-runner.py`) |
+| Core & `v6.3.x` `--self-test` scripts (`19/19`) | **PASS** (`exit 0`) | 11 Wave 3 scripts (`finish-gate.py`, `task-contract.py`, `check-policy.py`, `log-trace-span.py`, `audit-git-diff.py`, `replay-trace-gate.py`, `eval-skill-lift.py`, `profile-scope.py`, `manage-memory-vault.py`, `deterministify.py`, `sandbox-exec.py`) + 8 harness & security checks (`diagnose-session.py`, `build-pr-evidence.py`, `compress-tool-output.py`, `bench-policy-guard.py`, `evolve-harness.py`, `rig-runner.py`, `audit-doc-drift.py`, `wrap_untrusted_source.py`) |
 | `node scripts/check-npm-version-sync.mjs` & `node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs` | **PASS** (`exit 0`) | Version sync `6.3.1`, `25 / 25` npm CLI tests pass, `1142` packaged files in `npm pack --dry-run` |
 
 Related documentation: [`README.md`](README.md) · [`docs/agent-install.md`](docs/agent-install.md) · [`docs/git-diff-auditor.md`](docs/git-diff-auditor.md) · [`docs/deterministify.md`](docs/deterministify.md) · [`docs/github-metadata.md`](docs/github-metadata.md)

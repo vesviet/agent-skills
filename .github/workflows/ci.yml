@@ -55,6 +55,8 @@ jobs:
         run: python core/scripts/run-pressure-evals.py --mode validate
       - name: Policy guard destructive corpus benchmark
         run: python core/scripts/bench-policy-guard.py
+      - name: Doc-drift anti-drift audit
+        run: python core/scripts/audit-doc-drift.py
       - name: Upload SARIF to Code Scanning
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4

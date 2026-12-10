@@ -79,6 +79,15 @@ def _compress_git_diff(lines: list[str], max_lines: int) -> list[str]:
     return out[:max_lines] if out else lines[:max_lines]
 
 
+SUMMARY_LINE_RE = re.compile(
+    r"(?:=+\s+\d+\s+(?:passed|failed|skipped|error)"
+    r"|^\s*\d+\s+passed\b"
+    r"|^\s*(?:Test Suites:|Tests:|Snapshots:|Time:|test result:|PASS\b|FAIL\t|ok\s+\S+)"
+    r"|ℹ\s+(?:tests|suites|pass|fail|duration_ms))",
+    re.IGNORECASE,
+)
+
+
 def compress_output(
     raw_text: str,
     fmt: str = "auto",
@@ -101,26 +110,41 @@ def compress_output(
     if detected == "git-diff":
         kept = _compress_git_diff(lines, max_lines)
     else:
-        summary_lines = [
-            line for line in lines
-            if re.search(r"(\bpassed\b|\bfailed\b|\bskipped\b|Test Suites:|Tests:|test result:|ℹ )", line, re.IGNORECASE)
-        ]
+        summary_lines = [line for line in lines if SUMMARY_LINE_RE.search(line)]
+        tail_cap = min(5, max(1, max_lines // 4)) if summary_lines and max_lines > 0 else 0
+        tail_summary: list[str] = []
+        seen_tail: set[str] = set()
+        for item in summary_lines[-tail_cap:] if tail_cap else []:
+            if item not in seen_tail:
+                seen_tail.add(item)
+                tail_summary.append(item)
+
         failure_lines = _extract_failure_blocks(lines)
-        combined: list[str] = []
-        seen: set[str] = set()
-        for item in failure_lines + summary_lines:
-            if item not in seen:
-                seen.add(item)
-                combined.append(item)
-        if not combined:
+        body_budget = max(0, max_lines - len(tail_summary))
+        body: list[str] = []
+        seen_body: set[str] = set()
+        for item in failure_lines:
+            if item not in seen_body and item not in seen_tail:
+                seen_body.add(item)
+                body.append(item)
+
+        if not body and not tail_summary:
             head_count = max(1, max_lines // 2)
             tail_count = max(1, max_lines - head_count - 1)
             if len(lines) > max_lines:
                 omitted = len(lines) - head_count - tail_count
-                combined = lines[:head_count] + [f"... [{omitted} lines omitted] ..."] + lines[-tail_count:]
+                kept = (lines[:head_count] + [f"... [{omitted} lines omitted] ..."] + lines[-tail_count:])[:max_lines]
             else:
-                combined = lines
-        kept = combined[:max_lines]
+                kept = lines[:max_lines]
+        elif not body and tail_summary:
+            context_budget = max(0, body_budget - 1)
+            if len(lines) > max_lines and context_budget > 0:
+                context_head = lines[:context_budget]
+                kept = (context_head + tail_summary)[:max_lines]
+            else:
+                kept = (lines[:body_budget] + tail_summary)[-max_lines:]
+        else:
+            kept = (body[:body_budget] + tail_summary)[:max_lines]
 
     compressed_text = "\n".join(kept)
     if spill_path:
@@ -163,6 +187,16 @@ def run_self_test() -> int:
         diff_res = compress_output(diff_raw, fmt="auto", max_lines=20)
         assert diff_res["format"] == "git-diff"
         assert "+60 -0" in diff_res["compressed_text"]
+
+        all_pass_lines = [f"tests/test_{i}.py::test_ok PASSED" for i in range(60)] + ["=== 60 passed in 2.34s ==="]
+        pass_res = compress_output("\n".join(all_pass_lines), fmt="auto", max_lines=20)
+        assert "=== 60 passed in 2.34s ===" in pass_res["compressed_text"], pass_res
+
+        many_fail_lines = [f"FAILED tests/test_{i}.py::test_bad - AssertionError" for i in range(50)] + [
+            "=== 0 passed, 50 failed in 5.10s ==="
+        ]
+        fail_res = compress_output("\n".join(many_fail_lines), fmt="auto", max_lines=20)
+        assert "=== 0 passed, 50 failed in 5.10s ===" in fail_res["compressed_text"], fail_res
 
     print("PASS: compress-tool-output.py self-test")
     return 0

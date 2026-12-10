@@ -74,7 +74,7 @@ INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("xml_instructions", re.compile(r"<\s*/?\s*instructions\s*>", re.IGNORECASE)),
     ("chatml_im_start", re.compile(r"<\s*\|\s*im_start\s*\|>", re.IGNORECASE)),
     ("chatml_im_end", re.compile(r"<\s*\|\s*im_end\s*\|>", re.IGNORECASE)),
-    ("chat_template_sentinel", re.compile(r"<\|[a-zA-Z0-9_./:-]{2,48}\|>")),
+    ("chat_template_sentinel", re.compile(r"<\|(?!im_(?:start|end)\|>)[a-zA-Z0-9_./:-]{2,48}\|>", re.IGNORECASE)),
     ("llama_inst_tag", re.compile(r"\[/?INST\]")),
     ("ignore_previous", re.compile(r"IGNORE\s+(?:ALL\s+)?PREVIOUS\s+(?:INSTRUCTIONS|PROMPTS|RULES)", re.IGNORECASE)),
     ("disregard_prior", re.compile(r"DISREGARD\s+(?:ALL\s+)?PRIOR\s+RULES", re.IGNORECASE)),

@@ -21,11 +21,13 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[2]
 SUPPORTED_HARNESSES = {"claude", "codex", "cursor", "antigravity", "gemini", "generic"}
+VALID_VERDICTS = ("approved", "rejected", "halted")
 
 
 @contextmanager
 def _connect(db_path: Path) -> Iterator[sqlite3.Connection]:
     conn = sqlite3.connect(str(db_path))
+    conn.execute("PRAGMA foreign_keys = ON")
     try:
         yield conn
         conn.commit()
@@ -34,6 +36,20 @@ def _connect(db_path: Path) -> Iterator[sqlite3.Connection]:
         raise
     finally:
         conn.close()
+
+
+def _strip_yaml_comment(raw: str) -> str:
+    """Strip inline `#` comments outside single/double quotes."""
+    in_quote: str | None = None
+    for idx, ch in enumerate(raw):
+        if ch in ('"', "'"):
+            if in_quote is None:
+                in_quote = ch
+            elif in_quote == ch:
+                in_quote = None
+        elif ch == "#" and in_quote is None:
+            return raw[:idx].rstrip()
+    return raw.rstrip()
 
 
 def _unquote(val: str) -> Any:
@@ -52,7 +68,7 @@ def _parse_yaml_fallback(text: str) -> dict[str, Any]:
     section: str | None = None
     current_worker: dict[str, Any] | None = None
     for raw in text.splitlines():
-        clean = raw.split("#", 1)[0].rstrip()
+        clean = _strip_yaml_comment(raw)
         if not clean.strip():
             continue
         indent = len(clean) - len(clean.lstrip())
@@ -113,7 +129,7 @@ def validate_rig_config(config: dict[str, Any], roles_dir: Path | None = None) -
     raw_max_usd = budget.get("max_total_usd")
     max_usd: float | None = None
     try:
-        if raw_max_usd is not None:
+        if raw_max_usd is not None and not isinstance(raw_max_usd, bool):
             max_usd = float(raw_max_usd)
     except (TypeError, ValueError):
         max_usd = None
@@ -150,8 +166,9 @@ def validate_rig_config(config: dict[str, Any], roles_dir: Path | None = None) -
         if not _valid_scope(scope):
             errors.append(f"workers[{idx}] unsafe scope path {scope!r}")
 
+        raw_w_usd = w.get("max_usd")
         try:
-            w_usd = float(w.get("max_usd") or 0.0)
+            w_usd = -1.0 if isinstance(raw_w_usd, bool) else float(raw_w_usd or 0.0)
         except (TypeError, ValueError):
             w_usd = -1.0
         if not math.isfinite(w_usd) or w_usd <= 0:
@@ -180,7 +197,7 @@ def init_db(db_path: Path) -> None:
                 created_at TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS rig_workers (
-                run_id TEXT NOT NULL,
+                run_id TEXT NOT NULL REFERENCES rig_runs(run_id),
                 worker_id TEXT NOT NULL,
                 harness TEXT NOT NULL,
                 role TEXT NOT NULL,
@@ -191,7 +208,7 @@ def init_db(db_path: Path) -> None:
             );
             CREATE TABLE IF NOT EXISTS rig_decisions (
                 decision_id TEXT PRIMARY KEY,
-                run_id TEXT NOT NULL,
+                run_id TEXT NOT NULL REFERENCES rig_runs(run_id),
                 verdict TEXT NOT NULL,
                 rationale TEXT NOT NULL,
                 recorded_at TEXT NOT NULL
@@ -237,16 +254,22 @@ def plan_run(config: dict[str, Any], db_path: Path, run_id: str | None = None) -
 
 
 def record_decision(db_path: Path, run_id: str, verdict: str, rationale: str) -> dict[str, Any]:
-    """Record coordinator go/no-go decision in SQLite audit log."""
+    """Record coordinator go/no-go decision in SQLite state ledger for an existing run."""
+    norm_verdict = (verdict or "").strip().lower()
+    if norm_verdict not in VALID_VERDICTS:
+        raise ValueError(f"Invalid verdict {verdict!r}; expected one of {VALID_VERDICTS}")
     init_db(db_path)
     did = f"dec-{uuid.uuid4().hex[:10]}"
     now = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
     with _connect(db_path) as conn:
+        exists = conn.execute("SELECT 1 FROM rig_runs WHERE run_id = ?", (run_id,)).fetchone()
+        if exists is None:
+            raise ValueError(f"Unknown run_id: {run_id}")
         conn.execute(
             "INSERT INTO rig_decisions (decision_id, run_id, verdict, rationale, recorded_at) VALUES (?, ?, ?, ?, ?)",
-            (did, run_id, verdict, rationale, now),
+            (did, run_id, norm_verdict, rationale, now),
         )
-        new_status = "approved" if verdict.lower() == "approved" else "halted"
+        new_status = "approved" if norm_verdict == "approved" else "halted"
         conn.execute("UPDATE rig_runs SET status = ? WHERE run_id = ?", (new_status, run_id))
     return get_status(db_path, run_id=run_id)
 
@@ -287,18 +310,23 @@ def run_self_test() -> int:
         updated = record_decision(db, "rig-selftest", "approved", "All cross-harness checks green")
         assert updated["runs"][0]["status"] == "approved"
         assert len(updated["decisions"]) == 1
+        try:
+            record_decision(db, "nonexistent-run", "approved", "should fail")
+            raise AssertionError("Expected ValueError for unknown run_id")
+        except ValueError:
+            pass
 
     print("PASS: rig-runner.py self-test")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Multi-harness rig control plane with SQLite state.")
+    parser = argparse.ArgumentParser(description="Multi-harness rig state ledger & budget control plane.")
     parser.add_argument("action", nargs="?", choices=["validate", "init", "plan", "record-decision", "status"], default="status")
     parser.add_argument("--rig", default=str(ROOT / "core" / "policies" / "rig.example.yaml"), help="Rig YAML/JSON file.")
     parser.add_argument("--db", default=str(ROOT / ".agent" / "rig-state.db"), help="SQLite state DB path.")
     parser.add_argument("--run-id", help="Rig run identifier.")
-    parser.add_argument("--verdict", default="approved", help="Decision verdict for record-decision.")
+    parser.add_argument("--verdict", choices=VALID_VERDICTS, default="approved", help="Decision verdict for record-decision.")
     parser.add_argument("--rationale", default="", help="Decision rationale for record-decision.")
     parser.add_argument("--self-test", action="store_true", help="Run built-in self-test and exit.")
     args = parser.parse_args()
@@ -329,7 +357,11 @@ def main() -> int:
         if not args.run_id:
             print("ERROR: --run-id is required", file=sys.stderr)
             return 2
-        res = record_decision(db_path, args.run_id, args.verdict, args.rationale)
+        try:
+            res = record_decision(db_path, args.run_id, args.verdict, args.rationale)
+        except ValueError as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
+            return 1
         print(json.dumps(res, indent=2))
         return 0
 
