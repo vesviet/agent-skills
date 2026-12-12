@@ -1,6 +1,6 @@
 ---
 name: develop-obj-feature
-description: Develop features for the OBJ 3D Product Configurator — an Astro + React Three Fiber app with Three.js engine, Redux/Zustand state, and Prisma backend. Use when modifying 3D scenes, decals, UI panels, or design persistence.
+description: Build OBJ 3D Product Configurator features in Astro, R3F, Three.js, Redux/Zustand, and Prisma. Use when editing OBJ app; not standalone 3D shaders/VRAM.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---

@@ -1,6 +1,6 @@
 ---
 name: audit-technical-article
-description: Audit authority-blog/learn technical posts against all 7 Technical Content Gates 2027 (answer-first, runnable code, quantitative depth, Mermaid, failure modes) emitting seo-audit-report.json. Use when reviewing posts.
+description: Audit authority-blog/learn posts against all 7 Content Gates 2027 emitting seo-audit-report.json. Use when reviewing long-form tech posts; not drafting.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

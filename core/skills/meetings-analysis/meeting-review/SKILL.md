@@ -1,6 +1,6 @@
 ---
 name: meeting-review
-description: Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.
+description: Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders; not 6-round ADR panels.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

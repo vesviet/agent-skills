@@ -1,6 +1,6 @@
 ---
 name: design-ux-flow
-description: Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction rules, edge cases, and adjacent flow impact. Use when a feature, bug fix, or behavior change needs a UX/UI brief that frontend and QA can implement and validate reliably.
+description: Map multi-screen UX flows, user goals, screen states, URL-as-state, dark-pattern review, and WebMCP specs. Use when authoring ux-flow-spec; not reviewing code.
 version: 2.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

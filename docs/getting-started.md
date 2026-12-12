@@ -6,7 +6,7 @@ Install via npm CLI (`npx @vesviet/agent-skills`) or clone the repository direct
 
 ```bash
 # Option A: Install scoped skills via npm (Node.js >= 20)
-npx --yes @vesviet/agent-skills@6.3.1 install --target cursor --preset review
+npx --yes @vesviet/agent-skills@6.3.2 install --target cursor --preset review
 
 # Option B: Clone and use locally
 git clone https://github.com/vesviet/agent-skills.git

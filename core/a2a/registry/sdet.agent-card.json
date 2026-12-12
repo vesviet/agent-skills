@@ -4,7 +4,7 @@
   "name": "sdet",
   "description": "architect, build, and maintain automated test engineering frameworks, agent evaluation harnesses, empirical benchmark suites, synthetic test data generation pipelines, and continuous quality release gates. In 2026, this extends to rigorous evaluation of probabilistic AI agent behaviors, hybrid deterministic and LLM-as-a-judge rubric scoring, standardized failure taxonomy classification, and continuous regression gating across autonomous agent teams.",
   "url": "pack://agent-skills/core/roles/sdet.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "agent-evaluation",
       "name": "Agent Evaluation",
-      "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.",
+      "description": "Build eval suites with deterministic/LLM judges, reverse A/B judging bakeoffs, planted controls, sign-test p-values, and pass^k. Use when benchmarking.",
       "tags": [
         "agent",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "combinatorial-testing",
       "name": "Combinatorial Testing",
-      "description": "Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering parameter matrices to prevent combinatorial explosion. Use when testing multi-parameter workflows, distributed configurations, or cross-service API contracts.",
+      "description": "Design pairwise and n-way combinatorial test suites with orthogonal arrays and covering matrices. Use when testing multi-param configs; not UI component tests.",
       "tags": [
         "foundation",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "playwright-evidence-qa",
       "name": "Playwright Evidence Qa",
-      "description": "Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snapshot, console logs) to classify root causes into application defects, selector drift, or timing flakiness.",
+      "description": "Use when diagnosing Playwright failures via tripartite evidence (screenshot, DOM, console) to separate app bugs, selector drift, and timing flakes.",
       "tags": [
         "foundation",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "webapp-server-runner",
       "name": "Webapp Server Runner",
-      "description": "Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup.",
+      "description": "Use when managing local multi-server lifecycles via with_server.py, readiness polling, and Playwright automation cleanup.",
       "tags": [
         "foundation",
         "pack"
@@ -114,7 +114,7 @@
     {
       "id": "verify-formal-properties",
       "name": "Verify Formal Properties",
-      "description": "Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs.",
+      "description": "Use when verifying state machines or financial math across 6 formal properties, seam contracts, verify/ledger.tsv covers_hash, and planted-bug red proofs.",
       "tags": [
         "foundation",
         "pack"

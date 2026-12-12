@@ -1,6 +1,6 @@
 ---
 name: threat-model-system
-description: Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP Top 10 (MCP01-MCP10), blast-radius math, and PQC/CBOM readiness. Use when modeling trust boundaries.
+description: Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10 (MCP01-10), blast radius, and PQC CBOM. Use when mapping threats before freeze.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

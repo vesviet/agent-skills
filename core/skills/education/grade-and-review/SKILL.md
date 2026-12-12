@@ -1,6 +1,6 @@
 ---
 name: grade-and-review
-description: Evaluate learner work and provide constructive feedback on the designated grading scale. Use when grading assignments, reviewing student submissions, or providing improvement guidance at any educational level.
+description: Evaluate learner submissions against grading rubrics and provide constructive improvement feedback. Use when grading student work; not PR code review.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

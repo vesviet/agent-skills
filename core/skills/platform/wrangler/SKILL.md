@@ -1,6 +1,6 @@
 ---
 name: wrangler
-description: Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues, Workflows, Secrets). Use when managing Worker projects, types, or deploys.
+description: Configure wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues), run wrangler types, and deploy canary Workers + Static Assets. Use when operating Wrangler.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

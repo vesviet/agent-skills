@@ -1,6 +1,6 @@
 ---
 name: profile-game-performance
-description: Profile and optimize CPU/GPU frame budgets, eliminate garbage collection stalls, batch draw calls, manage LODs, and audit VRAM footprints. Use when diagnosing frame drops, stutter, high draw calls, or memory leaks in game engines.
+description: Profile game CPU/GPU frame budgets, GC stalls, draw-call batching, LODs, and VRAM leaks. Use when optimizing engine frame times; not web CWV.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

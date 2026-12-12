@@ -1,6 +1,6 @@
 ---
 name: integrate-r3f-three-legacy
-description: Bridge React Three Fiber with imperative Three.js modules by governing Canvas ownership, useFrame zero-allocation loops, loaders, and unmount disposal. Use when migrating or isolating legacy 3D code.
+description: Bridge React Three Fiber with imperative Three.js via Canvas ownership, zero-alloc useFrame, and disposal. Use when wrapping legacy 3D; not scene debugging.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---

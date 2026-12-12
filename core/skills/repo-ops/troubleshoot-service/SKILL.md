@@ -1,6 +1,6 @@
 ---
 name: troubleshoot-service
-description: Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing layer, validating assumptions, and confirming recovery. Use when a service fails, behaves unexpectedly, or differs across environments.
+description: Isolate failing build, startup, runtime, dependency, or env layers and confirm recovery. Use when a live service misbehaves; not unit test root-cause debugging.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

@@ -1,6 +1,6 @@
 ---
 name: render-webgl-threejs
-description: Architect interactive WebGL2 and WebGPU 3D scenes using Three.js or React Three Fiber with compressed GLTF streaming, PBR materials, and post-processing pipelines. Use when building browser 3D games, WebGPU render loops, or EffectComposer pipelines.
+description: Build Three.js/R3F WebGL2/WebGPURenderer scenes with Draco KTX2 GLTF, InstancedMesh, PBR, EffectComposer, and VRAM disposal. Use when rendering 3D scenes.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

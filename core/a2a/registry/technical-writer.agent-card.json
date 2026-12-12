@@ -4,7 +4,7 @@
   "name": "technical-writer",
   "description": "make systems, features, and operational procedures understandable so that users, teams, and AI agents can act without guesswork. In 2025–2026, this extends to producing dual-audience documentation (human-readable and LLM-readable simultaneously), maintaining machine-readable project scope maps (`llms.txt`), and authoring a new deliverable class — Agentic System Documentation — that covers tool definitions, agent handoff points, and evaluation metric contracts for multi-agent systems.",
   "url": "pack://agent-skills/core/roles/technical-writer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "write-documentation",
       "name": "Write Documentation",
-      "description": "Draft or update technical documentation by following the repo's existing doc structure, audience needs, Diátaxis framework, and source-of-truth boundaries. Use when writing or updating README files, service docs, runbooks, architecture overviews, integration notes, or change explanations.",
+      "description": "Draft or update READMEs, runbooks, and service docs using Diataxis and repo conventions. Use when writing technical docs; not blog articles or release notes.",
       "tags": [
         "documentation",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "release-notes",
       "name": "Release Notes",
-      "description": "Draft, structure, and review release notes for a software change so that users, operators, and downstream consumers understand what changed, what broke compatibility, and what action they must take. Use when shipping a feature, fix, or breaking change that requires external communication.",
+      "description": "Draft release notes detailing changes, breaking compatibility, and operator upgrade actions. Use when shipping releases; not internal README or service docs.",
       "tags": [
         "foundation",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "configure-llms-txt",
       "name": "Configure Llms Txt",
-      "description": "Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent discovery links. Use when exposing machine-readable docs for AI agents or dual-audience documentation.",
+      "description": "Create and validate root llms.txt and llms-full.txt manifests per llmstxt.org with agent discovery links. Use when publishing AI-readable site docs.",
       "tags": [
         "documentation",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "pdf",
       "name": "Pdf",
-      "description": "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfplumber/pypdf, discovering and filling interactive AcroForms, performing OCR, or verifying digital signatures.",
+      "description": "Use when reading, extracting, creating, or signing PDFs via pdfplumber/pypdf, AcroForms filling, or OCR.",
       "tags": [
         "document",
         "pack"

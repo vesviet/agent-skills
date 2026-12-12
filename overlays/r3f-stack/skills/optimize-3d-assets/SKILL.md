@@ -1,6 +1,6 @@
 ---
 name: optimize-3d-assets
-description: Optimize WebGL/R3F 3D assets—enforcing polygon LOD budgets, Draco/Meshopt GLB compression, KTX2 textures, instancing, and linear/sRGB materials. Use when reducing GPU VRAM, draw calls, or load time.
+description: Shrink 4K GLTF meshes via Blender Decimate LODs, Draco/Meshopt, KTX2 BasisU, SPZ splats, instancing, and sRGB/linear. Use when cutting GPU VRAM/draw calls.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---

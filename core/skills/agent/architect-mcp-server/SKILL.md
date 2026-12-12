@@ -1,6 +1,6 @@
 ---
 name: architect-mcp-server
-description: Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-2567 state handles, and OAuth 2.1 RFC 8707 security. Use when designing or governing MCP servers.
+description: Architect MCP servers, tool surfaces, Zod/Pydantic schemas, HTTP/stdio transports, and OAuth 2.1 RFC 8707. Use when designing MCP architecture; not scaffolding.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
 version: 1.0.0
 ---

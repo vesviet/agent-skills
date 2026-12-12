@@ -4,7 +4,7 @@
   "name": "ecommerce-engineer",
   "description": "design, implement, and maintain the full e-commerce stack — product catalog, checkout funnel, payment integrations, and order fulfillment — so that customers can discover, purchase, and receive products reliably, safely, and at scale. In 2026–2027, this extends to architecting dual-audience commerce systems serving both human shoppers and autonomous AI agents: implementing agentic commerce protocols (Universal Commerce Protocol UCP, Agent Payments Protocol AP2, Machine Payments Protocol MPP, x402, ACP) with cryptographic purchase mandates, enforcing strict PCI-DSS v4.1.0 controls (Req 6.4.3 script integrity and Req 11.6.1 tamper detection), building Alipay 610k TPS flash-sale hot-spot caching, atomic Redis 7.4+ Lua fencing token inventory reservations, balanced double-entry accounting ledgers, Shopee Traffic Shield bot mitigation, and Circular 200/133 AMIS sales revenue synchronization.",
   "url": "pack://agent-skills/core/roles/ecommerce-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "integrate-payment-gateway",
       "name": "Integrate Payment Gateway",
-      "description": "Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce application. Use when adding, replacing, or auditing a payment provider's checkout, refund, or webhook flow.",
+      "description": "Integrate or audit payment gateways (Stripe, VNPay, PayPal, Momo) for checkout, refunds, and webhooks. Use when wiring payment providers; not agent x402/MPP.",
       "tags": [
         "commerce",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "handle-checkout-flow",
       "name": "Handle Checkout Flow",
-      "description": "Design and implement the end-to-end checkout flow including cart management, tax and shipping calculation, discount/coupon application, and order confirmation. Use when building or fixing any step in the purchase funnel from cart to payment confirmation.",
+      "description": "Implement checkout flows covering cart state, tax, shipping, coupons, and order confirmation. Use when building purchase funnels; not post-purchase fulfillment.",
       "tags": [
         "commerce",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "manage-product-catalog",
       "name": "Manage Product Catalog",
-      "description": "Build or maintain a product catalog including product creation, variant management (size, color, SKU), pricing, and inventory synchronization across channels. Use when adding, updating, or structuring product data in an e-commerce system.",
+      "description": "Build e-commerce product catalogs with SKU variants, pricing tiers, and multi-channel inventory sync. Use when managing catalog data; not checkout funnels.",
       "tags": [
         "commerce",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "manage-order-fulfillment",
       "name": "Manage Order Fulfillment",
-      "description": "Implement and manage the post-purchase order lifecycle including order status management, packing, shipping label generation, carrier tracking, and refund or return processing. Use when building or maintaining fulfillment workflows after a successful payment.",
+      "description": "Implement post-purchase fulfillment: order states, packing, shipping labels, tracking, and returns. Use when handling post-payment orders; not checkout.",
       "tags": [
         "commerce",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "configure-agent-commerce",
       "name": "Configure Agent Commerce",
-      "description": "Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated purchase authorization. Use when adding agent-to-agent payments or commerce discovery to a web service.",
+      "description": "Implement agentic commerce protocols: x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 purchase auth. Use when adding agent payment/commerce discovery.",
       "tags": [
         "agent",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"

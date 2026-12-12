@@ -1,6 +1,6 @@
 ---
 name: accessibility-review
-description: Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.
+description: Audit keyboard focus, Target Size, APCA contrast, ARIA, and reduced-motion via @axe-core/playwright. Use when gating releases or fixing a11y; not UI polish.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

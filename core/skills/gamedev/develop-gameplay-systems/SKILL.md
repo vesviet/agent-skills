@@ -1,6 +1,6 @@
 ---
 name: develop-gameplay-systems
-description: Build deterministic, high-performance gameplay systems, character controllers, state machines, and combat mechanics across game engines. Use when implementing player movement, mechanics, physics interactions, or game loops.
+description: Build deterministic gameplay loops, character controllers, state machines, and combat mechanics. Use when coding player mechanics; not ECS engine storage.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

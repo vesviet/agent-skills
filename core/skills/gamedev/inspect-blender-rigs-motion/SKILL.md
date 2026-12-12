@@ -1,6 +1,6 @@
 ---
 name: inspect-blender-rigs-motion
-description: Diagnose and repair Blender armatures, bone roll alignment, animation retargeting hierarchies, and root motion trajectories before game engine import. Use when validating skeletal meshes, fixing bone twists, or extracting root motion for Godot, Unity, or Unreal.
+description: Diagnose Blender armatures, bone roll, retargeting hierarchies, and root motion before import. Use when fixing skeletons; not asset texture/mesh packing.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

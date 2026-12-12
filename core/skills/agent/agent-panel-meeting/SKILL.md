@@ -1,6 +1,6 @@
 ---
 name: agent-panel-meeting
-description: Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, or features and produce a final decision-ready JSON contract with trade-offs and residual risks. Use when rigorous cross-functional alignment is required before deciding, building, or shipping.
+description: Orchestrate a 6-round multi-role panel debate producing a decision-ready JSON contract with trade-offs. Use when high-stakes ADR alignment needs debate.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

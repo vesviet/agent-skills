@@ -50,3 +50,17 @@ All drafts must satisfy the **20/60/20 sentence distribution**:
 | **Explanation** | Let us delve into how distributed caching fosters seamless performance across multifaceted cloud environments. | Redis read replicas absorb 85,000 QPS of read traffic, preventing PostgreSQL connection pool exhaustion during traffic spikes. |
 | **Trade-offs** | It is crucial to remember that distributed transactions require careful navigation of complex trade-offs. | Two-phase commit guarantees consistency across shards but spikes p99 write latency from 12ms to 180ms under high network jitter. |
 | **Conclusion** | In conclusion, adopting event-driven architecture is a pivotal game-changer that elevates developer productivity. | Event sourcing provides an immutable audit log and zero-loss replays. Do not adopt it unless your domain requires temporal event queries. |
+
+---
+
+## 5. Source-Faithful Claim Inventory & Structural AI-Tells Catalog
+
+Eliminating lexical clichés alone leaves structural AI tells intact while risking accidental deletion of numbers or nuance. Execute this 2-pass convergence protocol before final sign-off:
+
+1. **Pre-Rewrite Claim & Literal Inventory**: Extract every concrete claim, number/unit, quoted source, command/symbol identifier, and target reader register into a checklist first; verify 100% preservation after editing prose.
+2. **Structural AI-Tells Audit**: Strip these five non-lexical patterns on every pass:
+   - **False-dichotomy cadence**: `"It's not just X — it's Y"` / `"This isn't merely A; it's B"`. State `Y` directly.
+   - **Symmetric Rule-of-Three filler lists**: Unneeded triads (`"fast, reliable, and scalable"`) padded solely for cadence. Keep only distinct facts.
+   - **Throat-clearing openers**: `"In order to understand..."`, `"When it comes to..."`, `"Before we begin..."`. Open directly with the subject or conclusion.
+   - **Significance-inflation endings**: `"This represents a major step forward for the ecosystem."` End on a concrete next step, limit, or falsifiable metric.
+   - **Uniform bold-lead-in bullets**: Repeated `- **Label**: 1-sentence gloss` walls where prose paragraphs or comparison tables carry clearer causality.

@@ -1,6 +1,6 @@
 ---
 name: analyze-data
-description: Analyze datasets with DuckDB/Polars and canonical Metric Catalogs (MetricFlow/Ossie), detect drift, and track FinOps SQL costs via read-only AST guards. Use when answering analytical business questions.
+description: Analyze datasets with DuckDB/Polars and Metric Catalogs (MetricFlow/Ossie), drift checks, and FinOps SQL guards. Use when answering analytical questions.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
 ---

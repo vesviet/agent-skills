@@ -1,6 +1,6 @@
 ---
 name: supply-chain-security
-description: Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.
+description: Harden build chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 provenance, Sigstore signing, VEX, and MCP vetting. Use when securing artifacts; not containment.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

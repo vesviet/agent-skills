@@ -1,6 +1,6 @@
 ---
 name: manage-order-fulfillment
-description: Implement and manage the post-purchase order lifecycle including order status management, packing, shipping label generation, carrier tracking, and refund or return processing. Use when building or maintaining fulfillment workflows after a successful payment.
+description: "Implement post-purchase fulfillment: order states, packing, shipping labels, tracking, and returns. Use when handling post-payment orders; not checkout."
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---

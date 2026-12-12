@@ -28,6 +28,7 @@ REQUIRED_SECTIONS = (
     "## Red Flags",
 )
 
+MAX_DESCRIPTION_CHARS = 160
 BANNED_CALL_NAMES = {"eval", "exec", "compile"}
 BANNED_MODULES = {"urllib", "requests", "httpx", "subprocess"}
 
@@ -59,8 +60,14 @@ def audit_skill_dir(skill_dir: Path) -> dict[str, Any]:
         desc_match = re.search(r"(?m)^description:\s*(.+)$", fm_block)
         if not desc_match:
             errors.append("frontmatter missing 'description:'")
-        elif "use when" not in desc_match.group(1).lower():
-            errors.append("description must include a 'Use when' clause")
+        else:
+            desc_val = desc_match.group(1).strip().strip("\"'")
+            if "use when" not in desc_val.lower():
+                errors.append("description must include a 'Use when' clause")
+            if len(desc_val) > MAX_DESCRIPTION_CHARS:
+                errors.append(
+                    f"description exceeds {MAX_DESCRIPTION_CHARS} chars ({len(desc_val)}) — risks Antigravity 20k budget eviction"
+                )
 
     for sec in REQUIRED_SECTIONS:
         if sec not in text:
@@ -97,6 +104,14 @@ def audit_skill_dir(skill_dir: Path) -> dict[str, Any]:
                         if mod in BANNED_MODULES or (mod == "os" and node.func.attr == "system"):
                             errors.append(f"{py.name}: banned attribute call '{mod}.{node.func.attr}()'")
 
+    refs_dir = skill_dir / "references"
+    if refs_dir.is_dir():
+        for ref_file in sorted(refs_dir.rglob("*")):
+            if ref_file.is_file() and len(ref_file.relative_to(refs_dir).parts) > 1:
+                errors.append(
+                    f"references/ must be 1 level deep (nested: {ref_file.relative_to(skill_dir).as_posix()})"
+                )
+
     return {
         "passed": len(errors) == 0,
         "errors": errors,
@@ -105,12 +120,39 @@ def audit_skill_dir(skill_dir: Path) -> dict[str, Any]:
 
 
 def run_self_test() -> int:
+    import tempfile
+
     self_dir = Path(__file__).resolve().parent.parent
     res = audit_skill_dir(self_dir)
     assert res["passed"] is True, f"self readiness audit failed: {res}"
     missing = audit_skill_dir(self_dir / "nonexistent_dir_xyz")
     assert missing["passed"] is False, missing
-    print(f"audit_skill_readiness.py --self-test PASSED (lines={res['metrics']['lines']}, AST-clean, Use-when verified)")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        bad_dir = Path(tmp) / "bad-skill"
+        (bad_dir / "references" / "nested").mkdir(parents=True)
+        (bad_dir / "references" / "nested" / "deep.md").write_text("# Nested\n", encoding="utf-8")
+        long_desc = "Use when testing eviction budget boundaries " + ("x" * 140)
+        (bad_dir / "SKILL.md").write_text(
+            "\n".join(
+                [
+                    "---",
+                    "name: bad-skill",
+                    f"description: {long_desc}",
+                    "version: 1.0.0",
+                    "---",
+                    "# Bad",
+                    *[f"{sec}\nContent." for sec in REQUIRED_SECTIONS],
+                ]
+            ),
+            encoding="utf-8",
+        )
+        bad_res = audit_skill_dir(bad_dir)
+        assert bad_res["passed"] is False
+        joined = "\n".join(bad_res["errors"])
+        assert "160 chars" in joined and "1 level deep" in joined, bad_res
+
+    print(f"audit_skill_readiness.py --self-test PASSED (lines={res['metrics']['lines']}, AST-clean, 160-char/flat-ref verified)")
     return 0
 
 

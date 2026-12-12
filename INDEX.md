@@ -1,6 +1,6 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `6.3.1` (A2A 1.0 + Antigravity)
+> **Location:** `core/` & `overlays/` | **Version:** `6.3.2` (A2A 1.0 + Antigravity)
 > **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
 
 ---
@@ -85,365 +85,365 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@agent-a2a-protocol`** | Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progress)... | [`core/skills/agent/agent-a2a-protocol/SKILL.md`](./core/skills/agent/agent-a2a-protocol/SKILL.md) |
-| **`@agent-context-management`** | Manage working context across long or multi-step agent tasks by tracking user intent, current phase,... | [`core/skills/agent/agent-context-management/SKILL.md`](./core/skills/agent/agent-context-management/SKILL.md) |
-| **`@agent-delegation`** | Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against sch... | [`core/skills/agent/agent-delegation/SKILL.md`](./core/skills/agent/agent-delegation/SKILL.md) |
-| **`@agent-graph-orchestration`** | Model multi-phase delivery as a directed graph with parallel branches, phase gates, and A2A delegati... | [`core/skills/agent/agent-graph-orchestration/SKILL.md`](./core/skills/agent/agent-graph-orchestration/SKILL.md) |
-| **`@agent-handoff`** | Produce concise agent handoffs and status summaries preserving phase state, decisions, changed files... | [`core/skills/agent/agent-handoff/SKILL.md`](./core/skills/agent/agent-handoff/SKILL.md) |
-| **`@agent-memory-compaction`** | Use when compacting long-running agent conversation context into an anchored 10-slot working state v... | [`core/skills/agent/agent-memory-compaction/SKILL.md`](./core/skills/agent/agent-memory-compaction/SKILL.md) |
-| **`@agent-model-routing`** | Select the most cost-effective model for each task or sub-task based on complexity, risk tier, and b... | [`core/skills/agent/agent-model-routing/SKILL.md`](./core/skills/agent/agent-model-routing/SKILL.md) |
-| **`@agent-observability`** | Trace agent reasoning chains, tool calls, context injections, and token costs for debugging and attr... | [`core/skills/agent/agent-observability/SKILL.md`](./core/skills/agent/agent-observability/SKILL.md) |
-| **`@agent-panel-meeting`** | Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, or f... | [`core/skills/agent/agent-panel-meeting/SKILL.md`](./core/skills/agent/agent-panel-meeting/SKILL.md) |
-| **`@agent-prompt-lifecycle`** | Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across ... | [`core/skills/agent/agent-prompt-lifecycle/SKILL.md`](./core/skills/agent/agent-prompt-lifecycle/SKILL.md) |
-| **`@agent-quality-gate`** | Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans,... | [`core/skills/agent/agent-quality-gate/SKILL.md`](./core/skills/agent/agent-quality-gate/SKILL.md) |
-| **`@agent-semantic-memory`** | Read and write persistent memory stores so agents retain repo conventions, past fixes, and architect... | [`core/skills/agent/agent-semantic-memory/SKILL.md`](./core/skills/agent/agent-semantic-memory/SKILL.md) |
-| **`@agent-tool-orchestration`** | Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-strikes... | [`core/skills/agent/agent-tool-orchestration/SKILL.md`](./core/skills/agent/agent-tool-orchestration/SKILL.md) |
-| **`@architect-mcp-server`** | Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-25... | [`core/skills/agent/architect-mcp-server/SKILL.md`](./core/skills/agent/architect-mcp-server/SKILL.md) |
-| **`@author-agent-skills`** | Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier prog... | [`core/skills/agent/author-agent-skills/SKILL.md`](./core/skills/agent/author-agent-skills/SKILL.md) |
-| **`@configure-agent-commerce`** | Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated purcha... | [`core/skills/agent/configure-agent-commerce/SKILL.md`](./core/skills/agent/configure-agent-commerce/SKILL.md) |
-| **`@configure-agent-headers`** | Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use whe... | [`core/skills/agent/configure-agent-headers/SKILL.md`](./core/skills/agent/configure-agent-headers/SKILL.md) |
-| **`@configure-agent-skills`** | Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SHA-2... | [`core/skills/agent/configure-agent-skills/SKILL.md`](./core/skills/agent/configure-agent-skills/SKILL.md) |
-| **`@configure-mcp`** | Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and h... | [`core/skills/agent/configure-mcp/SKILL.md`](./core/skills/agent/configure-mcp/SKILL.md) |
-| **`@configure-oauth-metadata`** | Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server, op... | [`core/skills/agent/configure-oauth-metadata/SKILL.md`](./core/skills/agent/configure-oauth-metadata/SKILL.md) |
-| **`@debug-identity-provider`** | Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS err... | [`core/skills/agent/debug-identity-provider/SKILL.md`](./core/skills/agent/debug-identity-provider/SKILL.md) |
-| **`@decompose-agentic-system`** | Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent plann... | [`core/skills/agent/decompose-agentic-system/SKILL.md`](./core/skills/agent/decompose-agentic-system/SKILL.md) |
-| **`@manage-agent-identity`** | Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines,... | [`core/skills/agent/manage-agent-identity/SKILL.md`](./core/skills/agent/manage-agent-identity/SKILL.md) |
+| **`@agent-a2a-protocol`** | Implement A2A 1.0 (Agent Card, JSON-RPC invoke/stream, tasks/get/cancel, SSE) and handoffs. Use when... | [`core/skills/agent/agent-a2a-protocol/SKILL.md`](./core/skills/agent/agent-a2a-protocol/SKILL.md) |
+| **`@agent-context-management`** | Track intent, phase, active owner, evidence, and remaining work across long tasks. Use when resuming... | [`core/skills/agent/agent-context-management/SKILL.md`](./core/skills/agent/agent-context-management/SKILL.md) |
+| **`@agent-delegation`** | Delegate sub-tasks via A2A contracts, validate artifacts, and triage failures. Use when handing work... | [`core/skills/agent/agent-delegation/SKILL.md`](./core/skills/agent/agent-delegation/SKILL.md) |
+| **`@agent-graph-orchestration`** | Orchestrate multi-phase DAG delivery with parallel branches, phase gates, and A2A handoffs. Use when... | [`core/skills/agent/agent-graph-orchestration/SKILL.md`](./core/skills/agent/agent-graph-orchestration/SKILL.md) |
+| **`@agent-handoff`** | Produce concise handoff summaries preserving phase state, decisions, changed files, evidence, and bl... | [`core/skills/agent/agent-handoff/SKILL.md`](./core/skills/agent/agent-handoff/SKILL.md) |
+| **`@agent-memory-compaction`** | Compact long sessions into a 10-slot state via 3-tier cascade, 20/80 TOC, git reconcile, and secret ... | [`core/skills/agent/agent-memory-compaction/SKILL.md`](./core/skills/agent/agent-memory-compaction/SKILL.md) |
+| **`@agent-model-routing`** | Route sub-tasks across model tiers by complexity and cache/cost budgets, detecting downgrades and pr... | [`core/skills/agent/agent-model-routing/SKILL.md`](./core/skills/agent/agent-model-routing/SKILL.md) |
+| **`@agent-observability`** | Trace agent reasoning, tool calls, context injections, and token/USD spend for attribution. Use when... | [`core/skills/agent/agent-observability/SKILL.md`](./core/skills/agent/agent-observability/SKILL.md) |
+| **`@agent-panel-meeting`** | Orchestrate a 6-round multi-role panel debate producing a decision-ready JSON contract with trade-of... | [`core/skills/agent/agent-panel-meeting/SKILL.md`](./core/skills/agent/agent-panel-meeting/SKILL.md) |
+| **`@agent-prompt-lifecycle`** | Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolv... | [`core/skills/agent/agent-prompt-lifecycle/SKILL.md`](./core/skills/agent/agent-prompt-lifecycle/SKILL.md) |
+| **`@agent-quality-gate`** | "Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified... | [`core/skills/agent/agent-quality-gate/SKILL.md`](./core/skills/agent/agent-quality-gate/SKILL.md) |
+| **`@agent-semantic-memory`** | Read and write persistent repo memory for conventions, fixes, and architecture. Use when retaining c... | [`core/skills/agent/agent-semantic-memory/SKILL.md`](./core/skills/agent/agent-semantic-memory/SKILL.md) |
+| **`@agent-tool-orchestration`** | Sequence tool calls via action-boundaries gates, writable path scope freeze, parallel reads, and 3-s... | [`core/skills/agent/agent-tool-orchestration/SKILL.md`](./core/skills/agent/agent-tool-orchestration/SKILL.md) |
+| **`@architect-mcp-server`** | Architect MCP servers, tool surfaces, Zod/Pydantic schemas, HTTP/stdio transports, and OAuth 2.1 RFC... | [`core/skills/agent/architect-mcp-server/SKILL.md`](./core/skills/agent/architect-mcp-server/SKILL.md) |
+| **`@author-agent-skills`** | Author or refactor SKILL.md (<200 lines) via skill TDD, 3-tier progressive disclosure, pure-stdlib A... | [`core/skills/agent/author-agent-skills/SKILL.md`](./core/skills/agent/author-agent-skills/SKILL.md) |
+| **`@configure-agent-commerce`** | "Implement agentic commerce protocols: x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 purchase auth.... | [`core/skills/agent/configure-agent-commerce/SKILL.md`](./core/skills/agent/configure-agent-commerce/SKILL.md) |
+| **`@configure-agent-headers`** | Expose well-known agent endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when ... | [`core/skills/agent/configure-agent-headers/SKILL.md`](./core/skills/agent/configure-agent-headers/SKILL.md) |
+| **`@configure-agent-skills`** | Generate and validate /.well-known/agent-skills/index.json manifests with SHA-256 digests. Use when ... | [`core/skills/agent/configure-agent-skills/SKILL.md`](./core/skills/agent/configure-agent-skills/SKILL.md) |
+| **`@configure-mcp`** | "Configure MCP service presence: Server Card discovery, WebMCP providers, and host routing. Use when... | [`core/skills/agent/configure-mcp/SKILL.md`](./core/skills/agent/configure-mcp/SKILL.md) |
+| **`@configure-oauth-metadata`** | Configure OAuth 2.0/OIDC well-known metadata (protected-resource, authorization-server) with agent_a... | [`core/skills/agent/configure-oauth-metadata/SKILL.md`](./core/skills/agent/configure-oauth-metadata/SKILL.md) |
+| **`@debug-identity-provider`** | Diagnose WorkOS SSO, DNS, agent_auth schema, and 530 scanner errors. Use when OAuth/OIDC discovery c... | [`core/skills/agent/debug-identity-provider/SKILL.md`](./core/skills/agent/debug-identity-provider/SKILL.md) |
+| **`@decompose-agentic-system`** | Decompose 100+ file / 50K+ token agent systems using DAG trees, file plans, NHI tiers, and fitness f... | [`core/skills/agent/decompose-agentic-system/SKILL.md`](./core/skills/agent/decompose-agentic-system/SKILL.md) |
+| **`@manage-agent-identity`** | Govern AI Non-Human Identities (NHI) with scoped JIT credentials, baselines, rotation, and offboardi... | [`core/skills/agent/manage-agent-identity/SKILL.md`](./core/skills/agent/manage-agent-identity/SKILL.md) |
 | **`@manage-api-catalog`** | Use when publishing and maintaining RFC 9727 API Catalog registries for automated API discovery by a... | [`core/skills/agent/manage-api-catalog/SKILL.md`](./core/skills/agent/manage-api-catalog/SKILL.md) |
-| **`@manage-auth-md`** | Use when creating, updating, or auditing the /auth.md file at the repository or domain root to ensur... | [`core/skills/agent/manage-auth-md/SKILL.md`](./core/skills/agent/manage-auth-md/SKILL.md) |
+| **`@manage-auth-md`** | Create, update, and audit root /auth.md for agentic registration discovery and isitagentready.com ch... | [`core/skills/agent/manage-auth-md/SKILL.md`](./core/skills/agent/manage-auth-md/SKILL.md) |
 
 ### Category: `ai` (2 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@deploy-vllm-inference`** | Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chu... | [`core/skills/ai/deploy-vllm-inference/SKILL.md`](./core/skills/ai/deploy-vllm-inference/SKILL.md) |
-| **`@openrouter-task`** | Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTER_E... | [`core/skills/ai/openrouter-task/SKILL.md`](./core/skills/ai/openrouter-task/SKILL.md) |
+| **`@deploy-vllm-inference`** | Deploy and tune vLLM V1 (v0.32+) on Kubernetes with DRA, MIG slicing, chunked prefill, and KV offloa... | [`core/skills/ai/deploy-vllm-inference/SKILL.md`](./core/skills/ai/deploy-vllm-inference/SKILL.md) |
+| **`@openrouter-task`** | Route lightweight boilerplate, unit-test, and transform tasks to OpenRouter :free models safely. Use... | [`core/skills/ai/openrouter-task/SKILL.md`](./core/skills/ai/openrouter-task/SKILL.md) |
 
 ### Category: `ai-agent` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@agent-evaluation`** | Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, r... | [`core/skills/ai-agent/agent-evaluation/SKILL.md`](./core/skills/ai-agent/agent-evaluation/SKILL.md) |
-| **`@context-optimization`** | Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates... | [`core/skills/ai-agent/context-optimization/SKILL.md`](./core/skills/ai-agent/context-optimization/SKILL.md) |
-| **`@memory-hygiene`** | Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), verify... | [`core/skills/ai-agent/memory-hygiene/SKILL.md`](./core/skills/ai-agent/memory-hygiene/SKILL.md) |
+| **`@agent-evaluation`** | Build eval suites with deterministic/LLM judges, reverse A/B judging bakeoffs, planted controls, sig... | [`core/skills/ai-agent/agent-evaluation/SKILL.md`](./core/skills/ai-agent/agent-evaluation/SKILL.md) |
+| **`@context-optimization`** | Optimize LLM context windows via token budgets, pruning duplicates, relevance density, and ordering.... | [`core/skills/ai-agent/context-optimization/SKILL.md`](./core/skills/ai-agent/context-optimization/SKILL.md) |
+| **`@memory-hygiene`** | Use when auditing, compacting, and archiving MEMORY.md/AGENTS.md stores, checking SSoT line refs, to... | [`core/skills/ai-agent/memory-hygiene/SKILL.md`](./core/skills/ai-agent/memory-hygiene/SKILL.md) |
 
 ### Category: `backend` (9 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@add-api-endpoint`** | Add or modify a service endpoint by updating the local API contract, boundary validation, handler fl... | [`core/skills/backend/add-api-endpoint/SKILL.md`](./core/skills/backend/add-api-endpoint/SKILL.md) |
-| **`@add-event-handler`** | Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery g... | [`core/skills/backend/add-event-handler/SKILL.md`](./core/skills/backend/add-event-handler/SKILL.md) |
-| **`@add-service-client`** | Add or modify a service-to-service client or downstream integration by following the repo's transpor... | [`core/skills/backend/add-service-client/SKILL.md`](./core/skills/backend/add-service-client/SKILL.md) |
+| **`@add-api-endpoint`** | Add or evolve an HTTP/RPC service endpoint with contract updates, boundary validation, and handler w... | [`core/skills/backend/add-api-endpoint/SKILL.md`](./core/skills/backend/add-api-endpoint/SKILL.md) |
+| **`@add-event-handler`** | Add or update event publishers, consumers, Transactional Outbox flows, and deduplication. Use when b... | [`core/skills/backend/add-event-handler/SKILL.md`](./core/skills/backend/add-event-handler/SKILL.md) |
+| **`@add-service-client`** | Add or update service-to-service HTTP/RPC clients with timeouts, retries, auth, and error mapping. U... | [`core/skills/backend/add-service-client/SKILL.md`](./core/skills/backend/add-service-client/SKILL.md) |
 | **`@build-mcp-server`** | Scaffolds and implements a new Model Context Protocol (MCP) server. Use when exposing new backend to... | [`core/skills/backend/build-mcp-server/SKILL.md`](./core/skills/backend/build-mcp-server/SKILL.md) |
-| **`@design-caching-and-locking`** | Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetc... | [`core/skills/backend/design-caching-and-locking/SKILL.md`](./core/skills/backend/design-caching-and-locking/SKILL.md) |
-| **`@implement-auth`** | Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis revo... | [`core/skills/backend/implement-auth/SKILL.md`](./core/skills/backend/implement-auth/SKILL.md) |
-| **`@implement-structured-outputs`** | Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Sch... | [`core/skills/backend/implement-structured-outputs/SKILL.md`](./core/skills/backend/implement-structured-outputs/SKILL.md) |
-| **`@optimize-postgres`** | Optimize PostgreSQL performance, serverless connection pooling, ephemeral database branching, EXPLAI... | [`core/skills/backend/optimize-postgres/SKILL.md`](./core/skills/backend/optimize-postgres/SKILL.md) |
+| **`@design-caching-and-locking`** | Design Redis 7.4+ Lua fencing locks, singleflight/XFetch stampede defense, and hot-key caps. Use whe... | [`core/skills/backend/design-caching-and-locking/SKILL.md`](./core/skills/backend/design-caching-and-locking/SKILL.md) |
+| **`@implement-auth`** | Implement OAuth2 PKCE, JWT rotation with Redis revocation, Row-Level Security, and session isolation... | [`core/skills/backend/implement-auth/SKILL.md`](./core/skills/backend/implement-auth/SKILL.md) |
+| **`@implement-structured-outputs`** | Enforce JSON Schema constrained decoding and validation for LLM outputs, removing fragile regex pars... | [`core/skills/backend/implement-structured-outputs/SKILL.md`](./core/skills/backend/implement-structured-outputs/SKILL.md) |
+| **`@optimize-postgres`** | Tune Postgres, Supavisor pooling, Neon branching, EXPLAIN ANALYZE BUFFERS, lock_timeout, and CONCURR... | [`core/skills/backend/optimize-postgres/SKILL.md`](./core/skills/backend/optimize-postgres/SKILL.md) |
 | **`@scaffold-new-service`** | Bootstrap a new service or bounded component from repo-local templates and conventions. Use when cre... | [`core/skills/backend/scaffold-new-service/SKILL.md`](./core/skills/backend/scaffold-new-service/SKILL.md) |
 
 ### Category: `business` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@elicit-requirements`** | Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 quality... | [`core/skills/business/elicit-requirements/SKILL.md`](./core/skills/business/elicit-requirements/SKILL.md) |
-| **`@trace-requirements-impact`** | Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3 pr... | [`core/skills/business/trace-requirements-impact/SKILL.md`](./core/skills/business/trace-requirements-impact/SKILL.md) |
-| **`@write-use-cases`** | Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit exception... | [`core/skills/business/write-use-cases/SKILL.md`](./core/skills/business/write-use-cases/SKILL.md) |
+| **`@elicit-requirements`** | Elicit requirements via Funnel Questioning, Colombo Method, and 9 BABOK v3 criteria. Use when uncove... | [`core/skills/business/elicit-requirements/SKILL.md`](./core/skills/business/elicit-requirements/SKILL.md) |
+| **`@trace-requirements-impact`** | Build Requirements Traceability Matrices (RTM), BFS test-impact graphs, and MoSCoW/WSJF priority sco... | [`core/skills/business/trace-requirements-impact/SKILL.md`](./core/skills/business/trace-requirements-impact/SKILL.md) |
+| **`@write-use-cases`** | Author Use Cases using Wiegers 13-field templates, Cockburn goal levels, and exception guarantees. U... | [`core/skills/business/write-use-cases/SKILL.md`](./core/skills/business/write-use-cases/SKILL.md) |
 
 ### Category: `commerce` (4 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@handle-checkout-flow`** | Design and implement the end-to-end checkout flow including cart management, tax and shipping calcul... | [`core/skills/commerce/handle-checkout-flow/SKILL.md`](./core/skills/commerce/handle-checkout-flow/SKILL.md) |
-| **`@integrate-payment-gateway`** | Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce applica... | [`core/skills/commerce/integrate-payment-gateway/SKILL.md`](./core/skills/commerce/integrate-payment-gateway/SKILL.md) |
-| **`@manage-order-fulfillment`** | Implement and manage the post-purchase order lifecycle including order status management, packing, s... | [`core/skills/commerce/manage-order-fulfillment/SKILL.md`](./core/skills/commerce/manage-order-fulfillment/SKILL.md) |
-| **`@manage-product-catalog`** | Build or maintain a product catalog including product creation, variant management (size, color, SKU... | [`core/skills/commerce/manage-product-catalog/SKILL.md`](./core/skills/commerce/manage-product-catalog/SKILL.md) |
+| **`@handle-checkout-flow`** | Implement checkout flows covering cart state, tax, shipping, coupons, and order confirmation. Use wh... | [`core/skills/commerce/handle-checkout-flow/SKILL.md`](./core/skills/commerce/handle-checkout-flow/SKILL.md) |
+| **`@integrate-payment-gateway`** | Integrate or audit payment gateways (Stripe, VNPay, PayPal, Momo) for checkout, refunds, and webhook... | [`core/skills/commerce/integrate-payment-gateway/SKILL.md`](./core/skills/commerce/integrate-payment-gateway/SKILL.md) |
+| **`@manage-order-fulfillment`** | "Implement post-purchase fulfillment: order states, packing, shipping labels, tracking, and returns.... | [`core/skills/commerce/manage-order-fulfillment/SKILL.md`](./core/skills/commerce/manage-order-fulfillment/SKILL.md) |
+| **`@manage-product-catalog`** | Build e-commerce product catalogs with SKU variants, pricing tiers, and multi-channel inventory sync... | [`core/skills/commerce/manage-product-catalog/SKILL.md`](./core/skills/commerce/manage-product-catalog/SKILL.md) |
 
 ### Category: `content` (6 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@audit-content`** | Run structured refreshes on published articles—audit decay metrics, research current primary sources... | [`core/skills/content/audit-content/SKILL.md`](./core/skills/content/audit-content/SKILL.md) |
-| **`@design-content-strategy`** | Architect site content portfolios, pillar-cluster taxonomy, TOFU/MOFU/BOFU funnels, Information Gain... | [`core/skills/content/design-content-strategy/SKILL.md`](./core/skills/content/design-content-strategy/SKILL.md) |
-| **`@optimize-seo`** | Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, and e... | [`core/skills/content/optimize-seo/SKILL.md`](./core/skills/content/optimize-seo/SKILL.md) |
-| **`@repurpose-content`** | Extract and format micro-content variants (social threads, newsletters, short video scripts) from a ... | [`core/skills/content/repurpose-content/SKILL.md`](./core/skills/content/repurpose-content/SKILL.md) |
-| **`@write-article`** | Research, outline, and draft long-form articles with evidence discipline, <=60-word answer-first BLU... | [`core/skills/content/write-article/SKILL.md`](./core/skills/content/write-article/SKILL.md) |
-| **`@write-copy`** | Write high-conversion direct-response landing pages, email sequences, and CTAs using AIDA, PAS, BAB,... | [`core/skills/content/write-copy/SKILL.md`](./core/skills/content/write-copy/SKILL.md) |
+| **`@audit-content`** | Refresh published posts by auditing decay metrics, updating primary-source facts/schema, and checkin... | [`core/skills/content/audit-content/SKILL.md`](./core/skills/content/audit-content/SKILL.md) |
+| **`@design-content-strategy`** | Architect site pillar-cluster taxonomies, TOFU/MOFU/BOFU funnels, Information Gain, and decay triage... | [`core/skills/content/design-content-strategy/SKILL.md`](./core/skills/content/design-content-strategy/SKILL.md) |
+| **`@optimize-seo`** | Research search intent, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T/Sc... | [`core/skills/content/optimize-seo/SKILL.md`](./core/skills/content/optimize-seo/SKILL.md) |
+| **`@repurpose-content`** | Extract micro-content variants (threads, newsletters, short scripts) from a core article. Use when a... | [`core/skills/content/repurpose-content/SKILL.md`](./core/skills/content/repurpose-content/SKILL.md) |
+| **`@write-article`** | Draft long-form articles with evidence discipline, <=60w answer-first BLUF, GEO/AEO, and E-E-A-T. Us... | [`core/skills/content/write-article/SKILL.md`](./core/skills/content/write-article/SKILL.md) |
+| **`@write-copy`** | Write direct-response landing pages, emails, and CTAs using AIDA, PAS, BAB, and anti-slop voice rule... | [`core/skills/content/write-copy/SKILL.md`](./core/skills/content/write-copy/SKILL.md) |
 
 ### Category: `document` (4 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@docx`** | Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DX... | [`core/skills/document/docx/SKILL.md`](./core/skills/document/docx/SKILL.md) |
-| **`@pdf`** | Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfp... | [`core/skills/document/pdf/SKILL.md`](./core/skills/document/pdf/SKILL.md) |
-| **`@pptx`** | Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks vi... | [`core/skills/document/pptx/SKILL.md`](./core/skills/document/pptx/SKILL.md) |
-| **`@xlsx`** | Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Ze... | [`core/skills/document/xlsx/SKILL.md`](./core/skills/document/xlsx/SKILL.md) |
+| **`@docx`** | Use when creating, editing, or inspecting Word (.docx) files, enforcing DXA table widths, XML editin... | [`core/skills/document/docx/SKILL.md`](./core/skills/document/docx/SKILL.md) |
+| **`@pdf`** | Use when reading, extracting, creating, or signing PDFs via pdfplumber/pypdf, AcroForms filling, or ... | [`core/skills/document/pdf/SKILL.md`](./core/skills/document/pdf/SKILL.md) |
+| **`@pptx`** | Use when authoring or auditing PowerPoint (.pptx/.potx) decks via pptxgenjs, thumbnail.py grids, add... | [`core/skills/document/pptx/SKILL.md`](./core/skills/document/pptx/SKILL.md) |
+| **`@xlsx`** | Use when creating or auditing Excel (.xlsx/.xlsm) workbooks via recalc.py Zero Formula Error checks,... | [`core/skills/document/xlsx/SKILL.md`](./core/skills/document/xlsx/SKILL.md) |
 
 ### Category: `documentation` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@configure-llms-txt`** | Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent discov... | [`core/skills/documentation/configure-llms-txt/SKILL.md`](./core/skills/documentation/configure-llms-txt/SKILL.md) |
-| **`@write-documentation`** | Draft or update technical documentation by following the repo's existing doc structure, audience nee... | [`core/skills/documentation/write-documentation/SKILL.md`](./core/skills/documentation/write-documentation/SKILL.md) |
-| **`@write-tech-radar`** | Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and ado... | [`core/skills/documentation/write-tech-radar/SKILL.md`](./core/skills/documentation/write-tech-radar/SKILL.md) |
+| **`@configure-llms-txt`** | Create and validate root llms.txt and llms-full.txt manifests per llmstxt.org with agent discovery l... | [`core/skills/documentation/configure-llms-txt/SKILL.md`](./core/skills/documentation/configure-llms-txt/SKILL.md) |
+| **`@write-documentation`** | Draft or update READMEs, runbooks, and service docs using Diataxis and repo conventions. Use when wr... | [`core/skills/documentation/write-documentation/SKILL.md`](./core/skills/documentation/write-documentation/SKILL.md) |
+| **`@write-tech-radar`** | Author technology radar entries summarizing context, trade-offs, ring verdict, and adoption guidance... | [`core/skills/documentation/write-tech-radar/SKILL.md`](./core/skills/documentation/write-tech-radar/SKILL.md) |
 
 ### Category: `education` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@create-exercises`** | Design educational assignments, practice tests, and quizzes following designated curriculum matrices... | [`core/skills/education/create-exercises/SKILL.md`](./core/skills/education/create-exercises/SKILL.md) |
-| **`@design-learning-plan`** | Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART obje... | [`core/skills/education/design-learning-plan/SKILL.md`](./core/skills/education/design-learning-plan/SKILL.md) |
-| **`@grade-and-review`** | Evaluate learner work and provide constructive feedback on the designated grading scale. Use when gr... | [`core/skills/education/grade-and-review/SKILL.md`](./core/skills/education/grade-and-review/SKILL.md) |
+| **`@create-exercises`** | Design curriculum-aligned assignments, practice tests, and quizzes using Webb's DOK 1-4. Use when ge... | [`core/skills/education/create-exercises/SKILL.md`](./core/skills/education/create-exercises/SKILL.md) |
+| **`@design-learning-plan`** | Create curriculum-aligned learning plans using ZPD pathways, SMART goals, and spaced repetition. Use... | [`core/skills/education/design-learning-plan/SKILL.md`](./core/skills/education/design-learning-plan/SKILL.md) |
+| **`@grade-and-review`** | Evaluate learner submissions against grading rubrics and provide constructive improvement feedback. ... | [`core/skills/education/grade-and-review/SKILL.md`](./core/skills/education/grade-and-review/SKILL.md) |
 
 ### Category: `foundation` (24 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@accessibility-review`** | Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and red... | [`core/skills/foundation/accessibility-review/SKILL.md`](./core/skills/foundation/accessibility-review/SKILL.md) |
-| **`@ai-risk-assessment`** | Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai... | [`core/skills/foundation/ai-risk-assessment/SKILL.md`](./core/skills/foundation/ai-risk-assessment/SKILL.md) |
-| **`@combinatorial-testing`** | Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering parameter m... | [`core/skills/foundation/combinatorial-testing/SKILL.md`](./core/skills/foundation/combinatorial-testing/SKILL.md) |
-| **`@conduct-research`** | Execute multi-round, primary-source research using Citation DAG topology and Chain-of-Verification e... | [`core/skills/foundation/conduct-research/SKILL.md`](./core/skills/foundation/conduct-research/SKILL.md) |
-| **`@constraint-driven-development`** | Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcement... | [`core/skills/foundation/constraint-driven-development/SKILL.md`](./core/skills/foundation/constraint-driven-development/SKILL.md) |
-| **`@create-migration`** | Create safe schema or data migrations by following the repo's local migration tool, naming rules, ro... | [`core/skills/foundation/create-migration/SKILL.md`](./core/skills/foundation/create-migration/SKILL.md) |
-| **`@design-review`** | Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs a... | [`core/skills/foundation/design-review/SKILL.md`](./core/skills/foundation/design-review/SKILL.md) |
-| **`@design-ux-flow`** | Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction ru... | [`core/skills/foundation/design-ux-flow/SKILL.md`](./core/skills/foundation/design-ux-flow/SKILL.md) |
-| **`@discernment-nudge`** | Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews... | [`core/skills/foundation/discernment-nudge/SKILL.md`](./core/skills/foundation/discernment-nudge/SKILL.md) |
-| **`@doubt-driven-development`** | "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use wh... | [`core/skills/foundation/doubt-driven-development/SKILL.md`](./core/skills/foundation/doubt-driven-development/SKILL.md) |
+| **`@accessibility-review`** | Audit keyboard focus, Target Size, APCA contrast, ARIA, and reduced-motion via @axe-core/playwright.... | [`core/skills/foundation/accessibility-review/SKILL.md`](./core/skills/foundation/accessibility-review/SKILL.md) |
+| **`@ai-risk-assessment`** | Evaluate AI systems under NIST AI RMF 1.0, GenAI 600-1, EU AI Act risk tiers, and ai-risk-register.j... | [`core/skills/foundation/ai-risk-assessment/SKILL.md`](./core/skills/foundation/ai-risk-assessment/SKILL.md) |
+| **`@combinatorial-testing`** | Design pairwise and n-way combinatorial test suites with orthogonal arrays and covering matrices. Us... | [`core/skills/foundation/combinatorial-testing/SKILL.md`](./core/skills/foundation/combinatorial-testing/SKILL.md) |
+| **`@conduct-research`** | Run multi-round primary-source research with Citation DAG and Chain-of-Verification emitting researc... | [`core/skills/foundation/conduct-research/SKILL.md`](./core/skills/foundation/conduct-research/SKILL.md) |
+| **`@constraint-driven-development`** | Establish upfront non-negotiable gates via CONSTRAINTS.md and cost-ordered enforcement checks. Use w... | [`core/skills/foundation/constraint-driven-development/SKILL.md`](./core/skills/foundation/constraint-driven-development/SKILL.md) |
+| **`@create-migration`** | Author safe schema or data migrations following local migration tools, naming, and rollback rules. U... | [`core/skills/foundation/create-migration/SKILL.md`](./core/skills/foundation/create-migration/SKILL.md) |
+| **`@design-review`** | Review UX flows, visual hierarchy, and design-system fit against specs without reading code. Use whe... | [`core/skills/foundation/design-review/SKILL.md`](./core/skills/foundation/design-review/SKILL.md) |
+| **`@design-ux-flow`** | Map multi-screen UX flows, user goals, screen states, URL-as-state, dark-pattern review, and WebMCP ... | [`core/skills/foundation/design-ux-flow/SKILL.md`](./core/skills/foundation/design-ux-flow/SKILL.md) |
+| **`@discernment-nudge`** | Use when stress-testing architectural plans, financial models, or reviews by appending 2-3 sharp Soc... | [`core/skills/foundation/discernment-nudge/SKILL.md`](./core/skills/foundation/discernment-nudge/SKILL.md) |
+| **`@doubt-driven-development`** | Apply claim -> extract -> doubt -> reconcile verification to irreversible or high-stakes decisions. ... | [`core/skills/foundation/doubt-driven-development/SKILL.md`](./core/skills/foundation/doubt-driven-development/SKILL.md) |
 | **`@hostile-component-stress-testing`** | Use when subjecting UI components to hostile edge-case inputs across 6 scenario axes on an isolated ... | [`core/skills/foundation/hostile-component-stress-testing/SKILL.md`](./core/skills/foundation/hostile-component-stress-testing/SKILL.md) |
-| **`@incident-report`** | Capture, structure, and communicate an incident from triage through resolution and prevention. Use w... | [`core/skills/foundation/incident-report/SKILL.md`](./core/skills/foundation/incident-report/SKILL.md) |
-| **`@incremental-implementation`** | "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical s... | [`core/skills/foundation/incremental-implementation/SKILL.md`](./core/skills/foundation/incremental-implementation/SKILL.md) |
-| **`@performance-profiling`** | Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, a... | [`core/skills/foundation/performance-profiling/SKILL.md`](./core/skills/foundation/performance-profiling/SKILL.md) |
-| **`@plan-technical-delivery`** | Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quali... | [`core/skills/foundation/plan-technical-delivery/SKILL.md`](./core/skills/foundation/plan-technical-delivery/SKILL.md) |
-| **`@playwright-evidence-qa`** | Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snaps... | [`core/skills/foundation/playwright-evidence-qa/SKILL.md`](./core/skills/foundation/playwright-evidence-qa/SKILL.md) |
-| **`@refactor-legacy-code`** | Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversi... | [`core/skills/foundation/refactor-legacy-code/SKILL.md`](./core/skills/foundation/refactor-legacy-code/SKILL.md) |
-| **`@release-notes`** | Draft, structure, and review release notes for a software change so that users, operators, and downs... | [`core/skills/foundation/release-notes/SKILL.md`](./core/skills/foundation/release-notes/SKILL.md) |
-| **`@source-driven-development`** | "Use when selecting frameworks, implementing library integrations, or writing code against APIs. Gro... | [`core/skills/foundation/source-driven-development/SKILL.md`](./core/skills/foundation/source-driven-development/SKILL.md) |
-| **`@systematic-debugging`** | Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-befo... | [`core/skills/foundation/systematic-debugging/SKILL.md`](./core/skills/foundation/systematic-debugging/SKILL.md) |
-| **`@verify-formal-properties`** | Use when verifying complex state machines, financial math, or critical workflows across six formal p... | [`core/skills/foundation/verify-formal-properties/SKILL.md`](./core/skills/foundation/verify-formal-properties/SKILL.md) |
-| **`@webapp-server-runner`** | Use when executing local web application test suites, managing multi-server background lifecycles vi... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
-| **`@write-product-brief`** | Write or refine a product brief that makes user value, business outcome, preserved behavior, affecte... | [`core/skills/foundation/write-product-brief/SKILL.md`](./core/skills/foundation/write-product-brief/SKILL.md) |
-| **`@write-tests`** | Add or update tests by following repo-local test conventions, choosing the right test scope, isolati... | [`core/skills/foundation/write-tests/SKILL.md`](./core/skills/foundation/write-tests/SKILL.md) |
+| **`@incident-report`** | Structure incident timelines, impact assessments, root causes, and follow-up actions cleanly. Use wh... | [`core/skills/foundation/incident-report/SKILL.md`](./core/skills/foundation/incident-report/SKILL.md) |
+| **`@incremental-implementation`** | Use when shipping features, refactors, or migrations in thin vertical slices with feature flags and ... | [`core/skills/foundation/incremental-implementation/SKILL.md`](./core/skills/foundation/incremental-implementation/SKILL.md) |
+| **`@performance-profiling`** | Baseline latency, throughput, memory, and contention; profile hot paths and verify gains locally. Us... | [`core/skills/foundation/performance-profiling/SKILL.md`](./core/skills/foundation/performance-profiling/SKILL.md) |
+| **`@plan-technical-delivery`** | Turn ADRs and requirements into thin delivery slices with gates, impact radius, and rollout plans. U... | [`core/skills/foundation/plan-technical-delivery/SKILL.md`](./core/skills/foundation/plan-technical-delivery/SKILL.md) |
+| **`@playwright-evidence-qa`** | Use when diagnosing Playwright failures via tripartite evidence (screenshot, DOM, console) to separa... | [`core/skills/foundation/playwright-evidence-qa/SKILL.md`](./core/skills/foundation/playwright-evidence-qa/SKILL.md) |
+| **`@refactor-legacy-code`** | Refactor monoliths with Strangler Fig seams, characterization tests, YAGNI diffs, and DI without beh... | [`core/skills/foundation/refactor-legacy-code/SKILL.md`](./core/skills/foundation/refactor-legacy-code/SKILL.md) |
+| **`@release-notes`** | Draft release notes detailing changes, breaking compatibility, and operator upgrade actions. Use whe... | [`core/skills/foundation/release-notes/SKILL.md`](./core/skills/foundation/release-notes/SKILL.md) |
+| **`@source-driven-development`** | Use when choosing frameworks or integrating external APIs by grounding every call in verified offici... | [`core/skills/foundation/source-driven-development/SKILL.md`](./core/skills/foundation/source-driven-development/SKILL.md) |
+| **`@systematic-debugging`** | Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before pa... | [`core/skills/foundation/systematic-debugging/SKILL.md`](./core/skills/foundation/systematic-debugging/SKILL.md) |
+| **`@verify-formal-properties`** | Use when verifying state machines or financial math across 6 formal properties, seam contracts, veri... | [`core/skills/foundation/verify-formal-properties/SKILL.md`](./core/skills/foundation/verify-formal-properties/SKILL.md) |
+| **`@webapp-server-runner`** | Use when managing local multi-server lifecycles via with_server.py, readiness polling, and Playwrigh... | [`core/skills/foundation/webapp-server-runner/SKILL.md`](./core/skills/foundation/webapp-server-runner/SKILL.md) |
+| **`@write-product-brief`** | Author product briefs clarifying user value, business outcomes, preserved behavior, and acceptance b... | [`core/skills/foundation/write-product-brief/SKILL.md`](./core/skills/foundation/write-product-brief/SKILL.md) |
+| **`@write-tests`** | Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use w... | [`core/skills/foundation/write-tests/SKILL.md`](./core/skills/foundation/write-tests/SKILL.md) |
 
 ### Category: `frontend` (17 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@add-page-route`** | Add or modify a page, screen, or route by following the repo's navigation, data-loading, layout, and... | [`core/skills/frontend/add-page-route/SKILL.md`](./core/skills/frontend/add-page-route/SKILL.md) |
-| **`@add-ui-component`** | Add or evolve a reusable UI component by following the repo's design system, composition patterns, a... | [`core/skills/frontend/add-ui-component/SKILL.md`](./core/skills/frontend/add-ui-component/SKILL.md) |
+| **`@add-page-route`** | Add or modify a UI page or route using repo navigation, data loading, layout, and auth patterns. Use... | [`core/skills/frontend/add-page-route/SKILL.md`](./core/skills/frontend/add-page-route/SKILL.md) |
+| **`@add-ui-component`** | Build or refine reusable UI components matching design tokens, accessibility, and state boundaries. ... | [`core/skills/frontend/add-ui-component/SKILL.md`](./core/skills/frontend/add-ui-component/SKILL.md) |
 | **`@anti-ui-slop-finish-gate`** | Use when conducting pre-staging UI finish reviews, enforcing 100% interaction state coverage, and ap... | [`core/skills/frontend/anti-ui-slop-finish-gate/SKILL.md`](./core/skills/frontend/anti-ui-slop-finish-gate/SKILL.md) |
-| **`@component-composition`** | Architect scalable UI components using compound components, Radix-style asChild slot delegation, hea... | [`core/skills/frontend/component-composition/SKILL.md`](./core/skills/frontend/component-composition/SKILL.md) |
-| **`@design-md-specification`** | Use when generating machine-readable DESIGN.md documents, specifying YAML frontmatter design tokens,... | [`core/skills/frontend/design-md-specification/SKILL.md`](./core/skills/frontend/design-md-specification/SKILL.md) |
-| **`@design-system-engineering`** | Use when engineering design token architectures, calculating concentric border radii, establishing p... | [`core/skills/frontend/design-system-engineering/SKILL.md`](./core/skills/frontend/design-system-engineering/SKILL.md) |
+| **`@component-composition`** | Architect compound UI components with asChild slot delegation and headless hooks to prevent boolean ... | [`core/skills/frontend/component-composition/SKILL.md`](./core/skills/frontend/component-composition/SKILL.md) |
+| **`@design-md-specification`** | Use when authoring machine-readable DESIGN.md files with YAML frontmatter two-tier tokens, concentri... | [`core/skills/frontend/design-md-specification/SKILL.md`](./core/skills/frontend/design-md-specification/SKILL.md) |
+| **`@design-system-engineering`** | Use when engineering OKLCH color ramps, Two-Tier DTCG 2025.10 tokens, concentric border radii, and A... | [`core/skills/frontend/design-system-engineering/SKILL.md`](./core/skills/frontend/design-system-engineering/SKILL.md) |
 | **`@frontend-micro-polish`** | Use when applying micro-typographic polish, optical padding compensations, mobile input zoom guards,... | [`core/skills/frontend/frontend-micro-polish/SKILL.md`](./core/skills/frontend/frontend-micro-polish/SKILL.md) |
-| **`@frontend-testing`** | Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, an... | [`core/skills/frontend/frontend-testing/SKILL.md`](./core/skills/frontend/frontend-testing/SKILL.md) |
-| **`@implement-ai-disclosure`** | Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2PA m... | [`core/skills/frontend/implement-ai-disclosure/SKILL.md`](./core/skills/frontend/implement-ai-disclosure/SKILL.md) |
-| **`@implement-view-transitions`** | Implement fluid, native-feeling page and state transitions using CSS View Transitions API, React 19 ... | [`core/skills/frontend/implement-view-transitions/SKILL.md`](./core/skills/frontend/implement-view-transitions/SKILL.md) |
-| **`@implement-webmcp`** | Exposes browser context, DOM state, and client-side actions to AI agents via WebMCP. Use when enabli... | [`core/skills/frontend/implement-webmcp/SKILL.md`](./core/skills/frontend/implement-webmcp/SKILL.md) |
-| **`@integrate-api-client`** | Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handling... | [`core/skills/frontend/integrate-api-client/SKILL.md`](./core/skills/frontend/integrate-api-client/SKILL.md) |
+| **`@frontend-testing`** | Verify UI rendering, interactions, accessibility, and mocked network states with repo frontend test ... | [`core/skills/frontend/frontend-testing/SKILL.md`](./core/skills/frontend/frontend-testing/SKILL.md) |
+| **`@implement-ai-disclosure`** | Implement EU AI Act Article 50 AIDisclosureBanner, data-ai-generated, C2PA manifests, and DOMPurify ... | [`core/skills/frontend/implement-ai-disclosure/SKILL.md`](./core/skills/frontend/implement-ai-disclosure/SKILL.md) |
+| **`@implement-view-transitions`** | Build smooth CSS View Transitions API, React 19 ViewTransition, and App Router shared-element morphs... | [`core/skills/frontend/implement-view-transitions/SKILL.md`](./core/skills/frontend/implement-view-transitions/SKILL.md) |
+| **`@implement-webmcp`** | Mount navigator.modelContext WebMCP providers with allowlists, strict inputSchema, HttpOnly isolatio... | [`core/skills/frontend/implement-webmcp/SKILL.md`](./core/skills/frontend/implement-webmcp/SKILL.md) |
+| **`@integrate-api-client`** | Connect frontend views to backend APIs using repo fetch, caching, auth headers, and error-state patt... | [`core/skills/frontend/integrate-api-client/SKILL.md`](./core/skills/frontend/integrate-api-client/SKILL.md) |
 | **`@interactive-component-workbench`** | Use when building scratch-route component workbenches with search-param state switchers and multi-va... | [`core/skills/frontend/interactive-component-workbench/SKILL.md`](./core/skills/frontend/interactive-component-workbench/SKILL.md) |
-| **`@motion-performance-engineering`** | Use when engineering 60fps/120fps hardware-accelerated animations, restricting transitions to compos... | [`core/skills/frontend/motion-performance-engineering/SKILL.md`](./core/skills/frontend/motion-performance-engineering/SKILL.md) |
-| **`@setup-design-system`** | Configure a scalable design system, styling framework, and component architecture for a frontend pro... | [`core/skills/frontend/setup-design-system/SKILL.md`](./core/skills/frontend/setup-design-system/SKILL.md) |
-| **`@setup-visual-regression`** | Configure automated visual diffing for UI components and pages. Use when establishing pixel-level re... | [`core/skills/frontend/setup-visual-regression/SKILL.md`](./core/skills/frontend/setup-visual-regression/SKILL.md) |
-| **`@web-quality-audit`** | Use when conducting Core Web Vitals audits, profiling Long Animation Frames and interaction responsi... | [`core/skills/frontend/web-quality-audit/SKILL.md`](./core/skills/frontend/web-quality-audit/SKILL.md) |
+| **`@motion-performance-engineering`** | Use when tuning 60/120fps composite-only animations, spring physics, and prefers-reduced-motion guar... | [`core/skills/frontend/motion-performance-engineering/SKILL.md`](./core/skills/frontend/motion-performance-engineering/SKILL.md) |
+| **`@setup-design-system`** | Initialize or migrate a project design system, CSS strategy, Tailwind config, and Storybook/Radix se... | [`core/skills/frontend/setup-design-system/SKILL.md`](./core/skills/frontend/setup-design-system/SKILL.md) |
+| **`@setup-visual-regression`** | Configure pixel visual diffing, cross-browser snapshot baselines, and CI gates. Use when setting up ... | [`core/skills/frontend/setup-visual-regression/SKILL.md`](./core/skills/frontend/setup-visual-regression/SKILL.md) |
+| **`@web-quality-audit`** | Use when auditing Core Web Vitals, Long Animation Frames, DOM depth, bundle bloat, and Lighthouse CI... | [`core/skills/frontend/web-quality-audit/SKILL.md`](./core/skills/frontend/web-quality-audit/SKILL.md) |
 
 ### Category: `gamedev` (20 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@abstract-input-actions`** | Abstracts hardware-agnostic input action mappings, chorded and buffered inputs, radial analog deadzo... | [`core/skills/gamedev/abstract-input-actions/SKILL.md`](./core/skills/gamedev/abstract-input-actions/SKILL.md) |
-| **`@architect-ecs-systems`** | Architect data-oriented Entity Component System (ECS) architectures, archetype storages, and cache-f... | [`core/skills/gamedev/architect-ecs-systems/SKILL.md`](./core/skills/gamedev/architect-ecs-systems/SKILL.md) |
-| **`@author-game-ai`** | Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, local s... | [`core/skills/gamedev/author-game-ai/SKILL.md`](./core/skills/gamedev/author-game-ai/SKILL.md) |
-| **`@automate-game-publishing`** | Automate headless cross-platform game builds, Steamworks SteamPipe depot uploads, itch.io Butler CLI... | [`core/skills/gamedev/automate-game-publishing/SKILL.md`](./core/skills/gamedev/automate-game-publishing/SKILL.md) |
-| **`@build-game-ui-ux`** | Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobile s... | [`core/skills/gamedev/build-game-ui-ux/SKILL.md`](./core/skills/gamedev/build-game-ui-ux/SKILL.md) |
-| **`@configure-physics-collision`** | Configure fixed-timestep simulation, Continuous Collision Detection (CCD), spatial query layers, kin... | [`core/skills/gamedev/configure-physics-collision/SKILL.md`](./core/skills/gamedev/configure-physics-collision/SKILL.md) |
-| **`@design-procedural-generation`** | Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Perli... | [`core/skills/gamedev/design-procedural-generation/SKILL.md`](./core/skills/gamedev/design-procedural-generation/SKILL.md) |
-| **`@develop-gameplay-systems`** | Build deterministic, high-performance gameplay systems, character controllers, state machines, and c... | [`core/skills/gamedev/develop-gameplay-systems/SKILL.md`](./core/skills/gamedev/develop-gameplay-systems/SKILL.md) |
-| **`@direct-camera-systems`** | Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity look-... | [`core/skills/gamedev/direct-camera-systems/SKILL.md`](./core/skills/gamedev/direct-camera-systems/SKILL.md) |
-| **`@generate-game-assets-pipeline`** | Automate procedural and AI-assisted game asset pipelines including pixel sprite sheets, texture atla... | [`core/skills/gamedev/generate-game-assets-pipeline/SKILL.md`](./core/skills/gamedev/generate-game-assets-pipeline/SKILL.md) |
-| **`@implement-save-persistence`** | Implements monotonic save schemas, version migration pipelines, cryptographic integrity checksums, b... | [`core/skills/gamedev/implement-save-persistence/SKILL.md`](./core/skills/gamedev/implement-save-persistence/SKILL.md) |
-| **`@inspect-blender-rigs-motion`** | Diagnose and repair Blender armatures, bone roll alignment, animation retargeting hierarchies, and r... | [`core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md`](./core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md) |
-| **`@integrate-dialogue-narrative`** | Integrates branching narrative trees, deterministic condition flag evaluators, localization string t... | [`core/skills/gamedev/integrate-dialogue-narrative/SKILL.md`](./core/skills/gamedev/integrate-dialogue-narrative/SKILL.md) |
-| **`@integrate-game-engine`** | Bridge game architecture across engines, manage headless test runners, configure export pipelines, a... | [`core/skills/gamedev/integrate-game-engine/SKILL.md`](./core/skills/gamedev/integrate-game-engine/SKILL.md) |
-| **`@manage-scene-lifecycle`** | Orchestrate scene hierarchies, asynchronous level streaming, additive scene loading, and resource di... | [`core/skills/gamedev/manage-scene-lifecycle/SKILL.md`](./core/skills/gamedev/manage-scene-lifecycle/SKILL.md) |
-| **`@mix-dynamic-game-audio`** | Architect dynamic game audio hierarchies, bus mixers, sidechain ducking, adaptive music stem crossfa... | [`core/skills/gamedev/mix-dynamic-game-audio/SKILL.md`](./core/skills/gamedev/mix-dynamic-game-audio/SKILL.md) |
-| **`@profile-game-performance`** | Profile and optimize CPU/GPU frame budgets, eliminate garbage collection stalls, batch draw calls, m... | [`core/skills/gamedev/profile-game-performance/SKILL.md`](./core/skills/gamedev/profile-game-performance/SKILL.md) |
-| **`@program-game-shaders`** | Author high-performance vertex and fragment shaders across GLSL, HLSL, and Godot Shader Language for... | [`core/skills/gamedev/program-game-shaders/SKILL.md`](./core/skills/gamedev/program-game-shaders/SKILL.md) |
-| **`@render-webgl-threejs`** | Architect interactive WebGL2 and WebGPU 3D scenes using Three.js or React Three Fiber with compresse... | [`core/skills/gamedev/render-webgl-threejs/SKILL.md`](./core/skills/gamedev/render-webgl-threejs/SKILL.md) |
-| **`@tune-game-feel`** | Tune responsiveness, input buffering, screen shake, hit-stop, and audiovisual juice to maximize game... | [`core/skills/gamedev/tune-game-feel/SKILL.md`](./core/skills/gamedev/tune-game-feel/SKILL.md) |
+| **`@abstract-input-actions`** | Abstract hardware-agnostic input actions, chorded/buffered inputs, radial deadzones, rebinding, and ... | [`core/skills/gamedev/abstract-input-actions/SKILL.md`](./core/skills/gamedev/abstract-input-actions/SKILL.md) |
+| **`@architect-ecs-systems`** | Architect data-oriented ECS storages, archetypes, and cache-friendly query schedules for Bevy, Flecs... | [`core/skills/gamedev/architect-ecs-systems/SKILL.md`](./core/skills/gamedev/architect-ecs-systems/SKILL.md) |
+| **`@author-game-ai`** | Architect game NPC AI using Behavior Trees, blackboards, Utility curves, steering, and time-sliced N... | [`core/skills/gamedev/author-game-ai/SKILL.md`](./core/skills/gamedev/author-game-ai/SKILL.md) |
+| **`@automate-game-publishing`** | Automate headless cross-platform game builds, SteamPipe depot uploads, Butler CLI pushes, and releas... | [`core/skills/gamedev/automate-game-publishing/SKILL.md`](./core/skills/gamedev/automate-game-publishing/SKILL.md) |
+| **`@build-game-ui-ux`** | Build game menus and HUDs with multi-resolution scaling, 9-slice anchors, safe areas, and gamepad fo... | [`core/skills/gamedev/build-game-ui-ux/SKILL.md`](./core/skills/gamedev/build-game-ui-ux/SKILL.md) |
+| **`@configure-physics-collision`** | Configure fixed-timestep simulation, Continuous Collision Detection (CCD), collision layers, and sub... | [`core/skills/gamedev/configure-physics-collision/SKILL.md`](./core/skills/gamedev/configure-physics-collision/SKILL.md) |
+| **`@design-procedural-generation`** | Design deterministic PCG pipelines with seeded PRNG streams, Perlin/Simplex noise, automata, and gra... | [`core/skills/gamedev/design-procedural-generation/SKILL.md`](./core/skills/gamedev/design-procedural-generation/SKILL.md) |
+| **`@develop-gameplay-systems`** | Build deterministic gameplay loops, character controllers, state machines, and combat mechanics. Use... | [`core/skills/gamedev/develop-gameplay-systems/SKILL.md`](./core/skills/gamedev/develop-gameplay-systems/SKILL.md) |
+| **`@direct-camera-systems`** | Implement 2D/3D follow cameras with frame-rate independent damping, deadzones, look-ahead, and lock-... | [`core/skills/gamedev/direct-camera-systems/SKILL.md`](./core/skills/gamedev/direct-camera-systems/SKILL.md) |
+| **`@generate-game-assets-pipeline`** | Automate pixel sprite sheets, texture atlas packing, and PBR channel packing pipelines. Use when bui... | [`core/skills/gamedev/generate-game-assets-pipeline/SKILL.md`](./core/skills/gamedev/generate-game-assets-pipeline/SKILL.md) |
+| **`@implement-save-persistence`** | Build monotonic game save schemas, version migrations, checksums, binary/JSON serialization, and clo... | [`core/skills/gamedev/implement-save-persistence/SKILL.md`](./core/skills/gamedev/implement-save-persistence/SKILL.md) |
+| **`@inspect-blender-rigs-motion`** | Diagnose Blender armatures, bone roll, retargeting hierarchies, and root motion before import. Use w... | [`core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md`](./core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md) |
+| **`@integrate-dialogue-narrative`** | Integrate branching dialogue trees, condition flags, localization tables, and Yarn Spinner or Ink ru... | [`core/skills/gamedev/integrate-dialogue-narrative/SKILL.md`](./core/skills/gamedev/integrate-dialogue-narrative/SKILL.md) |
+| **`@integrate-game-engine`** | Bridge game architecture across Godot, Unity, Unreal, or Web engines with headless test runners and ... | [`core/skills/gamedev/integrate-game-engine/SKILL.md`](./core/skills/gamedev/integrate-game-engine/SKILL.md) |
+| **`@manage-scene-lifecycle`** | Orchestrate game scene hierarchies, async level streaming, additive loading, and VRAM disposal. Use ... | [`core/skills/gamedev/manage-scene-lifecycle/SKILL.md`](./core/skills/gamedev/manage-scene-lifecycle/SKILL.md) |
+| **`@mix-dynamic-game-audio`** | Architect game audio bus mixers, sidechain ducking, adaptive music crossfading, and pooled 3D SFX em... | [`core/skills/gamedev/mix-dynamic-game-audio/SKILL.md`](./core/skills/gamedev/mix-dynamic-game-audio/SKILL.md) |
+| **`@profile-game-performance`** | Profile game CPU/GPU frame budgets, GC stalls, draw-call batching, LODs, and VRAM leaks. Use when op... | [`core/skills/gamedev/profile-game-performance/SKILL.md`](./core/skills/gamedev/profile-game-performance/SKILL.md) |
+| **`@program-game-shaders`** | Author vertex and fragment shaders in GLSL, HLSL, or Godot Shader Language for UV, dissolve, and out... | [`core/skills/gamedev/program-game-shaders/SKILL.md`](./core/skills/gamedev/program-game-shaders/SKILL.md) |
+| **`@render-webgl-threejs`** | Build Three.js/R3F WebGL2/WebGPURenderer scenes with Draco KTX2 GLTF, InstancedMesh, PBR, EffectComp... | [`core/skills/gamedev/render-webgl-threejs/SKILL.md`](./core/skills/gamedev/render-webgl-threejs/SKILL.md) |
+| **`@tune-game-feel`** | Tune input buffering, coyote time, hit-stop, screen shake, and audiovisual juice. Use when polishing... | [`core/skills/gamedev/tune-game-feel/SKILL.md`](./core/skills/gamedev/tune-game-feel/SKILL.md) |
 
 ### Category: `legal-compliance` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@audit-ai-compliance`** | Use when auditing AI systems, agentic workflows, or automated decision engines for compliance with V... | [`core/skills/legal-compliance/audit-ai-compliance/SKILL.md`](./core/skills/legal-compliance/audit-ai-compliance/SKILL.md) |
-| **`@draft-legal-opinion`** | Use when drafting a structured formal legal opinion on a Vietnamese legal matter — covering question... | [`core/skills/legal-compliance/draft-legal-opinion/SKILL.md`](./core/skills/legal-compliance/draft-legal-opinion/SKILL.md) |
-| **`@manage-vietnam-legal`** | Use when assessing Vietnamese statutory compliance, vetting commercial contracts, auditing Personal ... | [`core/skills/legal-compliance/manage-vietnam-legal/SKILL.md`](./core/skills/legal-compliance/manage-vietnam-legal/SKILL.md) |
+| **`@audit-ai-compliance`** | Use when auditing AI systems for Vietnam AI Law No. 134/2025/QH15 risk tiers, conformity, registrati... | [`core/skills/legal-compliance/audit-ai-compliance/SKILL.md`](./core/skills/legal-compliance/audit-ai-compliance/SKILL.md) |
+| **`@draft-legal-opinion`** | Use when drafting formal Vietnam legal opinions covering statutory analysis, reliance conditions, ac... | [`core/skills/legal-compliance/draft-legal-opinion/SKILL.md`](./core/skills/legal-compliance/draft-legal-opinion/SKILL.md) |
+| **`@manage-vietnam-legal`** | Use when vetting Vietnam statutory compliance, commercial contracts, and PDPL Law 91/2025/QH15 / Dec... | [`core/skills/legal-compliance/manage-vietnam-legal/SKILL.md`](./core/skills/legal-compliance/manage-vietnam-legal/SKILL.md) |
 
 ### Category: `meetings-analysis` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@analyze-business-requirements`** | Analyze and write business requirements by making actors, business rules, state transitions, excepti... | [`core/skills/meetings-analysis/analyze-business-requirements/SKILL.md`](./core/skills/meetings-analysis/analyze-business-requirements/SKILL.md) |
-| **`@analyze-data`** | Analyze datasets with DuckDB/Polars and canonical Metric Catalogs (MetricFlow/Ossie), detect drift, ... | [`core/skills/meetings-analysis/analyze-data/SKILL.md`](./core/skills/meetings-analysis/analyze-data/SKILL.md) |
-| **`@meeting-review`** | Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trad... | [`core/skills/meetings-analysis/meeting-review/SKILL.md`](./core/skills/meetings-analysis/meeting-review/SKILL.md) |
+| **`@analyze-business-requirements`** | Specify actors, business rules, state transitions, exceptions, and process impact with acceptance cr... | [`core/skills/meetings-analysis/analyze-business-requirements/SKILL.md`](./core/skills/meetings-analysis/analyze-business-requirements/SKILL.md) |
+| **`@analyze-data`** | Analyze datasets with DuckDB/Polars and Metric Catalogs (MetricFlow/Ossie), drift checks, and FinOps... | [`core/skills/meetings-analysis/analyze-data/SKILL.md`](./core/skills/meetings-analysis/analyze-data/SKILL.md) |
+| **`@meeting-review`** | Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use... | [`core/skills/meetings-analysis/meeting-review/SKILL.md`](./core/skills/meetings-analysis/meeting-review/SKILL.md) |
 
 ### Category: `mmo` (7 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@analyze-campaign-roi`** | Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a... | [`core/skills/mmo/analyze-campaign-roi/SKILL.md`](./core/skills/mmo/analyze-campaign-roi/SKILL.md) |
-| **`@create-automation-script`** | Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camou... | [`core/skills/mmo/create-automation-script/SKILL.md`](./core/skills/mmo/create-automation-script/SKILL.md) |
-| **`@deploy-depin-fleet`** | Containerize and run DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet auth,... | [`core/skills/mmo/deploy-depin-fleet/SKILL.md`](./core/skills/mmo/deploy-depin-fleet/SKILL.md) |
-| **`@deploy-mmo-infrastructure`** | Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser or... | [`core/skills/mmo/deploy-mmo-infrastructure/SKILL.md`](./core/skills/mmo/deploy-mmo-infrastructure/SKILL.md) |
-| **`@generate-mmo-content`** | Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS social... | [`core/skills/mmo/generate-mmo-content/SKILL.md`](./core/skills/mmo/generate-mmo-content/SKILL.md) |
-| **`@manage-mmo-assets`** | Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automation, ... | [`core/skills/mmo/manage-mmo-assets/SKILL.md`](./core/skills/mmo/manage-mmo-assets/SKILL.md) |
-| **`@setup-tracking-system`** | Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v20+... | [`core/skills/mmo/setup-tracking-system/SKILL.md`](./core/skills/mmo/setup-tracking-system/SKILL.md) |
+| **`@analyze-campaign-roi`** | Measure conversion rates, organic traffic, and CPA of campaigns to diagnose performance. Use when ev... | [`core/skills/mmo/analyze-campaign-roi/SKILL.md`](./core/skills/mmo/analyze-campaign-roi/SKILL.md) |
+| **`@create-automation-script`** | Generate stealth Playwright/Puppeteer CDP and Camoufox browser automation scripts with human mimicry... | [`core/skills/mmo/create-automation-script/SKILL.md`](./core/skills/mmo/create-automation-script/SKILL.md) |
+| **`@deploy-depin-fleet`** | Containerize DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with wallet auth and telemetry. Use ... | [`core/skills/mmo/deploy-depin-fleet/SKILL.md`](./core/skills/mmo/deploy-depin-fleet/SKILL.md) |
+| **`@deploy-mmo-infrastructure`** | Manage Residential/4G proxy pools, health probes, and anti-detect browser warmup state machines. Use... | [`core/skills/mmo/deploy-mmo-infrastructure/SKILL.md`](./core/skills/mmo/deploy-mmo-infrastructure/SKILL.md) |
+| **`@generate-mmo-content`** | Build Answer-First pSEO pages with JSON-LD and short-form AIDA/PAS video scripts. Use when scaling p... | [`core/skills/mmo/generate-mmo-content/SKILL.md`](./core/skills/mmo/generate-mmo-content/SKILL.md) |
+| **`@manage-mmo-assets`** | Govern BMs, Via, Pixels, and profiles with RBAC, TOTP 2FA automation, Vault secrets, and isolated BI... | [`core/skills/mmo/manage-mmo-assets/SKILL.md`](./core/skills/mmo/manage-mmo-assets/SKILL.md) |
+| **`@setup-tracking-system`** | Configure S2S postbacks, Meta CAPI v20+, TikTok Events API, Enhanced Conversions, and affiliate webh... | [`core/skills/mmo/setup-tracking-system/SKILL.md`](./core/skills/mmo/setup-tracking-system/SKILL.md) |
 
 ### Category: `mobile` (2 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@deploy-mobile-app`** | Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolicat... | [`core/skills/mobile/deploy-mobile-app/SKILL.md`](./core/skills/mobile/deploy-mobile-app/SKILL.md) |
-| **`@develop-mobile-app`** | Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList ... | [`core/skills/mobile/develop-mobile-app/SKILL.md`](./core/skills/mobile/develop-mobile-app/SKILL.md) |
+| **`@deploy-mobile-app`** | Configure EAS Build pipelines, signing credentials, EAS Update OTA rollouts, and Store AI compliance... | [`core/skills/mobile/deploy-mobile-app/SKILL.md`](./core/skills/mobile/deploy-mobile-app/SKILL.md) |
+| **`@develop-mobile-app`** | Build React Native New Architecture features with Hermes, TurboModules/JSI, FlashList, Reanimated, a... | [`core/skills/mobile/develop-mobile-app/SKILL.md`](./core/skills/mobile/develop-mobile-app/SKILL.md) |
 
 ### Category: `overlay/b2b-catalog-golf` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-b2b-golf-feature`** | Develop features for the B2B Golf niche catalog — an Astro v5 golf apparel site on Cloudflare Pages.... | [`overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md`](./overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md) |
+| **`@develop-b2b-golf-feature`** | Build Astro v5 golf apparel pages, galleries, and MDX articles on Cloudflare Pages. Use when editing... | [`overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md`](./overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md) |
 
 ### Category: `overlay/b2b-factory-catalog` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-b2b-catalog-feature`** | Develop features for the B2B factory direct catalog — an Astro v5 B2B manufacturing catalog on Cloud... | [`overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md`](./overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md) |
+| **`@develop-b2b-catalog-feature`** | Build Astro v5 factory-direct manufacturing pages, product specs, forms, and R2 media on Cloudflare ... | [`overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md`](./overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md) |
 
 ### Category: `overlay/cad-projection` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@isometric-svg-projection`** | Use when generating precision isometric vector diagrams, engineering schematics, and CAD projections... | [`overlays/cad-projection/skills/isometric-svg-projection/SKILL.md`](./overlays/cad-projection/skills/isometric-svg-projection/SKILL.md) |
+| **`@isometric-svg-projection`** | Use when generating precision CAD isometric SVG diagrams and schematics with standardized millimeter... | [`overlays/cad-projection/skills/isometric-svg-projection/SKILL.md`](./overlays/cad-projection/skills/isometric-svg-projection/SKILL.md) |
 
 ### Category: `overlay/fintech-compliance` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@build-credit-scorecard`** | Use when building regulatory credit risk scorecards, performing monotonic WOE binning, evaluating IV... | [`overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md`](./overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md) |
+| **`@build-credit-scorecard`** | Use when building regulatory credit scorecards with monotonic WOE binning, IV thresholds, PDO scalin... | [`overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md`](./overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md) |
 
 ### Category: `overlay/hugo-authority-content` (2 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@audit-technical-article`** | Audit authority-blog/learn technical posts against all 7 Technical Content Gates 2027 (answer-first,... | [`overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md`](./overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md) |
-| **`@write-hugo-twin-content`** | Draft or update Hugo Markdown for the authority blog or the learn notes site. Use when creating or e... | [`overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md`](./overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md) |
+| **`@audit-technical-article`** | Audit authority-blog/learn posts against all 7 Content Gates 2027 emitting seo-audit-report.json. Us... | [`overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md`](./overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md) |
+| **`@write-hugo-twin-content`** | Draft or update Hugo Markdown for authority-blog or learn twin roots (posts, series, radar, docs). U... | [`overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md`](./overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md) |
 
 ### Category: `overlay/hvac-authority-content` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@write-hvac-authority-content`** | Author technical HVAC engineering reviews, cooling-capacity benchmarks, and ASHRAE buying guides und... | [`overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md`](./overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md) |
+| **`@write-hvac-authority-content`** | Author HVAC chiller/VRF/heat-pump benchmarks and ASHRAE guides under src/data/post and product. Use ... | [`overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md`](./overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md) |
 
 ### Category: `overlay/laravel-ecommerce` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-laravel-ecommerce-feature`** | Build transactional Laravel storefront checkout—shopping cart state, server-side SKU pricing, coupon... | [`overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md`](./overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md) |
+| **`@develop-laravel-ecommerce-feature`** | "Build Laravel transactional checkout: cart state, server SKU pricing, coupons, tax, shipping, and w... | [`overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md`](./overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md) |
 
 ### Category: `overlay/laravel-filament` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-laravel-feature`** | Build Laravel 13 + Filament v4 admin panel resources, Livewire 3 form/table islands, Service/Action ... | [`overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md`](./overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md) |
+| **`@develop-laravel-feature`** | Build Laravel 13 + Filament v4 admin resources, Livewire 3 islands, Service/Action classes, and migr... | [`overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md`](./overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md) |
 
 ### Category: `overlay/obj-configurator` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-obj-feature`** | Develop features for the OBJ 3D Product Configurator — an Astro + React Three Fiber app with Three.j... | [`overlays/obj-configurator/skills/develop-obj-feature/SKILL.md`](./overlays/obj-configurator/skills/develop-obj-feature/SKILL.md) |
+| **`@develop-obj-feature`** | Build OBJ 3D Product Configurator features in Astro, R3F, Three.js, Redux/Zustand, and Prisma. Use w... | [`overlays/obj-configurator/skills/develop-obj-feature/SKILL.md`](./overlays/obj-configurator/skills/develop-obj-feature/SKILL.md) |
 
 ### Category: `overlay/r3f-stack` (3 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@debug-3d-scene`** | Debug Three.js, React Three Fiber, WebGL, and WebGPU scenes by tracing scene graphs, transforms, ray... | [`overlays/r3f-stack/skills/debug-3d-scene/SKILL.md`](./overlays/r3f-stack/skills/debug-3d-scene/SKILL.md) |
-| **`@integrate-r3f-three-legacy`** | Bridge React Three Fiber with imperative Three.js modules by governing Canvas ownership, useFrame ze... | [`overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md`](./overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md) |
-| **`@optimize-3d-assets`** | Optimize WebGL/R3F 3D assets—enforcing polygon LOD budgets, Draco/Meshopt GLB compression, KTX2 text... | [`overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md`](./overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md) |
+| **`@debug-3d-scene`** | Debug Three.js/R3F WebGL and WebGPU scenes via scene graphs, raycasting, decals, shaders, and VRAM d... | [`overlays/r3f-stack/skills/debug-3d-scene/SKILL.md`](./overlays/r3f-stack/skills/debug-3d-scene/SKILL.md) |
+| **`@integrate-r3f-three-legacy`** | Bridge React Three Fiber with imperative Three.js via Canvas ownership, zero-alloc useFrame, and dis... | [`overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md`](./overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md) |
+| **`@optimize-3d-assets`** | Shrink 4K GLTF meshes via Blender Decimate LODs, Draco/Meshopt, KTX2 BasisU, SPZ splats, instancing,... | [`overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md`](./overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md) |
 
 ### Category: `overlay/real-estate-content` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@write-real-estate-astro-data`** | Author property listings, residential project pages, and regional housing guides in Astro MDX collec... | [`overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md`](./overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md) |
+| **`@write-real-estate-astro-data`** | Author property listings, project pages, and housing guides in Astro MDX under src/data. Use when cr... | [`overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md`](./overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md) |
 
 ### Category: `platform` (20 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@add-telemetry-instrumentation`** | Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI convention... | [`core/skills/platform/add-telemetry-instrumentation/SKILL.md`](./core/skills/platform/add-telemetry-instrumentation/SKILL.md) |
-| **`@agents-sdk`** | Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC, Web... | [`core/skills/platform/agents-sdk/SKILL.md`](./core/skills/platform/agents-sdk/SKILL.md) |
-| **`@aws-infrastructure`** | Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottleroc... | [`core/skills/platform/aws-infrastructure/SKILL.md`](./core/skills/platform/aws-infrastructure/SKILL.md) |
-| **`@cloudflare-email-service`** | Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability, A... | [`core/skills/platform/cloudflare-email-service/SKILL.md`](./core/skills/platform/cloudflare-email-service/SKILL.md) |
-| **`@configure-ci-cd-pipeline`** | Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, ... | [`core/skills/platform/configure-ci-cd-pipeline/SKILL.md`](./core/skills/platform/configure-ci-cd-pipeline/SKILL.md) |
-| **`@debug-runtime-platform`** | Investigate deployment, environment, runtime, and rollout issues that are not purely application-cod... | [`core/skills/platform/debug-runtime-platform/SKILL.md`](./core/skills/platform/debug-runtime-platform/SKILL.md) |
-| **`@debug-workers-edge`** | Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy fa... | [`core/skills/platform/debug-workers-edge/SKILL.md`](./core/skills/platform/debug-workers-edge/SKILL.md) |
-| **`@deploy-aws-eks-workloads`** | Deploy Amazon EKS workloads with EKS Auto Mode or Karpenter v1.x NodePools, EKS Pod Identity, VPC La... | [`core/skills/platform/deploy-aws-eks-workloads/SKILL.md`](./core/skills/platform/deploy-aws-eks-workloads/SKILL.md) |
-| **`@durable-objects`** | Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, W... | [`core/skills/platform/durable-objects/SKILL.md`](./core/skills/platform/durable-objects/SKILL.md) |
-| **`@orchestrate-chaos-experiment`** | Plan, execute, and verify controlled chaos engineering experiments and game days. Use when validatin... | [`core/skills/platform/orchestrate-chaos-experiment/SKILL.md`](./core/skills/platform/orchestrate-chaos-experiment/SKILL.md) |
-| **`@sandbox-sdk`** | Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with... | [`core/skills/platform/sandbox-sdk/SKILL.md`](./core/skills/platform/sandbox-sdk/SKILL.md) |
-| **`@setup-deployment`** | Add or update deployment source-of-truth configuration for a service or component. Use when a change... | [`core/skills/platform/setup-deployment/SKILL.md`](./core/skills/platform/setup-deployment/SKILL.md) |
-| **`@setup-gpu-finops`** | Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific namesp... | [`core/skills/platform/setup-gpu-finops/SKILL.md`](./core/skills/platform/setup-gpu-finops/SKILL.md) |
-| **`@setup-llm-gateway`** | Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when deplo... | [`core/skills/platform/setup-llm-gateway/SKILL.md`](./core/skills/platform/setup-llm-gateway/SKILL.md) |
-| **`@supply-chain-security`** | Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigsto... | [`core/skills/platform/supply-chain-security/SKILL.md`](./core/skills/platform/supply-chain-security/SKILL.md) |
-| **`@system-design`** | Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures tr... | [`core/skills/platform/system-design/SKILL.md`](./core/skills/platform/system-design/SKILL.md) |
-| **`@turnstile-spin`** | Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, toke... | [`core/skills/platform/turnstile-spin/SKILL.md`](./core/skills/platform/turnstile-spin/SKILL.md) |
-| **`@web-perf`** | Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring LCP... | [`core/skills/platform/web-perf/SKILL.md`](./core/skills/platform/web-perf/SKILL.md) |
-| **`@workers-best-practices`** | Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation, c... | [`core/skills/platform/workers-best-practices/SKILL.md`](./core/skills/platform/workers-best-practices/SKILL.md) |
-| **`@wrangler`** | Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (KV, ... | [`core/skills/platform/wrangler/SKILL.md`](./core/skills/platform/wrangler/SKILL.md) |
+| **`@add-telemetry-instrumentation`** | Instrument services with OpenTelemetry GenAI traces, eBPF sockets, metrics, and MWMBR SLI alerts. Us... | [`core/skills/platform/add-telemetry-instrumentation/SKILL.md`](./core/skills/platform/add-telemetry-instrumentation/SKILL.md) |
+| **`@agents-sdk`** | Build stateful Cloudflare Agents SDK workflows on Durable Objects SQLite with @callable RPC, hiberna... | [`core/skills/platform/agents-sdk/SKILL.md`](./core/skills/platform/agents-sdk/SKILL.md) |
+| **`@aws-infrastructure`** | Provision AWS VPC, Bottlerocket EKS, OpenTofu KMS state, Crossplane, Pod Identity, IAM/SCP, and Bedr... | [`core/skills/platform/aws-infrastructure/SKILL.md`](./core/skills/platform/aws-infrastructure/SKILL.md) |
+| **`@cloudflare-email-service`** | Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC, Agents triggers,... | [`core/skills/platform/cloudflare-email-service/SKILL.md`](./core/skills/platform/cloudflare-email-service/SKILL.md) |
+| **`@configure-ci-cd-pipeline`** | Harden GitHub Actions CI/CD with SHA-pinned actions, OIDC least privilege, build caching, and SBOM g... | [`core/skills/platform/configure-ci-cd-pipeline/SKILL.md`](./core/skills/platform/configure-ci-cd-pipeline/SKILL.md) |
+| **`@debug-runtime-platform`** | Investigate deployment, env drift, rollout, and platform health failures outside pure app code. Use ... | [`core/skills/platform/debug-runtime-platform/SKILL.md`](./core/skills/platform/debug-runtime-platform/SKILL.md) |
+| **`@debug-workers-edge`** | Diagnose post-deploy Cloudflare Workers/Pages 5xx, binding errors, DNS/cache, and isolate bugs. Use ... | [`core/skills/platform/debug-workers-edge/SKILL.md`](./core/skills/platform/debug-workers-edge/SKILL.md) |
+| **`@deploy-aws-eks-workloads`** | Deploy Amazon EKS apps with Auto Mode/Karpenter v1.x, Pod Identity, VPC Lattice, ADOT, ECR scans, an... | [`core/skills/platform/deploy-aws-eks-workloads/SKILL.md`](./core/skills/platform/deploy-aws-eks-workloads/SKILL.md) |
+| **`@durable-objects`** | Design single-writer Cloudflare Durable Objects using SQLite transactionSync, getByName routing, ala... | [`core/skills/platform/durable-objects/SKILL.md`](./core/skills/platform/durable-objects/SKILL.md) |
+| **`@orchestrate-chaos-experiment`** | Plan and execute controlled chaos game days verifying steady-state failover and blast containment. U... | [`core/skills/platform/orchestrate-chaos-experiment/SKILL.md`](./core/skills/platform/orchestrate-chaos-experiment/SKILL.md) |
+| **`@sandbox-sdk`** | Execute untrusted LLM Python/code inside isolated Cloudflare Sandbox SDK containers with egress, CPU... | [`core/skills/platform/sandbox-sdk/SKILL.md`](./core/skills/platform/sandbox-sdk/SKILL.md) |
+| **`@setup-deployment`** | Author deployment manifests, release configs, runtime wiring, and rollout settings. Use when configu... | [`core/skills/platform/setup-deployment/SKILL.md`](./core/skills/platform/setup-deployment/SKILL.md) |
+| **`@setup-gpu-finops`** | Configure DCGM GPU telemetry and Kubecost attribution across namespaces and AI teams. Use when track... | [`core/skills/platform/setup-gpu-finops/SKILL.md`](./core/skills/platform/setup-gpu-finops/SKILL.md) |
+| **`@setup-llm-gateway`** | Configure a centralized LLM proxy gateway for model routing, rate limits, budgets, and failover. Use... | [`core/skills/platform/setup-llm-gateway/SKILL.md`](./core/skills/platform/setup-llm-gateway/SKILL.md) |
+| **`@supply-chain-security`** | Harden build chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 provenance, Sigstore signing, VEX, and MCP... | [`core/skills/platform/supply-chain-security/SKILL.md`](./core/skills/platform/supply-chain-security/SKILL.md) |
+| **`@system-design`** | Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targ... | [`core/skills/platform/system-design/SKILL.md`](./core/skills/platform/system-design/SKILL.md) |
+| **`@turnstile-spin`** | Integrate Cloudflare Turnstile bot protection with Worker /siteverify, replay defense, and scoped CS... | [`core/skills/platform/turnstile-spin/SKILL.md`](./core/skills/platform/turnstile-spin/SKILL.md) |
+| **`@web-perf`** | Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX (LCP, INP, LoAF, CLS). U... | [`core/skills/platform/web-perf/SKILL.md`](./core/skills/platform/web-perf/SKILL.md) |
+| **`@workers-best-practices`** | Review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUnti... | [`core/skills/platform/workers-best-practices/SKILL.md`](./core/skills/platform/workers-best-practices/SKILL.md) |
+| **`@wrangler`** | Configure wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues), run wrangler types, and deploy ca... | [`core/skills/platform/wrangler/SKILL.md`](./core/skills/platform/wrangler/SKILL.md) |
 
 ### Category: `product` (7 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@build-story-map`** | Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method ... | [`core/skills/product/build-story-map/SKILL.md`](./core/skills/product/build-story-map/SKILL.md) |
-| **`@conduct-product-discovery`** | Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), sign... | [`core/skills/product/conduct-product-discovery/SKILL.md`](./core/skills/product/conduct-product-discovery/SKILL.md) |
-| **`@define-product-strategy`** | Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom... | [`core/skills/product/define-product-strategy/SKILL.md`](./core/skills/product/define-product-strategy/SKILL.md) |
-| **`@manage-product-backlog`** | Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slicing,... | [`core/skills/product/manage-product-backlog/SKILL.md`](./core/skills/product/manage-product-backlog/SKILL.md) |
-| **`@manage-project-delivery`** | Plan human-agent delivery via Kahn DAG checks, CPM scheduling, Monte Carlo P85 confidence, Token Fin... | [`core/skills/product/manage-project-delivery/SKILL.md`](./core/skills/product/manage-project-delivery/SKILL.md) |
-| **`@model-saas-metrics`** | Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pri... | [`core/skills/product/model-saas-metrics/SKILL.md`](./core/skills/product/model-saas-metrics/SKILL.md) |
-| **`@prioritize-roadmap`** | Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted de... | [`core/skills/product/prioritize-roadmap/SKILL.md`](./core/skills/product/prioritize-roadmap/SKILL.md) |
+| **`@build-story-map`** | Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency floats into feature-tic... | [`core/skills/product/build-story-map/SKILL.md`](./core/skills/product/build-story-map/SKILL.md) |
+| **`@conduct-product-discovery`** | Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees, and kill criteria. Use w... | [`core/skills/product/conduct-product-discovery/SKILL.md`](./core/skills/product/conduct-product-discovery/SKILL.md) |
+| **`@define-product-strategy`** | Frame product strategy with Amazon PR/FAQ, Helmer 7 Powers, OST bets, and Mom Test validation. Use w... | [`core/skills/product/define-product-strategy/SKILL.md`](./core/skills/product/define-product-strategy/SKILL.md) |
+| **`@manage-product-backlog`** | Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing, Evals Triad, and 70/30 de... | [`core/skills/product/manage-product-backlog/SKILL.md`](./core/skills/product/manage-product-backlog/SKILL.md) |
+| **`@manage-project-delivery`** | Plan human-agent schedules via Kahn DAGs, CPM, Monte Carlo P85, Token FinOps breakers, and HITL SLAs... | [`core/skills/product/manage-project-delivery/SKILL.md`](./core/skills/product/manage-project-delivery/SKILL.md) |
+| **`@model-saas-metrics`** | "Model SaaS unit economics: CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, and AI outcome T... | [`core/skills/product/model-saas-metrics/SKILL.md`](./core/skills/product/model-saas-metrics/SKILL.md) |
+| **`@prioritize-roadmap`** | Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte Carlo P85, and Kill-Early t... | [`core/skills/product/prioritize-roadmap/SKILL.md`](./core/skills/product/prioritize-roadmap/SKILL.md) |
 
 ### Category: `repo-ops` (5 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@commit-code`** | Validate and package a finished change into a clean commit by following repo-local validation, gener... | [`core/skills/repo-ops/commit-code/SKILL.md`](./core/skills/repo-ops/commit-code/SKILL.md) |
-| **`@navigate-service`** | Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, ... | [`core/skills/repo-ops/navigate-service/SKILL.md`](./core/skills/repo-ops/navigate-service/SKILL.md) |
-| **`@review-code`** | Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing,... | [`core/skills/repo-ops/review-code/SKILL.md`](./core/skills/repo-ops/review-code/SKILL.md) |
-| **`@review-service`** | Review an entire service for release readiness, evaluating code, contracts, data migrations, depende... | [`core/skills/repo-ops/review-service/SKILL.md`](./core/skills/repo-ops/review-service/SKILL.md) |
-| **`@troubleshoot-service`** | Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing ... | [`core/skills/repo-ops/troubleshoot-service/SKILL.md`](./core/skills/repo-ops/troubleshoot-service/SKILL.md) |
+| **`@commit-code`** | Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user e... | [`core/skills/repo-ops/commit-code/SKILL.md`](./core/skills/repo-ops/commit-code/SKILL.md) |
+| **`@navigate-service`** | Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orientin... | [`core/skills/repo-ops/navigate-service/SKILL.md`](./core/skills/repo-ops/navigate-service/SKILL.md) |
+| **`@review-code`** | Review commits and PR diffs along Standards and Spec axes for silent errors, leaks, AI slop, and fin... | [`core/skills/repo-ops/review-code/SKILL.md`](./core/skills/repo-ops/review-code/SKILL.md) |
+| **`@review-service`** | Audit an entire service for release readiness across contracts, migrations, deps, SLOs, and rollout ... | [`core/skills/repo-ops/review-service/SKILL.md`](./core/skills/repo-ops/review-service/SKILL.md) |
+| **`@troubleshoot-service`** | Isolate failing build, startup, runtime, dependency, or env layers and confirm recovery. Use when a ... | [`core/skills/repo-ops/troubleshoot-service/SKILL.md`](./core/skills/repo-ops/troubleshoot-service/SKILL.md) |
 
 ### Category: `security-data` (13 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@build-data-pipeline`** | Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snapsho... | [`core/skills/security-data/build-data-pipeline/SKILL.md`](./core/skills/security-data/build-data-pipeline/SKILL.md) |
-| **`@database-maintenance`** | Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifest c... | [`core/skills/security-data/database-maintenance/SKILL.md`](./core/skills/security-data/database-maintenance/SKILL.md) |
-| **`@manage-secrets`** | Add, update, rotate, or review secret handling by following the repo's source-of-truth, access-contr... | [`core/skills/security-data/manage-secrets/SKILL.md`](./core/skills/security-data/manage-secrets/SKILL.md) |
-| **`@manage-vietnam-accounting`** | Prepare and review Vietnam accounting controls, Vas/IFRS workpapers, reconciliations, e-invoice chec... | [`core/skills/security-data/manage-vietnam-accounting/SKILL.md`](./core/skills/security-data/manage-vietnam-accounting/SKILL.md) |
-| **`@optimize-olap-database`** | Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 partiti... | [`core/skills/security-data/optimize-olap-database/SKILL.md`](./core/skills/security-data/optimize-olap-database/SKILL.md) |
-| **`@prompt-injection-defense`** | Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing b... | [`core/skills/security-data/prompt-injection-defense/SKILL.md`](./core/skills/security-data/prompt-injection-defense/SKILL.md) |
-| **`@query-analytical-engine`** | Run fast in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, PostgreSQL, and Arrow z... | [`core/skills/security-data/query-analytical-engine/SKILL.md`](./core/skills/security-data/query-analytical-engine/SKILL.md) |
-| **`@red-team-ai-system`** | Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01... | [`core/skills/security-data/red-team-ai-system/SKILL.md`](./core/skills/security-data/red-team-ai-system/SKILL.md) |
-| **`@respond-security-incident`** | Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revoc... | [`core/skills/security-data/respond-security-incident/SKILL.md`](./core/skills/security-data/respond-security-incident/SKILL.md) |
-| **`@reverse-engineer-binary`** | Deconstruct compiled binaries, protocols, and bytecode inside air-gapped sandboxes to recover logic,... | [`core/skills/security-data/reverse-engineer-binary/SKILL.md`](./core/skills/security-data/reverse-engineer-binary/SKILL.md) |
-| **`@security-audit`** | Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP... | [`core/skills/security-data/security-audit/SKILL.md`](./core/skills/security-data/security-audit/SKILL.md) |
+| **`@build-data-pipeline`** | Build Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP branches, DLQ, and Op... | [`core/skills/security-data/build-data-pipeline/SKILL.md`](./core/skills/security-data/build-data-pipeline/SKILL.md) |
+| **`@database-maintenance`** | Run lakehouse/OLTP compaction (256MB), Puffin DV merges, manifest consolidation, and 72h orphan vacu... | [`core/skills/security-data/database-maintenance/SKILL.md`](./core/skills/security-data/database-maintenance/SKILL.md) |
+| **`@manage-secrets`** | Add, rotate, or audit credentials, keys, and secret stores per repo access-control and rollout rules... | [`core/skills/security-data/manage-secrets/SKILL.md`](./core/skills/security-data/manage-secrets/SKILL.md) |
+| **`@manage-vietnam-accounting`** | Audit Vietnam VAS/IFRS accounting controls, reconciliations, e-invoices, and period-close evidence o... | [`core/skills/security-data/manage-vietnam-accounting/SKILL.md`](./core/skills/security-data/manage-vietnam-accounting/SKILL.md) |
+| **`@optimize-olap-database`** | Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and E... | [`core/skills/security-data/optimize-olap-database/SKILL.md`](./core/skills/security-data/optimize-olap-database/SKILL.md) |
+| **`@prompt-injection-defense`** | Use when hardening AI agents against prompt injection via bounded tools, delimiter isolation, and ca... | [`core/skills/security-data/prompt-injection-defense/SKILL.md`](./core/skills/security-data/prompt-injection-defense/SKILL.md) |
+| **`@query-analytical-engine`** | Run in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, Postgres, and Arrow with rea... | [`core/skills/security-data/query-analytical-engine/SKILL.md`](./core/skills/security-data/query-analytical-engine/SKILL.md) |
+| **`@red-team-ai-system`** | Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary leaks, indirect prompt i... | [`core/skills/security-data/red-team-ai-system/SKILL.md`](./core/skills/security-data/red-team-ai-system/SKILL.md) |
+| **`@respond-security-incident`** | Execute NIST GV.RR containment-first response, SPIFFE SVID revocation, Cilium eBPF isolation, CVSS/E... | [`core/skills/security-data/respond-security-incident/SKILL.md`](./core/skills/security-data/respond-security-incident/SKILL.md) |
+| **`@reverse-engineer-binary`** | Deconstruct compiled binaries, protocols, and bytecode in air-gapped sandboxes with REA evidence led... | [`core/skills/security-data/reverse-engineer-binary/SKILL.md`](./core/skills/security-data/reverse-engineer-binary/SKILL.md) |
+| **`@security-audit`** | Audit code, configs, auth, and trust boundaries using OWASP ASI 2026, NIST AI RMF, and CVSS 4.0. Use... | [`core/skills/security-data/security-audit/SKILL.md`](./core/skills/security-data/security-audit/SKILL.md) |
 | **`@skill-preflight-ast-check`** | Use when performing zero-execution static AST security vetting of third-party agent skills, enforcin... | [`core/skills/security-data/skill-preflight-ast-check/SKILL.md`](./core/skills/security-data/skill-preflight-ast-check/SKILL.md) |
-| **`@threat-model-system`** | Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP ... | [`core/skills/security-data/threat-model-system/SKILL.md`](./core/skills/security-data/threat-model-system/SKILL.md) |
+| **`@threat-model-system`** | Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10 (MCP01-10), blast radius, and... | [`core/skills/security-data/threat-model-system/SKILL.md`](./core/skills/security-data/threat-model-system/SKILL.md) |
 
 ### Category: `seo` (2 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@audit-technical-seo`** | Audit site crawlability—robots.txt AI crawlers (OAI-SearchBot, PerplexityBot), XML sitemaps, canonic... | [`core/skills/seo/audit-technical-seo/SKILL.md`](./core/skills/seo/audit-technical-seo/SKILL.md) |
-| **`@implement-schema-markup`** | Architect and validate connected Schema.org @graph JSON-LD linking WebSite, Organization, Person E-E... | [`core/skills/seo/implement-schema-markup/SKILL.md`](./core/skills/seo/implement-schema-markup/SKILL.md) |
+| **`@audit-technical-seo`** | "Audit crawlability: robots.txt AI bots (OAI-SearchBot, PerplexityBot), sitemaps, canonicals, 301/41... | [`core/skills/seo/audit-technical-seo/SKILL.md`](./core/skills/seo/audit-technical-seo/SKILL.md) |
+| **`@implement-schema-markup`** | Build connected Schema.org @graph JSON-LD linking WebSite, Organization, Person, TechArticle QIDs, a... | [`core/skills/seo/implement-schema-markup/SKILL.md`](./core/skills/seo/implement-schema-markup/SKILL.md) |
 
 ---
 

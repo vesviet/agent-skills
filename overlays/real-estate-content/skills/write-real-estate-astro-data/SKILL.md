@@ -1,6 +1,6 @@
 ---
 name: write-real-estate-astro-data
-description: Author property listings, residential project pages, and regional housing guides in Astro MDX collections under src/data. Use when creating real-estate entries or validating property schemas.
+description: Author property listings, project pages, and housing guides in Astro MDX under src/data. Use when creating real-estate entries; not HVAC or B2B catalogs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

@@ -1,6 +1,6 @@
 ---
 name: configure-oauth-metadata
-description: Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server, openid-configuration) with agent_auth blocks. Use when enabling WorkOS or agentic OAuth registration.
+description: Configure OAuth 2.0/OIDC well-known metadata (protected-resource, authorization-server) with agent_auth. Use when setting up agentic OAuth discovery.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, query_db, read_database, run_tests]
 version: 1.0.0
 ---

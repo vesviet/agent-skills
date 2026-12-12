@@ -1,6 +1,6 @@
 ---
 name: analyze-business-requirements
-description: Analyze and write business requirements by making actors, business rules, state transitions, exceptions, preserved behavior, and downstream process impact explicit. Use when a feature, policy change, or bug fix needs implementation-ready requirements and testable acceptance criteria.
+description: Specify actors, business rules, state transitions, exceptions, and process impact with acceptance criteria. Use when writing BA specs; not product briefs.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

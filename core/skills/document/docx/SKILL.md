@@ -1,6 +1,6 @@
 ---
 name: docx
-description: Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction.
+description: Use when creating, editing, or inspecting Word (.docx) files, enforcing DXA table widths, XML editing, or pandoc extraction.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 license: Apache-2.0

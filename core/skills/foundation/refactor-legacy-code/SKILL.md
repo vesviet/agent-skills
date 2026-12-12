@@ -1,6 +1,6 @@
 ---
 name: refactor-legacy-code
-description: Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly.
+description: Refactor monoliths with Strangler Fig seams, characterization tests, YAGNI diffs, and DI without behavior changes. Use when splitting legacy code.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 ---
@@ -21,7 +21,7 @@ Use this skill when restructuring existing code, breaking monoliths via Strangle
 - **Strict Behavior-Preservation Separation**: Never mix structural refactoring with bug fixes or new feature logic in the same diff — land behavior changes in an independent PR/slice before or after cleanup.
 - **Characterization Safety Net First**: Before moving or splitting untested code, pin current observed outputs (including edge cases and quirk behavior) in characterization tests and confirm green baseline exit code 0.
 - **Seam-Driven Extraction**: Extract time (`Clock`), randomness, filesystem, and network/DB adapters behind thin parameter/constructor interfaces before reorganizing business flow.
-- **Smallest Reversibly Verifiable Steps**: Proceed in atomic steps (`rename -> extract pure helper -> introduce interface seam -> swap caller -> delete dead code`), running target tests after each step.
+- **Smallest Reversibly Verifiable Steps**: Proceed in atomic steps (`rename -> extract pure helper -> introduce interface seam -> swap caller -> delete dead code`), stopping at the earliest rung of the 7-rung YAGNI Minimal-Diff Ladder (`references/strangler-fig-seams-and-characterization-tests.md`) and running target tests after each step.
 - **Contract Parity Under Refactors**: When refactoring touches HTTP, gRPC, or event serializers, assert byte/JSON schema parity against golden fixtures and run `check_refactor_blast_radius.py`.
 
 ## Suggested Process

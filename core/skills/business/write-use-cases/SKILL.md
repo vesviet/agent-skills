@@ -1,6 +1,6 @@
 ---
 name: write-use-cases
-description: Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit exception guarantees, and 20-point scoring. Use when detailing normal/alternative flows for engineering specs.
+description: Author Use Cases using Wiegers 13-field templates, Cockburn goal levels, and exception guarantees. Use when detailing user-system flows; not UI flow specs.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

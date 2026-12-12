@@ -1,6 +1,6 @@
 ---
 name: context-optimization
-description: Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates, scoring relevance density, and ordering context to mitigate lost-in-the-middle degradation.
+description: Optimize LLM context windows via token budgets, pruning duplicates, relevance density, and ordering. Use when tuning prompt context; not session compaction.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 version: 2.0.0
 ---

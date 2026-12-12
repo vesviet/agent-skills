@@ -4,7 +4,7 @@
   "name": "ui-ux-designer",
   "description": "design usable, coherent, and domain-authentic product experiences that reduce cognitive friction, make interaction state explicit, and commit to an intentional aesthetic direction grounded in the product's domain, audience, and constraints rather than generic AI templates. In 2026–2027, this includes designing probabilistic and agentic AI workflows (5-state AI model, Trust Ladder autonomy governance, Red Path recovery, human override affordances), governing design systems as Two-Tier DTCG 2025.10 living infrastructure (`DESIGN.md` master + page overrides), specifying composition-first component anatomy (`Root`/`Trigger`/`Content`, `<= 2` stylistic booleans), enforcing EU AI Act Article 50 / EAA / ADA Title II / DSA dark-pattern compliance, and designing dual-audience UIs operable by both humans and browser agents (WebMCP).",
   "url": "pack://agent-skills/core/roles/ui-ux-designer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "design-ux-flow",
       "name": "Design Ux Flow",
-      "description": "Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction rules, edge cases, and adjacent flow impact. Use when a feature, bug fix, or behavior change needs a UX/UI brief that frontend and QA can implement and validate reliably.",
+      "description": "Map multi-screen UX flows, user goals, screen states, URL-as-state, dark-pattern review, and WebMCP specs. Use when authoring ux-flow-spec; not reviewing code.",
       "tags": [
         "foundation",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "design-review",
       "name": "Design Review",
-      "description": "Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs and user goals. Use when validating ui-component-spec or ux-flow-spec before implementation, or critiquing marketing/product UI without reviewing application code.",
+      "description": "Review UX flows, visual hierarchy, and design-system fit against specs without reading code. Use when critiquing specs or UI; not creating new ux-flow-spec.",
       "tags": [
         "foundation",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "design-system-engineering",
       "name": "Design System Engineering",
-      "description": "Use when engineering design token architectures, calculating concentric border radii, establishing perceptual OKLCH color ramps, and verifying APCA contrast tables.",
+      "description": "Use when engineering OKLCH color ramps, Two-Tier DTCG 2025.10 tokens, concentric border radii, and APCA Lc contrast tables; not DESIGN.md writing.",
       "tags": [
         "frontend",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "design-md-specification",
       "name": "Design Md Specification",
-      "description": "Use when generating machine-readable DESIGN.md documents, specifying YAML frontmatter design tokens, enforcing two-tier token architectures, calculating concentric radii, and codifying tabular-nums standards.",
+      "description": "Use when authoring machine-readable DESIGN.md files with YAML frontmatter two-tier tokens, concentric radii, and tabular-nums standards.",
       "tags": [
         "frontend",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "pptx",
       "name": "Pptx",
-      "description": "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks via pptxgenjs, generating visual slide thumbnail grids via thumbnail.py, duplicating layouts via add_slide.py, or pruning dead relationships via clean.py.",
+      "description": "Use when authoring or auditing PowerPoint (.pptx/.potx) decks via pptxgenjs, thumbnail.py grids, add_slide.py layouts, and clean.py pruning.",
       "tags": [
         "document",
         "pack"

@@ -1,6 +1,6 @@
 ---
 name: build-data-pipeline
-description: Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snapshot branches, DLQ circuit breakers, S3 prefix hashing, KMS encryption, and OpenLineage. Use when building pipelines.
+description: Build Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP branches, DLQ, and OpenLineage. Use when building ETL; not ad-hoc DuckDB queries.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---

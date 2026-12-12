@@ -1,6 +1,6 @@
 ---
 name: audit-technical-seo
-description: Audit site crawlability—robots.txt AI crawlers (OAI-SearchBot, PerplexityBot), XML sitemaps, canonicals, 301/404/410 redirect chains, and Core Web Vitals. Use when diagnosing staging/prod technical SEO.
+description: "Audit crawlability: robots.txt AI bots (OAI-SearchBot, PerplexityBot), sitemaps, canonicals, 301/410 chains, and CWV. Use when fixing crawl SEO; not briefs."
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---

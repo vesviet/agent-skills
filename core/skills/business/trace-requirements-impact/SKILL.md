@@ -1,6 +1,6 @@
 ---
 name: trace-requirements-impact
-description: Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3 prioritization (MoSCoW, WSJF). Use when assessing change-request blast radius or audit traceability.
+description: Build Requirements Traceability Matrices (RTM), BFS test-impact graphs, and MoSCoW/WSJF priority scores. Use when sizing change blast radius; not elicitation.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

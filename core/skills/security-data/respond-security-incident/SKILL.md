@@ -1,6 +1,6 @@
 ---
 name: respond-security-incident
-description: Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revocation, Cilium eBPF isolation, CVSS 4.0 x EPSS x KEV SLAs, VEX/SBOM/CBOM, and EU CRA 24h reports. Use when breached.
+description: Execute NIST GV.RR containment-first response, SPIFFE SVID revocation, Cilium eBPF isolation, CVSS/EPSS/KEV VEX, and EU CRA 24h alerts. Use when breached.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

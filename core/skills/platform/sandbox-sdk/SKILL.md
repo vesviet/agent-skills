@@ -1,6 +1,6 @@
 ---
 name: sandbox-sdk
-description: Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and filesystem quotas. Use when executing user or LLM scripts on the edge.
+description: Execute untrusted LLM Python/code inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and memory quotas. Use when sandboxing untrusted code.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

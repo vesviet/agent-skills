@@ -1,6 +1,6 @@
 ---
 name: configure-ci-cd-pipeline
-description: Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, build-matrix caching, SBOM artifact attestation, and fail-closed security gates. Use when creating or auditing GitHub Actions workflows, test matrices, release pipelines, or supply-chain CI controls.
+description: Harden GitHub Actions CI/CD with SHA-pinned actions, OIDC least privilege, build caching, and SBOM gates. Use when editing CI pipelines; not live runtime debug.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

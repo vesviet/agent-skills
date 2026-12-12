@@ -1,6 +1,6 @@
 ---
 name: debug-identity-provider
-description: Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS errors, agent_auth schemas, auth.md markers, and 530 errors. Use when OAuth or auth.md discovery checks fail.
+description: Diagnose WorkOS SSO, DNS, agent_auth schema, and 530 scanner errors. Use when OAuth/OIDC discovery checks fail; not writing policy markdown.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

@@ -1,6 +1,6 @@
 ---
 name: develop-mobile-app
-description: Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and MMKV/WatermelonDB offline sync. Use when building high-FPS mobile features.
+description: Build React Native New Architecture features with Hermes, TurboModules/JSI, FlashList, Reanimated, and MMKV/WatermelonDB sync. Use when coding mobile UI.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

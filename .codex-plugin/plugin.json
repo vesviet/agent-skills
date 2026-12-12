@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "description": "Portable engineering harness pack for Codex CLI and OpenAI coding agents.",
   "repository": "https://github.com/vesviet/agent-skills",
   "license": "MIT",

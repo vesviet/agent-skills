@@ -1,6 +1,6 @@
 ---
 name: manage-product-backlog
-description: Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slicing, Evals Triad acceptance, and 70/30 debt allocation. Use when grooming sprints or accepting AI stories.
+description: Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing, Evals Triad, and 70/30 debt split. Use when grooming sprints; not roadmap scoring.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

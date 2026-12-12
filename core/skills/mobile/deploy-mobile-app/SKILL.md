@@ -1,6 +1,6 @@
 ---
 name: deploy-mobile-app
-description: Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolication, and App Store/Google Play AI compliance. Use when shipping mobile binaries or OTA updates.
+description: Configure EAS Build pipelines, signing credentials, EAS Update OTA rollouts, and Store AI compliance. Use when shipping mobile binaries; not React Native code.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

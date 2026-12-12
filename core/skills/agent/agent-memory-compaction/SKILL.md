@@ -1,6 +1,6 @@
 ---
 name: agent-memory-compaction
-description: Use when compacting long-running agent conversation context into an anchored 10-slot working state via a 3-tier cascade (observation masking, iterative delta merge, hybrid 60/80 and token-ceiling triggers), 20/80 Head-Tail TOC truncation, git artifact reconciliation, and entropy secret redaction.
+description: Compact long sessions into a 10-slot state via 3-tier cascade, 20/80 TOC, git reconcile, and secret redaction. Use when compacting chat; not MEMORY.md hygiene.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 2.1.0
 taxonomy: agent

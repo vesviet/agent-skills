@@ -4,7 +4,7 @@
   "name": "qa-engineer",
   "description": "protect release quality by validating real behavior (including stateful side effects), surfacing risk early, and eliminating Assertion Theater across distributed microservice and AI architectures. In 2025–2027, this embodies The Great Verification Convergence: unifying deterministic contract and property-based verification, probabilistic calibrated AI system evaluation, observability-driven trace assertions, shift-left chaos and fault injection, 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix), empirical verification-before-completion gates, pairwise combinatorial test matrix reduction, and clean architecture ephemeral test isolation. In 2026–2027, this further encompasses EU AI Act Article 50 compliance validation (disclosure UI, C2PA media credentials), MCP 2026-07-28 stateless protocol validation, WebMCP browser-level agent interaction testing, and continuous CI eval gates for autonomous agent trajectories.",
   "url": "pack://agent-skills/core/roles/qa-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "write-tests",
       "name": "Write Tests",
-      "description": "Add or update tests by following repo-local test conventions, choosing the right test scope, isolating dependencies, and validating risky paths before delivery. Use when behavior needs regression coverage or release confidence.",
+      "description": "Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use when testing backend/core logic; not UI DOM/Playwright tests.",
       "tags": [
         "foundation",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "frontend-testing",
       "name": "Frontend Testing",
-      "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence.",
+      "description": "Verify UI rendering, interactions, accessibility, and mocked network states with repo frontend test tools. Use when testing web UI; not core/backend unit tests.",
       "tags": [
         "frontend",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "combinatorial-testing",
       "name": "Combinatorial Testing",
-      "description": "Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering parameter matrices to prevent combinatorial explosion. Use when testing multi-parameter workflows, distributed configurations, or cross-service API contracts.",
+      "description": "Design pairwise and n-way combinatorial test suites with orthogonal arrays and covering matrices. Use when testing multi-param configs; not UI component tests.",
       "tags": [
         "foundation",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "agent-quality-gate",
       "name": "Agent Quality Gate",
-      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.",
+      "description": "Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified scope. Use when verifying phase exit; not code review diffs.",
       "tags": [
         "agent",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "accessibility-review",
       "name": "Accessibility Review",
-      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.",
+      "description": "Audit keyboard focus, Target Size, APCA contrast, ARIA, and reduced-motion via @axe-core/playwright. Use when gating releases or fixing a11y; not UI polish.",
       "tags": [
         "foundation",
         "pack"
@@ -162,7 +162,7 @@
     {
       "id": "configure-mcp",
       "name": "Configure Mcp",
-      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
+      "description": "Configure MCP service presence: Server Card discovery, WebMCP providers, and host routing. Use when registering MCP servers; not authoring browser actions.",
       "tags": [
         "agent",
         "pack"
@@ -184,7 +184,7 @@
     {
       "id": "implement-webmcp",
       "name": "Implement Webmcp",
-      "description": "Exposes browser context, DOM state, and client-side actions to AI agents via WebMCP. Use when enabling in-browser AI agent interactions, DOM context sharing, or client-side action execution.",
+      "description": "Mount navigator.modelContext WebMCP providers with allowlists, strict inputSchema, HttpOnly isolation, and HITL gates. Use when exposing client UI actions.",
       "tags": [
         "frontend",
         "pack"
@@ -228,7 +228,7 @@
     {
       "id": "playwright-evidence-qa",
       "name": "Playwright Evidence Qa",
-      "description": "Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snapshot, console logs) to classify root causes into application defects, selector drift, or timing flakiness.",
+      "description": "Use when diagnosing Playwright failures via tripartite evidence (screenshot, DOM, console) to separate app bugs, selector drift, and timing flakes.",
       "tags": [
         "foundation",
         "pack"
@@ -250,7 +250,7 @@
     {
       "id": "webapp-server-runner",
       "name": "Webapp Server Runner",
-      "description": "Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup.",
+      "description": "Use when managing local multi-server lifecycles via with_server.py, readiness polling, and Playwright automation cleanup.",
       "tags": [
         "foundation",
         "pack"
@@ -272,7 +272,7 @@
     {
       "id": "web-quality-audit",
       "name": "Web Quality Audit",
-      "description": "Use when conducting Core Web Vitals audits, profiling Long Animation Frames and interaction responsiveness, auditing DOM depth and bundle bloat, and enforcing Lighthouse CI quality gates.",
+      "description": "Use when auditing Core Web Vitals, Long Animation Frames, DOM depth, bundle bloat, and Lighthouse CI gates; not CrUX-vs-lab Chrome trace debugging.",
       "tags": [
         "frontend",
         "pack"

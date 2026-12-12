@@ -1,6 +1,6 @@
 ---
 name: write-tech-radar
-description: Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and adoption guidance in a concise decision-oriented format. Use when documenting technology choices, trials, or directional guidance.
+description: Author technology radar entries summarizing context, trade-offs, ring verdict, and adoption guidance. Use when assessing tech choices; not general docs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

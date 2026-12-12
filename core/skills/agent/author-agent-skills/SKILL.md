@@ -1,6 +1,6 @@
 ---
 name: author-agent-skills
-description: Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier progressive disclosure, routing collision checks, and pure-stdlib AST hygiene. Use when building or auditing skills.
+description: Author or refactor SKILL.md (<200 lines) via skill TDD, 3-tier progressive disclosure, pure-stdlib AST audit, and routing checks. Use when building skills.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 version: 1.0.0
 ---
@@ -22,10 +22,10 @@ Create modular, high-leverage `SKILL.md` capabilities that survive adversarial p
    - **RED**: Run or author a concrete pressure scenario (`tests/pressure-scenarios/`) demonstrating how an agent rationalizes skipping discipline without the skill.
    - **GREEN**: Write a lean `SKILL.md` (`< 200` lines, `< 20 KB`) with a `"Use when"` description clause and a 4-row `## Red Flags` table neutralizing every observed rationalization.
    - **REFACTOR**: Run `validate-routing-collisions.py` to confirm near-miss queries route cleanly without stealing triggers from sibling skills.
-2. **3-Tier Progressive Disclosure Budget (`agentskills.io` Standard)**:
-   - **Layer 1 (Discovery Frontmatter)**: Crisp `name`, SemVer `version`, and exact trigger boundaries (`description` with `"Use when"`).
-   - **Layer 2 (Instruction Body)**: Dense rules, checklists, and failure modes kept strictly under 200 lines.
-   - **Layer 3 (On-Demand Detail)**: Move deep specs, examples, and pure-stdlib CLI verifiers into `references/`, `examples/`, and `scripts/`.
+2. **3-Tier Progressive Disclosure & Antigravity Budget (`agentskills.io` Standard)**:
+   - **Layer 1 (Discovery Frontmatter)**: Crisp `name` (<= 64 chars), SemVer `version`, and single-line `description` strictly `<= 160` chars (`"Use when ..."` + concise negative trigger `; not <lookalike>` for sibling skills) to fit safely under Antigravity's `20,000`-token shared customization budget without largest-first eviction.
+   - **Layer 2 (Instruction Body)**: Dense rules, checklists, and failure modes kept strictly `< 200` lines and `< 20,000` bytes (under Antigravity's `24,000`-byte preloaded cap and `800`-line / `46,080`-byte read ceiling).
+   - **Layer 3 (On-Demand Detail)**: Move deep specs, examples, and pure-stdlib CLI verifiers into one-level-deep `references/`, `examples/`, and `scripts/` (**black-box rule**: instruct agents to run `--help` first instead of reading full script source).
 3. **Pure-Stdlib & Zero AST / Lethal Trifecta Violations**:
    - Companion helper scripts MUST run offline using safe Python stdlib modules (`argparse`, `hashlib`, `hmac`, `json`, `math`, `pathlib`, `re`, `sys`) with `--self-test` coverage and zero `eval`, `exec`, `compile`, or unapproved network calls.
 4. **Cross-Harness Portability & Contract Readiness**:
@@ -55,10 +55,10 @@ When finalizing a new or refactored skill package for pack inclusion, emit:
 ## Red Flags
 
 
-- **Put every example and reference table directly inside SKILL.md** — Keep `SKILL
+- **Put every example and reference table directly inside SKILL.md** — Keep `SKILL.md` under 200 lines and 20 KB; move deep tables to one-level `references/`
 - **Skip the pressure scenario and write instructions from memory** — Capture concrete failure rationalizations (RED) first so every rule in `## Red Flags` closes a real loophole
-- **Write a quick helper script using subprocess or eval** — Use pure stdlib logic only so `validate-skill-security
-- **Adding a few extra trigger keywords won't hurt sibling skills** — Run `validate-routing-collisions
+- **Write a quick helper script using subprocess or eval** — Use pure stdlib logic only so `validate-skill-security.py` reports zero AST/Lethal Trifecta violations, and expose `--help` black-box CLI usage
+- **Adding a few extra trigger keywords won't hurt sibling skills** — Keep descriptions `<= 160` chars with explicit negative triggers and run `validate-routing-collisions.py`
 
 
 ## Common Rationalizations

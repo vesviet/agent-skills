@@ -1,6 +1,6 @@
 ---
 name: web-perf
-description: Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring LCP 4-part waterfalls, INP, LoAF scripts, and CLS. Use when debugging slow loads or CWV regressions.
+description: Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX (LCP, INP, LoAF, CLS). Use when debugging slow UX; not Lighthouse CI gates.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---

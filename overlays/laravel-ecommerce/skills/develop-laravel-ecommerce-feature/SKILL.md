@@ -1,6 +1,6 @@
 ---
 name: develop-laravel-ecommerce-feature
-description: Build transactional Laravel storefront checkout—shopping cart state, server-side SKU pricing, coupon rules, tax/shipping, order fulfillment, and payment webhooks. Use when implementing storefront commerce workflows.
+description: "Build Laravel transactional checkout: cart state, server SKU pricing, coupons, tax, shipping, and webhooks. Use when coding Laravel checkout; not Filament CRUD."
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---

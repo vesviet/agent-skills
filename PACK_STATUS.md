@@ -1,4 +1,4 @@
-# Pack Status (post-6.3.1 comprehensive upgrade)
+# Pack Status (post-6.3.2 comprehensive upgrade)
 
 > **Authoritative Reference:** See [`HARNESS_CARD.md`](HARNESS_CARD.md) for the authoritative CAR + 38-dimension matrix and verified `file:line` locators.
 
@@ -30,11 +30,11 @@ Grounded in five-track deep research (sources through October 2026):
 | `core/adapter-parity.md` + `packs/README.md` | 100% Tier A upgraded |
 | `core/*` READMEs (14) | 100% have Standard 2026 footer |
 | `.cursorrules` | 100% has Standard 2026 footer |
-| VERSION | `6.3.1` consistent across registry, cards, adapters, changelog |
-| CHANGELOG | `[6.3.1]` entry complete |
+| VERSION | `6.3.2` consistent across registry, cards, adapters, changelog |
+| CHANGELOG | `[6.3.2]` entry complete |
 | 17 pack manifests | All have version, schema_version, governance, includes, capabilities (incl. affiliate-cashback-team) |
-| 40 agent cards | All regenerated, version 6.3.1, A2A 1.0 |
-| A2A registry, ai-catalog, agent-card.json | All 6.3.1 / 1.1 |
+| 40 agent cards | All regenerated, version 6.3.2, A2A 1.0 |
+| A2A registry, ai-catalog, agent-card.json | All 6.3.2 / 1.1 |
 | Generated artifacts (INDEX, role-skill-index × 2, INDEX_TIER1, capability-map) | All consistent |
 
 *Active packs inventory (17):* `affiliate-cashback-team`, `b2b-catalog-team`, `b2b-golf-team`, `b2b-sport-team`, `content-sprint-team`, `data-analyst-team`, `data-warehouse`, `ecommerce-team`, `global-engineering`, `hugo-authority-team`, `hvac-content-team`, `landing-pages-team`, `laravel-ecommerce-team`, `livestream-team`, `mmo-growth-team`, `obj-team`, `real-estate-team`.

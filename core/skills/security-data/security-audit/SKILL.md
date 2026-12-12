@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting security audits or pre-release checks.
+description: Audit code, configs, auth, and trust boundaries using OWASP ASI 2026, NIST AI RMF, and CVSS 4.0. Use when auditing code security; not live breach containment.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

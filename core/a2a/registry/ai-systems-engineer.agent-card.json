@@ -4,7 +4,7 @@
   "name": "ai-systems-engineer",
   "description": "architect, deploy, evaluate, and optimize production-grade AI and LLM systems — bridging machine learning models with resilient backend serving infrastructure, intelligent LLM gateways, structured output enforcement, and empirical evaluation frameworks while enforcing GPU FinOps, hardware-partitioned accelerator orchestration, knowledge distillation from frontier models to Small Language Models (SLMs), defense-in-depth against prompt injection and model drift, and context engineering (compaction, just-in-time retrieval, durable agent memory) for long-running agents.",
   "url": "pack://agent-skills/core/roles/ai-systems-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "deploy-vllm-inference",
       "name": "Deploy Vllm Inference",
-      "description": "Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and KV offloading. Use when serving open-weight models like DeepSeek-V4 or Qwen3.8.",
+      "description": "Deploy and tune vLLM V1 (v0.32+) on Kubernetes with DRA, MIG slicing, chunked prefill, and KV offloading. Use when serving open-weight LLMs.",
       "tags": [
         "ai",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "openrouter-task",
       "name": "Openrouter Task",
-      "description": "Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTER_ENV_FILE while preserving Gemini quota. Use when offloading repetitive boilerplate cleanly.",
+      "description": "Route lightweight boilerplate, unit-test, and transform tasks to OpenRouter :free models safely. Use when explicitly delegating to free OpenRouter.",
       "tags": [
         "ai",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "setup-llm-gateway",
       "name": "Setup Llm Gateway",
-      "description": "Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when deploying multi-model routing, enforcing token rate limits, managing provider credentials, or centralizing AI observability.",
+      "description": "Configure a centralized LLM proxy gateway for model routing, rate limits, budgets, and failover. Use when deploying LLM proxies; not single-task routing logic.",
       "tags": [
         "platform",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "setup-gpu-finops",
       "name": "Setup Gpu Finops",
-      "description": "Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific namespaces or teams. Use when managing GPU infrastructure budgets, tracking AI workload unit economics, or optimizing accelerator capacity.",
+      "description": "Configure DCGM GPU telemetry and Kubecost attribution across namespaces and AI teams. Use when tracking GPU unit economics; not vLLM serving tuning.",
       "tags": [
         "platform",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "implement-structured-outputs",
       "name": "Implement Structured Outputs",
-      "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.",
+      "description": "Enforce JSON Schema constrained decoding and validation for LLM outputs, removing fragile regex parsers. Use when integrating structured LLM responses.",
       "tags": [
         "backend",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -191,7 +191,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"

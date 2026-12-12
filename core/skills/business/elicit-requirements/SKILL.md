@@ -1,6 +1,6 @@
 ---
 name: elicit-requirements
-description: Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 quality criteria. Use when scoping ambiguous business needs or uncovering tacit rules before architecture handoff.
+description: Elicit requirements via Funnel Questioning, Colombo Method, and 9 BABOK v3 criteria. Use when uncovering tacit rules before specs; not RTM impact or use cases.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

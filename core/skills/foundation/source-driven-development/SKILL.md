@@ -1,6 +1,6 @@
 ---
 name: source-driven-development
-description: "Use when selecting frameworks, implementing library integrations, or writing code against APIs. Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew."
+description: Use when choosing frameworks or integrating external APIs by grounding every call in verified official docs to prevent version skew or hallucinated APIs.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, execute_command]
 owners:

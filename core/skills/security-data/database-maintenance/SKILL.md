@@ -1,6 +1,6 @@
 ---
 name: database-maintenance
-description: Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifest consolidation, 72h orphan vacuuming, and FinOps tags. Use when running compaction, vacuuming, or repair.
+description: Run lakehouse/OLTP compaction (256MB), Puffin DV merges, manifest consolidation, and 72h orphan vacuum. Use when maintaining tables; not DDL migrations.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---

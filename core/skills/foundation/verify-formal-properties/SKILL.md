@@ -1,6 +1,6 @@
 ---
 name: verify-formal-properties
-description: Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs.
+description: Use when verifying state machines or financial math across 6 formal properties, seam contracts, verify/ledger.tsv covers_hash, and planted-bug red proofs.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 version: 1.0.0
 ---

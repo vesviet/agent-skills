@@ -1,6 +1,6 @@
 ---
 name: integrate-dialogue-narrative
-description: Integrates branching narrative trees, deterministic condition flag evaluators, localization string tables, and Yarn Spinner or Ink runtime pipelines. Use when building dialogue systems, quest state machines, interactive cutscenes, or localized branching conversations.
+description: Integrate branching dialogue trees, condition flags, localization tables, and Yarn Spinner or Ink runtimes. Use when building interactive narrative systems.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

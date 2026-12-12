@@ -1,6 +1,6 @@
 ---
 name: create-migration
-description: Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures.
+description: Author safe schema or data migrations following local migration tools, naming, and rollback rules. Use when evolving persisted schemas; not SQL index tuning.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'query_db', 'read_database', 'run_tests']
 ---

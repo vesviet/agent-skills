@@ -1,6 +1,6 @@
 ---
 name: design-system-engineering
-description: Use when engineering design token architectures, calculating concentric border radii, establishing perceptual OKLCH color ramps, and verifying APCA contrast tables.
+description: Use when engineering OKLCH color ramps, Two-Tier DTCG 2025.10 tokens, concentric border radii, and APCA Lc contrast tables; not DESIGN.md writing.
 version: 2.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code]
 ---

@@ -1,6 +1,6 @@
 ---
 name: generate-game-assets-pipeline
-description: Automate procedural and AI-assisted game asset pipelines including pixel sprite sheets, texture atlas packing, and PBR channel packing. Use when generating game art pipelines, packing sprite atlases, or normalizing textures and meshes for engine import.
+description: Automate pixel sprite sheets, texture atlas packing, and PBR channel packing pipelines. Use when building game art pipelines; not Blender rig validation.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

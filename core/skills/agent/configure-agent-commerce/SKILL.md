@@ -1,6 +1,6 @@
 ---
 name: configure-agent-commerce
-description: Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated purchase authorization. Use when adding agent-to-agent payments or commerce discovery to a web service.
+description: "Implement agentic commerce protocols: x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 purchase auth. Use when adding agent payment/commerce discovery."
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 version: 1.0.0
 ---

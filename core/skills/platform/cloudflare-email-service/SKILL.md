@@ -1,6 +1,6 @@
 ---
 name: cloudflare-email-service
-description: Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability, Agents SDK triggers, and Wrangler bindings. Use when integrating email sending or routing.
+description: Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC, Agents triggers, and bindings. Use when wiring edge email.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

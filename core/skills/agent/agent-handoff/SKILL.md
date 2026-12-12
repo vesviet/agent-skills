@@ -1,6 +1,6 @@
 ---
 name: agent-handoff
-description: Produce concise agent handoffs and status summaries preserving phase state, decisions, changed files, verification evidence, blockers, and next actions. Use when pausing, resuming, or reporting completed work.
+description: Produce concise handoff summaries preserving phase state, decisions, changed files, evidence, and blockers. Use when pausing work; not context compaction.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

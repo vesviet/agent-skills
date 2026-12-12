@@ -1,6 +1,6 @@
 ---
 name: configure-physics-collision
-description: Configure fixed-timestep simulation, Continuous Collision Detection (CCD), spatial query layers, kinematic substeps, and ground contact stability. Use when tuning physics or fixing fast-mover tunneling.
+description: Configure fixed-timestep simulation, Continuous Collision Detection (CCD), collision layers, and substeps. Use when fixing physics tunneling or jitter.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

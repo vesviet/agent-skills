@@ -1,6 +1,6 @@
 ---
 name: manage-product-catalog
-description: Build or maintain a product catalog including product creation, variant management (size, color, SKU), pricing, and inventory synchronization across channels. Use when adding, updating, or structuring product data in an e-commerce system.
+description: Build e-commerce product catalogs with SKU variants, pricing tiers, and multi-channel inventory sync. Use when managing catalog data; not checkout funnels.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---

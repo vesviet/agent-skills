@@ -1,6 +1,6 @@
 ---
 name: agent-prompt-lifecycle
-description: Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows.
+description: Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolving or auditing prompts; not ad-hoc context pruning.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

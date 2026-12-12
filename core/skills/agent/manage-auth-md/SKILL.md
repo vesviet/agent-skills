@@ -1,6 +1,6 @@
 ---
 name: manage-auth-md
-description: Use when creating, updating, or auditing the /auth.md file at the repository or domain root to ensure agentic registration discovery compliance with WorkOS and isitagentready.com standards.
+description: Create, update, and audit root /auth.md for agentic registration discovery and isitagentready.com checks. Use when authoring /auth.md.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

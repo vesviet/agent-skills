@@ -1,6 +1,6 @@
 ---
 name: add-service-client
-description: Add or modify a service-to-service client or downstream integration by following the repo's transport, timeout, retry, auth, and error-mapping patterns. Use when one service needs to call another system.
+description: Add or update service-to-service HTTP/RPC clients with timeouts, retries, auth, and error mapping. Use when calling downstream services; not exposing APIs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

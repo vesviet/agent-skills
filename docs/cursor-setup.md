@@ -4,7 +4,7 @@
 
 ```bash
 # Install a scoped preset directly into ~/.cursor/skills
-npx --yes @vesviet/agent-skills@6.3.1 install --target cursor --preset review
+npx --yes @vesviet/agent-skills@6.3.2 install --target cursor --preset review
 
 # Copy global rules and runtime hooks into your repository
 cp .cursorrules /path/to/your/project/.cursorrules

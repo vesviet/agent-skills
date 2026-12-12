@@ -4,7 +4,7 @@
   "name": "backend-developer",
   "description": "build correct, maintainable, testable backend behavior across APIs, business logic, data access, and integrations while preserving business rules and avoiding regressions when fixes alter contracts, data flow, or side effects. In 2026–2027, this extends to governing AI-generated code with tiered trust validation, designing APIs and stateless 2026-07-28 MCP servers consumable by both humans and AI agents, and ensuring all integration points are instrumented with structured OpenTelemetry observability from the first commit.",
   "url": "pack://agent-skills/core/roles/backend-developer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "add-api-endpoint",
       "name": "Add Api Endpoint",
-      "description": "Add or modify a service endpoint by updating the local API contract, boundary validation, handler flow, and downstream wiring. Use when creating or evolving HTTP, RPC, or similar service entrypoints.",
+      "description": "Add or evolve an HTTP/RPC service endpoint with contract updates, boundary validation, and handler wiring. Use when changing API entrypoints; not client SDKs.",
       "tags": [
         "backend",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "add-event-handler",
       "name": "Add Event Handler",
-      "description": "Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery guarantees per repo contracts. Use when extending event-driven messaging workflows safely.",
+      "description": "Add or update event publishers, consumers, Transactional Outbox flows, and deduplication. Use when building async event messaging; not HTTP/RPC endpoints.",
       "tags": [
         "backend",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "add-service-client",
       "name": "Add Service Client",
-      "description": "Add or modify a service-to-service client or downstream integration by following the repo's transport, timeout, retry, auth, and error-mapping patterns. Use when one service needs to call another system.",
+      "description": "Add or update service-to-service HTTP/RPC clients with timeouts, retries, auth, and error mapping. Use when calling downstream services; not exposing APIs.",
       "tags": [
         "backend",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "create-migration",
       "name": "Create Migration",
-      "description": "Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures.",
+      "description": "Author safe schema or data migrations following local migration tools, naming, and rollback rules. Use when evolving persisted schemas; not SQL index tuning.",
       "tags": [
         "foundation",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "implement-auth",
       "name": "Implement Auth",
-      "description": "Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis revocation, Row-Level Security, and worker runtime state isolation. Use when adding or hardening auth, tokens, sessions, or multi-tenant boundaries.",
+      "description": "Implement OAuth2 PKCE, JWT rotation with Redis revocation, Row-Level Security, and session isolation. Use when coding app auth; not OAuth discovery.",
       "tags": [
         "backend",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "optimize-postgres",
       "name": "Optimize Postgres",
-      "description": "Optimize PostgreSQL performance, serverless connection pooling, ephemeral database branching, EXPLAIN ANALYZE execution plan tuning, and zero-downtime migrations. Use when tuning queries, configuring poolers, branching databases, or rolling out DDL.",
+      "description": "Tune Postgres, Supavisor pooling, Neon branching, EXPLAIN ANALYZE BUFFERS, lock_timeout, and CONCURRENTLY DDL. Use when optimizing Postgres; not ClickHouse.",
       "tags": [
         "backend",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "write-tests",
       "name": "Write Tests",
-      "description": "Add or update tests by following repo-local test conventions, choosing the right test scope, isolating dependencies, and validating risky paths before delivery. Use when behavior needs regression coverage or release confidence.",
+      "description": "Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use when testing backend/core logic; not UI DOM/Playwright tests.",
       "tags": [
         "foundation",
         "pack"
@@ -191,7 +191,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"
@@ -214,7 +214,7 @@
     {
       "id": "scaffold-new-service",
       "name": "Scaffold New Service",
-      "description": "Bootstrap a new service or bounded component from repo-local templates and conventions. Use when creating a new service, worker, or deployable unit without assuming a fixed framework or folder layout.",
+      "description": "Bootstrap a new service or bounded component from repo-local templates and conventions. Use when creating a new deployable service; not adding an endpoint.",
       "tags": [
         "backend",
         "pack"
@@ -237,7 +237,7 @@
     {
       "id": "navigate-service",
       "name": "Navigate Service",
-      "description": "Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.",
+      "description": "Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orienting in a service before edits; not full release audits.",
       "tags": [
         "devops",
         "pack"
@@ -283,7 +283,7 @@
     {
       "id": "implement-structured-outputs",
       "name": "Implement Structured Outputs",
-      "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.",
+      "description": "Enforce JSON Schema constrained decoding and validation for LLM outputs, removing fragile regex parsers. Use when integrating structured LLM responses.",
       "tags": [
         "backend",
         "pack"
@@ -306,7 +306,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -329,7 +329,7 @@
     {
       "id": "design-caching-and-locking",
       "name": "Design Caching And Locking",
-      "description": "Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetch), and hot-key mitigation. Use when building locks, rate limiters, inventory holds, or session caches.",
+      "description": "Design Redis 7.4+ Lua fencing locks, singleflight/XFetch stampede defense, and hot-key caps. Use when building locks, rate limits, or session caches.",
       "tags": [
         "backend",
         "pack"
@@ -352,7 +352,7 @@
     {
       "id": "refactor-legacy-code",
       "name": "Refactor Legacy Code",
-      "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly.",
+      "description": "Refactor monoliths with Strangler Fig seams, characterization tests, YAGNI diffs, and DI without behavior changes. Use when splitting legacy code.",
       "tags": [
         "foundation",
         "pack"

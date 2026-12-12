@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "description": "Engineering skill pack for AI-assisted delivery: 40 roles, 199 skills, 29 workflows, 63 JSON contracts, and policy guardrails.",
   "author": {
     "name": "vesviet",

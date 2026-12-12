@@ -4,7 +4,7 @@
   "name": "solution-architect",
   "description": "translate business goals, stakeholder constraints, and existing capability into a structured solution design that engineering roles can execute without guessing the intent — making build-vs-buy, platform, integration, and vendor trade-offs explicit before requirements are locked or architecture decisions are made. In 2025–2027, this extends to enforcing Executable Architecture-as-Code (AaC via Structurizr / LikeC4 DSL), Spec-Driven Architecture (SDA) contract governance, Cell-Based Failure Domain Isolation (FDI) with Shuffle Sharding, exact mathematical capacity and GPU VRAM sizing models, Clean Architecture (Go 1.27+ Kratos & Dapr Saga orchestration), and automated Policy-as-Code (OPA Rego / Kyverno) before engineering commits.",
   "url": "pack://agent-skills/core/roles/solution-architect.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "system-design",
       "name": "System Design",
-      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targets. Use when sizing architecture; not endpoint coding.",
       "tags": [
         "platform",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "write-tech-radar",
       "name": "Write Tech Radar",
-      "description": "Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and adoption guidance in a concise decision-oriented format. Use when documenting technology choices, trials, or directional guidance.",
+      "description": "Author technology radar entries summarizing context, trade-offs, ring verdict, and adoption guidance. Use when assessing tech choices; not general docs.",
       "tags": [
         "documentation",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "meeting-review",
       "name": "Meeting Review",
-      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.",
+      "description": "Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders; not 6-round ADR panels.",
       "tags": [
         "analysis",
         "pack"

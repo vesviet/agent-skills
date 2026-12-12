@@ -4,7 +4,7 @@
   "name": "system-engineer",
   "description": "design, implement, and optimize complex systems end-to-end — from hardware and OS configuration through network topology, middleware, application runtime, and AI inference infrastructure — ensuring every layer operates efficiently, meets measurable non-functional requirements, and remains traceable from design intent to production behavior. In 2025–2026, this extends to hands-on AI infrastructure engineering (GPU resource allocation, inference server configuration, vector database topology, edge-cloud continuum design), probabilistic system architecture, cross-layer performance optimization, and capacity modeling for AI-augmented workloads.",
   "url": "pack://agent-skills/core/roles/system-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "system-design",
       "name": "System Design",
-      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targets. Use when sizing architecture; not endpoint coding.",
       "tags": [
         "platform",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "performance-profiling",
       "name": "Performance Profiling",
-      "description": "Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, and validating improvements with repo-local tools. Use when performance, capacity, or resource usage needs evidence-based diagnosis.",
+      "description": "Baseline latency, throughput, memory, and contention; profile hot paths and verify gains locally. Use when diagnosing service slowness; not CWV or Postgres SQL.",
       "tags": [
         "foundation",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "debug-runtime-platform",
       "name": "Debug Runtime Platform",
-      "description": "Investigate deployment, environment, runtime, and rollout issues that are not purely application-code bugs. Use when the service behaves differently across environments or when deployment health is unclear.",
+      "description": "Investigate deployment, env drift, rollout, and platform health failures outside pure app code. Use when troubleshooting infra/rollouts; not code unit bugs.",
       "tags": [
         "platform",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "add-telemetry-instrumentation",
       "name": "Add Telemetry Instrumentation",
-      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability.",
+      "description": "Instrument services with OpenTelemetry GenAI traces, eBPF sockets, metrics, and MWMBR SLI alerts. Use when adding service telemetry; not agent prompt tracing.",
       "tags": [
         "platform",
         "pack"
@@ -114,7 +114,7 @@
     {
       "id": "setup-gpu-finops",
       "name": "Setup Gpu Finops",
-      "description": "Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific namespaces or teams. Use when managing GPU infrastructure budgets, tracking AI workload unit economics, or optimizing accelerator capacity.",
+      "description": "Configure DCGM GPU telemetry and Kubecost attribution across namespaces and AI teams. Use when tracking GPU unit economics; not vLLM serving tuning.",
       "tags": [
         "platform",
         "pack"
@@ -135,7 +135,7 @@
     {
       "id": "setup-llm-gateway",
       "name": "Setup Llm Gateway",
-      "description": "Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when deploying multi-model routing, enforcing token rate limits, managing provider credentials, or centralizing AI observability.",
+      "description": "Configure a centralized LLM proxy gateway for model routing, rate limits, budgets, and failover. Use when deploying LLM proxies; not single-task routing logic.",
       "tags": [
         "platform",
         "pack"
@@ -156,7 +156,7 @@
     {
       "id": "manage-agent-identity",
       "name": "Manage Agent Identity",
-      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.",
+      "description": "Govern AI Non-Human Identities (NHI) with scoped JIT credentials, baselines, rotation, and offboarding. Use when managing agent identities; not user OAuth.",
       "tags": [
         "agent",
         "pack"
@@ -177,7 +177,7 @@
     {
       "id": "supply-chain-security",
       "name": "Supply Chain Security",
-      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.",
+      "description": "Harden build chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 provenance, Sigstore signing, VEX, and MCP vetting. Use when securing artifacts; not containment.",
       "tags": [
         "platform",
         "pack"

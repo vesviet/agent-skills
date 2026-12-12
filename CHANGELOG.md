@@ -2,6 +2,21 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [6.3.2] - 2026-12-12
+
+Antigravity Skills specification alignment, 20,000-token customization budget hardening, scoped workspace export, and craft reference updates preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.
+
+### Antigravity Budget Alignment & Routing Disambiguation
+- Tightened all 199 `SKILL.md` descriptions (`<= 160` characters, average `151.9`, max `160`) eliminating all 74 runtime name-only evictions under Antigravity's shared `20,000`-token customization ceiling (`~13,252` tokens for 199 skills; `~14,769 / 20,000` tokens with all 40 roles)
+- Added concise negative-trigger contrast clauses across 130 sibling/look-alike skills (`validate-routing-collisions.py`: max cosine lowered from `0.5493` to `0.5237 < 0.72`; `tune Top-3 = 1.0`, `holdout Top-3 = 1.0`)
+- Updated `core/scripts/validate-skills.py` (`MAX_DESCRIPTION_CHARS = 160`, one-level `references/` check, `validate_customization_budget()` ceiling `16,000` tokens) and `core/skills/agent/author-agent-skills/scripts/audit_skill_readiness.py`
+
+### Scoped Plugin Sync, Adapter Currency & Craft References
+- Extended `core/scripts/sync-antigravity-plugin.py` with `--preset`, `--pack` (slug + containment checked), `--export-workspace-agents <dir>` (non-destructive by default; opt-in `--prune`), `--check` conflict guards, frontmatter YAML token estimation, and expanded `--self-test`
+- Synchronized `adapters/antigravity/ANTIGRAVITY.md` (`29 Workflows`, `.agents/skills/` + Remote Agents workflow, `800`-line / `46,080`-byte ceiling, `24,000`-byte preloaded limit, `20,000`-token shared budget) while preserving `HARNESS_CARD.md` locators
+- Upgraded `core/skills/agent/author-agent-skills/` (completed truncated Red Flags, black-box `--help` rule, flat `references/`, provenance guidance), added the 7-Rung YAGNI Minimal-Diff Ladder to `refactor-legacy-code` / `incremental-implementation`, and added Source-Faithful Claim Inventory & Structural AI-Tells checks to `write-article` / `write-copy` references
+- Added negative & regression checks in `tests/test_v63_harness_upgrade.py` (`test_08_antigravity_skills_alignment_and_budget_compliance`)
+
 ## [6.3.1] - 2026-12-09
 
 2026-12 standards currency, doc-drift enforcement, and untrusted source delimiter hardening release preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.

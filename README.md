@@ -1,6 +1,6 @@
 # Agent Skills — Engineering & Multi-Agent Pack
 
-**Version 6.3.1** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
+**Version 6.3.2** · Portable engineering standards, principal-level agent roles, modular skills, structured data contracts, and end-to-end workflows for AI coding assistants and autonomous multi-agent swarms.
 
 > **Catalog**: **40 Roles** · **199 Skills** (185 Core + 14 Overlays) · **29 Workflows** · **63 JSON Schemas** · **17 Team Packs** · **21 Overlays**
 > **Standards**: OWASP ASI01-10 · OWASP AST01-10 · EU AI Act Article 50 · A2A 1.0 · MCP 2026-07-28 · WCAG 2.2 · Core Web Vitals INP  
@@ -21,7 +21,7 @@ Modern AI-assisted engineering shifts from ad-hoc prompting to **Context Enginee
 
 ## Measured Harness Proof
 
-All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.3.1** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
+All metrics below are measured directly by local deterministic validators, CLI tests, and evaluation scripts on `agent-skills` **6.3.2** (see [`HARNESS_CARD.md`](HARNESS_CARD.md) for verified `file:line` locators across Control–Agency–Runtime and all 38 HARNESS-DB dimensions):
 
 - **23 / 23 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **199 skills** (`185` core + `14` overlay), **29 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
 - **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).

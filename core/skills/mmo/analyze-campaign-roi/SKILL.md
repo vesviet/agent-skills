@@ -1,6 +1,6 @@
 ---
 name: analyze-campaign-roi
-description: Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a new campaign, migrating from pixel-only to server-side tracking, or diagnosing attribution gaps.
+description: Measure conversion rates, organic traffic, and CPA of campaigns to diagnose performance. Use when evaluating ROI metrics; not configuring CAPI/S2S tracking.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

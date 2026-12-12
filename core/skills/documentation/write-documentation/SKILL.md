@@ -1,6 +1,6 @@
 ---
 name: write-documentation
-description: Draft or update technical documentation by following the repo's existing doc structure, audience needs, Diátaxis framework, and source-of-truth boundaries. Use when writing or updating README files, service docs, runbooks, architecture overviews, integration notes, or change explanations.
+description: Draft or update READMEs, runbooks, and service docs using Diataxis and repo conventions. Use when writing technical docs; not blog articles or release notes.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

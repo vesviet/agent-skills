@@ -1,6 +1,6 @@
 ---
 name: orchestrate-chaos-experiment
-description: Plan, execute, and verify controlled chaos engineering experiments and game days. Use when validating system resilience, steady-state hypotheses, automated failover, blast radius containment, or disaster recovery under injected faults.
+description: Plan and execute controlled chaos game days verifying steady-state failover and blast containment. Use when running fault drills; not debugging live outages.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

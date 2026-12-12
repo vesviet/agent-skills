@@ -1,6 +1,6 @@
 ---
 name: write-product-brief
-description: Write or refine a product brief that makes user value, business outcome, preserved behavior, affected users, acceptance boundaries, and trade-offs explicit. Use when a feature, bug fix, workaround, rollback, or scope decision needs a product-facing decision artifact before implementation or release.
+description: Author product briefs clarifying user value, business outcomes, preserved behavior, and acceptance bounds. Use when framing product decisions; not BA rules.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

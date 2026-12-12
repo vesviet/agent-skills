@@ -1,6 +1,6 @@
 ---
 name: doubt-driven-development
-description: "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix."
+description: Apply claim -> extract -> doubt -> reconcile verification to irreversible or high-stakes decisions. Use when prod/security stakes are high; not casual edits.
 version: "1.0.0"
 allowed-tools: [read_file, search_code, run_tests]
 owners:

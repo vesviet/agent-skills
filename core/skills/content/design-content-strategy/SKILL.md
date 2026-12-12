@@ -1,6 +1,6 @@
 ---
 name: design-content-strategy
-description: Architect site content portfolios, pillar-cluster taxonomy, TOFU/MOFU/BOFU funnels, Information Gain scoring (>=75/100), and 3-tier decay triage. Use when planning site content strategy or editorial calendars.
+description: Architect site pillar-cluster taxonomies, TOFU/MOFU/BOFU funnels, Information Gain, and decay triage. Use when planning content portfolios; not single posts.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

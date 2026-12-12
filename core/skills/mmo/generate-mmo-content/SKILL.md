@@ -1,6 +1,6 @@
 ---
 name: generate-mmo-content
-description: Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS social video hooks (TikTok/Reels/Shorts). Use when launching pSEO campaigns or video conversion scripts.
+description: Build Answer-First pSEO pages with JSON-LD and short-form AIDA/PAS video scripts. Use when scaling pSEO or Shorts hooks; not editorial authority guides.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

@@ -1,6 +1,6 @@
 ---
 name: debug-workers-edge
-description: Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy failures, DNS/cache issues, and context loss. Use when symptoms appear after deploy or only on Cloudflare runtime, not in local dev alone.
+description: Diagnose post-deploy Cloudflare Workers/Pages 5xx, binding errors, DNS/cache, and isolate bugs. Use when debugging edge failures; not wrangler configs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

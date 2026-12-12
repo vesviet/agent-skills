@@ -1,6 +1,6 @@
 ---
 name: build-game-ui-ux
-description: Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobile safe areas, and gamepad focus navigation. Use when implementing menus, HUD widgets, or controller UI.
+description: Build game menus and HUDs with multi-resolution scaling, 9-slice anchors, safe areas, and gamepad focus navigation. Use when building in-game UI.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

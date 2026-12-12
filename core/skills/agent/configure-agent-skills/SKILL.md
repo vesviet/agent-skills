@@ -1,6 +1,6 @@
 ---
 name: configure-agent-skills
-description: Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SHA-256 digests. Use when registering or updating discoverable API skills for automated agent orchestrators.
+description: Generate and validate /.well-known/agent-skills/index.json manifests with SHA-256 digests. Use when publishing web skill discovery; not editing SKILL.md.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

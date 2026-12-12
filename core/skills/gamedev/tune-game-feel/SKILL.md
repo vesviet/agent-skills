@@ -1,6 +1,6 @@
 ---
 name: tune-game-feel
-description: Tune responsiveness, input buffering, screen shake, hit-stop, and audiovisual juice to maximize game feel and tactile player feedback. Use when adding polish, hit reactions, camera shake, coyote time, or feedback layers.
+description: Tune input buffering, coyote time, hit-stop, screen shake, and audiovisual juice. Use when polishing tactile game feedback; not core physics tuning.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

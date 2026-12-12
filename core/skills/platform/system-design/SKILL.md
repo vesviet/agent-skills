@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.
+description: Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targets. Use when sizing architecture; not endpoint coding.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

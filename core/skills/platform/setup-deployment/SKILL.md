@@ -1,6 +1,6 @@
 ---
 name: setup-deployment
-description: Add or update deployment source-of-truth configuration for a service or component. Use when a change needs rollout manifests, release config, runtime settings, or environment wiring.
+description: Author deployment manifests, release configs, runtime wiring, and rollout settings. Use when configuring service deployments; not managing raw credentials.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

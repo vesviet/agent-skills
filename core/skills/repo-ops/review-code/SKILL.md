@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code.
+description: Review commits and PR diffs along Standards and Spec axes for silent errors, leaks, AI slop, and finding triage. Use when reviewing code; not service audits.
 version: 1.0.0
 allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---

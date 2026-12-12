@@ -1,6 +1,6 @@
 ---
 name: query-analytical-engine
-description: Run fast in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, PostgreSQL, and Arrow zero-copy buffers under read-only AST guards. Use when querying federated datasets without heavy ETL.
+description: Run in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, Postgres, and Arrow with read-only AST guards. Use when querying data; not ETL writes.
 version: 2.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests]
 ---

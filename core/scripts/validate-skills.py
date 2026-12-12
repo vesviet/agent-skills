@@ -31,6 +31,11 @@ RESERVED_NAME_WORDS = ("anthropic", "claude")
 RESERVED_TOOL_WORDS = ("anthropic", "claude")
 # Post-compaction re-attachment cap across harnesses (Claude Code truncates at 20,000 chars).
 MAX_SKILL_BYTES = 20_000
+# Antigravity shares a 20,000-token customization budget across skills, agents, workflows, and MCP tools.
+# Keeping every skill description <= 160 chars prevents largest-first eviction down to name-only entries.
+MAX_DESCRIPTION_CHARS = 160
+ANTIGRAVITY_SKILLS_BUDGET_TOKENS = 16_000
+SKILL_ENTRY_OVERHEAD_CHARS = 74
 
 OVERLAY_SKILL_ROLES: dict[str, list[str]] = {
     "develop-b2b-golf-feature": ["frontend-developer"],
@@ -215,8 +220,10 @@ def validate_skill(path: Path, known_skills: set[str]) -> list[str]:
     if not description:
         errors.append("missing frontmatter field: description")
     else:
-        if len(description) > 1024:
-            errors.append("description exceeds 1024 characters")
+        if len(description) > MAX_DESCRIPTION_CHARS:
+            errors.append(
+                f"description exceeds {MAX_DESCRIPTION_CHARS} characters (current: {len(description)})"
+            )
         if "Use when " not in description:
             errors.append('description must include a "Use when" clause')
         if description.startswith(("I ", "You ")):
@@ -323,6 +330,14 @@ def validate_skill(path: Path, known_skills: set[str]) -> list[str]:
         if ref not in known_skills:
             errors.append(f"inline skill reference is unknown: {ref}")
 
+    refs_dir = path.parent / "references"
+    if refs_dir.is_dir():
+        for ref_file in sorted(refs_dir.rglob("*")):
+            if ref_file.is_file() and len(ref_file.relative_to(refs_dir).parts) > 1:
+                errors.append(
+                    f"references/ must stay one level deep (nested: {ref_file.relative_to(path.parent).as_posix()})"
+                )
+
     return [f"{rel}: {error}" for error in errors]
 
 
@@ -339,6 +354,24 @@ def validate_skill_references(known_skills: set[str]) -> list[str]:
     return errors
 
 
+def validate_customization_budget(skill_files: list[Path]) -> list[str]:
+    """Ensure combined installed skill manifest stays within Antigravity's customization budget."""
+    total_chars = 0
+    for path in skill_files:
+        text = path.read_text(encoding="utf-8")
+        metadata, _, _ = parse_frontmatter(text)
+        name = str(metadata.get("name") or path.parent.name)
+        desc = str(metadata.get("description") or "")
+        total_chars += (2 * len(name)) + SKILL_ENTRY_OVERHEAD_CHARS + len(desc)
+    est_tokens = total_chars // 4
+    if est_tokens > ANTIGRAVITY_SKILLS_BUDGET_TOKENS:
+        return [
+            f"aggregate skill customization footprint ~{est_tokens} tokens exceeds "
+            f"{ANTIGRAVITY_SKILLS_BUDGET_TOKENS} token ceiling (eviction risk under 20k budget)"
+        ]
+    return []
+
+
 def main() -> int:
     skill_files = collect_skill_files()
     errors: list[str] = []
@@ -351,6 +384,7 @@ def main() -> int:
     for path in skill_files:
         errors.extend(validate_skill(path, known_skills))
 
+    errors.extend(validate_customization_budget(skill_files))
     errors.extend(validate_skill_references(known_skills))
 
     if errors:

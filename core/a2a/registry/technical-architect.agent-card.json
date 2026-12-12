@@ -4,7 +4,7 @@
   "name": "technical-architect",
   "description": "shape system structure and technical direction so the product can evolve safely, coherently, and at the right cost without hiding migration, compatibility, or operational risk. In 2025–2026, this extends to architecting AI-native systems (LLM pipelines, agentic boundaries, probabilistic design), enforcing evolutionary architecture through automated fitness functions, and embedding privacy and compliance as structural constraints — not post-deployment layers.",
   "url": "pack://agent-skills/core/roles/technical-architect.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "system-design",
       "name": "System Design",
-      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology.",
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targets. Use when sizing architecture; not endpoint coding.",
       "tags": [
         "platform",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "agent-panel-meeting",
       "name": "Agent Panel Meeting",
-      "description": "Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, or features and produce a final decision-ready JSON contract with trade-offs and residual risks. Use when rigorous cross-functional alignment is required before deciding, building, or shipping.",
+      "description": "Orchestrate a 6-round multi-role panel debate producing a decision-ready JSON contract with trade-offs. Use when high-stakes ADR alignment needs debate.",
       "tags": [
         "agent",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "meeting-review",
       "name": "Meeting Review",
-      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.",
+      "description": "Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders; not 6-round ADR panels.",
       "tags": [
         "analysis",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "write-tech-radar",
       "name": "Write Tech Radar",
-      "description": "Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and adoption guidance in a concise decision-oriented format. Use when documenting technology choices, trials, or directional guidance.",
+      "description": "Author technology radar entries summarizing context, trade-offs, ring verdict, and adoption guidance. Use when assessing tech choices; not general docs.",
       "tags": [
         "documentation",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "architect-mcp-server",
       "name": "Architect Mcp Server",
-      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-2567 state handles, and OAuth 2.1 RFC 8707 security. Use when designing or governing MCP servers.",
+      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, HTTP/stdio transports, and OAuth 2.1 RFC 8707. Use when designing MCP architecture; not scaffolding.",
       "tags": [
         "agent",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "decompose-agentic-system",
       "name": "Decompose Agentic System",
-      "description": "Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent planning-with-files, NHI tiers, and policy fitness functions. Use when preventing context rot or scoping swarm blasts.",
+      "description": "Decompose 100+ file / 50K+ token agent systems using DAG trees, file plans, NHI tiers, and fitness functions. Use when preventing context rot across swarms.",
       "tags": [
         "agent",
         "pack"

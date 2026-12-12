@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -253,6 +255,154 @@ class TestV63HarnessUpgrade(unittest.TestCase):
 
         wf = (ROOT / "core" / "workflows" / "browser-testing-with-devtools.md").read_text(encoding="utf-8")
         self.assertIn("critique pass", wf)
+
+    def test_08_antigravity_skills_alignment_and_budget_compliance(self) -> None:
+        skill_files = sorted(
+            list((ROOT / "core" / "skills").glob("*/*/SKILL.md"))
+            + list(ROOT.glob("overlays/*/skills/*/SKILL.md"))
+        )
+        self.assertEqual(len(skill_files), 199)
+
+        neg_trigger_count = 0
+        est_entry_chars = 0
+        for sf in skill_files:
+            raw = sf.read_text(encoding="utf-8")
+            self.assertLess(len(raw.splitlines()), 200, f"{sf} >= 200 lines")
+            self.assertLess(len(raw.encode("utf-8")), 20_000, f"{sf} >= 20000 bytes")
+            fm_text = raw.split("---", 2)[1]
+            meta = yaml.safe_load(fm_text)
+            desc = meta.get("description", "")
+            self.assertLessEqual(len(desc), 160, f"{sf.parent.name} desc > 160: {len(desc)}")
+            self.assertIn("Use when ", desc, f"{sf.parent.name} missing 'Use when '")
+            if re.search(r"(; not |—not |Don't use|not for )", desc, re.I):
+                neg_trigger_count += 1
+            est_entry_chars += (2 * len(sf.parent.name)) + 74 + len(desc)
+            refs_dir = sf.parent / "references"
+            if refs_dir.is_dir():
+                for rf in refs_dir.rglob("*"):
+                    if rf.is_file():
+                        self.assertEqual(len(rf.relative_to(refs_dir).parts), 1, f"Nested ref: {rf}")
+
+        self.assertGreaterEqual(neg_trigger_count, 25)
+        self.assertLess(est_entry_chars // 4, 16_000)
+
+        # Negative tests for validate-skills.py guards
+        scripts_dir = str(ROOT / "core" / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        v_spec = importlib.util.spec_from_file_location("validate_skills_v63", ROOT / "core" / "scripts" / "validate-skills.py")
+        v_mod = importlib.util.module_from_spec(v_spec)
+        v_spec.loader.exec_module(v_mod)
+        self.assertEqual(v_mod.validate_customization_budget(skill_files), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_skill = Path(tmp) / "bad-budget-skill"
+            (bad_skill / "references" / "nested").mkdir(parents=True)
+            (bad_skill / "references" / "nested" / "deep.md").write_text("# Deep\n", encoding="utf-8")
+            long_desc = "Use when testing budget overflow " + ("a" * 140)
+            bad_md = bad_skill / "SKILL.md"
+            bad_md.write_text(
+                "\n".join([
+                    "---",
+                    "name: bad-budget-skill",
+                    f"description: {long_desc}",
+                    'version: "1.0.0"',
+                    "allowed-tools: [read_file]",
+                    "---",
+                    "",
+                    "# Bad Budget Skill",
+                    "",
+                    "## Core Rules",
+                    "- rule",
+                    "## Suggested Process",
+                    "1. step",
+                    "## Checklist",
+                    "- [ ] 1",
+                    "- [ ] 2",
+                    "- [ ] 3",
+                    "- [ ] 4",
+                    "- [ ] 5",
+                    "## Red Flags",
+                    "- flag",
+                    "## Common Rationalizations",
+                    "| R | A |",
+                    "|---|---|",
+                    "| x | y |",
+                    "## Failure Modes",
+                    "- mode",
+                    "## Security Guardrails",
+                    "- guard",
+                    "## Related Skills",
+                    "- **write-tests**: unit tests",
+                ]),
+                encoding="utf-8",
+            )
+            errs = v_mod.validate_skill(bad_md, {"bad-budget-skill", "write-tests"})
+            joined_errs = "\n".join(errs)
+            self.assertIn("160 characters", joined_errs)
+            self.assertIn("one level deep", joined_errs)
+            bloated_files = [bad_md] * 300
+            budget_errs = v_mod.validate_customization_budget(bloated_files)
+            self.assertEqual(len(budget_errs), 1)
+            self.assertIn("exceeds", budget_errs[0])
+
+        agy_md = (ROOT / "adapters" / "antigravity" / "ANTIGRAVITY.md").read_text(encoding="utf-8")
+        self.assertIn("29 Workflows", agy_md)
+        self.assertEqual(agy_md.splitlines()[29], "2. **Two-Tier JIT Skill Discovery**:")
+        for needle in ("20,000", "24,000", "46,080", ".agents/skills", "Remote Agents"):
+            self.assertIn(needle, agy_md)
+
+        # Verify relative link in incremental-implementation works in both repo layout and flattened plugin layout
+        inc_md = (ROOT / "core" / "skills" / "foundation" / "incremental-implementation" / "SKILL.md").read_text(encoding="utf-8")
+        rel_ref = "../refactor-legacy-code/references/strangler-fig-seams-and-characterization-tests.md"
+        self.assertIn(rel_ref, inc_md)
+        self.assertTrue((ROOT / "core" / "skills" / "foundation" / "incremental-implementation" / rel_ref).resolve().is_file())
+
+        sync_script = ROOT / "core" / "scripts" / "sync-antigravity-plugin.py"
+        sync_res = subprocess.run(
+            [sys.executable, str(sync_script), "--self-test"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(sync_res.returncode, 0, sync_res.stderr + sync_res.stdout)
+
+        # CLI validation & non-destructive export tests
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad_args in (["--pack", "../etc"], ["--preset", "unknown-xyz"], ["--export-workspace-agents", tmp, "--check"]):
+                bad_res = subprocess.run(
+                    [sys.executable, str(sync_script), *bad_args],
+                    cwd=str(ROOT),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(bad_res.returncode, 2, f"{bad_args} -> {bad_res.returncode}: {bad_res.stderr}")
+                self.assertNotIn("Traceback", bad_res.stderr)
+
+            custom_dir = Path(tmp) / ".agents" / "skills" / "custom-local"
+            custom_dir.mkdir(parents=True)
+            (custom_dir / "SKILL.md").write_text("---\nname: custom-local\n---\n", encoding="utf-8")
+            exp_res = subprocess.run(
+                [sys.executable, str(sync_script), "--export-workspace-agents", tmp, "--preset", "core-10"],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(exp_res.returncode, 0, exp_res.stderr + exp_res.stdout)
+            self.assertTrue((custom_dir / "SKILL.md").is_file())
+            self.assertTrue((Path(tmp) / ".agents" / "skills" / "review-code" / "SKILL.md").is_file())
+
+        ready_script = ROOT / "core" / "skills" / "agent" / "author-agent-skills" / "scripts" / "audit_skill_readiness.py"
+        ready_res = subprocess.run(
+            [sys.executable, str(ready_script), "--self-test"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(ready_res.returncode, 0, ready_res.stderr + ready_res.stdout)
 
 
 if __name__ == "__main__":

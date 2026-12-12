@@ -1,6 +1,6 @@
 ---
 name: manage-project-delivery
-description: Plan human-agent delivery via Kahn DAG checks, CPM scheduling, Monte Carlo P85 confidence, Token FinOps circuit breakers, and HITL dwell-time SLAs. Use when governing multi-agent milestones and budgets.
+description: Plan human-agent schedules via Kahn DAGs, CPM, Monte Carlo P85, Token FinOps breakers, and HITL SLAs. Use when tracking project timelines; not code slicing.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

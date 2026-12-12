@@ -4,7 +4,7 @@
   "name": "technical-lead",
   "description": "turn architecture and requirements into a delivery-ready technical plan, guide implementation quality, and keep engineering decisions aligned without losing sight of logic correctness, regression risk, or rollout impact. In 2025–2026, this includes governing AI-assisted development (LLM-generated code quality and risks), applying progressive delivery patterns to limit blast radius, and calibrating quality gates against the AI productivity paradox where higher velocity can mask quality degradation.",
   "url": "pack://agent-skills/core/roles/technical-lead.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "plan-technical-delivery",
       "name": "Plan Technical Delivery",
-      "description": "Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quality gates, impact radius, and rollout notes. Use when Technical Lead breaks down implementation work for developers, QA, and release.",
+      "description": "Turn ADRs and requirements into thin delivery slices with gates, impact radius, and rollout plans. Use when Tech Lead plans builds; not product discovery.",
       "tags": [
         "foundation",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "review-code",
       "name": "Review Code",
-      "description": "Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code.",
+      "description": "Review commits and PR diffs along Standards and Spec axes for silent errors, leaks, AI slop, and finding triage. Use when reviewing code; not service audits.",
       "tags": [
         "devops",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "meeting-review",
       "name": "Meeting Review",
-      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions.",
+      "description": "Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders; not 6-round ADR panels.",
       "tags": [
         "analysis",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "agent-quality-gate",
       "name": "Agent Quality Gate",
-      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.",
+      "description": "Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified scope. Use when verifying phase exit; not code review diffs.",
       "tags": [
         "agent",
         "pack"
@@ -114,7 +114,7 @@
     {
       "id": "agent-prompt-lifecycle",
       "name": "Agent Prompt Lifecycle",
-      "description": "Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows.",
+      "description": "Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolving or auditing prompts; not ad-hoc context pruning.",
       "tags": [
         "agent",
         "pack"
@@ -135,7 +135,7 @@
     {
       "id": "ai-risk-assessment",
       "name": "Ai Risk Assessment",
-      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.",
+      "description": "Evaluate AI systems under NIST AI RMF 1.0, GenAI 600-1, EU AI Act risk tiers, and ai-risk-register.json. Use when governing AI risk; not Vietnam Law 134.",
       "tags": [
         "foundation",
         "pack"
@@ -156,7 +156,7 @@
     {
       "id": "add-telemetry-instrumentation",
       "name": "Add Telemetry Instrumentation",
-      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability.",
+      "description": "Instrument services with OpenTelemetry GenAI traces, eBPF sockets, metrics, and MWMBR SLI alerts. Use when adding service telemetry; not agent prompt tracing.",
       "tags": [
         "platform",
         "pack"
@@ -177,7 +177,7 @@
     {
       "id": "source-driven-development",
       "name": "Source Driven Development",
-      "description": "Use when selecting frameworks, implementing library integrations, or writing code against APIs. Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.",
+      "description": "Use when choosing frameworks or integrating external APIs by grounding every call in verified official docs to prevent version skew or hallucinated APIs.",
       "tags": [
         "foundation",
         "pack"
@@ -198,7 +198,7 @@
     {
       "id": "incremental-implementation",
       "name": "Incremental Implementation",
-      "description": "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.",
+      "description": "Use when shipping features, refactors, or migrations in thin vertical slices with feature flags and rollback defaults; not big-bang rewrites.",
       "tags": [
         "foundation",
         "pack"
@@ -219,7 +219,7 @@
     {
       "id": "constraint-driven-development",
       "name": "Constraint Driven Development",
-      "description": "Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcement gates. Use when defining kickoff or milestone quality bars to prevent agents from silencing checks or drifting.",
+      "description": "Establish upfront non-negotiable gates via CONSTRAINTS.md and cost-ordered enforcement checks. Use when locking kickoff quality bars; not sprint ticketing.",
       "tags": [
         "foundation",
         "pack"

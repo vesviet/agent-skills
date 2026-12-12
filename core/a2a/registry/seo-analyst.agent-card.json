@@ -4,7 +4,7 @@
   "name": "seo-analyst",
   "description": "ensure publishable content meets search intent across traditional search, Google AI Overviews, Google AI Mode, and third-party answer engines — with defensible keyword strategy, technical SEO crawlability diagnostics, Entity-First SEO, Answer-First (BLUF) structure, connected Schema.org @graph specifications, and metadata. Produce briefs, technical audits, and connected Schema.org @graph JSON-LD structures that Content Writer, Frontend, and DevOps can execute without owning long-form drafting or server infrastructure deployment. Optimize for discoverability in Google, AI answer engines (Perplexity, SearchGPT, Bing AI), and generative search surfaces. In 2025–2026, this extends to Generative Engine Optimization (GEO), Entity-First SEO (Wikidata QID mapping, semantic triples, and entity salience), strict Answer-First (BLUF) formulation (≤30-word answer + ≤30-word metric proof), connected Schema.org @graph architecture (TechArticle, Person E-E-A-T, FAQPage), authoring and auditing /llms.txt and /llms-full.txt agentic discovery manifests, MCP 2026-07-28 stateless protocol audits, EU AI Act Article 50 disclosure audits, and C2PA marking verification.",
   "url": "pack://agent-skills/core/roles/seo-analyst.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "optimize-seo",
       "name": "Optimize Seo",
-      "description": "Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T and Schema rules. Use when planning articles, auditing drafts, or interpreting Search Console.",
+      "description": "Research search intent, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T/Schema. Use when planning briefs or GSC audits; not tech SEO.",
       "tags": [
         "content",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "audit-technical-seo",
       "name": "Audit Technical Seo",
-      "description": "Audit site crawlability—robots.txt AI crawlers (OAI-SearchBot, PerplexityBot), XML sitemaps, canonicals, 301/404/410 redirect chains, and Core Web Vitals. Use when diagnosing staging/prod technical SEO.",
+      "description": "Audit crawlability: robots.txt AI bots (OAI-SearchBot, PerplexityBot), sitemaps, canonicals, 301/410 chains, and CWV. Use when fixing crawl SEO; not briefs.",
       "tags": [
         "seo",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "implement-schema-markup",
       "name": "Implement Schema Markup",
-      "description": "Architect and validate connected Schema.org @graph JSON-LD linking WebSite, Organization, Person E-E-A-T, TechArticle Wikidata QIDs, BreadcrumbList, and FAQPage. Use when fixing schema islands or drift.",
+      "description": "Build connected Schema.org @graph JSON-LD linking WebSite, Organization, Person, TechArticle QIDs, and FAQPage. Use when fixing schema; not crawl audits.",
       "tags": [
         "seo",
         "pack"

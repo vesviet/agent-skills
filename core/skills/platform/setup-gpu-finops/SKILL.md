@@ -1,6 +1,6 @@
 ---
 name: setup-gpu-finops
-description: Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific namespaces or teams. Use when managing GPU infrastructure budgets, tracking AI workload unit economics, or optimizing accelerator capacity.
+description: Configure DCGM GPU telemetry and Kubecost attribution across namespaces and AI teams. Use when tracking GPU unit economics; not vLLM serving tuning.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

@@ -1,6 +1,6 @@
 ---
 name: agent-evaluation
-description: Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.
+description: Build eval suites with deterministic/LLM judges, reverse A/B judging bakeoffs, planted controls, sign-test p-values, and pass^k. Use when benchmarking.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 2.0.0
 ---

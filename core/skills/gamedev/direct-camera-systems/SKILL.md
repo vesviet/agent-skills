@@ -1,6 +1,6 @@
 ---
 name: direct-camera-systems
-description: Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity look-ahead, bounds confinement, and target lock-on. Use when tuning camera rails, transitions, or spring arms.
+description: Implement 2D/3D follow cameras with frame-rate independent damping, deadzones, look-ahead, and lock-on. Use when tuning camera rails or spring arms.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

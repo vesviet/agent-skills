@@ -1,6 +1,6 @@
 ---
 name: design-procedural-generation
-description: Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Perlin/Simplex noise, cellular automata, and connected dungeon graphs. Use when generating levels, terrain, or seeded loot.
+description: Design deterministic PCG pipelines with seeded PRNG streams, Perlin/Simplex noise, automata, and graph layouts. Use when generating levels or loot.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 1.0.0
 ---

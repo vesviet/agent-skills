@@ -1,6 +1,6 @@
 ---
 name: build-story-map
-description: Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.
+description: Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency floats into feature-ticket.json. Use when mapping MVP releases; not RICE scoring.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

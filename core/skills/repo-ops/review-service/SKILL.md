@@ -1,6 +1,6 @@
 ---
 name: review-service
-description: Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification.
+description: Audit an entire service for release readiness across contracts, migrations, deps, SLOs, and rollout safety. Use when gating releases; not single PR diffs.
 version: 1.0.0
 allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---

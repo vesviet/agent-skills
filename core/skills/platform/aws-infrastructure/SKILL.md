@@ -1,6 +1,6 @@
 ---
 name: aws-infrastructure
-description: Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottlerocket EKS nodes, Pod Identity, and IAM/SCP Zero-Trust. Use when managing VPC, EKS, RDS, or S3 resources.
+description: Provision AWS VPC, Bottlerocket EKS, OpenTofu KMS state, Crossplane, Pod Identity, IAM/SCP, and Bedrock PrivateLink. Use when managing IaC; not EKS rollouts.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

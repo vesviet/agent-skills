@@ -1,6 +1,6 @@
 ---
 name: openrouter-task
-description: Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTER_ENV_FILE while preserving Gemini quota. Use when offloading repetitive boilerplate cleanly.
+description: Route lightweight boilerplate, unit-test, and transform tasks to OpenRouter :free models safely. Use when explicitly delegating to free OpenRouter.
 allowed-tools: ['execute_command', 'read_file', 'write_file']
 version: 1.1.0
 ---

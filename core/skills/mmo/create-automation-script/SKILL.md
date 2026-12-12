@@ -1,6 +1,6 @@
 ---
 name: create-automation-script
-description: Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camoufox), and behavioral mimicry techniques. Use when deploying new MMO operations, expanding to new ad accounts, or replacing legacy spin-based automation.
+description: Generate stealth Playwright/Puppeteer CDP and Camoufox browser automation scripts with human mimicry. Use when automating web flows; not proxy pool infra.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

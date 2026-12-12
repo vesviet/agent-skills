@@ -1,6 +1,6 @@
 ---
 name: manage-mmo-assets
-description: Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automation, Vault secrets, and isolated BINs. Use when onboarding ad accounts or isolating cascading ban risk.
+description: Govern BMs, Via, Pixels, and profiles with RBAC, TOTP 2FA automation, Vault secrets, and isolated BINs. Use when securing ad assets; not proxy deployment.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

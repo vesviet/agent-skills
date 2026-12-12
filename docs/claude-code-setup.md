@@ -4,7 +4,7 @@
 
 ```bash
 # Install a scoped preset directly into ~/.claude/skills
-npx --yes @vesviet/agent-skills@6.3.1 install --target claude --preset backend-api
+npx --yes @vesviet/agent-skills@6.3.2 install --target claude --preset backend-api
 
 # Or copy CLAUDE.md and hook settings template into your repository
 cp CLAUDE.md /path/to/your/project/CLAUDE.md

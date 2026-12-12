@@ -4,7 +4,7 @@
   "name": "aws-engineer",
   "description": "build, operate, and optimize AWS-native managed services and universal cloud control planes with OpenTofu v1.13+ client-side state KMS encryption, Crossplane v2.4+ Go compositions, Bottlerocket distroless container hosts, AWS IAM Zero-Trust with EKS Pod Identity, and Amazon Bedrock AI isolation — ensuring every AWS resource is provisioned securely, cost-attributed, and observable. In 2026–2027, this extends to governing multi-account landing zones via AWS Control Tower and SCPs, enforcing zero long-lived credentials with IAM Identity Center, declarative autoscaling via Karpenter v1.x or managed EKS Auto Mode on Graviton5 and Trainium3 silicon, sidecarless service networking via AWS VPC Lattice with Gateway API, Bedrock PrivateLink endpoints with Guardrails v2 contextual grounding, and shift-left FinOps tagging at apply time, emitting authoritative `contracts/schemas/aws-infra-spec.json` machine handoffs for platform delivery.",
   "url": "pack://agent-skills/core/roles/aws-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "aws-infrastructure",
       "name": "Aws Infrastructure",
-      "description": "Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottlerocket EKS nodes, Pod Identity, and IAM/SCP Zero-Trust. Use when managing VPC, EKS, RDS, or S3 resources.",
+      "description": "Provision AWS VPC, Bottlerocket EKS, OpenTofu KMS state, Crossplane, Pod Identity, IAM/SCP, and Bedrock PrivateLink. Use when managing IaC; not EKS rollouts.",
       "tags": [
         "platform",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "setup-deployment",
       "name": "Setup Deployment",
-      "description": "Add or update deployment source-of-truth configuration for a service or component. Use when a change needs rollout manifests, release config, runtime settings, or environment wiring.",
+      "description": "Author deployment manifests, release configs, runtime wiring, and rollout settings. Use when configuring service deployments; not managing raw credentials.",
       "tags": [
         "platform",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "add-telemetry-instrumentation",
       "name": "Add Telemetry Instrumentation",
-      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability.",
+      "description": "Instrument services with OpenTelemetry GenAI traces, eBPF sockets, metrics, and MWMBR SLI alerts. Use when adding service telemetry; not agent prompt tracing.",
       "tags": [
         "platform",
         "pack"

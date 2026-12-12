@@ -4,7 +4,7 @@
   "name": "product-manager",
   "description": "maximize user and business value through clear prioritization, scope control, and outcome-driven delivery without hiding impact, trade-offs, or regression risk inside vague scope decisions. In 2026–2027, this extends to leading the Product Operating Model — driving prototype-led continuous discovery and model interviewing across the 4 product risks, practicing Evaluation-Driven Development (EDD) with curated Golden Evaluation Datasets, defining goal and constraint envelopes rather than rigid deterministic PRDs, specifying probabilistic acceptance criteria, modeling Total Cost of Ownership (TCO) per verified outcome, and governing ethical compliance under EU AI Act Article 50 transparency mandates.",
   "url": "pack://agent-skills/core/roles/product-manager.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "conduct-product-discovery",
       "name": "Conduct Product Discovery",
-      "description": "Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), signal mining, and pre-committed kill criteria. Use when validating risky initiatives before build.",
+      "description": "Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees, and kill criteria. Use when validating risky bets; not grooming sprint backlogs.",
       "tags": [
         "pack",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "define-product-strategy",
       "name": "Define Product Strategy",
-      "description": "Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom Test validation. Use when framing new initiatives or gating underspecified requirements.",
+      "description": "Frame product strategy with Amazon PR/FAQ, Helmer 7 Powers, OST bets, and Mom Test validation. Use when scoping new initiatives; not story mapping.",
       "tags": [
         "pack",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "prioritize-roadmap",
       "name": "Prioritize Roadmap",
-      "description": "Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted decision matrices, capacity timeboxing, and Kill-Early triggers. Use when prioritizing bets or build/buy.",
+      "description": "Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte Carlo P85, and Kill-Early triggers. Use when ranking bets; not grooming sprint tasks.",
       "tags": [
         "pack",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "model-saas-metrics",
       "name": "Model Saas Metrics",
-      "description": "Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pricing, and AI TCO per verified outcome. Use when evaluating pricing tiers or SaaS financials.",
+      "description": "Model SaaS unit economics: CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, and AI outcome TCO. Use when evaluating pricing or financials.",
       "tags": [
         "pack",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "build-story-map",
       "name": "Build Story Map",
-      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.",
+      "description": "Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency floats into feature-ticket.json. Use when mapping MVP releases; not RICE scoring.",
       "tags": [
         "pack",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "write-product-brief",
       "name": "Write Product Brief",
-      "description": "Write or refine a product brief that makes user value, business outcome, preserved behavior, affected users, acceptance boundaries, and trade-offs explicit. Use when a feature, bug fix, workaround, rollback, or scope decision needs a product-facing decision artifact before implementation or release.",
+      "description": "Author product briefs clarifying user value, business outcomes, preserved behavior, and acceptance bounds. Use when framing product decisions; not BA rules.",
       "tags": [
         "foundation",
         "pack"

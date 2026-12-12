@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: "Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes."
+description: Use when shipping features, refactors, or migrations in thin vertical slices with feature flags and rollback defaults; not big-bang rewrites.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 owners:
@@ -178,4 +178,4 @@ watch -n 10 'curl -s /health/ready | jq .flags.profile-write'
 - See `references/testing-patterns.md` for red/green test patterns
 - See `references/definition-of-done.md` for slice acceptance criteria
 - See `core/policies/execution-sandbox.md` for sandbox tiers
-- See `references/orchestration-patterns.md` for slice delegation
+- See `references/orchestration-patterns.md` for slice delegation and [`refactor-legacy-code` 7-Rung YAGNI Ladder](../refactor-legacy-code/references/strangler-fig-seams-and-characterization-tests.md) for minimal-diff discipline (`lite`/`full`/`ultra`)

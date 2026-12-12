@@ -4,7 +4,7 @@
   "name": "prompt-engineer",
   "description": "design, optimize, evaluate, and maintain production prompt architectures, context window allocations, and dynamic agent instruction pipelines for maximum reasoning density, reliability, and token efficiency. In 2026, this extends to systematic context budgeting, mitigating lost-in-the-middle attention degradation, structuring few-shot demonstration corpora, eliminating semantic redundancy, and ensuring robust integration with structured output schemas and agentic tool boundaries.",
   "url": "pack://agent-skills/core/roles/prompt-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "context-optimization",
       "name": "Context Optimization",
-      "description": "Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates, scoring relevance density, and ordering context to mitigate lost-in-the-middle degradation.",
+      "description": "Optimize LLM context windows via token budgets, pruning duplicates, relevance density, and ordering. Use when tuning prompt context; not session compaction.",
       "tags": [
         "agent",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "memory-hygiene",
       "name": "Memory Hygiene",
-      "description": "Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), verifying SSoT line refs, enforcing token budgets, and blocking OWASP ASI06 memory poisoning.",
+      "description": "Use when auditing, compacting, and archiving MEMORY.md/AGENTS.md stores, checking SSoT line refs, token budgets, and ASI06 poisoning; not chat compaction.",
       "tags": [
         "agent",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "agent-prompt-lifecycle",
       "name": "Agent Prompt Lifecycle",
-      "description": "Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows.",
+      "description": "Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolving or auditing prompts; not ad-hoc context pruning.",
       "tags": [
         "agent",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "implement-structured-outputs",
       "name": "Implement Structured Outputs",
-      "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services.",
+      "description": "Enforce JSON Schema constrained decoding and validation for LLM outputs, removing fragile regex parsers. Use when integrating structured LLM responses.",
       "tags": [
         "backend",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "agent-evaluation",
       "name": "Agent Evaluation",
-      "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates.",
+      "description": "Build eval suites with deterministic/LLM judges, reverse A/B judging bakeoffs, planted controls, sign-test p-values, and pass^k. Use when benchmarking.",
       "tags": [
         "agent",
         "pack"

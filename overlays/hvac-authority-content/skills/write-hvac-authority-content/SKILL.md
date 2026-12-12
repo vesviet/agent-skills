@@ -1,6 +1,6 @@
 ---
 name: write-hvac-authority-content
-description: Author technical HVAC engineering reviews, cooling-capacity benchmarks, and ASHRAE buying guides under src/data/post and src/data/product. Use when publishing chiller, VRF, or heat-pump specs.
+description: Author HVAC chiller/VRF/heat-pump benchmarks and ASHRAE guides under src/data/post and product. Use when writing HVAC Astro content; not Hugo twin posts.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

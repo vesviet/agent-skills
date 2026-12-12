@@ -1,6 +1,6 @@
 ---
 name: develop-laravel-feature
-description: Build Laravel 13 + Filament v4 admin panel resources, Livewire 3 form/table islands, Service/Action domain classes, and schema migrations. Use when developing back-office CRUD, policies, and monolith modules.
+description: Build Laravel 13 + Filament v4 admin resources, Livewire 3 islands, Service/Action classes, and migrations. Use when coding back-office; not storefront cart.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'php_artisan_test', 'php_artisan_lint', 'php_artisan_serve', 'run_tests']
 ---

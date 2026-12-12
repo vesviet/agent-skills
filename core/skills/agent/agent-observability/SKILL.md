@@ -1,6 +1,6 @@
 ---
 name: agent-observability
-description: Trace agent reasoning chains, tool calls, context injections, and token costs for debugging and attribution. Use when deploying production agents, diagnosing failures, or tracking multi-tenant LLM spend.
+description: Trace agent reasoning, tool calls, context injections, and token/USD spend for attribution. Use when instrumenting LLM agents; not general OTel service APM.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

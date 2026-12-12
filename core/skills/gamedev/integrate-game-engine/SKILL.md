@@ -1,6 +1,6 @@
 ---
 name: integrate-game-engine
-description: Bridge game architecture across engines, manage headless test runners, configure export pipelines, and enforce asset normalization. Use when configuring Godot, Unity, Unreal, or Web game engine builds and headless test runners.
+description: Bridge game architecture across Godot, Unity, Unreal, or Web engines with headless test runners and exports. Use when wiring engine builds; not gameplay code.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

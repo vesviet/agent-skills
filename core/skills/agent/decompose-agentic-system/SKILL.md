@@ -1,6 +1,6 @@
 ---
 name: decompose-agentic-system
-description: Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent planning-with-files, NHI tiers, and policy fitness functions. Use when preventing context rot or scoping swarm blasts.
+description: Decompose 100+ file / 50K+ token agent systems using DAG trees, file plans, NHI tiers, and fitness functions. Use when preventing context rot across swarms.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests']
 version: 1.0.0
 ---

@@ -1,6 +1,6 @@
 ---
 name: deploy-vllm-inference
-description: Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and KV offloading. Use when serving open-weight models like DeepSeek-V4 or Qwen3.8.
+description: Deploy and tune vLLM V1 (v0.32+) on Kubernetes with DRA, MIG slicing, chunked prefill, and KV offloading. Use when serving open-weight LLMs.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 2.0.0
 ---

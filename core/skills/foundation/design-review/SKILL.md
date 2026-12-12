@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs and user goals. Use when validating ui-component-spec or ux-flow-spec before implementation, or critiquing marketing/product UI without reviewing application code.
+description: Review UX flows, visual hierarchy, and design-system fit against specs without reading code. Use when critiquing specs or UI; not creating new ux-flow-spec.
 version: 2.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

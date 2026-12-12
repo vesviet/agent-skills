@@ -1,6 +1,6 @@
 ---
 name: red-team-ai-system
-description: Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01-ASI10, EU AI Act Article 15) measuring ASR, canary leaks, and injection. Use when probing AI safety.
+description: Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary leaks, indirect prompt injection, and EU AI Act Art. 15. Use when probing AI safety.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

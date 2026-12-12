@@ -4,7 +4,7 @@
   "name": "security-engineer",
   "description": "reduce security risk early by identifying weaknesses in design, code, configuration, dependencies, and operations before they become incidents. In 2026–2027, this extends to CSA MAESTRO 7-layer agentic threat modeling, OWASP MCP Top 10 (MCP01–MCP10) audits, automated GenAI red teaming (OWASP GenAI Red Teaming Manual v1.0 & EU AI Act Article 15), Zero-Trust incident containment (NIST CSF 2.0 GV.RR), EU Cyber Resilience Act (CRA) 24h product readiness, and NIST IR 8547 Post-Quantum Cryptography (CBOM + FIPS 203/204/205) transition review.",
   "url": "pack://agent-skills/core/roles/security-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "security-audit",
       "name": "Security Audit",
-      "description": "Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting security audits or pre-release checks.",
+      "description": "Audit code, configs, auth, and trust boundaries using OWASP ASI 2026, NIST AI RMF, and CVSS 4.0. Use when auditing code security; not live breach containment.",
       "tags": [
         "security",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "threat-model-system",
       "name": "Threat Model System",
-      "description": "Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP Top 10 (MCP01-MCP10), blast-radius math, and PQC/CBOM readiness. Use when modeling trust boundaries.",
+      "description": "Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10 (MCP01-10), blast radius, and PQC CBOM. Use when mapping threats before freeze.",
       "tags": [
         "security",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "red-team-ai-system",
       "name": "Red Team Ai System",
-      "description": "Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01-ASI10, EU AI Act Article 15) measuring ASR, canary leaks, and injection. Use when probing AI safety.",
+      "description": "Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary leaks, indirect prompt injection, and EU AI Act Art. 15. Use when probing AI safety.",
       "tags": [
         "security",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "respond-security-incident",
       "name": "Respond Security Incident",
-      "description": "Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revocation, Cilium eBPF isolation, CVSS 4.0 x EPSS x KEV SLAs, VEX/SBOM/CBOM, and EU CRA 24h reports. Use when breached.",
+      "description": "Execute NIST GV.RR containment-first response, SPIFFE SVID revocation, Cilium eBPF isolation, CVSS/EPSS/KEV VEX, and EU CRA 24h alerts. Use when breached.",
       "tags": [
         "security",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "manage-secrets",
       "name": "Manage Secrets",
-      "description": "Add, update, rotate, or review secret handling by following the repo's source-of-truth, access-control, and rollout patterns. Use when code or deployment work touches credentials, tokens, keys, or sensitive configuration.",
+      "description": "Add, rotate, or audit credentials, keys, and secret stores per repo access-control and rollout rules. Use when handling secrets; not full release manifests.",
       "tags": [
         "security",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "supply-chain-security",
       "name": "Supply Chain Security",
-      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies.",
+      "description": "Harden build chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 provenance, Sigstore signing, VEX, and MCP vetting. Use when securing artifacts; not containment.",
       "tags": [
         "platform",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "ai-risk-assessment",
       "name": "Ai Risk Assessment",
-      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.",
+      "description": "Evaluate AI systems under NIST AI RMF 1.0, GenAI 600-1, EU AI Act risk tiers, and ai-risk-register.json. Use when governing AI risk; not Vietnam Law 134.",
       "tags": [
         "foundation",
         "pack"
@@ -191,7 +191,7 @@
     {
       "id": "manage-agent-identity",
       "name": "Manage Agent Identity",
-      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.",
+      "description": "Govern AI Non-Human Identities (NHI) with scoped JIT credentials, baselines, rotation, and offboarding. Use when managing agent identities; not user OAuth.",
       "tags": [
         "agent",
         "pack"
@@ -237,7 +237,7 @@
     {
       "id": "prompt-injection-defense",
       "name": "Prompt Injection Defense",
-      "description": "Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing bounded tool execution, enforcing structural delimiter isolation, and verifying canary token integrity.",
+      "description": "Use when hardening AI agents against prompt injection via bounded tools, delimiter isolation, and canary integrity checks; not adversarial red-teaming.",
       "tags": [
         "security",
         "pack"
@@ -260,7 +260,7 @@
     {
       "id": "doubt-driven-development",
       "name": "Doubt Driven Development",
-      "description": "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix.",
+      "description": "Apply claim -> extract -> doubt -> reconcile verification to irreversible or high-stakes decisions. Use when prod/security stakes are high; not casual edits.",
       "tags": [
         "foundation",
         "pack"

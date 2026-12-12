@@ -1,6 +1,6 @@
 ---
 name: audit-content
-description: Run structured refreshes on published articles—audit decay metrics, research current primary sources, update facts/schema, and verify SEO/GEO/AEO readiness. Use when reviving declining or outdated articles.
+description: Refresh published posts by auditing decay metrics, updating primary-source facts/schema, and checking GEO/AEO. Use when reviving aging posts; not drafting.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---

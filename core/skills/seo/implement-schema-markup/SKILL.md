@@ -1,6 +1,6 @@
 ---
 name: implement-schema-markup
-description: Architect and validate connected Schema.org @graph JSON-LD linking WebSite, Organization, Person E-E-A-T, TechArticle Wikidata QIDs, BreadcrumbList, and FAQPage. Use when fixing schema islands or drift.
+description: Build connected Schema.org @graph JSON-LD linking WebSite, Organization, Person, TechArticle QIDs, and FAQPage. Use when fixing schema; not crawl audits.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---

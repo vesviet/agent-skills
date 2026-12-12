@@ -1,6 +1,6 @@
 ---
 name: conduct-research
-description: Execute multi-round, primary-source research using Citation DAG topology and Chain-of-Verification emitting research-report.json. Use when deep technical, vendor, or regulatory verification precedes decisions.
+description: Run multi-round primary-source research with Citation DAG and Chain-of-Verification emitting research-report.json. Use when verifying facts.
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 version: 2.0.0
 taxonomy: foundation

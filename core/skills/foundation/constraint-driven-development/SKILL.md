@@ -1,6 +1,6 @@
 ---
 name: constraint-driven-development
-description: Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcement gates. Use when defining kickoff or milestone quality bars to prevent agents from silencing checks or drifting.
+description: Establish upfront non-negotiable gates via CONSTRAINTS.md and cost-ordered enforcement checks. Use when locking kickoff quality bars; not sprint ticketing.
 version: "1.0.0"
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 owners:

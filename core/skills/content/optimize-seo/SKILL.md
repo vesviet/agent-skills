@@ -1,6 +1,6 @@
 ---
 name: optimize-seo
-description: Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T and Schema rules. Use when planning articles, auditing drafts, or interpreting Search Console.
+description: Research search intent, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T/Schema. Use when planning briefs or GSC audits; not tech SEO.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---

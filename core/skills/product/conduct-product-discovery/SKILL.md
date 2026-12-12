@@ -1,6 +1,6 @@
 ---
 name: conduct-product-discovery
-description: Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), signal mining, and pre-committed kill criteria. Use when validating risky initiatives before build.
+description: Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees, and kill criteria. Use when validating risky bets; not grooming sprint backlogs.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

@@ -1,6 +1,6 @@
 ---
 name: navigate-service
-description: Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.
+description: Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orienting in a service before edits; not full release audits.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_dev_server]
 ---

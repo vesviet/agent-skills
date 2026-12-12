@@ -1,6 +1,6 @@
 ---
 name: agent-quality-gate
-description: Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.
+description: "Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified scope. Use when verifying phase exit; not code review diffs."
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

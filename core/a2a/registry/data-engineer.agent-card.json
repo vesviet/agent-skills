@@ -4,7 +4,7 @@
   "name": "data-engineer",
   "description": "design, build, and maintain deterministic, high-throughput lakehouse layers, transactional storage formats, high-performance OLAP columnar engines (ClickHouse, DuckDB), and unified semantic metrics so analysts, applications, and autonomous AI agents consume reliable, timely, and governable data products — eliminating uncontracted data slop and cloud warehouse FinOps runaway traps. In 2025–2027, this embodies The Second Data Convergence: enforcing Open Data Contract Standard (ODCS v3.2.0) specifications at producer boundaries, architecting Modern Lakehouses with Apache Iceberg v3 (the current ratified spec: metadata-only restructuring with no data rewrites, hardware-accelerated Puffin RoaringBitmap Deletion Vectors, integer spec-id partition evolution, and the Variant semi-structured type) while tracking the unratified Iceberg v4 proposals strictly as roadmap, **Variant as the canonical semi-structured path**, and Delta Lake 4.4 UniForm with open REST Catalogs (Apache Polaris, Unity Catalog OSS, Lakekeeper), optimizing OLAP database engines (ClickHouse/DuckDB sparse primary index granules, partition pruning, dictionary joins, streaming micro-batch buffering), mandating S3 object storage prefix hashing (write.object-storage.enabled = true), orchestrating with Dagster Software-Defined Assets and real-time streaming CDC (Apache Flink 2.3 sinks, Debezium, Redpanda), guaranteeing atomic Write-Audit-Publish (WAP) on isolated snapshot branches, deploying structured Dead-Letter Queue (DLQ) quarantine envelopes with mathematical circuit breakers (Q_r > 2.0%, N >= 50) **wired to contract SLA fields**, enforcing **native table encryption (KMS)**, and **OpenLineage explicit lineage facets** across the pipeline, and enforcing 12 immutable Data Guardrail Locks under OWASP ASI03/ASI06.",
   "url": "pack://agent-skills/core/roles/data-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "build-data-pipeline",
       "name": "Build Data Pipeline",
-      "description": "Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snapshot branches, DLQ circuit breakers, S3 prefix hashing, KMS encryption, and OpenLineage. Use when building pipelines.",
+      "description": "Build Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP branches, DLQ, and OpenLineage. Use when building ETL; not ad-hoc DuckDB queries.",
       "tags": [
         "security",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "database-maintenance",
       "name": "Database Maintenance",
-      "description": "Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifest consolidation, 72h orphan vacuuming, and FinOps tags. Use when running compaction, vacuuming, or repair.",
+      "description": "Run lakehouse/OLTP compaction (256MB), Puffin DV merges, manifest consolidation, and 72h orphan vacuum. Use when maintaining tables; not DDL migrations.",
       "tags": [
         "security",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "create-migration",
       "name": "Create Migration",
-      "description": "Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures.",
+      "description": "Author safe schema or data migrations following local migration tools, naming, and rollback rules. Use when evolving persisted schemas; not SQL index tuning.",
       "tags": [
         "foundation",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "optimize-olap-database",
       "name": "Optimize Olap Database",
-      "description": "Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 partition governance, MinMax skipping, micro-batch buffering, and EXPLAIN profiling. Use when tuning OLAP performance.",
+      "description": "Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and EXPLAIN. Use when optimizing OLAP; not PostgreSQL OLTP.",
       "tags": [
         "security",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"

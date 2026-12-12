@@ -1,6 +1,6 @@
 ---
 name: program-game-shaders
-description: Author high-performance vertex and fragment shaders across GLSL, HLSL, and Godot Shader Language for UV distortion, dissolve, outlines, and depth effects. Use when programming custom game materials, screen-space post-processing, or GPU visual effects.
+description: Author vertex and fragment shaders in GLSL, HLSL, or Godot Shader Language for UV, dissolve, and outlines. Use when writing GPU material shaders.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

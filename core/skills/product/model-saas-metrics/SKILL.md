@@ -1,6 +1,6 @@
 ---
 name: model-saas-metrics
-description: Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pricing, and AI TCO per verified outcome. Use when evaluating pricing tiers or SaaS financials.
+description: "Model SaaS unit economics: CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, and AI outcome TCO. Use when evaluating pricing or financials."
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

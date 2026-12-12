@@ -1,6 +1,6 @@
 ---
 name: memory-hygiene
-description: Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), verifying SSoT line refs, enforcing token budgets, and blocking OWASP ASI06 memory poisoning.
+description: Use when auditing, compacting, and archiving MEMORY.md/AGENTS.md stores, checking SSoT line refs, token budgets, and ASI06 poisoning; not chat compaction.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 version: 2.0.0
 taxonomy: ai-agent

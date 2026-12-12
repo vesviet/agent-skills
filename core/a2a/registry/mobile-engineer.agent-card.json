@@ -4,7 +4,7 @@
   "name": "mobile-engineer",
   "description": "deliver correct, performant, and accessible mobile experiences on iOS and Android by owning native app logic, platform integration, offline behavior, and release readiness without hiding device, OS version, or distribution risk. In 2025–2026, this extends to governing AI-generated mobile code with tiered trust validation (parallel to Frontend Developer standards), complying with App Store AI policies (Apple 4.3(b), Google Play AI disclosure), designing hybrid on-device/cloud LLM hosting architecture, and applying privacy-preserving ML patterns (federated learning + differential privacy) for on-device personalization.",
   "url": "pack://agent-skills/core/roles/mobile-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "develop-mobile-app",
       "name": "Develop Mobile App",
-      "description": "Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and MMKV/WatermelonDB offline sync. Use when building high-FPS mobile features.",
+      "description": "Build React Native New Architecture features with Hermes, TurboModules/JSI, FlashList, Reanimated, and MMKV/WatermelonDB sync. Use when coding mobile UI.",
       "tags": [
         "mobile",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "deploy-mobile-app",
       "name": "Deploy Mobile App",
-      "description": "Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolication, and App Store/Google Play AI compliance. Use when shipping mobile binaries or OTA updates.",
+      "description": "Configure EAS Build pipelines, signing credentials, EAS Update OTA rollouts, and Store AI compliance. Use when shipping mobile binaries; not React Native code.",
       "tags": [
         "mobile",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "add-ui-component",
       "name": "Add Ui Component",
-      "description": "Add or evolve a reusable UI component by following the repo's design system, composition patterns, accessibility rules, and state boundaries. Use when building frontend components or shared presentation elements.",
+      "description": "Build or refine reusable UI components matching design tokens, accessibility, and state boundaries. Use when crafting widgets; not page routes or headless APIs.",
       "tags": [
         "frontend",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "integrate-api-client",
       "name": "Integrate Api Client",
-      "description": "Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handling, and state-management patterns. Use when a UI needs to read or mutate backend data.",
+      "description": "Connect frontend views to backend APIs using repo fetch, caching, auth headers, and error-state patterns. Use when wiring UI data fetching; not API endpoints.",
       "tags": [
         "frontend",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "write-tests",
       "name": "Write Tests",
-      "description": "Add or update tests by following repo-local test conventions, choosing the right test scope, isolating dependencies, and validating risky paths before delivery. Use when behavior needs regression coverage or release confidence.",
+      "description": "Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use when testing backend/core logic; not UI DOM/Playwright tests.",
       "tags": [
         "foundation",
         "pack"
@@ -140,7 +140,7 @@
     {
       "id": "frontend-testing",
       "name": "Frontend Testing",
-      "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence.",
+      "description": "Verify UI rendering, interactions, accessibility, and mocked network states with repo frontend test tools. Use when testing web UI; not core/backend unit tests.",
       "tags": [
         "frontend",
         "pack"
@@ -162,7 +162,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"
@@ -184,7 +184,7 @@
     {
       "id": "navigate-service",
       "name": "Navigate Service",
-      "description": "Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.",
+      "description": "Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orienting in a service before edits; not full release audits.",
       "tags": [
         "devops",
         "pack"
@@ -206,7 +206,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"

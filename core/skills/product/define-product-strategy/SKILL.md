@@ -1,6 +1,6 @@
 ---
 name: define-product-strategy
-description: Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom Test validation. Use when framing new initiatives or gating underspecified requirements.
+description: Frame product strategy with Amazon PR/FAQ, Helmer 7 Powers, OST bets, and Mom Test validation. Use when scoping new initiatives; not story mapping.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

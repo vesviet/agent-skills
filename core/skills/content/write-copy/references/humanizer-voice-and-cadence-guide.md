@@ -132,3 +132,7 @@ Before finalizing any copy asset, read every line aloud at normal speaking speed
 - If you run out of breath before finishing a sentence, the sentence is too long.
 - If your tongue trips over adjacent consonant clusters or repetitive vowel sounds, rewrite for phonetic fluidity.
 - If a sentence sounds like something no human would say across a coffee table or at a whiteboard, strike it immediately.
+
+### 4.4 Source-Faithful Proof Inventory & Structural Tell Purge
+- **Proof & Literal Lock**: Before tightening or humanizing conversion copy, list every verifiable claim, benchmark number, pricing term, and testimonial quote so edits never hallucinate or soften hard numbers.
+- **Purge Structural AI Tells**: Eliminate false contrasts (`"Not just X — Y"`), filler triads (`"simple, powerful, effortless"`), throat-clearing preambles, and repetitive `Bold-Header: 12-word explanation` cadence across sections.

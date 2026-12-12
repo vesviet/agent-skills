@@ -1,6 +1,6 @@
 ---
 name: web-quality-audit
-description: Use when conducting Core Web Vitals audits, profiling Long Animation Frames and interaction responsiveness, auditing DOM depth and bundle bloat, and enforcing Lighthouse CI quality gates.
+description: Use when auditing Core Web Vitals, Long Animation Frames, DOM depth, bundle bloat, and Lighthouse CI gates; not CrUX-vs-lab Chrome trace debugging.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build']
 ---

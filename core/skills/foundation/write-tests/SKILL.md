@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Add or update tests by following repo-local test conventions, choosing the right test scope, isolating dependencies, and validating risky paths before delivery. Use when behavior needs regression coverage or release confidence.
+description: Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use when testing backend/core logic; not UI DOM/Playwright tests.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

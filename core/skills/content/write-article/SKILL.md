@@ -1,6 +1,6 @@
 ---
 name: write-article
-description: Research, outline, and draft long-form articles with evidence discipline, <=60-word answer-first BLUF, GEO/AEO structure, and E-E-A-T proof. Use when authoring guides or posts—not API runbooks.
+description: Draft long-form articles with evidence discipline, <=60w answer-first BLUF, GEO/AEO, and E-E-A-T. Use when writing guides or posts; not docs/runbooks/ad copy.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

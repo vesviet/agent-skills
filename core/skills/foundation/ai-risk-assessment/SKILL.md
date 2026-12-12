@@ -1,6 +1,6 @@
 ---
 name: ai-risk-assessment
-description: Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits.
+description: Evaluate AI systems under NIST AI RMF 1.0, GenAI 600-1, EU AI Act risk tiers, and ai-risk-register.json. Use when governing AI risk; not Vietnam Law 134.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

@@ -1,6 +1,6 @@
 ---
 name: implement-ai-disclosure
-description: Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2PA media metadata, and DOMPurify sanitization. Use when shipping user-facing generative AI UI (Aug 2026 mandate).
+description: Implement EU AI Act Article 50 AIDisclosureBanner, data-ai-generated, C2PA manifests, and DOMPurify Trusted Types. Use when shipping generative AI UI.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

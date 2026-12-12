@@ -4,7 +4,7 @@
   "name": "frontend-developer",
   "description": "build reliable, accessible, high-craft user interfaces that faithfully implement product behavior and `DESIGN.md` / `ux-flow-spec.json` intent without AI engineering slop (no `useEffect` derived-state waterfalls, no boolean-prop soup, no unauthenticated Server Actions, no dead mock handlers, no layout-thrashing animations). In 2026–2027, this covers compound components (`Root`/`Trigger`/`Content`, `asChild` / Base UI 'render', React 19 'ref' prop + `use()`), intentional rendering strategies (SSR/CSR/ISR/Islands/Edge RSC), Core Web Vitals budgets (`INP < 200ms`, `LCP < 2.5s`, `CLS < 0.1`), native CSS/React 19 `<ViewTransition>`, sandboxed previews (OWASP ASI05), DOMPurify + Trusted Types sanitization, automated 'axe-core' WCAG 2.2 AA CI gates, and EU AI Act Article 50 disclosure UI.",
   "url": "pack://agent-skills/core/roles/frontend-developer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "accessibility-review",
       "name": "Accessibility Review",
-      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs.",
+      "description": "Audit keyboard focus, Target Size, APCA contrast, ARIA, and reduced-motion via @axe-core/playwright. Use when gating releases or fixing a11y; not UI polish.",
       "tags": [
         "foundation",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "add-page-route",
       "name": "Add Page Route",
-      "description": "Add or modify a page, screen, or route by following the repo's navigation, data-loading, layout, and auth patterns. Use when frontend work requires new route-level behavior or page wiring.",
+      "description": "Add or modify a UI page or route using repo navigation, data loading, layout, and auth patterns. Use when wiring screens or routes; not shared leaf widgets.",
       "tags": [
         "frontend",
         "pack"
@@ -74,7 +74,7 @@
     {
       "id": "add-ui-component",
       "name": "Add Ui Component",
-      "description": "Add or evolve a reusable UI component by following the repo's design system, composition patterns, accessibility rules, and state boundaries. Use when building frontend components or shared presentation elements.",
+      "description": "Build or refine reusable UI components matching design tokens, accessibility, and state boundaries. Use when crafting widgets; not page routes or headless APIs.",
       "tags": [
         "frontend",
         "pack"
@@ -96,7 +96,7 @@
     {
       "id": "commit-code",
       "name": "Commit Code",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit.",
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit.",
       "tags": [
         "devops",
         "pack"
@@ -118,7 +118,7 @@
     {
       "id": "component-composition",
       "name": "Component Composition",
-      "description": "Architect scalable UI components using compound components, Radix-style asChild slot delegation, headless hook separation, and anti-boolean prop sprawl patterns. Use when designing reusable component libraries, refactoring prop-heavy components, or decoupling interaction state from presentation.",
+      "description": "Architect compound UI components with asChild slot delegation and headless hooks to prevent boolean prop bloat. Use when designing reusable component APIs.",
       "tags": [
         "frontend",
         "pack"
@@ -162,7 +162,7 @@
     {
       "id": "frontend-testing",
       "name": "Frontend Testing",
-      "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence.",
+      "description": "Verify UI rendering, interactions, accessibility, and mocked network states with repo frontend test tools. Use when testing web UI; not core/backend unit tests.",
       "tags": [
         "frontend",
         "pack"
@@ -184,7 +184,7 @@
     {
       "id": "implement-ai-disclosure",
       "name": "Implement Ai Disclosure",
-      "description": "Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2PA media metadata, and DOMPurify sanitization. Use when shipping user-facing generative AI UI (Aug 2026 mandate).",
+      "description": "Implement EU AI Act Article 50 AIDisclosureBanner, data-ai-generated, C2PA manifests, and DOMPurify Trusted Types. Use when shipping generative AI UI.",
       "tags": [
         "frontend",
         "pack"
@@ -206,7 +206,7 @@
     {
       "id": "implement-view-transitions",
       "name": "Implement View Transitions",
-      "description": "Implement fluid, native-feeling page and state transitions using CSS View Transitions API, React 19 ViewTransition, Next.js App Router transitions, and shared element morphing without degrading Core Web Vitals. Use when adding route animations, shared element transitions, or layout morphs.",
+      "description": "Build smooth CSS View Transitions API, React 19 ViewTransition, and App Router shared-element morphs without hurting CWV. Use when adding route animations.",
       "tags": [
         "frontend",
         "pack"
@@ -228,7 +228,7 @@
     {
       "id": "implement-webmcp",
       "name": "Implement Webmcp",
-      "description": "Exposes browser context, DOM state, and client-side actions to AI agents via WebMCP. Use when enabling in-browser AI agent interactions, DOM context sharing, or client-side action execution.",
+      "description": "Mount navigator.modelContext WebMCP providers with allowlists, strict inputSchema, HttpOnly isolation, and HITL gates. Use when exposing client UI actions.",
       "tags": [
         "frontend",
         "pack"
@@ -250,7 +250,7 @@
     {
       "id": "integrate-api-client",
       "name": "Integrate Api Client",
-      "description": "Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handling, and state-management patterns. Use when a UI needs to read or mutate backend data.",
+      "description": "Connect frontend views to backend APIs using repo fetch, caching, auth headers, and error-state patterns. Use when wiring UI data fetching; not API endpoints.",
       "tags": [
         "frontend",
         "pack"
@@ -294,7 +294,7 @@
     {
       "id": "motion-performance-engineering",
       "name": "Motion Performance Engineering",
-      "description": "Use when engineering 60fps/120fps hardware-accelerated animations, restricting transitions to composite-only properties, calibrating spring physics, and enforcing prefers-reduced-motion accessibility guards.",
+      "description": "Use when tuning 60/120fps composite-only animations, spring physics, and prefers-reduced-motion guards; not route view-transitions.",
       "tags": [
         "frontend",
         "pack"
@@ -316,7 +316,7 @@
     {
       "id": "navigate-service",
       "name": "Navigate Service",
-      "description": "Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session.",
+      "description": "Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orienting in a service before edits; not full release audits.",
       "tags": [
         "devops",
         "pack"
@@ -338,7 +338,7 @@
     {
       "id": "setup-design-system",
       "name": "Setup Design System",
-      "description": "Configure a scalable design system, styling framework, and component architecture for a frontend project. Use when initializing a new project, migrating to a unified CSS strategy, or setting up a component library (e.g., Tailwind, Storybook, Radix).",
+      "description": "Initialize or migrate a project design system, CSS strategy, Tailwind config, and Storybook/Radix setup. Use when bootstrapping styling; not single components.",
       "tags": [
         "frontend",
         "pack"
@@ -360,7 +360,7 @@
     {
       "id": "setup-visual-regression",
       "name": "Setup Visual Regression",
-      "description": "Configure automated visual diffing for UI components and pages. Use when establishing pixel-level regression testing, cross-browser snapshot baselines, or CI visual gates.",
+      "description": "Configure pixel visual diffing, cross-browser snapshot baselines, and CI gates. Use when setting up visual regression tests; not interactive stress benches.",
       "tags": [
         "frontend",
         "pack"
@@ -382,7 +382,7 @@
     {
       "id": "systematic-debugging",
       "name": "Systematic Debugging",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions.",
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts.",
       "tags": [
         "foundation",
         "pack"
@@ -404,7 +404,7 @@
     {
       "id": "refactor-legacy-code",
       "name": "Refactor Legacy Code",
-      "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly.",
+      "description": "Refactor monoliths with Strangler Fig seams, characterization tests, YAGNI diffs, and DI without behavior changes. Use when splitting legacy code.",
       "tags": [
         "foundation",
         "pack"

@@ -1,6 +1,6 @@
 ---
 name: agent-a2a-protocol
-description: Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progress) and Antigravity handoffs. Use when integrating multi-agent systems or structured agent-to-agent endpoints.
+description: Implement A2A 1.0 (Agent Card, JSON-RPC invoke/stream, tasks/get/cancel, SSE) and handoffs. Use when building A2A endpoints; not single-task delegation.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

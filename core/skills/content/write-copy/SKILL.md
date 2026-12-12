@@ -1,6 +1,6 @@
 ---
 name: write-copy
-description: Write high-conversion direct-response landing pages, email sequences, and CTAs using AIDA, PAS, BAB, and authentic voice rules. Use when drafting marketing conversion copy without AI slop or dark patterns.
+description: Write direct-response landing pages, emails, and CTAs using AIDA, PAS, BAB, and anti-slop voice rules. Use when drafting sales copy; not editorial articles.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

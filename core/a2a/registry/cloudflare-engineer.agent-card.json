@@ -4,7 +4,7 @@
   "name": "cloudflare-engineer",
   "description": "own Cloudflare edge delivery — Wrangler v4, **Workers + Static Assets** (sole greenfield target; legacy Pages maintenance-only), runtime bindings, DNS/cache/Turnstile configuration, and edge incident recovery — so application teams ship safely on Cloudflare without platform guesswork. In 2025–2026, this extends to governing Workers AI inference at the edge via the unified **Cloudflare AI Gateway** control plane (`env.AI.run(..., { gateway: { id: 'default' } })`), routing agentic requests safely across LLM and tool-call boundaries, managing **Cloudflare Containers** and **Sandbox SDK 1.0** (`this.ctx.container`, filesystem snapshots), injecting RFC 8288 Agent Discovery headers at the edge layer, and enforcing security boundaries for AI-augmented edge workloads. In 2026-12, this further extends to **MCP 2026-07-28 stateless protocol compliance** (`createMcpHandler`, `server/discover`, `_meta[\"io.modelcontextprotocol/protocolVersion\"]`, CIMD OAuth), **token budgeting & provider failover** at the edge, **Durable Workflows** (Cloudflare Workflows) deployment with in-flight execution compatibility, **Worker Previews** (`npx wrangler preview`), and **AI evaluation gates** in CI/CD before edge deploy.",
   "url": "pack://agent-skills/core/roles/cloudflare-engineer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "wrangler",
       "name": "Wrangler",
-      "description": "Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues, Workflows, Secrets). Use when managing Worker projects, types, or deploys.",
+      "description": "Configure wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues), run wrangler types, and deploy canary Workers + Static Assets. Use when operating Wrangler.",
       "tags": [
         "platform",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "durable-objects",
       "name": "Durable Objects",
-      "description": "Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, WebSockets, and constructor locking. Use when building single-writer coordination atoms on Workers.",
+      "description": "Design single-writer Cloudflare Durable Objects using SQLite transactionSync, getByName routing, alarms, and WebSockets. Use when coordinating edge state.",
       "tags": [
         "platform",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "agents-sdk",
       "name": "Agents Sdk",
-      "description": "Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC, WebSocket hibernation, fibers, and webhooks. Use when authoring persistent edge AI agents.",
+      "description": "Build stateful Cloudflare Agents SDK workflows on Durable Objects SQLite with @callable RPC, hibernation, and fibers. Use when building edge AI agents.",
       "tags": [
         "platform",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "turnstile-spin",
       "name": "Turnstile Spin",
-      "description": "Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, token replay defense, and scoped CSP headers. Use when protecting forms across HTML, Next.js, Astro, or Hugo.",
+      "description": "Integrate Cloudflare Turnstile bot protection with Worker /siteverify, replay defense, and scoped CSP. Use when protecting web forms.",
       "tags": [
         "platform",
         "pack"
@@ -114,7 +114,7 @@
     {
       "id": "workers-best-practices",
       "name": "Workers Best Practices",
-      "description": "Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), pinned compatibility dates, and secrets hygiene. Use when hardening Worker code for production.",
+      "description": "Review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), and secrets. Use when hardening Worker runtime code.",
       "tags": [
         "platform",
         "pack"
@@ -135,7 +135,7 @@
     {
       "id": "sandbox-sdk",
       "name": "Sandbox Sdk",
-      "description": "Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and filesystem quotas. Use when executing user or LLM scripts on the edge.",
+      "description": "Execute untrusted LLM Python/code inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and memory quotas. Use when sandboxing untrusted code.",
       "tags": [
         "platform",
         "pack"
@@ -156,7 +156,7 @@
     {
       "id": "cloudflare-email-service",
       "name": "Cloudflare Email Service",
-      "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability, Agents SDK triggers, and Wrangler bindings. Use when integrating email sending or routing.",
+      "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC, Agents triggers, and bindings. Use when wiring edge email.",
       "tags": [
         "platform",
         "pack"
@@ -177,7 +177,7 @@
     {
       "id": "debug-workers-edge",
       "name": "Debug Workers Edge",
-      "description": "Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy failures, DNS/cache issues, and context loss. Use when symptoms appear after deploy or only on Cloudflare runtime, not in local dev alone.",
+      "description": "Diagnose post-deploy Cloudflare Workers/Pages 5xx, binding errors, DNS/cache, and isolate bugs. Use when debugging edge failures; not wrangler configs.",
       "tags": [
         "platform",
         "pack"
@@ -198,7 +198,7 @@
     {
       "id": "web-perf",
       "name": "Web Perf",
-      "description": "Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring LCP 4-part waterfalls, INP, LoAF scripts, and CLS. Use when debugging slow loads or CWV regressions.",
+      "description": "Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX (LCP, INP, LoAF, CLS). Use when debugging slow UX; not Lighthouse CI gates.",
       "tags": [
         "platform",
         "pack"
@@ -219,7 +219,7 @@
     {
       "id": "configure-mcp",
       "name": "Configure Mcp",
-      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.",
+      "description": "Configure MCP service presence: Server Card discovery, WebMCP providers, and host routing. Use when registering MCP servers; not authoring browser actions.",
       "tags": [
         "agent",
         "pack"

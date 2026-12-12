@@ -4,7 +4,7 @@
   "name": "product-owner",
   "description": "maximize product increment value by owning the Product Backlog, Sprint Goal, Definition of Ready/Done, vertical story slicing, probabilistic AI acceptance sign-off, graceful degradation verification, and Sprint Review value acceptance — acting as the execution bridge between outward Product Strategy and Scrum/agentic delivery.",
   "url": "pack://agent-skills/core/roles/product-owner.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "manage-product-backlog",
       "name": "Manage Product Backlog",
-      "description": "Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slicing, Evals Triad acceptance, and 70/30 debt allocation. Use when grooming sprints or accepting AI stories.",
+      "description": "Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing, Evals Triad, and 70/30 debt split. Use when grooming sprints; not roadmap scoring.",
       "tags": [
         "pack",
         "pack"
@@ -52,7 +52,7 @@
     {
       "id": "build-story-map",
       "name": "Build Story Map",
-      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json.",
+      "description": "Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency floats into feature-ticket.json. Use when mapping MVP releases; not RICE scoring.",
       "tags": [
         "pack",
         "pack"

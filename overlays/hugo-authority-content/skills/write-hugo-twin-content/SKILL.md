@@ -1,6 +1,6 @@
 ---
 name: write-hugo-twin-content
-description: Draft or update Hugo Markdown for the authority blog or the learn notes site. Use when creating or editing content under Hugo twin content roots (paths relative to workspace root), including posts, series, radar entries, or learn docs.
+description: Draft or update Hugo Markdown for authority-blog or learn twin roots (posts, series, radar, docs). Use when writing Hugo twin content; not HVAC Astro posts.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

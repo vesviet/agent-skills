@@ -1,6 +1,6 @@
 ---
 name: abstract-input-actions
-description: Abstracts hardware-agnostic input action mappings, chorded and buffered inputs, radial analog deadzones, runtime rebindable bindings, and multi-device hot-swap handling. Use when building input managers, controller support, keybinding menus, or accessibility input remapping.
+description: Abstract hardware-agnostic input actions, chorded/buffered inputs, radial deadzones, rebinding, and hot-swap. Use when building game controls.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

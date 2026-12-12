@@ -1,6 +1,6 @@
 ---
 name: deploy-mmo-infrastructure
-description: Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure.
+description: Manage Residential/4G proxy pools, health probes, and anti-detect browser warmup state machines. Use when provisioning MMO proxy infra; not scraping scripts.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

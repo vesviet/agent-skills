@@ -1,6 +1,6 @@
 ---
 name: deploy-depin-fleet
-description: Containerize and run DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet auth, WebSocket telemetry, and uptime tracking. Use when scaling residential proxyware fleets safely.
+description: Containerize DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with wallet auth and telemetry. Use when running DePIN node fleets; not ad-proxy warmups.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

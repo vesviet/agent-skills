@@ -1,6 +1,6 @@
 ---
 name: agent-delegation
-description: Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against schemas, and triage failures. Use when work crosses role boundaries or benefits from isolated worker context.
+description: Delegate sub-tasks via A2A contracts, validate artifacts, and triage failures. Use when handing work across specialist roles; not full DAG orchestration.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

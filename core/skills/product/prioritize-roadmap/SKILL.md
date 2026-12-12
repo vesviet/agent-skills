@@ -1,6 +1,6 @@
 ---
 name: prioritize-roadmap
-description: Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted decision matrices, capacity timeboxing, and Kill-Early triggers. Use when prioritizing bets or build/buy.
+description: Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte Carlo P85, and Kill-Early triggers. Use when ranking bets; not grooming sprint tasks.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

@@ -1,6 +1,6 @@
 ---
 name: implement-save-persistence
-description: Implements monotonic save schemas, version migration pipelines, cryptographic integrity checksums, binary and JSON serialization, and cross-platform cloud saves. Use when building game save systems, profile persistence, autosave checkpoints, or Steam Cloud synchronization.
+description: Build monotonic game save schemas, version migrations, checksums, binary/JSON serialization, and cloud saves. Use when implementing save/load persistence.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

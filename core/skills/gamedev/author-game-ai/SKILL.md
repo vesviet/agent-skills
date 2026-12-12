@@ -1,6 +1,6 @@
 ---
 name: author-game-ai
-description: Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, local steering, and time-sliced NavMesh/A* budgets. Use when implementing NPC tactics, crowds, or pathfinding.
+description: Architect game NPC AI using Behavior Trees, blackboards, Utility curves, steering, and time-sliced NavMesh/A*. Use when coding NPC tactics or pathfinding.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

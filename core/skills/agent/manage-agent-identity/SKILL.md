@@ -1,6 +1,6 @@
 ---
 name: manage-agent-identity
-description: Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions.
+description: Govern AI Non-Human Identities (NHI) with scoped JIT credentials, baselines, rotation, and offboarding. Use when managing agent identities; not user OAuth.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

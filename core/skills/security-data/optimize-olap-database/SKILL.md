@@ -1,6 +1,6 @@
 ---
 name: optimize-olap-database
-description: Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 partition governance, MinMax skipping, micro-batch buffering, and EXPLAIN profiling. Use when tuning OLAP performance.
+description: Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and EXPLAIN. Use when optimizing OLAP; not PostgreSQL OLTP.
 version: 2.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests]
 ---

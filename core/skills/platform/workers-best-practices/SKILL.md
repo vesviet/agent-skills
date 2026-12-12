@@ -1,6 +1,6 @@
 ---
 name: workers-best-practices
-description: Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), pinned compatibility dates, and secrets hygiene. Use when hardening Worker code for production.
+description: Review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), and secrets. Use when hardening Worker runtime code.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter, run_build, execute_command]
 ---

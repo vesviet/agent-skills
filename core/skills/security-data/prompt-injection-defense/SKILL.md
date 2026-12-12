@@ -1,6 +1,6 @@
 ---
 name: prompt-injection-defense
-description: Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing bounded tool execution, enforcing structural delimiter isolation, and verifying canary token integrity.
+description: Use when hardening AI agents against prompt injection via bounded tools, delimiter isolation, and canary integrity checks; not adversarial red-teaming.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter']
 ---

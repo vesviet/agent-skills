@@ -1,6 +1,6 @@
 ---
 name: configure-llms-txt
-description: Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent discovery links. Use when exposing machine-readable docs for AI agents or dual-audience documentation.
+description: Create and validate root llms.txt and llms-full.txt manifests per llmstxt.org with agent discovery links. Use when publishing AI-readable site docs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'fetch']
 ---

@@ -1,6 +1,6 @@
 ---
 name: debug-3d-scene
-description: Debug Three.js, React Three Fiber, WebGL, and WebGPU scenes by tracing scene graphs, transforms, raycasting, decals, shaders, and VRAM disposal. Use when fixing 3D render, clipping, or leak bugs.
+description: Debug Three.js/R3F WebGL and WebGPU scenes via scene graphs, raycasting, decals, shaders, and VRAM disposal. Use when fixing 3D bugs; not new scenes.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_dev_server', 'run_tests']
 ---

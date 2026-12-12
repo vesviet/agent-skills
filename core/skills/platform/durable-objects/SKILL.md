@@ -1,6 +1,6 @@
 ---
 name: durable-objects
-description: Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, WebSockets, and constructor locking. Use when building single-writer coordination atoms on Workers.
+description: Design single-writer Cloudflare Durable Objects using SQLite transactionSync, getByName routing, alarms, and WebSockets. Use when coordinating edge state.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

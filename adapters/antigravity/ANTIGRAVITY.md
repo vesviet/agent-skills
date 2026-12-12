@@ -2,27 +2,27 @@
 
 Adapter specification for running **Google Antigravity IDE v2.5.5+** with the agent-skills engineering pack.
 
-> **Master Discovery**: **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **25 Workflows** | **63 Data Contract Schemas**  
+> **Master Discovery**: **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **29 Workflows** | **63 Data Contract Schemas**  
 > **Antigravity Registry**: [`adapters/antigravity/role-skill-index.json`](role-skill-index.json) | **Master Index**: [`../../INDEX.md`](../../INDEX.md)
 
 ## Quick Start
 
 ```bash
-mkdir -p .antigravity
-cp adapters/antigravity/rules.template.md .antigravity/rules.md
-cp adapters/antigravity/a2a-config.template.yaml .antigravity/a2a-config.yaml
+python core/scripts/sync-antigravity-plugin.py --preset core-10
+python core/scripts/sync-antigravity-plugin.py --export-workspace-agents . --preset core-10
+agy plugin list --json
 python3 core/scripts/generate-a2a-registry.py
 ```
 
-Assign roles via `@<role-name>` (e.g., `Act as @backend-developer`).
+Assign roles via `@<role-name>` (e.g., `Act as @backend-developer`) or run skills as `/<skill-name>`.
 
 ## Antigravity Platform Features (v2.5.5+)
 
 | Feature | Usage |
 |---------|-------|
 | `inheritCustomizations` | Agent frontmatter flag to reuse skills, rules, and subagents from another agent |
-| Plugin packaging | Deploy skills, rules, subagents, and MCP servers together via `plugin.json` + `rules.json` |
-| Rules hierarchy | `~/.gemini/GEMINI.md` (global defaults) overridden by workspace `.antigravity/rules.md` (12,000 char limit per file) |
+| Plugin & Workspace sync | Install globally (`~/.gemini/config/plugins/`) or `.agents/skills/` for Git & Remote Agents |
+| Rules hierarchy | `~/.gemini/config/` & `GEMINI.md` overridden by workspace `.agents/rules/` (`AGENTS.md`) |
 
 ## Mandatory Behavior
 
@@ -57,6 +57,19 @@ $$S_{\text{match}}(Q, S) = 0.45 \cdot \text{BM25}(Q, S_{\text{desc}}) + 0.55 \cd
 3. **Threshold Gate**: Select top candidates ($k \le 3$) when $\max(S_{\text{match}}) \ge 0.72$; escalate to human clarification when $< 0.72$.
 4. **AST02 Integrity Verification**: Recompute SHA-256 of target `SKILL.md` and confirm exact match against `digest` in `INDEX_TIER1.json`.
 5. **Tier 2 Injection & Eviction**: Inject verified `SKILL.md` into Layer 4 for execution, then evict on subtask completion while emitting `a2a-artifact.json`.
+
+## Runtime Limits, Surfaces & Remote Agents
+
+Official Antigravity Skills specification (`antigravity.google/docs/skills/`) runtime limits and surface conventions:
+
+| Surface / Constraint | Threshold | Behavior & Pack Mitigation |
+|---|---|---|
+| Per-read file ceiling | `800` lines / `45 KiB` (`46,080` bytes) | Single-pass reads stop at `800` lines / `46,080` bytes; pack enforces `< 200` lines & `< 20,000` bytes (`MAX_SKILL_BYTES`). |
+| Preloaded body truncation | `24 KB` (`24,000` bytes) | Inline preloaded `SKILL.md` truncates from bottom past `24,000` bytes; pack keeps every skill `< 20,000` bytes. |
+| Shared customization budget | `20,000` tokens total | Active skills + custom subagents + workflows + MCP tools share `20,000` tokens; largest items evict to name-only first. Pack enforces `<= 160`-char `description` + `--preset` / `--pack` scoping. |
+| Trigger boundaries | Third-person + negative triggers | Add `"Use when ...; not <lookalike>"` within `160` chars to prevent sibling over-triggering. |
+| Reference & script layout | `references/` depth `1`; `--help` scripts | Keep `references/` one level deep; instruct agents to run `--help` on `scripts/` rather than reading full script source. |
+| Surfaces & Remote Agents | App, CLI, IDE, Web Remote Agents | Local plugins (`~/.gemini/config/plugins/`) are local-only; commit or export `.agents/skills/` (backward-compatible `.agent/skills/`) via `--export-workspace-agents` for GitHub Remote Agents. CLI auto-maps `/<skill-name>` and refreshes via `/skills reload` or `agy plugin install`.
 
 ## A2A Config & Wire Methods
 

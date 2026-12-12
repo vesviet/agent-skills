@@ -1,6 +1,6 @@
 ---
 name: add-api-endpoint
-description: Add or modify a service endpoint by updating the local API contract, boundary validation, handler flow, and downstream wiring. Use when creating or evolving HTTP, RPC, or similar service entrypoints.
+description: Add or evolve an HTTP/RPC service endpoint with contract updates, boundary validation, and handler wiring. Use when changing API entrypoints; not client SDKs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

@@ -1,6 +1,6 @@
 ---
 name: add-event-handler
-description: Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery guarantees per repo contracts. Use when extending event-driven messaging workflows safely.
+description: Add or update event publishers, consumers, Transactional Outbox flows, and deduplication. Use when building async event messaging; not HTTP/RPC endpoints.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 ---

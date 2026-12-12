@@ -1,6 +1,6 @@
 ---
 name: manage-vietnam-accounting
-description: Prepare and review Vietnam accounting controls, Vas/IFRS workpapers, reconciliations, e-invoice checks, and period-close evidence without external filings. Use when auditing Vietnam accounting workflows.
+description: Audit Vietnam VAS/IFRS accounting controls, reconciliations, e-invoices, and period-close evidence offline. Use when reviewing VN accounting workpapers.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

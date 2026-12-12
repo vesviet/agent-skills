@@ -1,6 +1,6 @@
 ---
 name: create-exercises
-description: Design educational assignments, practice tests, and quizzes following designated curriculum matrices, Webb's DOK 1-4, and cognitive models. Use when generating exercises, mock exams, or exam preparation materials for specific learning objectives.
+description: Design curriculum-aligned assignments, practice tests, and quizzes using Webb's DOK 1-4. Use when generating learner exercises; not grading or study schedules.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

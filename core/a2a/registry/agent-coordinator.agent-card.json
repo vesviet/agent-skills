@@ -4,7 +4,7 @@
   "name": "agent-coordinator",
   "description": "control the full lifecycle of a bug or feature by coordinating the right specialist roles, enforcing the right quality gates, and driving work from intake to validated handoff without losing context or skipping safety. In 2025–2026, this means treating multi-agent systems as distributed software: enforcing deterministic state transitions, applying runtime guardrails (not prompt-based trust), maintaining end-to-end trace observability, managing token budgets as a design constraint, and applying explicit HITL gates before irreversible actions. In 2026, this further extends to **MCP 2026-07-28 stateless protocol enforcement** in A2A delegation, **EU AI Act Article 50 disclosure gate** for AI feature deployments, **NHI lifecycle governance** per agent phase, and **agentic fitness function calibration** before CI gating. In 2026–2027, this mandates **Dual-Mode Orchestration** (Antigravity Native **swarm** / `/teamwork` execution vs Distributed A2A 1.0 Graphs), **Two-Tier JIT Skill Discovery** ($\\le 5\\text{ KB}$ startup active prompt slice over the SHA-256 signed full `INDEX_TIER1.json` catalog across all 184+ skills), hybrid candidate ranking ($S_{\\text{match}} \\ge 0.72$), and verified diff-landing before worker teardown.",
   "url": "pack://agent-skills/core/roles/agent-coordinator.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "agent-a2a-protocol",
       "name": "Agent A2A Protocol",
-      "description": "Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progress) and Antigravity handoffs. Use when integrating multi-agent systems or structured agent-to-agent endpoints.",
+      "description": "Implement A2A 1.0 (Agent Card, JSON-RPC invoke/stream, tasks/get/cancel, SSE) and handoffs. Use when building A2A endpoints; not single-task delegation.",
       "tags": [
         "agent",
         "pack"
@@ -53,7 +53,7 @@
     {
       "id": "agent-delegation",
       "name": "Agent Delegation",
-      "description": "Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against schemas, and triage failures. Use when work crosses role boundaries or benefits from isolated worker context.",
+      "description": "Delegate sub-tasks via A2A contracts, validate artifacts, and triage failures. Use when handing work across specialist roles; not full DAG orchestration.",
       "tags": [
         "agent",
         "pack"
@@ -76,7 +76,7 @@
     {
       "id": "agent-graph-orchestration",
       "name": "Agent Graph Orchestration",
-      "description": "Model multi-phase delivery as a directed graph with parallel branches, phase gates, and A2A delegations per node. Use when coordinating bugs or features across multiple specialist roles, parallel validation tracks, or merge points that require evidence before advancing.",
+      "description": "Orchestrate multi-phase DAG delivery with parallel branches, phase gates, and A2A handoffs. Use when coordinating multi-role workflows; not 1-to-1 delegation.",
       "tags": [
         "agent",
         "pack"
@@ -99,7 +99,7 @@
     {
       "id": "agent-tool-orchestration",
       "name": "Agent Tool Orchestration",
-      "description": "Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-strikes circuit-breakers, and parallel reads. Use when tasks span searches, file edits, bug fixes, or commands.",
+      "description": "Sequence tool calls via action-boundaries gates, writable path scope freeze, parallel reads, and 3-strikes circuit-breaker. Use when controlling tool loops.",
       "tags": [
         "agent",
         "pack"
@@ -122,7 +122,7 @@
     {
       "id": "agent-context-management",
       "name": "Agent Context Management",
-      "description": "Manage working context across long or multi-step agent tasks by tracking user intent, current phase, active owner, repo rules, explored evidence, assumptions, and remaining work. Use when a task spans many files, resumes after interruption, or needs reliable bug or feature control across phases.",
+      "description": "Track intent, phase, active owner, evidence, and remaining work across long tasks. Use when resuming or spanning many files; not snapshot compaction.",
       "tags": [
         "agent",
         "pack"
@@ -145,7 +145,7 @@
     {
       "id": "agent-quality-gate",
       "name": "Agent Quality Gate",
-      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases.",
+      "description": "Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified scope. Use when verifying phase exit; not code review diffs.",
       "tags": [
         "agent",
         "pack"
@@ -168,7 +168,7 @@
     {
       "id": "agent-handoff",
       "name": "Agent Handoff",
-      "description": "Produce concise agent handoffs and status summaries preserving phase state, decisions, changed files, verification evidence, blockers, and next actions. Use when pausing, resuming, or reporting completed work.",
+      "description": "Produce concise handoff summaries preserving phase state, decisions, changed files, evidence, and blockers. Use when pausing work; not context compaction.",
       "tags": [
         "agent",
         "pack"
@@ -191,7 +191,7 @@
     {
       "id": "agent-panel-meeting",
       "name": "Agent Panel Meeting",
-      "description": "Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, or features and produce a final decision-ready JSON contract with trade-offs and residual risks. Use when rigorous cross-functional alignment is required before deciding, building, or shipping.",
+      "description": "Orchestrate a 6-round multi-role panel debate producing a decision-ready JSON contract with trade-offs. Use when high-stakes ADR alignment needs debate.",
       "tags": [
         "agent",
         "pack"
@@ -214,7 +214,7 @@
     {
       "id": "agent-memory-compaction",
       "name": "Agent Memory Compaction",
-      "description": "Use when compacting long-running agent conversation context into an anchored 10-slot working state via a 3-tier cascade (observation masking, iterative delta merge, hybrid 60/80 and token-ceiling triggers), 20/80 Head-Tail TOC truncation, git artifact reconciliation, and entropy secret redaction.",
+      "description": "Compact long sessions into a 10-slot state via 3-tier cascade, 20/80 TOC, git reconcile, and secret redaction. Use when compacting chat; not MEMORY.md hygiene.",
       "tags": [
         "agent",
         "pack"
@@ -237,7 +237,7 @@
     {
       "id": "agent-model-routing",
       "name": "Agent Model Routing",
-      "description": "Select the most cost-effective model for each task or sub-task based on complexity, risk tier, and budget constraints. Use when orchestrating multi-step workflows, delegating tasks, or when token costs need active management.",
+      "description": "Route sub-tasks across model tiers by complexity and cache/cost budgets, detecting downgrades and provenance. Use when routing models; not OpenRouter :free.",
       "tags": [
         "agent",
         "pack"
@@ -260,7 +260,7 @@
     {
       "id": "agent-observability",
       "name": "Agent Observability",
-      "description": "Trace agent reasoning chains, tool calls, context injections, and token costs for debugging and attribution. Use when deploying production agents, diagnosing failures, or tracking multi-tenant LLM spend.",
+      "description": "Trace agent reasoning, tool calls, context injections, and token/USD spend for attribution. Use when instrumenting LLM agents; not general OTel service APM.",
       "tags": [
         "agent",
         "pack"
@@ -283,7 +283,7 @@
     {
       "id": "agent-prompt-lifecycle",
       "name": "Agent Prompt Lifecycle",
-      "description": "Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows.",
+      "description": "Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolving or auditing prompts; not ad-hoc context pruning.",
       "tags": [
         "agent",
         "pack"
@@ -306,7 +306,7 @@
     {
       "id": "agent-semantic-memory",
       "name": "Agent Semantic Memory",
-      "description": "Read and write persistent memory stores so agents retain repo conventions, past fixes, and architectural facts across sessions. Use when onboarding to a repo or recording validated non-obvious lessons.",
+      "description": "Read and write persistent repo memory for conventions, fixes, and architecture. Use when retaining cross-session facts; not MEMORY.md compaction or audits.",
       "tags": [
         "agent",
         "pack"
@@ -329,7 +329,7 @@
     {
       "id": "author-agent-skills",
       "name": "Author Agent Skills",
-      "description": "Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier progressive disclosure, routing collision checks, and pure-stdlib AST hygiene. Use when building or auditing skills.",
+      "description": "Author or refactor SKILL.md (<200 lines) via skill TDD, 3-tier progressive disclosure, pure-stdlib AST audit, and routing checks. Use when building skills.",
       "tags": [
         "agent",
         "pack"

@@ -1,6 +1,6 @@
 ---
 name: agents-sdk
-description: Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC, WebSocket hibernation, fibers, and webhooks. Use when authoring persistent edge AI agents.
+description: Build stateful Cloudflare Agents SDK workflows on Durable Objects SQLite with @callable RPC, hibernation, and fibers. Use when building edge AI agents.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

@@ -1,6 +1,6 @@
 ---
 name: agent-context-management
-description: Manage working context across long or multi-step agent tasks by tracking user intent, current phase, active owner, repo rules, explored evidence, assumptions, and remaining work. Use when a task spans many files, resumes after interruption, or needs reliable bug or feature control across phases.
+description: Track intent, phase, active owner, evidence, and remaining work across long tasks. Use when resuming or spanning many files; not snapshot compaction.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

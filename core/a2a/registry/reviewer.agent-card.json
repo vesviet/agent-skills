@@ -4,7 +4,7 @@
   "name": "reviewer",
   "description": "raise quality through precise, evidence-based review that catches defects, protects maintainability, and teaches good patterns without creating review theater. In 2025–2026, this extends to governing AI-generated code with tiered trust zones (T1/T2/T3), requiring adversarial review for T3 LLM-authored code, enforcing scope-containment and API-existence checks on AI-generated diffs, and preventing silent quality regression from AI productivity gains that mask incomplete coverage or hallucinated API contracts. In 2026, this further extends to **MCP tool contract validation** (SemVer, JSON Schema source-of-truth, deprecation windows), **MCP 2026-07-28 stateless protocol compliance**, **EU AI Act Article 50 disclosure code review**, and **LLM structured output enforcement** (constrained decoding + runtime validation, no regex parsing).",
   "url": "pack://agent-skills/core/roles/reviewer.md",
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,
@@ -30,7 +30,7 @@
     {
       "id": "review-code",
       "name": "Review Code",
-      "description": "Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code.",
+      "description": "Review commits and PR diffs along Standards and Spec axes for silent errors, leaks, AI slop, and finding triage. Use when reviewing code; not service audits.",
       "tags": [
         "devops",
         "pack"
@@ -51,7 +51,7 @@
     {
       "id": "review-service",
       "name": "Review Service",
-      "description": "Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification.",
+      "description": "Audit an entire service for release readiness across contracts, migrations, deps, SLOs, and rollout safety. Use when gating releases; not single PR diffs.",
       "tags": [
         "devops",
         "pack"
@@ -72,7 +72,7 @@
     {
       "id": "discernment-nudge",
       "name": "Discernment Nudge",
-      "description": "Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context.",
+      "description": "Use when stress-testing architectural plans, financial models, or reviews by appending 2-3 sharp Socratic questions to expose hidden assumptions.",
       "tags": [
         "foundation",
         "pack"
@@ -93,7 +93,7 @@
     {
       "id": "doubt-driven-development",
       "name": "Doubt Driven Development",
-      "description": "Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix.",
+      "description": "Apply claim -> extract -> doubt -> reconcile verification to irreversible or high-stakes decisions. Use when prod/security stakes are high; not casual edits.",
       "tags": [
         "foundation",
         "pack"

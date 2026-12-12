@@ -1,6 +1,6 @@
 ---
 name: manage-scene-lifecycle
-description: Orchestrate scene hierarchies, asynchronous level streaming, additive scene loading, and resource disposal lifecycles. Use when managing scene transitions, additive loading, VRAM cleanup, or dependency injection across scenes.
+description: Orchestrate game scene hierarchies, async level streaming, additive loading, and VRAM disposal. Use when managing scene transitions; not 3D WebGL shaders.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

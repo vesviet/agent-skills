@@ -1,6 +1,6 @@
 ---
 name: configure-mcp
-description: Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures.
+description: "Configure MCP service presence: Server Card discovery, WebMCP providers, and host routing. Use when registering MCP servers; not authoring browser actions."
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 version: 1.0.0
 ---

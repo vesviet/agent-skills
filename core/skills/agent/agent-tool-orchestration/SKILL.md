@@ -1,6 +1,6 @@
 ---
 name: agent-tool-orchestration
-description: Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-strikes circuit-breakers, and parallel reads. Use when tasks span searches, file edits, bug fixes, or commands.
+description: Sequence tool calls via action-boundaries gates, writable path scope freeze, parallel reads, and 3-strikes circuit-breaker. Use when controlling tool loops.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

@@ -1,6 +1,6 @@
 ---
 name: deploy-aws-eks-workloads
-description: Deploy Amazon EKS workloads with EKS Auto Mode or Karpenter v1.x NodePools, EKS Pod Identity, VPC Lattice Gateway API routes, ADOT telemetry, ECR scanning, and ArgoCD GitOps. Use when shipping production EKS services.
+description: Deploy Amazon EKS apps with Auto Mode/Karpenter v1.x, Pod Identity, VPC Lattice, ADOT, ECR scans, and ArgoCD. Use when shipping EKS workloads; not base VPC IaC.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'execute_command']
 version: 1.0.0
 ---

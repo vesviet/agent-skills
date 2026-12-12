@@ -1,6 +1,6 @@
 ---
 name: plan-technical-delivery
-description: Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quality gates, impact radius, and rollout notes. Use when Technical Lead breaks down implementation work for developers, QA, and release.
+description: Turn ADRs and requirements into thin delivery slices with gates, impact radius, and rollout plans. Use when Tech Lead plans builds; not product discovery.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

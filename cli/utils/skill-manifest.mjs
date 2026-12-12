@@ -79,7 +79,7 @@ function readPackVersion(packPath) {
   if (existsSync(versionFile)) {
     return readFileSync(versionFile, "utf-8").trim();
   }
-  return "6.3.1";
+  return "6.3.2";
 }
 
 function readSkillEntry(skillPath, category, source) {

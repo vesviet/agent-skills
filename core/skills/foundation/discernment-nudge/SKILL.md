@@ -1,6 +1,6 @@
 ---
 name: discernment-nudge
-description: Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context.
+description: Use when stress-testing architectural plans, financial models, or reviews by appending 2-3 sharp Socratic questions to expose hidden assumptions.
 version: 1.0.0
 allowed-tools: [read_file, search_code, run_tests, run_linter]
 ---

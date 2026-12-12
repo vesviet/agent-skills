@@ -1,6 +1,6 @@
 ---
 name: repurpose-content
-description: Extract and format micro-content variants (social threads, newsletters, short video scripts) from a core long-form article or asset. Use when creating derivative content for omnichannel distribution.
+description: Extract micro-content variants (threads, newsletters, short scripts) from a core article. Use when adapting published assets; not new posts.
 version: 2.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 ---

@@ -1,6 +1,6 @@
 ---
 name: integrate-payment-gateway
-description: Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce application. Use when adding, replacing, or auditing a payment provider's checkout, refund, or webhook flow.
+description: Integrate or audit payment gateways (Stripe, VNPay, PayPal, Momo) for checkout, refunds, and webhooks. Use when wiring payment providers; not agent x402/MPP.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'fetch']
 ---

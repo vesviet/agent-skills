@@ -1,6 +1,6 @@
 ---
 name: turnstile-spin
-description: Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, token replay defense, and scoped CSP headers. Use when protecting forms across HTML, Next.js, Astro, or Hugo.
+description: Integrate Cloudflare Turnstile bot protection with Worker /siteverify, replay defense, and scoped CSP. Use when protecting web forms.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_tests', 'run_linter', 'run_build', 'wrangler_deploy', 'execute_command']
 ---

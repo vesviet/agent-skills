@@ -1,6 +1,6 @@
 ---
 name: automate-game-publishing
-description: Automate headless cross-platform game builds, Steamworks SteamPipe depot uploads, itch.io Butler CLI deployments, and web/mobile release packaging. Use when setting up CI/CD release pipelines, Steam/itch.io deployment scripts, or reproducible build artifacts.
+description: Automate headless cross-platform game builds, SteamPipe depot uploads, Butler CLI pushes, and release packaging. Use when shipping game build pipelines.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

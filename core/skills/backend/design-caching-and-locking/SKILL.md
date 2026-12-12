@@ -1,6 +1,6 @@
 ---
 name: design-caching-and-locking
-description: Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetch), and hot-key mitigation. Use when building locks, rate limiters, inventory holds, or session caches.
+description: Design Redis 7.4+ Lua fencing locks, singleflight/XFetch stampede defense, and hot-key caps. Use when building locks, rate limits, or session caches.
 version: 1.0.0
 allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_tests, run_linter]
 ---

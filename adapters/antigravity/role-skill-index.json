@@ -1,5 +1,5 @@
 {
-  "version": "6.3.1",
+  "version": "6.3.2",
   "protocol": "A2A 1.0 + Antigravity",
   "root": ".",
   "stats": {
@@ -3429,161 +3429,161 @@
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-a2a-protocol/SKILL.md",
-      "description": "Implement A2A 1.0 lifecycle (Agent Card, JSON-RPC invoke/stream, task get/list/cancel, SSE progress) and Antigravity handoffs. Use when integrating multi-agent systems or structured agent-to-agent endpoints."
+      "description": "Implement A2A 1.0 (Agent Card, JSON-RPC invoke/stream, tasks/get/cancel, SSE) and handoffs. Use when building A2A endpoints; not single-task delegation."
     },
     "agent-context-management": {
       "name": "agent-context-management",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-context-management/SKILL.md",
-      "description": "Manage working context across long or multi-step agent tasks by tracking user intent, current phase, active owner, repo rules, explored evidence, assumptions, and remaining work. Use when a task spans many files, resumes after interruption, or needs reliable bug or feature control across phases."
+      "description": "Track intent, phase, active owner, evidence, and remaining work across long tasks. Use when resuming or spanning many files; not snapshot compaction."
     },
     "agent-delegation": {
       "name": "agent-delegation",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-delegation/SKILL.md",
-      "description": "Delegate scoped sub-tasks via structured A2A task contracts, validate returned artifacts against schemas, and triage failures. Use when work crosses role boundaries or benefits from isolated worker context."
+      "description": "Delegate sub-tasks via A2A contracts, validate artifacts, and triage failures. Use when handing work across specialist roles; not full DAG orchestration."
     },
     "agent-graph-orchestration": {
       "name": "agent-graph-orchestration",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-graph-orchestration/SKILL.md",
-      "description": "Model multi-phase delivery as a directed graph with parallel branches, phase gates, and A2A delegations per node. Use when coordinating bugs or features across multiple specialist roles, parallel validation tracks, or merge points that require evidence before advancing."
+      "description": "Orchestrate multi-phase DAG delivery with parallel branches, phase gates, and A2A handoffs. Use when coordinating multi-role workflows; not 1-to-1 delegation."
     },
     "agent-handoff": {
       "name": "agent-handoff",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-handoff/SKILL.md",
-      "description": "Produce concise agent handoffs and status summaries preserving phase state, decisions, changed files, verification evidence, blockers, and next actions. Use when pausing, resuming, or reporting completed work."
+      "description": "Produce concise handoff summaries preserving phase state, decisions, changed files, evidence, and blockers. Use when pausing work; not context compaction."
     },
     "agent-memory-compaction": {
       "name": "agent-memory-compaction",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-memory-compaction/SKILL.md",
-      "description": "Use when compacting long-running agent conversation context into an anchored 10-slot working state via a 3-tier cascade (observation masking, iterative delta merge, hybrid 60/80 and token-ceiling triggers), 20/80 Head-Tail TOC truncation, git artifact reconciliation, and entropy secret redaction."
+      "description": "Compact long sessions into a 10-slot state via 3-tier cascade, 20/80 TOC, git reconcile, and secret redaction. Use when compacting chat; not MEMORY.md hygiene."
     },
     "agent-model-routing": {
       "name": "agent-model-routing",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-model-routing/SKILL.md",
-      "description": "Select the most cost-effective model for each task or sub-task based on complexity, risk tier, and budget constraints. Use when orchestrating multi-step workflows, delegating tasks, or when token costs need active management."
+      "description": "Route sub-tasks across model tiers by complexity and cache/cost budgets, detecting downgrades and provenance. Use when routing models; not OpenRouter :free."
     },
     "agent-observability": {
       "name": "agent-observability",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-observability/SKILL.md",
-      "description": "Trace agent reasoning chains, tool calls, context injections, and token costs for debugging and attribution. Use when deploying production agents, diagnosing failures, or tracking multi-tenant LLM spend."
+      "description": "Trace agent reasoning, tool calls, context injections, and token/USD spend for attribution. Use when instrumenting LLM agents; not general OTel service APM."
     },
     "agent-panel-meeting": {
       "name": "agent-panel-meeting",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-panel-meeting/SKILL.md",
-      "description": "Orchestrate a 6-round, multi-role cross-examination panel meeting to debate architecture, code, or features and produce a final decision-ready JSON contract with trade-offs and residual risks. Use when rigorous cross-functional alignment is required before deciding, building, or shipping."
+      "description": "Orchestrate a 6-round multi-role panel debate producing a decision-ready JSON contract with trade-offs. Use when high-stakes ADR alignment needs debate."
     },
     "agent-prompt-lifecycle": {
       "name": "agent-prompt-lifecycle",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-prompt-lifecycle/SKILL.md",
-      "description": "Manage prompt versioning, golden dataset evaluation, drift detection, and controlled rollout across environments. Use when creating, auditing, or promoting prompts in roles, skills, or workflows."
+      "description": "Manage prompt versioning, golden dataset evals, drift detection, and staged rollouts. Use when evolving or auditing prompts; not ad-hoc context pruning."
     },
     "agent-quality-gate": {
       "name": "agent-quality-gate",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-quality-gate/SKILL.md",
-      "description": "Run repository quality gates—validators, lint, tests, builds, Pact Broker matrix checks, OTel spans, and phase-exit evidence. Use when verifying completion, declaring Unverified scope, or advancing phases."
+      "description": "\"Run quality gates: validators, Pact Broker checks, OTel trace spans, T1-T3 evidence, and Unverified scope. Use when verifying phase exit; not code review diffs.\""
     },
     "agent-semantic-memory": {
       "name": "agent-semantic-memory",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-semantic-memory/SKILL.md",
-      "description": "Read and write persistent memory stores so agents retain repo conventions, past fixes, and architectural facts across sessions. Use when onboarding to a repo or recording validated non-obvious lessons."
+      "description": "Read and write persistent repo memory for conventions, fixes, and architecture. Use when retaining cross-session facts; not MEMORY.md compaction or audits."
     },
     "agent-tool-orchestration": {
       "name": "agent-tool-orchestration",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/agent-tool-orchestration/SKILL.md",
-      "description": "Sequence multi-step tool calls via action-boundaries policies, writable path scope freeze, 3-strikes circuit-breakers, and parallel reads. Use when tasks span searches, file edits, bug fixes, or commands."
+      "description": "Sequence tool calls via action-boundaries gates, writable path scope freeze, parallel reads, and 3-strikes circuit-breaker. Use when controlling tool loops."
     },
     "architect-mcp-server": {
       "name": "architect-mcp-server",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/architect-mcp-server/SKILL.md",
-      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, streamable HTTP/stdio transports, SEP-2567 state handles, and OAuth 2.1 RFC 8707 security. Use when designing or governing MCP servers."
+      "description": "Architect MCP servers, tool surfaces, Zod/Pydantic schemas, HTTP/stdio transports, and OAuth 2.1 RFC 8707. Use when designing MCP architecture; not scaffolding."
     },
     "author-agent-skills": {
       "name": "author-agent-skills",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/author-agent-skills/SKILL.md",
-      "description": "Author and refactor SKILL.md bundles under 200 lines using Red-Green-Refactor skill TDD, 3-tier progressive disclosure, routing collision checks, and pure-stdlib AST hygiene. Use when building or auditing skills."
+      "description": "Author or refactor SKILL.md (<200 lines) via skill TDD, 3-tier progressive disclosure, pure-stdlib AST audit, and routing checks. Use when building skills."
     },
     "configure-agent-commerce": {
       "name": "configure-agent-commerce",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/configure-agent-commerce/SKILL.md",
-      "description": "Implement agentic commerce protocols—x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 delegated purchase authorization. Use when adding agent-to-agent payments or commerce discovery to a web service."
+      "description": "\"Implement agentic commerce protocols: x402, Stripe MPP (HTTP 402), UCP, ACP, and AP2 purchase auth. Use when adding agent payment/commerce discovery.\""
     },
     "configure-agent-headers": {
       "name": "configure-agent-headers",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/configure-agent-headers/SKILL.md",
-      "description": "Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when declaring MCP, API catalog, OAuth metadata, or agent-skills discovery on Cloudflare Pages/Workers."
+      "description": "Expose well-known agent endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when configuring edge discovery headers; not llms.txt authoring."
     },
     "configure-agent-skills": {
       "name": "configure-agent-skills",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/configure-agent-skills/SKILL.md",
-      "description": "Generate and validate the agentskills.io manifest at /.well-known/agent-skills/index.json with SHA-256 digests. Use when registering or updating discoverable API skills for automated agent orchestrators."
+      "description": "Generate and validate /.well-known/agent-skills/index.json manifests with SHA-256 digests. Use when publishing web skill discovery; not editing SKILL.md."
     },
     "configure-mcp": {
       "name": "configure-mcp",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/configure-mcp/SKILL.md",
-      "description": "Configure full MCP service presence—Server Card discovery, WebMCP browser provider components, and host routing. Use when registering an MCP server, enabling client tools, or fixing MCP discovery failures."
+      "description": "\"Configure MCP service presence: Server Card discovery, WebMCP providers, and host routing. Use when registering MCP servers; not authoring browser actions.\""
     },
     "configure-oauth-metadata": {
       "name": "configure-oauth-metadata",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/configure-oauth-metadata/SKILL.md",
-      "description": "Configure OAuth 2.0/OIDC well-known discovery metadata (protected-resource, authorization-server, openid-configuration) with agent_auth blocks. Use when enabling WorkOS or agentic OAuth registration."
+      "description": "Configure OAuth 2.0/OIDC well-known metadata (protected-resource, authorization-server) with agent_auth. Use when setting up agentic OAuth discovery."
     },
     "debug-identity-provider": {
       "name": "debug-identity-provider",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/debug-identity-provider/SKILL.md",
-      "description": "Diagnose WorkOS Agentic Registration, isitagentready.com, and SSO scanner failures including DNS errors, agent_auth schemas, auth.md markers, and 530 errors. Use when OAuth or auth.md discovery checks fail."
+      "description": "Diagnose WorkOS SSO, DNS, agent_auth schema, and 530 scanner errors. Use when OAuth/OIDC discovery checks fail; not writing policy markdown."
     },
     "decompose-agentic-system": {
       "name": "decompose-agentic-system",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/decompose-agentic-system/SKILL.md",
-      "description": "Decompose large multi-agent architectures (100+ files, 50K+ tokens) with DAG trees, persistent planning-with-files, NHI tiers, and policy fitness functions. Use when preventing context rot or scoping swarm blasts."
+      "description": "Decompose 100+ file / 50K+ token agent systems using DAG trees, file plans, NHI tiers, and fitness functions. Use when preventing context rot across swarms."
     },
     "manage-agent-identity": {
       "name": "manage-agent-identity",
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/manage-agent-identity/SKILL.md",
-      "description": "Govern AI agent Non-Human Identities (NHI)—scoped JIT credential provisioning, behavioral baselines, rotation, and offboarding. Use when onboarding production agent roles or responding to anomalous sessions."
+      "description": "Govern AI Non-Human Identities (NHI) with scoped JIT credentials, baselines, rotation, and offboarding. Use when managing agent identities; not user OAuth."
     },
     "manage-api-catalog": {
       "name": "manage-api-catalog",
@@ -3597,63 +3597,63 @@
       "category": "agent",
       "type": "core",
       "file": "core/skills/agent/manage-auth-md/SKILL.md",
-      "description": "Use when creating, updating, or auditing the /auth.md file at the repository or domain root to ensure agentic registration discovery compliance with WorkOS and isitagentready.com standards."
+      "description": "Create, update, and audit root /auth.md for agentic registration discovery and isitagentready.com checks. Use when authoring /auth.md."
     },
     "deploy-vllm-inference": {
       "name": "deploy-vllm-inference",
       "category": "ai",
       "type": "core",
       "file": "core/skills/ai/deploy-vllm-inference/SKILL.md",
-      "description": "Deploy and tune vLLM V1 (v0.32+) LLM serving on Kubernetes with DRA, NVIDIA MIG slicing, dynamic chunked prefill, prefix caching, and KV offloading. Use when serving open-weight models like DeepSeek-V4 or Qwen3.8."
+      "description": "Deploy and tune vLLM V1 (v0.32+) on Kubernetes with DRA, MIG slicing, chunked prefill, and KV offloading. Use when serving open-weight LLMs."
     },
     "openrouter-task": {
       "name": "openrouter-task",
       "category": "ai",
       "type": "core",
       "file": "core/skills/ai/openrouter-task/SKILL.md",
-      "description": "Route lightweight coding, unit-test, and transform tasks to OpenRouter :free models via OPENROUTER_ENV_FILE while preserving Gemini quota. Use when offloading repetitive boilerplate cleanly."
+      "description": "Route lightweight boilerplate, unit-test, and transform tasks to OpenRouter :free models safely. Use when explicitly delegating to free OpenRouter."
     },
     "agent-evaluation": {
       "name": "agent-evaluation",
       "category": "ai-agent",
       "type": "core",
       "file": "core/skills/ai-agent/agent-evaluation/SKILL.md",
-      "description": "Use when constructing agent evaluation benchmark suites, defining deterministic/LLM-judge rubrics, running blind order-swapped A/B bakeoffs with planted controls and exact sign-test p-values, reporting pass^k reliability, or setting agent release gates."
+      "description": "Build eval suites with deterministic/LLM judges, reverse A/B judging bakeoffs, planted controls, sign-test p-values, and pass^k. Use when benchmarking."
     },
     "context-optimization": {
       "name": "context-optimization",
       "category": "ai-agent",
       "type": "core",
       "file": "core/skills/ai-agent/context-optimization/SKILL.md",
-      "description": "Use when optimizing LLM agent context windows, allocating token budgets, pruning semantic duplicates, scoring relevance density, and ordering context to mitigate lost-in-the-middle degradation."
+      "description": "Optimize LLM context windows via token budgets, pruning duplicates, relevance density, and ordering. Use when tuning prompt context; not session compaction."
     },
     "memory-hygiene": {
       "name": "memory-hygiene",
       "category": "ai-agent",
       "type": "core",
       "file": "core/skills/ai-agent/memory-hygiene/SKILL.md",
-      "description": "Use when auditing, compacting, and archiving persistent memory stores (MEMORY.md, AGENTS.md), verifying SSoT line refs, enforcing token budgets, and blocking OWASP ASI06 memory poisoning."
+      "description": "Use when auditing, compacting, and archiving MEMORY.md/AGENTS.md stores, checking SSoT line refs, token budgets, and ASI06 poisoning; not chat compaction."
     },
     "add-api-endpoint": {
       "name": "add-api-endpoint",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/add-api-endpoint/SKILL.md",
-      "description": "Add or modify a service endpoint by updating the local API contract, boundary validation, handler flow, and downstream wiring. Use when creating or evolving HTTP, RPC, or similar service entrypoints."
+      "description": "Add or evolve an HTTP/RPC service endpoint with contract updates, boundary validation, and handler wiring. Use when changing API entrypoints; not client SDKs."
     },
     "add-event-handler": {
       "name": "add-event-handler",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/add-event-handler/SKILL.md",
-      "description": "Add or update event publishers, consumers, Transactional Outbox flows, deduplication, and delivery guarantees per repo contracts. Use when extending event-driven messaging workflows safely."
+      "description": "Add or update event publishers, consumers, Transactional Outbox flows, and deduplication. Use when building async event messaging; not HTTP/RPC endpoints."
     },
     "add-service-client": {
       "name": "add-service-client",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/add-service-client/SKILL.md",
-      "description": "Add or modify a service-to-service client or downstream integration by following the repo's transport, timeout, retry, auth, and error-mapping patterns. Use when one service needs to call another system."
+      "description": "Add or update service-to-service HTTP/RPC clients with timeouts, retries, auth, and error mapping. Use when calling downstream services; not exposing APIs."
     },
     "build-mcp-server": {
       "name": "build-mcp-server",
@@ -3667,266 +3667,266 @@
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/design-caching-and-locking/SKILL.md",
-      "description": "Design Redis 7.4+ Lua fencing-token distributed locks, cache-stampede protection (singleflight/XFetch), and hot-key mitigation. Use when building locks, rate limiters, inventory holds, or session caches."
+      "description": "Design Redis 7.4+ Lua fencing locks, singleflight/XFetch stampede defense, and hot-key caps. Use when building locks, rate limits, or session caches."
     },
     "implement-auth": {
       "name": "implement-auth",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/implement-auth/SKILL.md",
-      "description": "Implement secure authentication, OAuth2 PKCE flows, session lifecycles, JWT rotation with Redis revocation, Row-Level Security, and worker runtime state isolation. Use when adding or hardening auth, tokens, sessions, or multi-tenant boundaries."
+      "description": "Implement OAuth2 PKCE, JWT rotation with Redis revocation, Row-Level Security, and session isolation. Use when coding app auth; not OAuth discovery."
     },
     "implement-structured-outputs": {
       "name": "implement-structured-outputs",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/implement-structured-outputs/SKILL.md",
-      "description": "Implements strict constrained decoding and validation for LLM responses. Use when enforcing JSON Schema guarantees on model generations, eliminating regex parsing, or integrating structured LLM outputs into backend services."
+      "description": "Enforce JSON Schema constrained decoding and validation for LLM outputs, removing fragile regex parsers. Use when integrating structured LLM responses."
     },
     "optimize-postgres": {
       "name": "optimize-postgres",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/optimize-postgres/SKILL.md",
-      "description": "Optimize PostgreSQL performance, serverless connection pooling, ephemeral database branching, EXPLAIN ANALYZE execution plan tuning, and zero-downtime migrations. Use when tuning queries, configuring poolers, branching databases, or rolling out DDL."
+      "description": "Tune Postgres, Supavisor pooling, Neon branching, EXPLAIN ANALYZE BUFFERS, lock_timeout, and CONCURRENTLY DDL. Use when optimizing Postgres; not ClickHouse."
     },
     "scaffold-new-service": {
       "name": "scaffold-new-service",
       "category": "backend",
       "type": "core",
       "file": "core/skills/backend/scaffold-new-service/SKILL.md",
-      "description": "Bootstrap a new service or bounded component from repo-local templates and conventions. Use when creating a new service, worker, or deployable unit without assuming a fixed framework or folder layout."
+      "description": "Bootstrap a new service or bounded component from repo-local templates and conventions. Use when creating a new deployable service; not adding an endpoint."
     },
     "elicit-requirements": {
       "name": "elicit-requirements",
       "category": "business",
       "type": "core",
       "file": "core/skills/business/elicit-requirements/SKILL.md",
-      "description": "Elicit stakeholder requirements using Funnel Questioning, the Colombo Method, and 9 BABOK v3 quality criteria. Use when scoping ambiguous business needs or uncovering tacit rules before architecture handoff."
+      "description": "Elicit requirements via Funnel Questioning, Colombo Method, and 9 BABOK v3 criteria. Use when uncovering tacit rules before specs; not RTM impact or use cases."
     },
     "trace-requirements-impact": {
       "name": "trace-requirements-impact",
       "category": "business",
       "type": "core",
       "file": "core/skills/business/trace-requirements-impact/SKILL.md",
-      "description": "Build Requirements Traceability Matrices (RTM), BFS change-impact analysis to tests, and BABOK v3 prioritization (MoSCoW, WSJF). Use when assessing change-request blast radius or audit traceability."
+      "description": "Build Requirements Traceability Matrices (RTM), BFS test-impact graphs, and MoSCoW/WSJF priority scores. Use when sizing change blast radius; not elicitation."
     },
     "write-use-cases": {
       "name": "write-use-cases",
       "category": "business",
       "type": "core",
       "file": "core/skills/business/write-use-cases/SKILL.md",
-      "description": "Author production Use Cases via Wiegers 13-field templates, Cockburn goal levels, explicit exception guarantees, and 20-point scoring. Use when detailing normal/alternative flows for engineering specs."
+      "description": "Author Use Cases using Wiegers 13-field templates, Cockburn goal levels, and exception guarantees. Use when detailing user-system flows; not UI flow specs."
     },
     "handle-checkout-flow": {
       "name": "handle-checkout-flow",
       "category": "commerce",
       "type": "core",
       "file": "core/skills/commerce/handle-checkout-flow/SKILL.md",
-      "description": "Design and implement the end-to-end checkout flow including cart management, tax and shipping calculation, discount/coupon application, and order confirmation. Use when building or fixing any step in the purchase funnel from cart to payment confirmation."
+      "description": "Implement checkout flows covering cart state, tax, shipping, coupons, and order confirmation. Use when building purchase funnels; not post-purchase fulfillment."
     },
     "integrate-payment-gateway": {
       "name": "integrate-payment-gateway",
       "category": "commerce",
       "type": "core",
       "file": "core/skills/commerce/integrate-payment-gateway/SKILL.md",
-      "description": "Integrate or extend a payment gateway (Stripe, VNPay, PayPal, Momo, etc.) into an e-commerce application. Use when adding, replacing, or auditing a payment provider's checkout, refund, or webhook flow."
+      "description": "Integrate or audit payment gateways (Stripe, VNPay, PayPal, Momo) for checkout, refunds, and webhooks. Use when wiring payment providers; not agent x402/MPP."
     },
     "manage-order-fulfillment": {
       "name": "manage-order-fulfillment",
       "category": "commerce",
       "type": "core",
       "file": "core/skills/commerce/manage-order-fulfillment/SKILL.md",
-      "description": "Implement and manage the post-purchase order lifecycle including order status management, packing, shipping label generation, carrier tracking, and refund or return processing. Use when building or maintaining fulfillment workflows after a successful payment."
+      "description": "\"Implement post-purchase fulfillment: order states, packing, shipping labels, tracking, and returns. Use when handling post-payment orders; not checkout.\""
     },
     "manage-product-catalog": {
       "name": "manage-product-catalog",
       "category": "commerce",
       "type": "core",
       "file": "core/skills/commerce/manage-product-catalog/SKILL.md",
-      "description": "Build or maintain a product catalog including product creation, variant management (size, color, SKU), pricing, and inventory synchronization across channels. Use when adding, updating, or structuring product data in an e-commerce system."
+      "description": "Build e-commerce product catalogs with SKU variants, pricing tiers, and multi-channel inventory sync. Use when managing catalog data; not checkout funnels."
     },
     "audit-content": {
       "name": "audit-content",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/audit-content/SKILL.md",
-      "description": "Run structured refreshes on published articles—audit decay metrics, research current primary sources, update facts/schema, and verify SEO/GEO/AEO readiness. Use when reviving declining or outdated articles."
+      "description": "Refresh published posts by auditing decay metrics, updating primary-source facts/schema, and checking GEO/AEO. Use when reviving aging posts; not drafting."
     },
     "design-content-strategy": {
       "name": "design-content-strategy",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/design-content-strategy/SKILL.md",
-      "description": "Architect site content portfolios, pillar-cluster taxonomy, TOFU/MOFU/BOFU funnels, Information Gain scoring (>=75/100), and 3-tier decay triage. Use when planning site content strategy or editorial calendars."
+      "description": "Architect site pillar-cluster taxonomies, TOFU/MOFU/BOFU funnels, Information Gain, and decay triage. Use when planning content portfolios; not single posts."
     },
     "optimize-seo": {
       "name": "optimize-seo",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/optimize-seo/SKILL.md",
-      "description": "Research search intent, target keywords, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T and Schema rules. Use when planning articles, auditing drafts, or interpreting Search Console."
+      "description": "Research search intent, build SEO/GEO/AEO content briefs, map internal links, and enforce E-E-A-T/Schema. Use when planning briefs or GSC audits; not tech SEO."
     },
     "repurpose-content": {
       "name": "repurpose-content",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/repurpose-content/SKILL.md",
-      "description": "Extract and format micro-content variants (social threads, newsletters, short video scripts) from a core long-form article or asset. Use when creating derivative content for omnichannel distribution."
+      "description": "Extract micro-content variants (threads, newsletters, short scripts) from a core article. Use when adapting published assets; not new posts."
     },
     "write-article": {
       "name": "write-article",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/write-article/SKILL.md",
-      "description": "Research, outline, and draft long-form articles with evidence discipline, <=60-word answer-first BLUF, GEO/AEO structure, and E-E-A-T proof. Use when authoring guides or posts—not API runbooks."
+      "description": "Draft long-form articles with evidence discipline, <=60w answer-first BLUF, GEO/AEO, and E-E-A-T. Use when writing guides or posts; not docs/runbooks/ad copy."
     },
     "write-copy": {
       "name": "write-copy",
       "category": "content",
       "type": "core",
       "file": "core/skills/content/write-copy/SKILL.md",
-      "description": "Write high-conversion direct-response landing pages, email sequences, and CTAs using AIDA, PAS, BAB, and authentic voice rules. Use when drafting marketing conversion copy without AI slop or dark patterns."
+      "description": "Write direct-response landing pages, emails, and CTAs using AIDA, PAS, BAB, and anti-slop voice rules. Use when drafting sales copy; not editorial articles."
     },
     "docx": {
       "name": "docx",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/docx/SKILL.md",
-      "description": "Use when creating, editing, inspecting, or formatting Microsoft Word (.docx) documents, enforcing DXA table column width invariants, raw XML unzipping workflows, or reading documents via pandoc markdown extraction."
+      "description": "Use when creating, editing, or inspecting Word (.docx) files, enforcing DXA table widths, XML editing, or pandoc extraction."
     },
     "pdf": {
       "name": "pdf",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/pdf/SKILL.md",
-      "description": "Use when reading, extracting, creating, or modifying PDF documents, parsing text and tables via pdfplumber/pypdf, discovering and filling interactive AcroForms, performing OCR, or verifying digital signatures."
+      "description": "Use when reading, extracting, creating, or signing PDFs via pdfplumber/pypdf, AcroForms filling, or OCR."
     },
     "pptx": {
       "name": "pptx",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/pptx/SKILL.md",
-      "description": "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks via pptxgenjs, generating visual slide thumbnail grids via thumbnail.py, duplicating layouts via add_slide.py, or pruning dead relationships via clean.py."
+      "description": "Use when authoring or auditing PowerPoint (.pptx/.potx) decks via pptxgenjs, thumbnail.py grids, add_slide.py layouts, and clean.py pruning."
     },
     "xlsx": {
       "name": "xlsx",
       "category": "document",
       "type": "core",
       "file": "core/skills/document/xlsx/SKILL.md",
-      "description": "Use when creating, analyzing, or modifying Microsoft Excel (.xlsx/.xlsm) workbooks, enforcing the Zero Formula Error invariant via recalc.py, dynamic formula injection, two-pass model reading, and openpyxl streaming."
+      "description": "Use when creating or auditing Excel (.xlsx/.xlsm) workbooks via recalc.py Zero Formula Error checks, dynamic formulas, and openpyxl streaming."
     },
     "configure-llms-txt": {
       "name": "configure-llms-txt",
       "category": "documentation",
       "type": "core",
       "file": "core/skills/documentation/configure-llms-txt/SKILL.md",
-      "description": "Create and maintain root llms.txt and llms-full.txt manifests per llmstxt.org alongside agent discovery links. Use when exposing machine-readable docs for AI agents or dual-audience documentation."
+      "description": "Create and validate root llms.txt and llms-full.txt manifests per llmstxt.org with agent discovery links. Use when publishing AI-readable site docs."
     },
     "write-documentation": {
       "name": "write-documentation",
       "category": "documentation",
       "type": "core",
       "file": "core/skills/documentation/write-documentation/SKILL.md",
-      "description": "Draft or update technical documentation by following the repo's existing doc structure, audience needs, Diátaxis framework, and source-of-truth boundaries. Use when writing or updating README files, service docs, runbooks, architecture overviews, integration notes, or change explanations."
+      "description": "Draft or update READMEs, runbooks, and service docs using Diataxis and repo conventions. Use when writing technical docs; not blog articles or release notes."
     },
     "write-tech-radar": {
       "name": "write-tech-radar",
       "category": "documentation",
       "type": "core",
       "file": "core/skills/documentation/write-tech-radar/SKILL.md",
-      "description": "Draft or update a technology radar entry by summarizing context, trade-offs, recommendation, and adoption guidance in a concise decision-oriented format. Use when documenting technology choices, trials, or directional guidance."
+      "description": "Author technology radar entries summarizing context, trade-offs, ring verdict, and adoption guidance. Use when assessing tech choices; not general docs."
     },
     "create-exercises": {
       "name": "create-exercises",
       "category": "education",
       "type": "core",
       "file": "core/skills/education/create-exercises/SKILL.md",
-      "description": "Design educational assignments, practice tests, and quizzes following designated curriculum matrices, Webb's DOK 1-4, and cognitive models. Use when generating exercises, mock exams, or exam preparation materials for specific learning objectives."
+      "description": "Design curriculum-aligned assignments, practice tests, and quizzes using Webb's DOK 1-4. Use when generating learner exercises; not grading or study schedules."
     },
     "design-learning-plan": {
       "name": "design-learning-plan",
       "category": "education",
       "type": "core",
       "file": "core/skills/education/design-learning-plan/SKILL.md",
-      "description": "Create a structured, curriculum-aligned learning plan or syllabus following ZPD pathways, SMART objectives, and spaced repetition. Use when planning a study schedule, syllabus, exam preparation roadmap, or grade transition plan for any educational level."
+      "description": "Create curriculum-aligned learning plans using ZPD pathways, SMART goals, and spaced repetition. Use when building study roadmaps; not writing exercises."
     },
     "grade-and-review": {
       "name": "grade-and-review",
       "category": "education",
       "type": "core",
       "file": "core/skills/education/grade-and-review/SKILL.md",
-      "description": "Evaluate learner work and provide constructive feedback on the designated grading scale. Use when grading assignments, reviewing student submissions, or providing improvement guidance at any educational level."
+      "description": "Evaluate learner submissions against grading rubrics and provide constructive improvement feedback. Use when grading student work; not PR code review."
     },
     "accessibility-review": {
       "name": "accessibility-review",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/accessibility-review/SKILL.md",
-      "description": "Audit UI keyboard focus, Focus Not Obscured, Target Size, APCA contrast, screen-reader ARIA, and reduced-motion via @axe-core/playwright + manual checks. Use when gating releases or fixing a11y bugs."
+      "description": "Audit keyboard focus, Target Size, APCA contrast, ARIA, and reduced-motion via @axe-core/playwright. Use when gating releases or fixing a11y; not UI polish."
     },
     "ai-risk-assessment": {
       "name": "ai-risk-assessment",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/ai-risk-assessment/SKILL.md",
-      "description": "Evaluate AI systems using NIST AI RMF 1.0, NIST AI 600-1 GenAI Profile, EU AI Act risk tiers, and ai-risk-register.json controls. Use when onboarding AI features or running governance risk audits."
+      "description": "Evaluate AI systems under NIST AI RMF 1.0, GenAI 600-1, EU AI Act risk tiers, and ai-risk-register.json. Use when governing AI risk; not Vietnam Law 134."
     },
     "combinatorial-testing": {
       "name": "combinatorial-testing",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/combinatorial-testing/SKILL.md",
-      "description": "Design pairwise and n-way combinatorial test suites using orthogonal arrays and covering parameter matrices to prevent combinatorial explosion. Use when testing multi-parameter workflows, distributed configurations, or cross-service API contracts."
+      "description": "Design pairwise and n-way combinatorial test suites with orthogonal arrays and covering matrices. Use when testing multi-param configs; not UI component tests."
     },
     "conduct-research": {
       "name": "conduct-research",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/conduct-research/SKILL.md",
-      "description": "Execute multi-round, primary-source research using Citation DAG topology and Chain-of-Verification emitting research-report.json. Use when deep technical, vendor, or regulatory verification precedes decisions."
+      "description": "Run multi-round primary-source research with Citation DAG and Chain-of-Verification emitting research-report.json. Use when verifying facts."
     },
     "constraint-driven-development": {
       "name": "constraint-driven-development",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/constraint-driven-development/SKILL.md",
-      "description": "Establish upfront non-negotiable quality constraints via CONSTRAINTS.md and cost-ordered enforcement gates. Use when defining kickoff or milestone quality bars to prevent agents from silencing checks or drifting."
+      "description": "Establish upfront non-negotiable gates via CONSTRAINTS.md and cost-ordered enforcement checks. Use when locking kickoff quality bars; not sprint ticketing."
     },
     "create-migration": {
       "name": "create-migration",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/create-migration/SKILL.md",
-      "description": "Create safe schema or data migrations by following the repo's local migration tool, naming rules, rollout constraints, and rollback expectations. Use when adding, changing, backfilling, cleaning, or repairing persisted data structures."
+      "description": "Author safe schema or data migrations following local migration tools, naming, and rollback rules. Use when evolving persisted schemas; not SQL index tuning."
     },
     "design-review": {
       "name": "design-review",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/design-review/SKILL.md",
-      "description": "Review UX flows, visual hierarchy, interaction patterns, and design-system alignment against specs and user goals. Use when validating ui-component-spec or ux-flow-spec before implementation, or critiquing marketing/product UI without reviewing application code."
+      "description": "Review UX flows, visual hierarchy, and design-system fit against specs without reading code. Use when critiquing specs or UI; not creating new ux-flow-spec."
     },
     "design-ux-flow": {
       "name": "design-ux-flow",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/design-ux-flow/SKILL.md",
-      "description": "Design or refine a UX flow by defining user goals, preserved behavior, screen states, interaction rules, edge cases, and adjacent flow impact. Use when a feature, bug fix, or behavior change needs a UX/UI brief that frontend and QA can implement and validate reliably."
+      "description": "Map multi-screen UX flows, user goals, screen states, URL-as-state, dark-pattern review, and WebMCP specs. Use when authoring ux-flow-spec; not reviewing code."
     },
     "discernment-nudge": {
       "name": "discernment-nudge",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/discernment-nudge/SKILL.md",
-      "description": "Use when evaluating high-stakes architectural plans, financial projections, or critical code reviews, appending 2 to 3 sharp Socratic follow-up questions to probe unstated assumptions, verify critical facts, and surface missing context."
+      "description": "Use when stress-testing architectural plans, financial models, or reviews by appending 2-3 sharp Socratic questions to expose hidden assumptions."
     },
     "doubt-driven-development": {
       "name": "doubt-driven-development",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/doubt-driven-development/SKILL.md",
-      "description": "\"Apply structured doubt to high-stakes decisions: claim → extract → doubt → reconcile → stop. Use when stakes are high (prod, security, irreversible), code is unfamiliar, or confident output is cheaper to verify than to fix.\""
+      "description": "Apply claim -> extract -> doubt -> reconcile verification to irreversible or high-stakes decisions. Use when prod/security stakes are high; not casual edits."
     },
     "hostile-component-stress-testing": {
       "name": "hostile-component-stress-testing",
@@ -3940,105 +3940,105 @@
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/incident-report/SKILL.md",
-      "description": "Capture, structure, and communicate an incident from triage through resolution and prevention. Use when a production failure, degradation, or security event requires a formal timeline, impact assessment, root cause analysis, and follow-up action items."
+      "description": "Structure incident timelines, impact assessments, root causes, and follow-up actions cleanly. Use when documenting resolved outages; not live containment."
     },
     "incremental-implementation": {
       "name": "incremental-implementation",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/incremental-implementation/SKILL.md",
-      "description": "\"Use when delivering features, refactoring systems, or migrating schemas. Deliver in thin vertical slices with feature flags, safe defaults, and rollback-friendly design. Prevents big-bang deployments, hidden coupling, and irreversible changes.\""
+      "description": "Use when shipping features, refactors, or migrations in thin vertical slices with feature flags and rollback defaults; not big-bang rewrites."
     },
     "performance-profiling": {
       "name": "performance-profiling",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/performance-profiling/SKILL.md",
-      "description": "Investigate latency, throughput, memory, and contention issues by baselining, profiling hot paths, and validating improvements with repo-local tools. Use when performance, capacity, or resource usage needs evidence-based diagnosis."
+      "description": "Baseline latency, throughput, memory, and contention; profile hot paths and verify gains locally. Use when diagnosing service slowness; not CWV or Postgres SQL."
     },
     "plan-technical-delivery": {
       "name": "plan-technical-delivery",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/plan-technical-delivery/SKILL.md",
-      "description": "Turn architecture decisions and requirements into a delivery-ready technical plan with slices, quality gates, impact radius, and rollout notes. Use when Technical Lead breaks down implementation work for developers, QA, and release."
+      "description": "Turn ADRs and requirements into thin delivery slices with gates, impact radius, and rollout plans. Use when Tech Lead plans builds; not product discovery."
     },
     "playwright-evidence-qa": {
       "name": "playwright-evidence-qa",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/playwright-evidence-qa/SKILL.md",
-      "description": "Use when diagnosing Playwright test failures using tripartite evidence triage (screenshot, DOM snapshot, console logs) to classify root causes into application defects, selector drift, or timing flakiness."
+      "description": "Use when diagnosing Playwright failures via tripartite evidence (screenshot, DOM, console) to separate app bugs, selector drift, and timing flakes."
     },
     "refactor-legacy-code": {
       "name": "refactor-legacy-code",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/refactor-legacy-code/SKILL.md",
-      "description": "Refactor legacy modules safely using Strangler Fig seams, characterization tests, dependency-inversion decoupling, and small verifiable commits without mixing behavior changes. Use when splitting monolithic files, isolating global state or external dependencies, or migrating legacy patterns cleanly."
+      "description": "Refactor monoliths with Strangler Fig seams, characterization tests, YAGNI diffs, and DI without behavior changes. Use when splitting legacy code."
     },
     "release-notes": {
       "name": "release-notes",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/release-notes/SKILL.md",
-      "description": "Draft, structure, and review release notes for a software change so that users, operators, and downstream consumers understand what changed, what broke compatibility, and what action they must take. Use when shipping a feature, fix, or breaking change that requires external communication."
+      "description": "Draft release notes detailing changes, breaking compatibility, and operator upgrade actions. Use when shipping releases; not internal README or service docs."
     },
     "source-driven-development": {
       "name": "source-driven-development",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/source-driven-development/SKILL.md",
-      "description": "\"Use when selecting frameworks, implementing library integrations, or writing code against APIs. Ground framework decisions in official documentation: verify, cite sources, flag unverified claims. Prevents hallucinated APIs, deprecated patterns, and version skew.\""
+      "description": "Use when choosing frameworks or integrating external APIs by grounding every call in verified official docs to prevent version skew or hallucinated APIs."
     },
     "systematic-debugging": {
       "name": "systematic-debugging",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/systematic-debugging/SKILL.md",
-      "description": "Apply 4-phase systematic root cause analysis (Observe, Hypothesize, Test, Fix) and verification-before-completion guardrails to eliminate trial-and-error patching. Use when diagnosing defects, investigating test failures, or isolating runtime regressions."
+      "description": "Apply 4-phase root cause analysis (Observe, Hypothesize, Test, Fix) and a minimal red test before patching. Use when isolating code bugs; not infra rollouts."
     },
     "verify-formal-properties": {
       "name": "verify-formal-properties",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/verify-formal-properties/SKILL.md",
-      "description": "Use when verifying complex state machines, financial math, or critical workflows across six formal properties (state, transitions, preconditions, postconditions, invariants, liveness), seam contracts, and hash-tracked verification ledgers with mandatory planted-bug red proofs."
+      "description": "Use when verifying state machines or financial math across 6 formal properties, seam contracts, verify/ledger.tsv covers_hash, and planted-bug red proofs."
     },
     "webapp-server-runner": {
       "name": "webapp-server-runner",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/webapp-server-runner/SKILL.md",
-      "description": "Use when executing local web application test suites, managing multi-server background lifecycles via with_server.py, polling sockets for readiness, and executing Playwright browser automation with guaranteed cleanup."
+      "description": "Use when managing local multi-server lifecycles via with_server.py, readiness polling, and Playwright automation cleanup."
     },
     "write-product-brief": {
       "name": "write-product-brief",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/write-product-brief/SKILL.md",
-      "description": "Write or refine a product brief that makes user value, business outcome, preserved behavior, affected users, acceptance boundaries, and trade-offs explicit. Use when a feature, bug fix, workaround, rollback, or scope decision needs a product-facing decision artifact before implementation or release."
+      "description": "Author product briefs clarifying user value, business outcomes, preserved behavior, and acceptance bounds. Use when framing product decisions; not BA rules."
     },
     "write-tests": {
       "name": "write-tests",
       "category": "foundation",
       "type": "core",
       "file": "core/skills/foundation/write-tests/SKILL.md",
-      "description": "Add or update tests by following repo-local test conventions, choosing the right test scope, isolating dependencies, and validating risky paths before delivery. Use when behavior needs regression coverage or release confidence."
+      "description": "Add or update unit/integration tests using repo conventions, mocks, and regression assertions. Use when testing backend/core logic; not UI DOM/Playwright tests."
     },
     "add-page-route": {
       "name": "add-page-route",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/add-page-route/SKILL.md",
-      "description": "Add or modify a page, screen, or route by following the repo's navigation, data-loading, layout, and auth patterns. Use when frontend work requires new route-level behavior or page wiring."
+      "description": "Add or modify a UI page or route using repo navigation, data loading, layout, and auth patterns. Use when wiring screens or routes; not shared leaf widgets."
     },
     "add-ui-component": {
       "name": "add-ui-component",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/add-ui-component/SKILL.md",
-      "description": "Add or evolve a reusable UI component by following the repo's design system, composition patterns, accessibility rules, and state boundaries. Use when building frontend components or shared presentation elements."
+      "description": "Build or refine reusable UI components matching design tokens, accessibility, and state boundaries. Use when crafting widgets; not page routes or headless APIs."
     },
     "anti-ui-slop-finish-gate": {
       "name": "anti-ui-slop-finish-gate",
@@ -4052,21 +4052,21 @@
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/component-composition/SKILL.md",
-      "description": "Architect scalable UI components using compound components, Radix-style asChild slot delegation, headless hook separation, and anti-boolean prop sprawl patterns. Use when designing reusable component libraries, refactoring prop-heavy components, or decoupling interaction state from presentation."
+      "description": "Architect compound UI components with asChild slot delegation and headless hooks to prevent boolean prop bloat. Use when designing reusable component APIs."
     },
     "design-md-specification": {
       "name": "design-md-specification",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/design-md-specification/SKILL.md",
-      "description": "Use when generating machine-readable DESIGN.md documents, specifying YAML frontmatter design tokens, enforcing two-tier token architectures, calculating concentric radii, and codifying tabular-nums standards."
+      "description": "Use when authoring machine-readable DESIGN.md files with YAML frontmatter two-tier tokens, concentric radii, and tabular-nums standards."
     },
     "design-system-engineering": {
       "name": "design-system-engineering",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/design-system-engineering/SKILL.md",
-      "description": "Use when engineering design token architectures, calculating concentric border radii, establishing perceptual OKLCH color ramps, and verifying APCA contrast tables."
+      "description": "Use when engineering OKLCH color ramps, Two-Tier DTCG 2025.10 tokens, concentric border radii, and APCA Lc contrast tables; not DESIGN.md writing."
     },
     "frontend-micro-polish": {
       "name": "frontend-micro-polish",
@@ -4080,35 +4080,35 @@
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/frontend-testing/SKILL.md",
-      "description": "Add or improve frontend test coverage by choosing the right UI test scope, reusing local tooling, and validating rendering, interaction, accessibility, and network-driven states. Use when frontend behavior needs regression coverage or UI release confidence."
+      "description": "Verify UI rendering, interactions, accessibility, and mocked network states with repo frontend test tools. Use when testing web UI; not core/backend unit tests."
     },
     "implement-ai-disclosure": {
       "name": "implement-ai-disclosure",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/implement-ai-disclosure/SKILL.md",
-      "description": "Implement EU AI Act Article 50 transparency—AIDisclosureBanner, data-ai-generated attributes, C2PA media metadata, and DOMPurify sanitization. Use when shipping user-facing generative AI UI (Aug 2026 mandate)."
+      "description": "Implement EU AI Act Article 50 AIDisclosureBanner, data-ai-generated, C2PA manifests, and DOMPurify Trusted Types. Use when shipping generative AI UI."
     },
     "implement-view-transitions": {
       "name": "implement-view-transitions",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/implement-view-transitions/SKILL.md",
-      "description": "Implement fluid, native-feeling page and state transitions using CSS View Transitions API, React 19 ViewTransition, Next.js App Router transitions, and shared element morphing without degrading Core Web Vitals. Use when adding route animations, shared element transitions, or layout morphs."
+      "description": "Build smooth CSS View Transitions API, React 19 ViewTransition, and App Router shared-element morphs without hurting CWV. Use when adding route animations."
     },
     "implement-webmcp": {
       "name": "implement-webmcp",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/implement-webmcp/SKILL.md",
-      "description": "Exposes browser context, DOM state, and client-side actions to AI agents via WebMCP. Use when enabling in-browser AI agent interactions, DOM context sharing, or client-side action execution."
+      "description": "Mount navigator.modelContext WebMCP providers with allowlists, strict inputSchema, HttpOnly isolation, and HITL gates. Use when exposing client UI actions."
     },
     "integrate-api-client": {
       "name": "integrate-api-client",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/integrate-api-client/SKILL.md",
-      "description": "Connect frontend code to backend APIs by following the repo's request, caching, auth, error-handling, and state-management patterns. Use when a UI needs to read or mutate backend data."
+      "description": "Connect frontend views to backend APIs using repo fetch, caching, auth headers, and error-state patterns. Use when wiring UI data fetching; not API endpoints."
     },
     "interactive-component-workbench": {
       "name": "interactive-component-workbench",
@@ -4122,574 +4122,574 @@
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/motion-performance-engineering/SKILL.md",
-      "description": "Use when engineering 60fps/120fps hardware-accelerated animations, restricting transitions to composite-only properties, calibrating spring physics, and enforcing prefers-reduced-motion accessibility guards."
+      "description": "Use when tuning 60/120fps composite-only animations, spring physics, and prefers-reduced-motion guards; not route view-transitions."
     },
     "setup-design-system": {
       "name": "setup-design-system",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/setup-design-system/SKILL.md",
-      "description": "Configure a scalable design system, styling framework, and component architecture for a frontend project. Use when initializing a new project, migrating to a unified CSS strategy, or setting up a component library (e.g., Tailwind, Storybook, Radix)."
+      "description": "Initialize or migrate a project design system, CSS strategy, Tailwind config, and Storybook/Radix setup. Use when bootstrapping styling; not single components."
     },
     "setup-visual-regression": {
       "name": "setup-visual-regression",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/setup-visual-regression/SKILL.md",
-      "description": "Configure automated visual diffing for UI components and pages. Use when establishing pixel-level regression testing, cross-browser snapshot baselines, or CI visual gates."
+      "description": "Configure pixel visual diffing, cross-browser snapshot baselines, and CI gates. Use when setting up visual regression tests; not interactive stress benches."
     },
     "web-quality-audit": {
       "name": "web-quality-audit",
       "category": "frontend",
       "type": "core",
       "file": "core/skills/frontend/web-quality-audit/SKILL.md",
-      "description": "Use when conducting Core Web Vitals audits, profiling Long Animation Frames and interaction responsiveness, auditing DOM depth and bundle bloat, and enforcing Lighthouse CI quality gates."
+      "description": "Use when auditing Core Web Vitals, Long Animation Frames, DOM depth, bundle bloat, and Lighthouse CI gates; not CrUX-vs-lab Chrome trace debugging."
     },
     "abstract-input-actions": {
       "name": "abstract-input-actions",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/abstract-input-actions/SKILL.md",
-      "description": "Abstracts hardware-agnostic input action mappings, chorded and buffered inputs, radial analog deadzones, runtime rebindable bindings, and multi-device hot-swap handling. Use when building input managers, controller support, keybinding menus, or accessibility input remapping."
+      "description": "Abstract hardware-agnostic input actions, chorded/buffered inputs, radial deadzones, rebinding, and hot-swap. Use when building game controls."
     },
     "architect-ecs-systems": {
       "name": "architect-ecs-systems",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/architect-ecs-systems/SKILL.md",
-      "description": "Architect data-oriented Entity Component System (ECS) architectures, archetype storages, and cache-friendly query schedules. Use when implementing high-entity simulations, DOD architectures, or parallel systems in Bevy, Flecs, or Unity DOTS."
+      "description": "Architect data-oriented ECS storages, archetypes, and cache-friendly query schedules for Bevy, Flecs, or Unity DOTS. Use when scaling high-entity sims."
     },
     "author-game-ai": {
       "name": "author-game-ai",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/author-game-ai/SKILL.md",
-      "description": "Architect modular game AI using Behavior Trees, shared/local blackboards, Utility AI curves, local steering, and time-sliced NavMesh/A* budgets. Use when implementing NPC tactics, crowds, or pathfinding."
+      "description": "Architect game NPC AI using Behavior Trees, blackboards, Utility curves, steering, and time-sliced NavMesh/A*. Use when coding NPC tactics or pathfinding."
     },
     "automate-game-publishing": {
       "name": "automate-game-publishing",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/automate-game-publishing/SKILL.md",
-      "description": "Automate headless cross-platform game builds, Steamworks SteamPipe depot uploads, itch.io Butler CLI deployments, and web/mobile release packaging. Use when setting up CI/CD release pipelines, Steam/itch.io deployment scripts, or reproducible build artifacts."
+      "description": "Automate headless cross-platform game builds, SteamPipe depot uploads, Butler CLI pushes, and release packaging. Use when shipping game build pipelines."
     },
     "build-game-ui-ux": {
       "name": "build-game-ui-ux",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/build-game-ui-ux/SKILL.md",
-      "description": "Build responsive game UI and HUDs with multi-resolution scaling, 9-slice anchors, ultrawide/mobile safe areas, and gamepad focus navigation. Use when implementing menus, HUD widgets, or controller UI."
+      "description": "Build game menus and HUDs with multi-resolution scaling, 9-slice anchors, safe areas, and gamepad focus navigation. Use when building in-game UI."
     },
     "configure-physics-collision": {
       "name": "configure-physics-collision",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/configure-physics-collision/SKILL.md",
-      "description": "Configure fixed-timestep simulation, Continuous Collision Detection (CCD), spatial query layers, kinematic substeps, and ground contact stability. Use when tuning physics or fixing fast-mover tunneling."
+      "description": "Configure fixed-timestep simulation, Continuous Collision Detection (CCD), collision layers, and substeps. Use when fixing physics tunneling or jitter."
     },
     "design-procedural-generation": {
       "name": "design-procedural-generation",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/design-procedural-generation/SKILL.md",
-      "description": "Design deterministic procedural generation (PCG) pipelines using isolated seeded PRNG streams, Perlin/Simplex noise, cellular automata, and connected dungeon graphs. Use when generating levels, terrain, or seeded loot."
+      "description": "Design deterministic PCG pipelines with seeded PRNG streams, Perlin/Simplex noise, automata, and graph layouts. Use when generating levels or loot."
     },
     "develop-gameplay-systems": {
       "name": "develop-gameplay-systems",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/develop-gameplay-systems/SKILL.md",
-      "description": "Build deterministic, high-performance gameplay systems, character controllers, state machines, and combat mechanics across game engines. Use when implementing player movement, mechanics, physics interactions, or game loops."
+      "description": "Build deterministic gameplay loops, character controllers, state machines, and combat mechanics. Use when coding player mechanics; not ECS engine storage."
     },
     "direct-camera-systems": {
       "name": "direct-camera-systems",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/direct-camera-systems/SKILL.md",
-      "description": "Implement 2D/3D follow cameras with frame-rate independent damping, deadzone framing, velocity look-ahead, bounds confinement, and target lock-on. Use when tuning camera rails, transitions, or spring arms."
+      "description": "Implement 2D/3D follow cameras with frame-rate independent damping, deadzones, look-ahead, and lock-on. Use when tuning camera rails or spring arms."
     },
     "generate-game-assets-pipeline": {
       "name": "generate-game-assets-pipeline",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/generate-game-assets-pipeline/SKILL.md",
-      "description": "Automate procedural and AI-assisted game asset pipelines including pixel sprite sheets, texture atlas packing, and PBR channel packing. Use when generating game art pipelines, packing sprite atlases, or normalizing textures and meshes for engine import."
+      "description": "Automate pixel sprite sheets, texture atlas packing, and PBR channel packing pipelines. Use when building game art pipelines; not Blender rig validation."
     },
     "implement-save-persistence": {
       "name": "implement-save-persistence",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/implement-save-persistence/SKILL.md",
-      "description": "Implements monotonic save schemas, version migration pipelines, cryptographic integrity checksums, binary and JSON serialization, and cross-platform cloud saves. Use when building game save systems, profile persistence, autosave checkpoints, or Steam Cloud synchronization."
+      "description": "Build monotonic game save schemas, version migrations, checksums, binary/JSON serialization, and cloud saves. Use when implementing save/load persistence."
     },
     "inspect-blender-rigs-motion": {
       "name": "inspect-blender-rigs-motion",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/inspect-blender-rigs-motion/SKILL.md",
-      "description": "Diagnose and repair Blender armatures, bone roll alignment, animation retargeting hierarchies, and root motion trajectories before game engine import. Use when validating skeletal meshes, fixing bone twists, or extracting root motion for Godot, Unity, or Unreal."
+      "description": "Diagnose Blender armatures, bone roll, retargeting hierarchies, and root motion before import. Use when fixing skeletons; not asset texture/mesh packing."
     },
     "integrate-dialogue-narrative": {
       "name": "integrate-dialogue-narrative",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/integrate-dialogue-narrative/SKILL.md",
-      "description": "Integrates branching narrative trees, deterministic condition flag evaluators, localization string tables, and Yarn Spinner or Ink runtime pipelines. Use when building dialogue systems, quest state machines, interactive cutscenes, or localized branching conversations."
+      "description": "Integrate branching dialogue trees, condition flags, localization tables, and Yarn Spinner or Ink runtimes. Use when building interactive narrative systems."
     },
     "integrate-game-engine": {
       "name": "integrate-game-engine",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/integrate-game-engine/SKILL.md",
-      "description": "Bridge game architecture across engines, manage headless test runners, configure export pipelines, and enforce asset normalization. Use when configuring Godot, Unity, Unreal, or Web game engine builds and headless test runners."
+      "description": "Bridge game architecture across Godot, Unity, Unreal, or Web engines with headless test runners and exports. Use when wiring engine builds; not gameplay code."
     },
     "manage-scene-lifecycle": {
       "name": "manage-scene-lifecycle",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/manage-scene-lifecycle/SKILL.md",
-      "description": "Orchestrate scene hierarchies, asynchronous level streaming, additive scene loading, and resource disposal lifecycles. Use when managing scene transitions, additive loading, VRAM cleanup, or dependency injection across scenes."
+      "description": "Orchestrate game scene hierarchies, async level streaming, additive loading, and VRAM disposal. Use when managing scene transitions; not 3D WebGL shaders."
     },
     "mix-dynamic-game-audio": {
       "name": "mix-dynamic-game-audio",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/mix-dynamic-game-audio/SKILL.md",
-      "description": "Architect dynamic game audio hierarchies, bus mixers, sidechain ducking, adaptive music stem crossfading, and pooled 3D positional sound emitters. Use when implementing interactive soundscapes, adaptive music states, or spatial SFX systems."
+      "description": "Architect game audio bus mixers, sidechain ducking, adaptive music crossfading, and pooled 3D SFX emitters. Use when designing dynamic game soundscapes."
     },
     "profile-game-performance": {
       "name": "profile-game-performance",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/profile-game-performance/SKILL.md",
-      "description": "Profile and optimize CPU/GPU frame budgets, eliminate garbage collection stalls, batch draw calls, manage LODs, and audit VRAM footprints. Use when diagnosing frame drops, stutter, high draw calls, or memory leaks in game engines."
+      "description": "Profile game CPU/GPU frame budgets, GC stalls, draw-call batching, LODs, and VRAM leaks. Use when optimizing engine frame times; not web CWV."
     },
     "program-game-shaders": {
       "name": "program-game-shaders",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/program-game-shaders/SKILL.md",
-      "description": "Author high-performance vertex and fragment shaders across GLSL, HLSL, and Godot Shader Language for UV distortion, dissolve, outlines, and depth effects. Use when programming custom game materials, screen-space post-processing, or GPU visual effects."
+      "description": "Author vertex and fragment shaders in GLSL, HLSL, or Godot Shader Language for UV, dissolve, and outlines. Use when writing GPU material shaders."
     },
     "render-webgl-threejs": {
       "name": "render-webgl-threejs",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/render-webgl-threejs/SKILL.md",
-      "description": "Architect interactive WebGL2 and WebGPU 3D scenes using Three.js or React Three Fiber with compressed GLTF streaming, PBR materials, and post-processing pipelines. Use when building browser 3D games, WebGPU render loops, or EffectComposer pipelines."
+      "description": "Build Three.js/R3F WebGL2/WebGPURenderer scenes with Draco KTX2 GLTF, InstancedMesh, PBR, EffectComposer, and VRAM disposal. Use when rendering 3D scenes."
     },
     "tune-game-feel": {
       "name": "tune-game-feel",
       "category": "gamedev",
       "type": "core",
       "file": "core/skills/gamedev/tune-game-feel/SKILL.md",
-      "description": "Tune responsiveness, input buffering, screen shake, hit-stop, and audiovisual juice to maximize game feel and tactile player feedback. Use when adding polish, hit reactions, camera shake, coyote time, or feedback layers."
+      "description": "Tune input buffering, coyote time, hit-stop, screen shake, and audiovisual juice. Use when polishing tactile game feedback; not core physics tuning."
     },
     "audit-ai-compliance": {
       "name": "audit-ai-compliance",
       "category": "legal-compliance",
       "type": "core",
       "file": "core/skills/legal-compliance/audit-ai-compliance/SKILL.md",
-      "description": "Use when auditing AI systems, agentic workflows, or automated decision engines for compliance with Vietnam Law on Artificial Intelligence No. 134/2025/QH15 — including risk-tier classification, conformity assessment, registration, incident reporting, and transparency obligations."
+      "description": "Use when auditing AI systems for Vietnam AI Law No. 134/2025/QH15 risk tiers, conformity, registration, and transparency; not general commercial contracts."
     },
     "draft-legal-opinion": {
       "name": "draft-legal-opinion",
       "category": "legal-compliance",
       "type": "core",
       "file": "core/skills/legal-compliance/draft-legal-opinion/SKILL.md",
-      "description": "Use when drafting a structured formal legal opinion on a Vietnamese legal matter — covering question framing, statutory authority research, legal analysis, executive conclusion, reliance conditions, action plan, and HITL approval gate before external issuance."
+      "description": "Use when drafting formal Vietnam legal opinions covering statutory analysis, reliance conditions, action plans, and HITL gates; not quick statutory screening."
     },
     "manage-vietnam-legal": {
       "name": "manage-vietnam-legal",
       "category": "legal-compliance",
       "type": "core",
       "file": "core/skills/legal-compliance/manage-vietnam-legal/SKILL.md",
-      "description": "Use when assessing Vietnamese statutory compliance, vetting commercial contracts, auditing Personal Data Protection Law (PDPL) No. 91/2025/QH15 & Decree 356/2025/ND-CP compliance, screening AI Law No. 134/2025/QH15 risk tiers, or drafting formal legal opinions."
+      "description": "Use when vetting Vietnam statutory compliance, commercial contracts, and PDPL Law 91/2025/QH15 / Decree 356/2025/ND-CP; not standalone AI Law 134 audits."
     },
     "analyze-business-requirements": {
       "name": "analyze-business-requirements",
       "category": "meetings-analysis",
       "type": "core",
       "file": "core/skills/meetings-analysis/analyze-business-requirements/SKILL.md",
-      "description": "Analyze and write business requirements by making actors, business rules, state transitions, exceptions, preserved behavior, and downstream process impact explicit. Use when a feature, policy change, or bug fix needs implementation-ready requirements and testable acceptance criteria."
+      "description": "Specify actors, business rules, state transitions, exceptions, and process impact with acceptance criteria. Use when writing BA specs; not product briefs."
     },
     "analyze-data": {
       "name": "analyze-data",
       "category": "meetings-analysis",
       "type": "core",
       "file": "core/skills/meetings-analysis/analyze-data/SKILL.md",
-      "description": "Analyze datasets with DuckDB/Polars and canonical Metric Catalogs (MetricFlow/Ossie), detect drift, and track FinOps SQL costs via read-only AST guards. Use when answering analytical business questions."
+      "description": "Analyze datasets with DuckDB/Polars and Metric Catalogs (MetricFlow/Ossie), drift checks, and FinOps SQL guards. Use when answering analytical questions."
     },
     "meeting-review": {
       "name": "meeting-review",
       "category": "meetings-analysis",
       "type": "core",
       "file": "core/skills/meetings-analysis/meeting-review/SKILL.md",
-      "description": "Facilitate structured multi-perspective reviews via async RFC/DACI framing, preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders before high-risk decisions."
+      "description": "Facilitate async RFC/DACI reviews preserving dissent, trade-offs, invariants, and impact radius. Use when aligning stakeholders; not 6-round ADR panels."
     },
     "analyze-campaign-roi": {
       "name": "analyze-campaign-roi",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/analyze-campaign-roi/SKILL.md",
-      "description": "Measure conversion rates, organic search traffic, and CPA of generated content. Use when launching a new campaign, migrating from pixel-only to server-side tracking, or diagnosing attribution gaps."
+      "description": "Measure conversion rates, organic traffic, and CPA of campaigns to diagnose performance. Use when evaluating ROI metrics; not configuring CAPI/S2S tracking."
     },
     "create-automation-script": {
       "name": "create-automation-script",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/create-automation-script/SKILL.md",
-      "description": "Generate stealth automation scripts using Playwright/Puppeteer over CDP, C++ patched browsers (Camoufox), and behavioral mimicry techniques. Use when deploying new MMO operations, expanding to new ad accounts, or replacing legacy spin-based automation."
+      "description": "Generate stealth Playwright/Puppeteer CDP and Camoufox browser automation scripts with human mimicry. Use when automating web flows; not proxy pool infra."
     },
     "deploy-depin-fleet": {
       "name": "deploy-depin-fleet",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/deploy-depin-fleet/SKILL.md",
-      "description": "Containerize and run DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with Solana/EVM wallet auth, WebSocket telemetry, and uptime tracking. Use when scaling residential proxyware fleets safely."
+      "description": "Containerize DePIN bandwidth light nodes (Grass, Dawn, Nodepay) with wallet auth and telemetry. Use when running DePIN node fleets; not ad-proxy warmups."
     },
     "deploy-mmo-infrastructure": {
       "name": "deploy-mmo-infrastructure",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/deploy-mmo-infrastructure/SKILL.md",
-      "description": "Deploy and manage proxy pools (Residential/4G) with dynamic health probes and Anti-Detect Browser orchestration enforcing automated warmup state machines. Use when deploying a new MMO operation, expanding to new ad accounts, or migrating proxy infrastructure."
+      "description": "Manage Residential/4G proxy pools, health probes, and anti-detect browser warmup state machines. Use when provisioning MMO proxy infra; not scraping scripts."
     },
     "generate-mmo-content": {
       "name": "generate-mmo-content",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/generate-mmo-content/SKILL.md",
-      "description": "Build Answer-First programmatic SEO (pSEO) pages with JSON-LD schemas and short-form AIDA/PAS social video hooks (TikTok/Reels/Shorts). Use when launching pSEO campaigns or video conversion scripts."
+      "description": "Build Answer-First pSEO pages with JSON-LD and short-form AIDA/PAS video scripts. Use when scaling pSEO or Shorts hooks; not editorial authority guides."
     },
     "manage-mmo-assets": {
       "name": "manage-mmo-assets",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/manage-mmo-assets/SKILL.md",
-      "description": "Govern MMO assets (BMs, Via, Pixels, anti-detect profiles) with RBAC, RFC 6238 TOTP/2FA automation, Vault secrets, and isolated BINs. Use when onboarding ad accounts or isolating cascading ban risk."
+      "description": "Govern BMs, Via, Pixels, and profiles with RBAC, TOTP 2FA automation, Vault secrets, and isolated BINs. Use when securing ad assets; not proxy deployment."
     },
     "setup-tracking-system": {
       "name": "setup-tracking-system",
       "category": "mmo",
       "type": "core",
       "file": "core/skills/mmo/setup-tracking-system/SKILL.md",
-      "description": "Configure advanced privacy-first tracking including Server-to-Server (S2S) postbacks, Meta CAPI v20+, TikTok Events API, Google Enhanced Conversions, and affiliate webhooks. Use when launching a new campaign, migrating from pixel-only to server-side tracking, or diagnosing attribution gaps."
+      "description": "Configure S2S postbacks, Meta CAPI v20+, TikTok Events API, Enhanced Conversions, and affiliate webhooks. Use when wiring attribution; not ROI math."
     },
     "deploy-mobile-app": {
       "name": "deploy-mobile-app",
       "category": "mobile",
       "type": "core",
       "file": "core/skills/mobile/deploy-mobile-app/SKILL.md",
-      "description": "Configure EAS Build pipelines, native signing credentials, EAS Update OTA rollouts, crash symbolication, and App Store/Google Play AI compliance. Use when shipping mobile binaries or OTA updates."
+      "description": "Configure EAS Build pipelines, signing credentials, EAS Update OTA rollouts, and Store AI compliance. Use when shipping mobile binaries; not React Native code."
     },
     "develop-mobile-app": {
       "name": "develop-mobile-app",
       "category": "mobile",
       "type": "core",
       "file": "core/skills/mobile/develop-mobile-app/SKILL.md",
-      "description": "Build React Native New Architecture apps using Hermes, TurboModules/JSI, Bridgeless mode, FlashList recycling, Reanimated worklets, and MMKV/WatermelonDB offline sync. Use when building high-FPS mobile features."
+      "description": "Build React Native New Architecture features with Hermes, TurboModules/JSI, FlashList, Reanimated, and MMKV/WatermelonDB sync. Use when coding mobile UI."
     },
     "add-telemetry-instrumentation": {
       "name": "add-telemetry-instrumentation",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/add-telemetry-instrumentation/SKILL.md",
-      "description": "Instrument structured logs, metrics, and distributed traces following OpenTelemetry GenAI conventions (TTFT, gen_ai.usage.tokens), eBPF socket telemetry, and MWMBR SLI alerts. Use when adding observability."
+      "description": "Instrument services with OpenTelemetry GenAI traces, eBPF sockets, metrics, and MWMBR SLI alerts. Use when adding service telemetry; not agent prompt tracing."
     },
     "agents-sdk": {
       "name": "agents-sdk",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/agents-sdk/SKILL.md",
-      "description": "Build stateful Cloudflare Agents SDK workflows atop Durable Objects SQLite with @callable() RPC, WebSocket hibernation, fibers, and webhooks. Use when authoring persistent edge AI agents."
+      "description": "Build stateful Cloudflare Agents SDK workflows on Durable Objects SQLite with @callable RPC, hibernation, and fibers. Use when building edge AI agents."
     },
     "aws-infrastructure": {
       "name": "aws-infrastructure",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/aws-infrastructure/SKILL.md",
-      "description": "Provision AWS infrastructure via OpenTofu KMS-encrypted state, Crossplane Go compositions, Bottlerocket EKS nodes, Pod Identity, and IAM/SCP Zero-Trust. Use when managing VPC, EKS, RDS, or S3 resources."
+      "description": "Provision AWS VPC, Bottlerocket EKS, OpenTofu KMS state, Crossplane, Pod Identity, IAM/SCP, and Bedrock PrivateLink. Use when managing IaC; not EKS rollouts."
     },
     "cloudflare-email-service": {
       "name": "cloudflare-email-service",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/cloudflare-email-service/SKILL.md",
-      "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC deliverability, Agents SDK triggers, and Wrangler bindings. Use when integrating email sending or routing."
+      "description": "Send and route transactional email on Cloudflare Email Service with SPF/DKIM/DMARC, Agents triggers, and bindings. Use when wiring edge email."
     },
     "configure-ci-cd-pipeline": {
       "name": "configure-ci-cd-pipeline",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/configure-ci-cd-pipeline/SKILL.md",
-      "description": "Design and harden CI/CD pipelines with SHA-pinned GitHub Actions, least-privilege OIDC permissions, build-matrix caching, SBOM artifact attestation, and fail-closed security gates. Use when creating or auditing GitHub Actions workflows, test matrices, release pipelines, or supply-chain CI controls."
+      "description": "Harden GitHub Actions CI/CD with SHA-pinned actions, OIDC least privilege, build caching, and SBOM gates. Use when editing CI pipelines; not live runtime debug."
     },
     "debug-runtime-platform": {
       "name": "debug-runtime-platform",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/debug-runtime-platform/SKILL.md",
-      "description": "Investigate deployment, environment, runtime, and rollout issues that are not purely application-code bugs. Use when the service behaves differently across environments or when deployment health is unclear."
+      "description": "Investigate deployment, env drift, rollout, and platform health failures outside pure app code. Use when troubleshooting infra/rollouts; not code unit bugs."
     },
     "debug-workers-edge": {
       "name": "debug-workers-edge",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/debug-workers-edge/SKILL.md",
-      "description": "Diagnose Cloudflare Pages and Workers failures at the edge — 5xx, binding errors, Wrangler deploy failures, DNS/cache issues, and context loss. Use when symptoms appear after deploy or only on Cloudflare runtime, not in local dev alone."
+      "description": "Diagnose post-deploy Cloudflare Workers/Pages 5xx, binding errors, DNS/cache, and isolate bugs. Use when debugging edge failures; not wrangler configs."
     },
     "deploy-aws-eks-workloads": {
       "name": "deploy-aws-eks-workloads",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/deploy-aws-eks-workloads/SKILL.md",
-      "description": "Deploy Amazon EKS workloads with EKS Auto Mode or Karpenter v1.x NodePools, EKS Pod Identity, VPC Lattice Gateway API routes, ADOT telemetry, ECR scanning, and ArgoCD GitOps. Use when shipping production EKS services."
+      "description": "Deploy Amazon EKS apps with Auto Mode/Karpenter v1.x, Pod Identity, VPC Lattice, ADOT, ECR scans, and ArgoCD. Use when shipping EKS workloads; not base VPC IaC."
     },
     "durable-objects": {
       "name": "durable-objects",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/durable-objects/SKILL.md",
-      "description": "Design Cloudflare Durable Objects using SQLite storage, deterministic getByName() routing, alarms, WebSockets, and constructor locking. Use when building single-writer coordination atoms on Workers."
+      "description": "Design single-writer Cloudflare Durable Objects using SQLite transactionSync, getByName routing, alarms, and WebSockets. Use when coordinating edge state."
     },
     "orchestrate-chaos-experiment": {
       "name": "orchestrate-chaos-experiment",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/orchestrate-chaos-experiment/SKILL.md",
-      "description": "Plan, execute, and verify controlled chaos engineering experiments and game days. Use when validating system resilience, steady-state hypotheses, automated failover, blast radius containment, or disaster recovery under injected faults."
+      "description": "Plan and execute controlled chaos game days verifying steady-state failover and blast containment. Use when running fault drills; not debugging live outages."
     },
     "sandbox-sdk": {
       "name": "sandbox-sdk",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/sandbox-sdk/SKILL.md",
-      "description": "Run untrusted code and AI interpreters safely inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and filesystem quotas. Use when executing user or LLM scripts on the edge."
+      "description": "Execute untrusted LLM Python/code inside isolated Cloudflare Sandbox SDK containers with egress, CPU, and memory quotas. Use when sandboxing untrusted code."
     },
     "setup-deployment": {
       "name": "setup-deployment",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/setup-deployment/SKILL.md",
-      "description": "Add or update deployment source-of-truth configuration for a service or component. Use when a change needs rollout manifests, release config, runtime settings, or environment wiring."
+      "description": "Author deployment manifests, release configs, runtime wiring, and rollout settings. Use when configuring service deployments; not managing raw credentials."
     },
     "setup-gpu-finops": {
       "name": "setup-gpu-finops",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/setup-gpu-finops/SKILL.md",
-      "description": "Configure GPU telemetry, DCGM metrics, and Kubecost to attribute AI compute costs to specific namespaces or teams. Use when managing GPU infrastructure budgets, tracking AI workload unit economics, or optimizing accelerator capacity."
+      "description": "Configure DCGM GPU telemetry and Kubecost attribution across namespaces and AI teams. Use when tracking GPU unit economics; not vLLM serving tuning."
     },
     "setup-llm-gateway": {
       "name": "setup-llm-gateway",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/setup-llm-gateway/SKILL.md",
-      "description": "Configure a centralized LLM proxy gateway for token routing, budgeting, and failover. Use when deploying multi-model routing, enforcing token rate limits, managing provider credentials, or centralizing AI observability."
+      "description": "Configure a centralized LLM proxy gateway for model routing, rate limits, budgets, and failover. Use when deploying LLM proxies; not single-task routing logic."
     },
     "supply-chain-security": {
       "name": "supply-chain-security",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/supply-chain-security/SKILL.md",
-      "description": "Harden software supply chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 build provenance, keyless Sigstore signing, VEX triage, and MCP server vetting. Use when securing CI artifacts or dependencies."
+      "description": "Harden build chains with CycloneDX/SPDX SBOMs, SLSA L2/L3 provenance, Sigstore signing, VEX, and MCP vetting. Use when securing artifacts; not containment."
     },
     "system-design": {
       "name": "system-design",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/system-design/SKILL.md",
-      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity architectures translating NFRs into measurable SLO targets. Use when sizing infrastructure or specifying AI topology."
+      "description": "Design distributed compute, network, storage, cell isolation, and GPU VRAM capacity meeting SLO targets. Use when sizing architecture; not endpoint coding."
     },
     "turnstile-spin": {
       "name": "turnstile-spin",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/turnstile-spin/SKILL.md",
-      "description": "Integrate Cloudflare Turnstile bot protection—widget config, managed Worker /siteverify checks, token replay defense, and scoped CSP headers. Use when protecting forms across HTML, Next.js, Astro, or Hugo."
+      "description": "Integrate Cloudflare Turnstile bot protection with Worker /siteverify, replay defense, and scoped CSP. Use when protecting web forms."
     },
     "web-perf": {
       "name": "web-perf",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/web-perf/SKILL.md",
-      "description": "Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX field data—measuring LCP 4-part waterfalls, INP, LoAF scripts, and CLS. Use when debugging slow loads or CWV regressions."
+      "description": "Diagnose page speed via Chrome DevTools MCP separating lab traces from CrUX (LCP, INP, LoAF, CLS). Use when debugging slow UX; not Lighthouse CI gates."
     },
     "workers-best-practices": {
       "name": "workers-best-practices",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/workers-best-practices/SKILL.md",
-      "description": "Author and review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), pinned compatibility dates, and secrets hygiene. Use when hardening Worker code for production."
+      "description": "Review Cloudflare Workers code for TransformStream streaming, isolate state separation, ctx.waitUntil(), and secrets. Use when hardening Worker runtime code."
     },
     "wrangler": {
       "name": "wrangler",
       "category": "platform",
       "type": "core",
       "file": "core/skills/platform/wrangler/SKILL.md",
-      "description": "Develop, configure, and deploy Cloudflare Workers via Wrangler CLI and wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues, Workflows, Secrets). Use when managing Worker projects, types, or deploys."
+      "description": "Configure wrangler.jsonc bindings (KV, R2, D1, Vectorize, Queues), run wrangler types, and deploy canary Workers + Static Assets. Use when operating Wrangler."
     },
     "build-story-map": {
       "name": "build-story-map",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/build-story-map/SKILL.md",
-      "description": "Organize backlogs via Patton User Story Mapping, MoSCoW release swimlanes, and Critical Path Method (CPM) dependency floats. Use when slicing epics into MVP walking skeletons and feature-ticket.json."
+      "description": "Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency floats into feature-ticket.json. Use when mapping MVP releases; not RICE scoring."
     },
     "conduct-product-discovery": {
       "name": "conduct-product-discovery",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/conduct-product-discovery/SKILL.md",
-      "description": "Run hypothesis-driven discovery with SVPG Four Product Risks, Opportunity Solution Trees (OST), signal mining, and pre-committed kill criteria. Use when validating risky initiatives before build."
+      "description": "Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees, and kill criteria. Use when validating risky bets; not grooming sprint backlogs."
     },
     "define-product-strategy": {
       "name": "define-product-strategy",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/define-product-strategy/SKILL.md",
-      "description": "Shape product strategy via Amazon PR/FAQ Working Backwards, Helmer 7 Powers moats, OST bets, and Mom Test validation. Use when framing new initiatives or gating underspecified requirements."
+      "description": "Frame product strategy with Amazon PR/FAQ, Helmer 7 Powers, OST bets, and Mom Test validation. Use when scoping new initiatives; not story mapping."
     },
     "manage-product-backlog": {
       "name": "manage-product-backlog",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/manage-product-backlog/SKILL.md",
-      "description": "Govern AI-native Product Backlogs with Sprint Goals, 10-point DoR/DoD gates, SPIDR vertical slicing, Evals Triad acceptance, and 70/30 debt allocation. Use when grooming sprints or accepting AI stories."
+      "description": "Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing, Evals Triad, and 70/30 debt split. Use when grooming sprints; not roadmap scoring."
     },
     "manage-project-delivery": {
       "name": "manage-project-delivery",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/manage-project-delivery/SKILL.md",
-      "description": "Plan human-agent delivery via Kahn DAG checks, CPM scheduling, Monte Carlo P85 confidence, Token FinOps circuit breakers, and HITL dwell-time SLAs. Use when governing multi-agent milestones and budgets."
+      "description": "Plan human-agent schedules via Kahn DAGs, CPM, Monte Carlo P85, Token FinOps breakers, and HITL SLAs. Use when tracking project timelines; not code slicing."
     },
     "model-saas-metrics": {
       "name": "model-saas-metrics",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/model-saas-metrics/SKILL.md",
-      "description": "Model SaaS unit economics—CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, Van Westendorp pricing, and AI TCO per verified outcome. Use when evaluating pricing tiers or SaaS financials."
+      "description": "\"Model SaaS unit economics: CAC, LTV, Magic Number, Rule of 40, Burn Multiple, NRR, and AI outcome TCO. Use when evaluating pricing or financials.\""
     },
     "prioritize-roadmap": {
       "name": "prioritize-roadmap",
       "category": "product",
       "type": "core",
       "file": "core/skills/product/prioritize-roadmap/SKILL.md",
-      "description": "Score, sequence, and balance product roadmaps using calibrated RICE, WSJF, Kano classes, weighted decision matrices, capacity timeboxing, and Kill-Early triggers. Use when prioritizing bets or build/buy."
+      "description": "Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte Carlo P85, and Kill-Early triggers. Use when ranking bets; not grooming sprint tasks."
     },
     "commit-code": {
       "name": "commit-code",
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/commit-code/SKILL.md",
-      "description": "Validate and package a finished change into a clean commit by following repo-local validation, generation, release-note, and approval rules. Use when the user explicitly asks to prepare or create a commit."
+      "description": "Validate, audit staged diffs, and package clean commits obeying repo approval gates. Use when user explicitly requests preparing or creating a git commit."
     },
     "navigate-service": {
       "name": "navigate-service",
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/navigate-service/SKILL.md",
-      "description": "Navigate and understand an unfamiliar service by mapping its entrypoints, core flows, dependencies, and delivery boundaries. Use when exploring a service, locating behavior, or gathering context before a change, review, or debug session."
+      "description": "Map unfamiliar service entrypoints, core flows, dependencies, and delivery bounds. Use when orienting in a service before edits; not full release audits."
     },
     "review-code": {
       "name": "review-code",
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/review-code/SKILL.md",
-      "description": "Review commits and PR diffs along separate Standards and Spec axes—catching silent error swallowing, resource leaks, AI vibe slop, and enforcing finding triage and solo self-challenge. Use when reviewing code."
+      "description": "Review commits and PR diffs along Standards and Spec axes for silent errors, leaks, AI slop, and finding triage. Use when reviewing code; not service audits."
     },
     "review-service": {
       "name": "review-service",
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/review-service/SKILL.md",
-      "description": "Review an entire service for release readiness, evaluating code, contracts, data migrations, dependencies, operational exposure, SLO budgets, and rollout safety. Use when conducting full-service audits, production-readiness reviews, pre-release hardening, or broad release verification."
+      "description": "Audit an entire service for release readiness across contracts, migrations, deps, SLOs, and rollout safety. Use when gating releases; not single PR diffs."
     },
     "troubleshoot-service": {
       "name": "troubleshoot-service",
       "category": "repo-ops",
       "type": "core",
       "file": "core/skills/repo-ops/troubleshoot-service/SKILL.md",
-      "description": "Troubleshoot build, startup, runtime, dependency, and configuration issues by isolating the failing layer, validating assumptions, and confirming recovery. Use when a service fails, behaves unexpectedly, or differs across environments."
+      "description": "Isolate failing build, startup, runtime, dependency, or env layers and confirm recovery. Use when a live service misbehaves; not unit test root-cause debugging."
     },
     "build-data-pipeline": {
       "name": "build-data-pipeline",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/build-data-pipeline/SKILL.md",
-      "description": "Build transactional Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP snapshot branches, DLQ circuit breakers, S3 prefix hashing, KMS encryption, and OpenLineage. Use when building pipelines."
+      "description": "Build Iceberg v3/Delta 4.4 lakehouse pipelines with ODCS v3.2.0 contracts, WAP branches, DLQ, and OpenLineage. Use when building ETL; not ad-hoc DuckDB queries."
     },
     "database-maintenance": {
       "name": "database-maintenance",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/database-maintenance/SKILL.md",
-      "description": "Execute lakehouse and OLTP maintenance—Iceberg/Delta 256MB compaction, Puffin DV merging, manifest consolidation, 72h orphan vacuuming, and FinOps tags. Use when running compaction, vacuuming, or repair."
+      "description": "Run lakehouse/OLTP compaction (256MB), Puffin DV merges, manifest consolidation, and 72h orphan vacuum. Use when maintaining tables; not DDL migrations."
     },
     "manage-secrets": {
       "name": "manage-secrets",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/manage-secrets/SKILL.md",
-      "description": "Add, update, rotate, or review secret handling by following the repo's source-of-truth, access-control, and rollout patterns. Use when code or deployment work touches credentials, tokens, keys, or sensitive configuration."
+      "description": "Add, rotate, or audit credentials, keys, and secret stores per repo access-control and rollout rules. Use when handling secrets; not full release manifests."
     },
     "manage-vietnam-accounting": {
       "name": "manage-vietnam-accounting",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/manage-vietnam-accounting/SKILL.md",
-      "description": "Prepare and review Vietnam accounting controls, Vas/IFRS workpapers, reconciliations, e-invoice checks, and period-close evidence without external filings. Use when auditing Vietnam accounting workflows."
+      "description": "Audit Vietnam VAS/IFRS accounting controls, reconciliations, e-invoices, and period-close evidence offline. Use when reviewing VN accounting workpapers."
     },
     "optimize-olap-database": {
       "name": "optimize-olap-database",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/optimize-olap-database/SKILL.md",
-      "description": "Optimize ClickHouse/DuckDB and Iceberg v3 schemas with 8192-row sparse index granules, <1000 partition governance, MinMax skipping, micro-batch buffering, and EXPLAIN profiling. Use when tuning OLAP performance."
+      "description": "Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and EXPLAIN. Use when optimizing OLAP; not PostgreSQL OLTP."
     },
     "prompt-injection-defense": {
       "name": "prompt-injection-defense",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/prompt-injection-defense/SKILL.md",
-      "description": "Use when safeguarding AI agents against direct and indirect prompt injection attacks, implementing bounded tool execution, enforcing structural delimiter isolation, and verifying canary token integrity."
+      "description": "Use when hardening AI agents against prompt injection via bounded tools, delimiter isolation, and canary integrity checks; not adversarial red-teaming."
     },
     "query-analytical-engine": {
       "name": "query-analytical-engine",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/query-analytical-engine/SKILL.md",
-      "description": "Run fast in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, PostgreSQL, and Arrow zero-copy buffers under read-only AST guards. Use when querying federated datasets without heavy ETL."
+      "description": "Run in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, Postgres, and Arrow with read-only AST guards. Use when querying data; not ETL writes."
     },
     "red-team-ai-system": {
       "name": "red-team-ai-system",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/red-team-ai-system/SKILL.md",
-      "description": "Run adversarial AI red-teaming on LLMs, RAG, and agents (OWASP GenAI Red Teaming, MITRE ATLAS, ASI01-ASI10, EU AI Act Article 15) measuring ASR, canary leaks, and injection. Use when probing AI safety."
+      "description": "Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary leaks, indirect prompt injection, and EU AI Act Art. 15. Use when probing AI safety."
     },
     "respond-security-incident": {
       "name": "respond-security-incident",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/respond-security-incident/SKILL.md",
-      "description": "Contain and triage security incidents with NIST GV.RR Containment-First authority, SPIFFE/SVID revocation, Cilium eBPF isolation, CVSS 4.0 x EPSS x KEV SLAs, VEX/SBOM/CBOM, and EU CRA 24h reports. Use when breached."
+      "description": "Execute NIST GV.RR containment-first response, SPIFFE SVID revocation, Cilium eBPF isolation, CVSS/EPSS/KEV VEX, and EU CRA 24h alerts. Use when breached."
     },
     "reverse-engineer-binary": {
       "name": "reverse-engineer-binary",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/reverse-engineer-binary/SKILL.md",
-      "description": "Deconstruct compiled binaries, protocols, and bytecode inside air-gapped sandboxes to recover logic, trace vulnerabilities, and build REA evidence ledgers. Use when auditing closed-source binaries."
+      "description": "Deconstruct compiled binaries, protocols, and bytecode in air-gapped sandboxes with REA evidence ledgers. Use when auditing binaries; not general codebases."
     },
     "security-audit": {
       "name": "security-audit",
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/security-audit/SKILL.md",
-      "description": "Audit code, configs, and services across trust boundaries, secrets, auth, and validation using OWASP ASI Top 10 2026, NIST AI RMF, and CVSS 4.0 triage. Use when conducting security audits or pre-release checks."
+      "description": "Audit code, configs, auth, and trust boundaries using OWASP ASI 2026, NIST AI RMF, and CVSS 4.0. Use when auditing code security; not live breach containment."
     },
     "skill-preflight-ast-check": {
       "name": "skill-preflight-ast-check",
@@ -4703,119 +4703,119 @@
       "category": "security-data",
       "type": "core",
       "file": "core/skills/security-data/threat-model-system/SKILL.md",
-      "description": "Conduct shift-left threat modeling via STRIDE DFDs, CSA MAESTRO 7-layer agentic modeling, OWASP MCP Top 10 (MCP01-MCP10), blast-radius math, and PQC/CBOM readiness. Use when modeling trust boundaries."
+      "description": "Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10 (MCP01-10), blast radius, and PQC CBOM. Use when mapping threats before freeze."
     },
     "audit-technical-seo": {
       "name": "audit-technical-seo",
       "category": "seo",
       "type": "core",
       "file": "core/skills/seo/audit-technical-seo/SKILL.md",
-      "description": "Audit site crawlability—robots.txt AI crawlers (OAI-SearchBot, PerplexityBot), XML sitemaps, canonicals, 301/404/410 redirect chains, and Core Web Vitals. Use when diagnosing staging/prod technical SEO."
+      "description": "\"Audit crawlability: robots.txt AI bots (OAI-SearchBot, PerplexityBot), sitemaps, canonicals, 301/410 chains, and CWV. Use when fixing crawl SEO; not briefs.\""
     },
     "implement-schema-markup": {
       "name": "implement-schema-markup",
       "category": "seo",
       "type": "core",
       "file": "core/skills/seo/implement-schema-markup/SKILL.md",
-      "description": "Architect and validate connected Schema.org @graph JSON-LD linking WebSite, Organization, Person E-E-A-T, TechArticle Wikidata QIDs, BreadcrumbList, and FAQPage. Use when fixing schema islands or drift."
+      "description": "Build connected Schema.org @graph JSON-LD linking WebSite, Organization, Person, TechArticle QIDs, and FAQPage. Use when fixing schema; not crawl audits."
     },
     "develop-b2b-golf-feature": {
       "name": "develop-b2b-golf-feature",
       "category": "overlay/b2b-catalog-golf",
       "type": "overlay",
       "file": "overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md",
-      "description": "Develop features for the B2B Golf niche catalog — an Astro v5 golf apparel site on Cloudflare Pages. Use when adding pages, gallery content, MDX articles, or components for the golf apparel niche."
+      "description": "Build Astro v5 golf apparel pages, galleries, and MDX articles on Cloudflare Pages. Use when editing the golf niche catalog."
     },
     "develop-b2b-catalog-feature": {
       "name": "develop-b2b-catalog-feature",
       "category": "overlay/b2b-factory-catalog",
       "type": "overlay",
       "file": "overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md",
-      "description": "Develop features for the B2B factory direct catalog — an Astro v5 B2B manufacturing catalog on Cloudflare Pages. Use when adding pages, product data, components, contact forms, or R2 integrations in this project."
+      "description": "Build Astro v5 factory-direct manufacturing pages, product specs, forms, and R2 media on Cloudflare Pages. Use when editing factory catalogs."
     },
     "isometric-svg-projection": {
       "name": "isometric-svg-projection",
       "category": "overlay/cad-projection",
       "type": "overlay",
       "file": "overlays/cad-projection/skills/isometric-svg-projection/SKILL.md",
-      "description": "Use when generating precision isometric vector diagrams, engineering schematics, and CAD projections with standardized SVG millimeter coordinates and stroke weights."
+      "description": "Use when generating precision CAD isometric SVG diagrams and schematics with standardized millimeter coordinates and stroke weights."
     },
     "build-credit-scorecard": {
       "name": "build-credit-scorecard",
       "category": "overlay/fintech-compliance",
       "type": "overlay",
       "file": "overlays/fintech-compliance/skills/build-credit-scorecard/SKILL.md",
-      "description": "Use when building regulatory credit risk scorecards, performing monotonic WOE binning, evaluating IV thresholds, calibrating PDO point scales, and tracking PSI drift."
+      "description": "Use when building regulatory credit scorecards with monotonic WOE binning, IV thresholds, PDO scaling, and PSI drift tracking."
     },
     "audit-technical-article": {
       "name": "audit-technical-article",
       "category": "overlay/hugo-authority-content",
       "type": "overlay",
       "file": "overlays/hugo-authority-content/skills/audit-technical-article/SKILL.md",
-      "description": "Audit authority-blog/learn technical posts against all 7 Technical Content Gates 2027 (answer-first, runnable code, quantitative depth, Mermaid, failure modes) emitting seo-audit-report.json. Use when reviewing posts."
+      "description": "Audit authority-blog/learn posts against all 7 Content Gates 2027 emitting seo-audit-report.json. Use when reviewing long-form tech posts; not drafting."
     },
     "write-hugo-twin-content": {
       "name": "write-hugo-twin-content",
       "category": "overlay/hugo-authority-content",
       "type": "overlay",
       "file": "overlays/hugo-authority-content/skills/write-hugo-twin-content/SKILL.md",
-      "description": "Draft or update Hugo Markdown for the authority blog or the learn notes site. Use when creating or editing content under Hugo twin content roots (paths relative to workspace root), including posts, series, radar entries, or learn docs."
+      "description": "Draft or update Hugo Markdown for authority-blog or learn twin roots (posts, series, radar, docs). Use when writing Hugo twin content; not HVAC Astro posts."
     },
     "write-hvac-authority-content": {
       "name": "write-hvac-authority-content",
       "category": "overlay/hvac-authority-content",
       "type": "overlay",
       "file": "overlays/hvac-authority-content/skills/write-hvac-authority-content/SKILL.md",
-      "description": "Author technical HVAC engineering reviews, cooling-capacity benchmarks, and ASHRAE buying guides under src/data/post and src/data/product. Use when publishing chiller, VRF, or heat-pump specs."
+      "description": "Author HVAC chiller/VRF/heat-pump benchmarks and ASHRAE guides under src/data/post and product. Use when writing HVAC Astro content; not Hugo twin posts."
     },
     "develop-laravel-ecommerce-feature": {
       "name": "develop-laravel-ecommerce-feature",
       "category": "overlay/laravel-ecommerce",
       "type": "overlay",
       "file": "overlays/laravel-ecommerce/skills/develop-laravel-ecommerce-feature/SKILL.md",
-      "description": "Build transactional Laravel storefront checkout—shopping cart state, server-side SKU pricing, coupon rules, tax/shipping, order fulfillment, and payment webhooks. Use when implementing storefront commerce workflows."
+      "description": "\"Build Laravel transactional checkout: cart state, server SKU pricing, coupons, tax, shipping, and webhooks. Use when coding Laravel checkout; not Filament CRUD.\""
     },
     "develop-laravel-feature": {
       "name": "develop-laravel-feature",
       "category": "overlay/laravel-filament",
       "type": "overlay",
       "file": "overlays/laravel-filament/skills/develop-laravel-feature/SKILL.md",
-      "description": "Build Laravel 13 + Filament v4 admin panel resources, Livewire 3 form/table islands, Service/Action domain classes, and schema migrations. Use when developing back-office CRUD, policies, and monolith modules."
+      "description": "Build Laravel 13 + Filament v4 admin resources, Livewire 3 islands, Service/Action classes, and migrations. Use when coding back-office; not storefront cart."
     },
     "develop-obj-feature": {
       "name": "develop-obj-feature",
       "category": "overlay/obj-configurator",
       "type": "overlay",
       "file": "overlays/obj-configurator/skills/develop-obj-feature/SKILL.md",
-      "description": "Develop features for the OBJ 3D Product Configurator — an Astro + React Three Fiber app with Three.js engine, Redux/Zustand state, and Prisma backend. Use when modifying 3D scenes, decals, UI panels, or design persistence."
+      "description": "Build OBJ 3D Product Configurator features in Astro, R3F, Three.js, Redux/Zustand, and Prisma. Use when editing OBJ app; not standalone 3D shaders/VRAM."
     },
     "debug-3d-scene": {
       "name": "debug-3d-scene",
       "category": "overlay/r3f-stack",
       "type": "overlay",
       "file": "overlays/r3f-stack/skills/debug-3d-scene/SKILL.md",
-      "description": "Debug Three.js, React Three Fiber, WebGL, and WebGPU scenes by tracing scene graphs, transforms, raycasting, decals, shaders, and VRAM disposal. Use when fixing 3D render, clipping, or leak bugs."
+      "description": "Debug Three.js/R3F WebGL and WebGPU scenes via scene graphs, raycasting, decals, shaders, and VRAM disposal. Use when fixing 3D bugs; not new scenes."
     },
     "integrate-r3f-three-legacy": {
       "name": "integrate-r3f-three-legacy",
       "category": "overlay/r3f-stack",
       "type": "overlay",
       "file": "overlays/r3f-stack/skills/integrate-r3f-three-legacy/SKILL.md",
-      "description": "Bridge React Three Fiber with imperative Three.js modules by governing Canvas ownership, useFrame zero-allocation loops, loaders, and unmount disposal. Use when migrating or isolating legacy 3D code."
+      "description": "Bridge React Three Fiber with imperative Three.js via Canvas ownership, zero-alloc useFrame, and disposal. Use when wrapping legacy 3D; not scene debugging."
     },
     "optimize-3d-assets": {
       "name": "optimize-3d-assets",
       "category": "overlay/r3f-stack",
       "type": "overlay",
       "file": "overlays/r3f-stack/skills/optimize-3d-assets/SKILL.md",
-      "description": "Optimize WebGL/R3F 3D assets—enforcing polygon LOD budgets, Draco/Meshopt GLB compression, KTX2 textures, instancing, and linear/sRGB materials. Use when reducing GPU VRAM, draw calls, or load time."
+      "description": "Shrink 4K GLTF meshes via Blender Decimate LODs, Draco/Meshopt, KTX2 BasisU, SPZ splats, instancing, and sRGB/linear. Use when cutting GPU VRAM/draw calls."
     },
     "write-real-estate-astro-data": {
       "name": "write-real-estate-astro-data",
       "category": "overlay/real-estate-content",
       "type": "overlay",
       "file": "overlays/real-estate-content/skills/write-real-estate-astro-data/SKILL.md",
-      "description": "Author property listings, residential project pages, and regional housing guides in Astro MDX collections under src/data. Use when creating real-estate entries or validating property schemas."
+      "description": "Author property listings, project pages, and housing guides in Astro MDX under src/data. Use when creating real-estate entries; not HVAC or B2B catalogs."
     }
   },
   "workflows": {

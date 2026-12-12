@@ -1,6 +1,6 @@
 ---
 name: architect-ecs-systems
-description: Architect data-oriented Entity Component System (ECS) architectures, archetype storages, and cache-friendly query schedules. Use when implementing high-entity simulations, DOD architectures, or parallel systems in Bevy, Flecs, or Unity DOTS.
+description: Architect data-oriented ECS storages, archetypes, and cache-friendly query schedules for Bevy, Flecs, or Unity DOTS. Use when scaling high-entity sims.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'run_build', 'run_tests', 'run_linter', 'execute_command']
 version: 1.0.0
 ---

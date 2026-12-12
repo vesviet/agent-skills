@@ -1,6 +1,6 @@
 ---
 name: develop-b2b-catalog-feature
-description: Develop features for the B2B factory direct catalog — an Astro v5 B2B manufacturing catalog on Cloudflare Pages. Use when adding pages, product data, components, contact forms, or R2 integrations in this project.
+description: Build Astro v5 factory-direct manufacturing pages, product specs, forms, and R2 media on Cloudflare Pages. Use when editing factory catalogs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---

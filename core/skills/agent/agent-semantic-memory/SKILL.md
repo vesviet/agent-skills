@@ -1,6 +1,6 @@
 ---
 name: agent-semantic-memory
-description: Read and write persistent memory stores so agents retain repo conventions, past fixes, and architectural facts across sessions. Use when onboarding to a repo or recording validated non-obvious lessons.
+description: Read and write persistent repo memory for conventions, fixes, and architecture. Use when retaining cross-session facts; not MEMORY.md compaction or audits.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'delegate_task', 'a2a_send_task', 'run_tests', 'execute_command']
 version: 1.0.0
 ---

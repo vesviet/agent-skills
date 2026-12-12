@@ -1,6 +1,6 @@
 ---
 name: configure-agent-headers
-description: Expose well-known agentic endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when declaring MCP, API catalog, OAuth metadata, or agent-skills discovery on Cloudflare Pages/Workers.
+description: Expose well-known agent endpoints via RFC 8288 HTTP Link headers and DNS-AID SVCB records. Use when configuring edge discovery headers; not llms.txt authoring.
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code']
 version: 1.0.0
 ---
