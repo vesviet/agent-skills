@@ -51,7 +51,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
+
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import PACK_VERSION
 
 import jsonschema
 from jsonschema import Draft202012Validator
@@ -521,7 +528,7 @@ class TestReverseEngineerRegistryAndAdapters(unittest.TestCase):
         self.assertEqual(len(errors), 0, f"agent-card.json validation errors: {[e.message for e in errors]}")
 
         self.assertEqual(card.get("protocol_version"), "1.0")
-        self.assertIn(card.get("version"), ["5.7.2", "5.7.3", "5.8.0", "5.9.0", "5.10.0", "5.11.0", "5.11.1", "6.0.0", "6.3.0", "6.3.1", "6.3.2"])
+        self.assertEqual(card.get("version"), PACK_VERSION)
         skill_ids = [s["id"] for s in card.get("skills", [])]
         self.assertIn("reverse-engineer-binary", skill_ids)
         self.assertIn("security-audit.json", card.get("defaultOutputSchemas", []))

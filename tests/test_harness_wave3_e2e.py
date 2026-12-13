@@ -17,6 +17,12 @@ import sys
 import time
 from typing import Any
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import validate_all_clean
+
 import jsonschema
 import pytest
 import yaml
@@ -2731,7 +2737,7 @@ class TestTier2BoundaryAndCorner:
         assert "check-npm-version-sync.mjs" in text
 
     def test_t2_f13_readme_measured_proof_metrics_match_live_validators(self) -> None:
-        val_res = run_py(SCRIPTS_DIR / "validate-all.py", ["--format", "json"], cwd=REPO_ROOT, env=clean_env())
+        val_res = validate_all_clean("--parallel", "--format", "json")
         assert val_res.returncode == 0
         val_data = parse_json_output(val_res.stdout)
         text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
@@ -3152,7 +3158,7 @@ class TestTier3CrossFeatureCombinations:
         pol_data = parse_json_output(pol.stdout)
         assert pol_data.get("role_profiles_checked") == 40
 
-        val = run_py(SCRIPTS_DIR / "validate-all.py", ["--parallel", "--format", "json"], cwd=REPO_ROOT, env=clean_env())
+        val = validate_all_clean("--parallel", "--format", "json")
         assert val.returncode == 0, val.stderr
         val_data = parse_json_output(val.stdout)
         assert val_data.get("passed") is True and val_data.get("total") == 23 and val_data.get("failed") == 0

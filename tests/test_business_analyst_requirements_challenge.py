@@ -59,7 +59,14 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+import sys
 import unittest
+
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import PACK_VERSION
 
 import jsonschema
 from jsonschema import Draft202012Validator
@@ -461,7 +468,7 @@ class TestBusinessAnalystA2ARegistryAndDiscovery(unittest.TestCase):
         """Agent card must have correct metadata and reference valid skill IDs."""
         self.assertEqual(self.card.get("contract_type"), "agent-card")
         self.assertEqual(self.card.get("name"), "business-analyst")
-        self.assertIn(self.card.get("version"), ["5.0.0", "5.1.0", "5.2.0", "5.3.0", "5.4.0", "5.5.0", "5.6.0", "5.6.1", "5.7.0", "5.7.1", "5.7.2", "5.7.3", "5.8.0", "5.9.0", "5.10.0", "5.11.0", "5.11.1", "6.0.0", "6.3.0", "6.3.1", "6.3.2"])
+        self.assertEqual(self.card.get("version"), PACK_VERSION)
         card_skills = [s["id"] for s in self.card.get("skills", [])]
         expected_skills = [
             "analyze-business-requirements",

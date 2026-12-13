@@ -31,6 +31,12 @@ import unittest
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import validate_all_clean
+
 import yaml
 
 # Repository root discovery
@@ -730,7 +736,7 @@ class TestTier1FeatureCoverage(unittest.TestCase):
 
     def test_t1_f10_validate_all_runs_with_exit_code_0(self):
         """F10.5: validate-all.py runs and exits with code 0."""
-        res = run_python_script(VALIDATE_ALL_SCRIPT, ["--parallel"], timeout=60.0)
+        res = validate_all_clean("--parallel")
         self.assertEqual(res.returncode, 0, f"validate-all.py failed:\n{res.stdout}\n{res.stderr}")
 
 

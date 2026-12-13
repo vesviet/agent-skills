@@ -27,6 +27,11 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "strict"
+markers = [
+    "slow: test measured at roughly 3s or more wall time",
+    "subprocess: module spawns child processes",
+    "env_dependent: needs files outside this repository (live sites, optional deps)",
+]
 filterwarnings = [
     "ignore::pytest.PytestWarning",
 ]

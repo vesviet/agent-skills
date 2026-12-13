@@ -28,6 +28,12 @@ import unittest
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import validate_all_clean
+
 import yaml
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
@@ -670,13 +676,7 @@ class TestTier4RealWorldAcceptanceScenarios(unittest.TestCase):
 
     def test_t4_validate_all_script_passes(self):
         """T4.3: Real-world acceptance: python core/scripts/validate-all.py passes with exit code 0."""
-        result = subprocess.run(
-            [sys.executable, str(VALIDATE_ALL_SCRIPT), "--parallel"],
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        result = validate_all_clean("--parallel")
         self.assertEqual(
             result.returncode,
             0,

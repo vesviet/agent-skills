@@ -13,6 +13,12 @@ import unittest
 from pathlib import Path
 import yaml
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import sync_plugin_self_test_clean
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -358,13 +364,7 @@ class TestV63HarnessUpgrade(unittest.TestCase):
         self.assertTrue((ROOT / "core" / "skills" / "foundation" / "incremental-implementation" / rel_ref).resolve().is_file())
 
         sync_script = ROOT / "core" / "scripts" / "sync-antigravity-plugin.py"
-        sync_res = subprocess.run(
-            [sys.executable, str(sync_script), "--self-test"],
-            cwd=str(ROOT),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        sync_res = sync_plugin_self_test_clean()
         self.assertEqual(sync_res.returncode, 0, sync_res.stderr + sync_res.stdout)
 
         # CLI validation & non-destructive export tests

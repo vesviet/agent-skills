@@ -26,6 +26,12 @@ import unittest
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import validate_all_clean
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATE_ALL_SCRIPT = REPO_ROOT / "core" / "scripts" / "validate-all.py"
 VALIDATE_DISCOVERY_SCRIPT = REPO_ROOT / "core" / "scripts" / "validate-discovery-manifests.py"
@@ -90,14 +96,14 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
 
     def test_clean_master_validator_sequential_exit_0(self):
         """validate-all.py in default text mode passes with exit code 0."""
-        proc = run_master_validator(["--parallel"], timeout=60.0)
+        proc = validate_all_clean("--parallel")
         self.assertEqual(proc.returncode, 0, f"validate-all.py failed:\n{proc.stdout}\n{proc.stderr}")
         self.assertIn("Discovery manifest validation passed: adapters/antigravity/INDEX_TIER1.json", proc.stdout)
         self.assertIn("All core validators passed.", proc.stdout)
 
     def test_clean_master_validator_json_format(self):
         """validate-all.py --format json outputs complete and schema-valid JSON report with 23 passed validators."""
-        proc = run_master_validator(["--parallel", "--format", "json"], timeout=60.0)
+        proc = validate_all_clean("--parallel", "--format", "json")
         self.assertEqual(proc.returncode, 0)
         data = json.loads(proc.stdout)
         self.assertEqual(data.get("tool"), "agent-pack-validator")
@@ -116,7 +122,7 @@ class TestDiscoveryManifestValidatorInMasterCi(unittest.TestCase):
 
     def test_clean_master_validator_sarif_format(self):
         """validate-all.py --format sarif outputs SARIF 2.1.0 with 23 rules and empty results on clean repo."""
-        proc = run_master_validator(["--parallel", "--format", "sarif"], timeout=60.0)
+        proc = validate_all_clean("--parallel", "--format", "sarif")
         self.assertEqual(proc.returncode, 0)
         sarif = json.loads(proc.stdout)
         self.assertEqual(sarif.get("version"), "2.1.0")
@@ -344,7 +350,7 @@ class TestParallelConcurrencyStress(unittest.TestCase):
 
     def test_parallel_mode_preserves_validator_output_order(self):
         """validate-all.py --parallel must buffer and emit validator results in exact VALIDATORS registration order."""
-        proc = run_master_validator(["--parallel", "--format", "json"], timeout=30.0)
+        proc = validate_all_clean("--parallel", "--format", "json")
         self.assertEqual(proc.returncode, 0)
         data = json.loads(proc.stdout)
         names = [r["name"] for r in data["results"]]
@@ -373,7 +379,7 @@ class TestSarifSchemaCompliance(unittest.TestCase):
 
     def test_sarif_210_structural_invariants(self):
         """SARIF output must strictly conform to SARIF 2.1.0 schema specification."""
-        proc = run_master_validator(["--format", "sarif"], timeout=45.0)
+        proc = validate_all_clean("--format", "sarif")
         self.assertEqual(proc.returncode, 0)
         sarif = json.loads(proc.stdout)
 
@@ -400,7 +406,7 @@ class TestSarifSchemaCompliance(unittest.TestCase):
 
     def test_sarif_rule_id_derivation_deterministic(self):
         """Each validator script name 'validate-foo-bar.py' must map to SARIF rule ID 'validate_foo_bar'."""
-        proc = run_master_validator(["--parallel", "--format", "sarif"], timeout=30.0)
+        proc = validate_all_clean("--parallel", "--format", "sarif")
         self.assertEqual(proc.returncode, 0)
         sarif = json.loads(proc.stdout)
         rules = sarif["runs"][0]["tool"]["driver"]["rules"]

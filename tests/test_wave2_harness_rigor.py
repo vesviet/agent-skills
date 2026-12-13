@@ -18,6 +18,12 @@ import subprocess
 import sys
 import unittest
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import sync_plugin_self_test_clean
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "core" / "skills"
 ROLES_DIR = REPO_ROOT / "core" / "roles"
@@ -113,8 +119,7 @@ class TestWave2HarnessRigor(unittest.TestCase):
             self.assertTrue((SCENARIOS_DIR / fname).is_file(), f"Missing {fname}")
 
     def test_06_sync_antigravity_plugin_self_test(self) -> None:
-        script = SCRIPTS_DIR / "sync-antigravity-plugin.py"
-        res = subprocess.run([sys.executable, str(script), "--self-test"], capture_output=True, text=True, check=False)
+        res = sync_plugin_self_test_clean()
         self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
         self.assertIn("0 SHA-256 drift", res.stdout)
 

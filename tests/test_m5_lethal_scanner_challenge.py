@@ -29,6 +29,12 @@ import unittest
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+
+from _support import validate_all_clean
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATE_SKILL_SECURITY = REPO_ROOT / "core" / "scripts" / "validate-skill-security.py"
 VALIDATE_ALL_SCRIPT = REPO_ROOT / "core" / "scripts" / "validate-all.py"
@@ -688,7 +694,7 @@ class TestMasterCiPipelineMultiMode(unittest.TestCase):
 
     def test_validate_all_parallel_with_json_format_includes_skill_security(self):
         """Master validator --parallel --format json executes validate-skill-security.py with exit code 0."""
-        proc = run_master_validator(["--parallel", "--format", "json"], timeout=45.0)
+        proc = validate_all_clean("--parallel", "--format", "json")
         self.assertEqual(proc.returncode, 0)
         data = json.loads(proc.stdout)
         self.assertTrue(data.get("passed"))
