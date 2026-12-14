@@ -31,6 +31,12 @@ markers = [
     "slow: test measured at roughly 3s or more wall time",
     "subprocess: module spawns child processes",
     "env_dependent: needs files outside this repository (live sites, optional deps)",
+    "ci: core validators, schemas, A2A protocol, docs, evals, and skill regression tests",
+    "harness: runtime gates, adapters, audit replay, scoping, and harness E2E tests",
+    "memory: memory hygiene, pruning, compaction, and vault lineage tests",
+    "packs: domain pack and locale-specific tests",
+    "policy: security scanner, policy-as-code, sandbox, and prompt-injection tests",
+    "roles: role platform challenges and empirical checklist tests",
 ]
 filterwarnings = [
     "ignore::pytest.PytestWarning",

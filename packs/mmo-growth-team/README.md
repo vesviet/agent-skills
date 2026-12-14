@@ -192,7 +192,7 @@ python core/scripts/generate-index.py --check
 python core/scripts/validate-all.py
 
 # 6. Run comprehensive MMO pack empirical challenge test suite
-pytest tests/test_mmo_pack_challenge.py -v
+pytest tests/packs/test_mmo_pack.py -v
 ```
 
 ---

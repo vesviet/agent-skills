@@ -6,11 +6,12 @@ useDefault = true
 [allowlist]
 description = "Synthetic secret-detection fixtures and research snippets, not live credentials"
 paths = [
-  '''tests/test_prune_memory\.py''',
-  '''tests/test_memory_hygiene_e2e\.py''',
-  '''tests/test_compact_context\.py''',
-  '''tests/test_wave3b_audit_and_replay\.py''',
-  '''tests/test_wave3c_scoping_memory_deterministify\.py''',
+  '''tests/memory/test_prune_memory\.py''',
+  '''tests/memory/test_memory_hygiene_e2e\.py''',
+  '''tests/memory/test_compact_context\.py''',
+  '''tests/harness/test_audit_and_replay\.py''',
+  '''tests/memory/test_memory_vault_lineage\.py''',
+  '''tests/harness/test_deterministify_and_pins\.py''',
   '''reports/backend-developer-repo-research\.md''',
 ]
 regexes = [

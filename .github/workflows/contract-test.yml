@@ -29,4 +29,4 @@ jobs:
       - name: Validate role/skill contract coverage
         run: python core/scripts/validate-contract-coverage.py
       - name: Run contract schema challenge suite
-        run: python -m pytest tests/test_m1_schemas_challenge.py -q
+        run: python -m pytest tests/ci/test_contract_schemas.py -q

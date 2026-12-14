@@ -22,7 +22,7 @@ Every component has a strict structural standard, non-negotiable architectural g
 | **Policy / Boundaries** | `core/policies/action-boundaries.yaml` | `validate-policy-consistency.py` | Zero pre-authorized irreversible actions, complete 39-role classification, tool mapping |
 | **A2A / Agent Cards** | `core/a2a/registry/` & `.well-known/` | `validate-a2a-compliance.py` & `validate-agent-cards.py` | A2A 1.0 protocol conformance, agent cards matching role files |
 | **Golden Prompt Evals** | `core/prompts/README.md` | `validate-golden-evals.py` | Valid `manifest.yaml`, $\ge 10$ case pairs (`cases/`), rubric-based expected outputs |
-| **Platform Challenge** | `tests/test_*_platform_challenge.py` | `python -m unittest tests/test_<name>.py` | Empirical verification of SOTA 2026–2027 invariants, locks, and DoD |
+| **Platform Challenge** | `tests/roles/test_*.py` | `python -m pytest tests/roles/test_<name>.py -q` | Empirical verification of SOTA 2026–2027 invariants, locks, and DoD |
 
 Run all 21 core validators and check index synchronization:
 
@@ -205,7 +205,7 @@ This generates `core/a2a/registry/<role-name>.json` and maintains **100% SHA-256
 
 ### 6. Role Challenge Test Suite
 
-Author an empirical challenge test suite in `tests/test_<role_name>_platform_challenge.py`:
+Author an empirical challenge test suite in `tests/roles/test_<role_name>.py` (and run `python -m pytest tests/roles/test_<role_name>.py -q`):
 - Test role file structure, section completeness, and link resolution.
 - Test that all architectural guardrail locks (`*-LOCK`) are present and enforced.
 - Test policy profile consistency in `action-boundaries.yaml`.

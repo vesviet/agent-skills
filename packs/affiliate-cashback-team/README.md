@@ -215,5 +215,5 @@ python core/scripts/validate-indexes.py
 python core/scripts/validate-all.py
 
 # 4. Chạy bộ kiểm thử thách thức toàn diện dành riêng cho shoppe-team
-pytest tests/test_shoppe_pack_challenge.py -v
+pytest tests/packs/test_shoppe_pack.py -v
 ```

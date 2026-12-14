@@ -31,7 +31,13 @@ SLOW_TESTS = frozenset(
         "test_08_check_policy_self_test_and_passthrough",
     }
 )
-ENV_DEPENDENT_MODULES = frozenset({"test_vesviet_v5_challenge.py"})
+ENV_DEPENDENT_TESTS = frozenset(
+    {
+        "test_24_finish_gate_and_check_policy_extended_win32_repo_root",
+        "test_save_sanitizes_newlines_and_escapes_yaml_frontmatter",
+    }
+)
+DOMAIN_DIRS = frozenset({"ci", "harness", "memory", "packs", "policy", "roles"})
 
 _subprocess_cache: dict[str, bool] = {}
 
@@ -60,7 +66,14 @@ def _spawns_subprocess(path: Path) -> bool:
     key = str(path)
     if key not in _subprocess_cache:
         try:
-            _subprocess_cache[key] = "subprocess" in path.read_text(encoding="utf-8")
+            text = path.read_text(encoding="utf-8")
+            _subprocess_cache[key] = (
+                "subprocess" in text
+                or "_harness_e2e_helpers" in text
+                or "_runtime_gate_helpers" in text
+                or "validate_all_clean" in text
+                or "run_script_clean" in text
+            )
         except OSError:
             _subprocess_cache[key] = False
     return _subprocess_cache[key]
@@ -71,7 +84,9 @@ def pytest_collection_modifyitems(config, items):
         if item.name.split("[")[0] in SLOW_TESTS:
             item.add_marker(pytest.mark.slow)
         module = Path(str(item.fspath))
-        if module.name in ENV_DEPENDENT_MODULES:
+        if module.parent.name in DOMAIN_DIRS:
+            item.add_marker(getattr(pytest.mark, module.parent.name))
+        if item.name.split("[")[0] in ENV_DEPENDENT_TESTS:
             item.add_marker(pytest.mark.env_dependent)
         if _spawns_subprocess(module):
             item.add_marker(pytest.mark.subprocess)
