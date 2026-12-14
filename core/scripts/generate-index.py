@@ -752,6 +752,17 @@ def toolbox_skills(content: str) -> tuple[list[str], list[str]]:
     return primary, supporting
 
 
+def prohibited_skills_from_toolbox(content: str) -> list[str]:
+    """Extract prohibited skill slugs from the ### Prohibited Skills subsection."""
+    match = re.search(r"## Skill Toolbox\s*\n(.*?)(?=\n## |\Z)", content, re.DOTALL)
+    if not match:
+        return []
+    parts = re.split(r"### Prohibited Skills", match.group(1), maxsplit=1)
+    if len(parts) < 2:
+        return []
+    return re.findall(r"- `([a-z0-9-]+)`", parts[1])
+
+
 def parse_roles() -> dict:
     roles = {}
     for r_file in sorted(ROLES_DIR.glob("*.md")):
@@ -763,6 +774,7 @@ def parse_roles() -> dict:
         if not desc_m:
             desc_m = re.search(r"^>\s*(.+)$", content, re.MULTILINE)
         primary_skills, supporting_skills = toolbox_skills(content)
+        prohibited_skills = prohibited_skills_from_toolbox(content)
         skills = primary_skills + [s for s in supporting_skills if s not in primary_skills]
 
         irrev_m = re.search(r"## Irreversible Actions\s*\n((?:[^\n]+\n)+)", content)
@@ -778,6 +790,7 @@ def parse_roles() -> dict:
             "skills": skills,
             "primary_skills": primary_skills or skills,
             "supporting_skills": supporting_skills,
+            "prohibited_skills": prohibited_skills,
             "irreversible_actions": irreversible
         }
     return roles

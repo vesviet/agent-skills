@@ -1671,6 +1671,13 @@
         "performance-profiling",
         "agent-delegation"
       ],
+      "prohibited_skills": [
+        "setup-deployment",
+        "deploy-aws-eks-workloads",
+        "create-migration",
+        "manage-vietnam-accounting",
+        "manage-vietnam-legal"
+      ],
       "irreversible_actions": []
     },
     "agent-coordinator": {
@@ -1728,6 +1735,12 @@
         "context-optimization",
         "memory-hygiene"
       ],
+      "prohibited_skills": [
+        "create-migration",
+        "write-article",
+        "manage-vietnam-legal",
+        "manage-vietnam-accounting"
+      ],
       "irreversible_actions": []
     },
     "agent-discovery-engineer": {
@@ -1766,6 +1779,12 @@
         "threat-model-system",
         "commit-code",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "deploy-vllm-inference",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -1818,6 +1837,12 @@
         "configure-mcp",
         "write-tests"
       ],
+      "prohibited_skills": [
+        "add-ui-component",
+        "write-copy",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "aws-engineer": {
@@ -1856,6 +1881,12 @@
         "agent-delegation",
         "database-maintenance",
         "incident-report"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "define-product-strategy",
+        "manage-vietnam-legal"
       ],
       "irreversible_actions": []
     },
@@ -1920,6 +1951,12 @@
         "source-driven-development",
         "incremental-implementation"
       ],
+      "prohibited_skills": [
+        "add-ui-component",
+        "design-ux-flow",
+        "deploy-aws-eks-workloads",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "business-analyst": {
@@ -1960,6 +1997,12 @@
         "write-documentation",
         "review-service",
         "conduct-research"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "manage-vietnam-legal"
       ],
       "irreversible_actions": []
     },
@@ -2018,6 +2061,12 @@
         "troubleshoot-service",
         "agent-delegation"
       ],
+      "prohibited_skills": [
+        "aws-infrastructure",
+        "develop-mobile-app",
+        "draft-legal-opinion",
+        "manage-vietnam-accounting"
+      ],
       "irreversible_actions": []
     },
     "content-manager": {
@@ -2059,6 +2108,12 @@
         "meeting-review",
         "configure-llms-txt"
       ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "setup-deployment",
+        "security-audit",
+        "manage-vietnam-legal"
+      ],
       "irreversible_actions": []
     },
     "content-writer": {
@@ -2098,6 +2153,12 @@
         "meeting-review",
         "agent-delegation"
       ],
+      "prohibited_skills": [
+        "scaffold-new-service",
+        "aws-infrastructure",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "data-analyst": {
@@ -2130,6 +2191,12 @@
         "write-documentation",
         "agent-delegation",
         "sandbox-sdk"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "create-migration",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2175,6 +2242,12 @@
         "agent-delegation",
         "configure-mcp",
         "sandbox-sdk"
+      ],
+      "prohibited_skills": [
+        "add-ui-component",
+        "define-product-strategy",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2229,6 +2302,12 @@
         "setup-gpu-finops",
         "incremental-implementation"
       ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "write-article",
+        "manage-vietnam-accounting"
+      ],
       "irreversible_actions": []
     },
     "ecommerce-engineer": {
@@ -2279,6 +2358,12 @@
         "configure-agent-headers",
         "performance-profiling",
         "design-caching-and-locking"
+      ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "debug-3d-scene",
+        "draft-legal-opinion",
+        "manage-vietnam-accounting"
       ],
       "irreversible_actions": []
     },
@@ -2357,6 +2442,12 @@
         "source-driven-development",
         "incremental-implementation"
       ],
+      "prohibited_skills": [
+        "create-migration",
+        "deploy-aws-eks-workloads",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "game-developer": {
@@ -2424,6 +2515,12 @@
         "review-code",
         "security-audit"
       ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion",
+        "optimize-seo"
+      ],
       "irreversible_actions": []
     },
     "mmo-engineer": {
@@ -2456,6 +2553,12 @@
         "write-tests",
         "review-code",
         "analyze-data"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "create-migration",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2501,6 +2604,12 @@
         "troubleshoot-service",
         "agent-delegation",
         "manage-secrets"
+      ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "create-migration",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2557,6 +2666,12 @@
         "review-service",
         "incremental-implementation"
       ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "product-owner": {
@@ -2593,6 +2708,12 @@
         "ai-risk-assessment",
         "meeting-review",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2633,6 +2754,12 @@
         "navigate-service",
         "review-service"
       ],
+      "prohibited_skills": [
+        "write-tech-radar",
+        "commit-code",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "prompt-engineer": {
@@ -2665,6 +2792,12 @@
         "systematic-debugging",
         "agent-memory-compaction",
         "author-agent-skills"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2721,6 +2854,11 @@
         "verify-formal-properties",
         "constraint-driven-development"
       ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "researcher": {
@@ -2753,6 +2891,12 @@
         "agent-quality-gate",
         "write-documentation",
         "optimize-seo"
+      ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2788,6 +2932,11 @@
         "performance-profiling",
         "conduct-research",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2834,6 +2983,11 @@
         "agent-memory-compaction",
         "verify-formal-properties"
       ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "sdet": {
@@ -2862,6 +3016,11 @@
         "write-tests",
         "agent-quality-gate",
         "systematic-debugging"
+      ],
+      "prohibited_skills": [
+        "deploy-aws-eks-workloads",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2920,6 +3079,11 @@
         "memory-hygiene",
         "configure-ci-cd-pipeline"
       ],
+      "prohibited_skills": [
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "seo-analyst": {
@@ -2956,6 +3120,12 @@
         "configure-llms-txt",
         "agent-delegation",
         "manage-api-catalog"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -2995,6 +3165,10 @@
         "security-audit",
         "ai-risk-assessment",
         "agent-model-routing"
+      ],
+      "prohibited_skills": [
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3038,6 +3212,12 @@
         "setup-deployment",
         "agent-delegation",
         "configure-ci-cd-pipeline"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3094,6 +3274,12 @@
         "ai-risk-assessment",
         "design-caching-and-locking"
       ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "add-ui-component",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "task-planner": {
@@ -3127,6 +3313,12 @@
         "agent-quality-gate",
         "discernment-nudge"
       ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "teacher": {
@@ -3157,6 +3349,12 @@
         "write-article",
         "meeting-review",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3208,6 +3406,10 @@
         "write-documentation",
         "discernment-nudge",
         "source-driven-development"
+      ],
+      "prohibited_skills": [
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3274,6 +3476,10 @@
         "refactor-legacy-code",
         "doubt-driven-development"
       ],
+      "prohibited_skills": [
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
+      ],
       "irreversible_actions": []
     },
     "technical-writer": {
@@ -3314,6 +3520,12 @@
         "write-article",
         "accessibility-review",
         "ai-risk-assessment"
+      ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "setup-deployment",
+        "manage-vietnam-accounting",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3364,6 +3576,12 @@
         "navigate-service",
         "agent-delegation"
       ],
+      "prohibited_skills": [
+        "add-api-endpoint",
+        "create-migration",
+        "setup-deployment",
+        "manage-vietnam-legal"
+      ],
       "irreversible_actions": []
     },
     "vietnam-accounting-specialist": {
@@ -3390,6 +3608,11 @@
         "security-audit",
         "write-documentation",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "commit-code",
+        "setup-deployment",
+        "draft-legal-opinion"
       ],
       "irreversible_actions": []
     },
@@ -3419,6 +3642,11 @@
         "security-audit",
         "write-documentation",
         "agent-delegation"
+      ],
+      "prohibited_skills": [
+        "manage-vietnam-accounting",
+        "commit-code",
+        "setup-deployment"
       ],
       "irreversible_actions": []
     }

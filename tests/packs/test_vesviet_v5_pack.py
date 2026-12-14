@@ -32,6 +32,43 @@ ORIGINAL_REQUEST_PATH = WORKSPACE_ROOT / ".agents" / "ORIGINAL_REQUEST.md"
 
 _FIXTURE_WORKSPACE: Path | None = None
 
+_DEFAULT_HUGO_TWIN_SPEC: dict = {
+    "schema_version": "1.0",
+    "snapshot_date": "2026-10-05",
+    "authority_blog": {
+        "content_files": 380,
+        "posts": 66,
+        "series_dirs": 25,
+        "series_files": 251,
+        "radar_files": 40,
+        "root_hubs": ["_index.md", "reading-map.md", "hire.md"],
+        "pillar_posts": [
+            "alipay-double-11-architecture-tps.md",
+            "aws-eks-vs-ecs-comparison.md",
+            "go-microservices.md",
+            "banking-microservices-architecture.md",
+            "cloudflare-d1-durable-objects-realtime-cart.md",
+            "deploying-astro-on-cloudflare-full-stack-edge-architecture.md",
+            "architecting-21-service-ecommerce-golang-ddd.md",
+            "generative-ui-with-mcp-ai-native-frontend.md",
+        ],
+    },
+    "learn": {
+        "content_files": 440,
+        "posts": 86,
+        "series_dirs": 25,
+        "series_files": 251,
+        "radar_files": 76,
+        "docs": 3,
+    },
+    "series_dirs": [f"series-{i:02d}" for i in range(1, 26)],
+    "indexes": [
+        "learn/plan/CONTENT_INDEX.md",
+        "learn/reports/CONTENT_INDEX.md",
+        "authority-blog/reports/CONTENT_INDEX.md",
+    ],
+}
+
 
 def _write_md(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -39,12 +76,15 @@ def _write_md(path: Path, content: str) -> None:
 
 
 def _materialize_hugo_twin_fixture() -> Path:
-    """Materialize a deterministic Hugo twin-site tree from tests/fixtures/hugo_twin_snapshot.json."""
+    """Materialize a deterministic Hugo twin-site tree (falling back to embedded spec if unversioned fixture is absent)."""
     global _FIXTURE_WORKSPACE
     if _FIXTURE_WORKSPACE is not None and _FIXTURE_WORKSPACE.is_dir():
         return _FIXTURE_WORKSPACE
 
-    spec = json.loads(SNAPSHOT_FIXTURE_PATH.read_text(encoding="utf-8"))
+    if SNAPSHOT_FIXTURE_PATH.exists():
+        spec = json.loads(SNAPSHOT_FIXTURE_PATH.read_text(encoding="utf-8"))
+    else:
+        spec = copy.deepcopy(_DEFAULT_HUGO_TWIN_SPEC)
     root = Path(tempfile.mkdtemp(prefix="hugo_twin_fixture_"))
     atexit.register(shutil.rmtree, root, True)
 
