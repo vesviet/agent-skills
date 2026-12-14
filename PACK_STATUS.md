@@ -3,7 +3,7 @@
 > **Authoritative Reference:** See [`HARNESS_CARD.md`](HARNESS_CARD.md) for the authoritative CAR + 38-dimension matrix and verified `file:line` locators.
 
 **Validators:** 23/23 pass, 0 errors, 0 warnings.
-**Catalog:** 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, 63 contracts, 17 packs, 21 overlays.
+**Catalog:** 40 roles, 200 skills (186 core + 14 overlay), 29 workflows, 63 contracts, 17 packs, 21 overlays.
 
 ## 0. Standards-2027 upgrade summary (5.1.0, 2026-10-15)
 
@@ -22,7 +22,7 @@ Grounded in five-track deep research (sources through October 2026):
 
 | Area | Status |
 |---|---|
-| Skills (185 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` + `## Common Rationalizations` + `## Red Flags` |
+| Skills (186 core + 14 overlay) | 100% have `## Failure Modes` + `## Output Contracts` + `## Security Guardrails (OWASP ASI)` + `## Common Rationalizations` + `## Red Flags` |
 | Roles (40) | 100% have `## Failure Modes` + OWASP + contract refs |
 | Policies (3 YAML + 1 hook + 1 README) | `## Failure Modes` not applicable (YAML); README has Failure Modes |
 | Workflows (29 core) | 100% have `### Failure Modes` + `### Output Contracts` + `### Security Guardrails (OWASP ASI)` |

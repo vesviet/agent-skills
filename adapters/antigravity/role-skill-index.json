@@ -4,7 +4,7 @@
   "root": ".",
   "stats": {
     "roles": 40,
-    "skills": 199,
+    "skills": 200,
     "workflows": 29,
     "schemas": 63
   },
@@ -2956,6 +2956,7 @@
         "accessibility-review",
         "navigate-service",
         "security-audit",
+        "prepare-sparrow-sast-audit",
         "performance-profiling",
         "meeting-review",
         "anti-ui-slop-finish-gate",
@@ -2976,6 +2977,7 @@
         "accessibility-review",
         "navigate-service",
         "security-audit",
+        "prepare-sparrow-sast-audit",
         "performance-profiling",
         "meeting-review",
         "anti-ui-slop-finish-gate",
@@ -3031,6 +3033,7 @@
       "file": "core/roles/security-engineer.md",
       "skills": [
         "security-audit",
+        "prepare-sparrow-sast-audit",
         "threat-model-system",
         "red-team-ai-system",
         "respond-security-incident",
@@ -3055,6 +3058,7 @@
       ],
       "primary_skills": [
         "security-audit",
+        "prepare-sparrow-sast-audit",
         "threat-model-system",
         "red-team-ai-system",
         "respond-security-incident",
@@ -4876,6 +4880,13 @@
       "type": "core",
       "file": "core/skills/security-data/optimize-olap-database/SKILL.md",
       "description": "Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and EXPLAIN. Use when optimizing OLAP; not PostgreSQL OLTP."
+    },
+    "prepare-sparrow-sast-audit": {
+      "name": "prepare-sparrow-sast-audit",
+      "category": "security-data",
+      "type": "core",
+      "file": "core/skills/security-data/prepare-sparrow-sast-audit/SKILL.md",
+      "description": "Build Sparrow SAST checklists for MOIS 49/KISA, OWASP, CWE, MISRA, and SARIF waivers. Use when passing Sparrow SAST audits; not general pentests."
     },
     "prompt-injection-defense": {
       "name": "prompt-injection-defense",

@@ -990,7 +990,7 @@ class TestTier1FeatureCoverage:
         version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
         assert f"**Version {version}**" in text
         assert "40 Roles" in text
-        assert "199 Skills" in text
+        assert "200 Skills" in text
 
     # --- F14: Local GitHub Topics & Description ---
 

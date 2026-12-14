@@ -8,15 +8,15 @@ import { loadSkillManifest } from "../../cli/utils/skill-manifest.mjs";
 import { detectPlatform, getPlatformConfigDir, listPlatforms } from "../../cli/utils/platform-detect.mjs";
 import { copySkillToPlatform } from "../../cli/adapters/index.mjs";
 
-test("loadSkillManifest discovers all 199 skills including overlays and parses owners/allowed-tools", async () => {
+test("loadSkillManifest discovers all 200 skills including overlays and parses owners/allowed-tools", async () => {
   const expectedVersion = (await readFile(new URL("../../VERSION", import.meta.url), "utf-8")).trim();
   const manifest = await loadSkillManifest();
   assert.equal(manifest.version, expectedVersion);
-  assert.equal(manifest.skills.length, 199);
+  assert.equal(manifest.skills.length, 200);
 
   const coreSkills = manifest.skills.filter((s) => s.source === "core");
   const overlaySkills = manifest.skills.filter((s) => s.source.startsWith("overlay:"));
-  assert.equal(coreSkills.length, 185);
+  assert.equal(coreSkills.length, 186);
   assert.equal(overlaySkills.length, 14);
 
   const doubt = manifest.skills.find((s) => s.name === "doubt-driven-development");

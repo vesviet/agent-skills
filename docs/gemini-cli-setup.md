@@ -14,4 +14,4 @@ cp AGENTS.md /path/to/your/project/GEMINI.md
 
 1. **Skills Installation**: Use `--path ~/.gemini/skills` or `--path .gemini/skills` with `--preset` or `--taxonomy` to keep context focused.
 2. **Persistent Context (`GEMINI.md`)**: Copy `AGENTS.md` to your project root as `GEMINI.md` so Gemini CLI loads the role, skill, and workflow rules (`core/rules/code.md`).
-3. **Verification**: Run `node bin/agent-skills.mjs list --json` in `agent-skills` to inspect the 199 skills, 40 roles, and 29 workflows.
+3. **Verification**: Run `node bin/agent-skills.mjs list --json` in `agent-skills` to inspect the 200 skills, 40 roles, and 29 workflows.

@@ -267,7 +267,7 @@ class TestV63HarnessUpgrade(unittest.TestCase):
             list((ROOT / "core" / "skills").glob("*/*/SKILL.md"))
             + list(ROOT.glob("overlays/*/skills/*/SKILL.md"))
         )
-        self.assertEqual(len(skill_files), 199)
+        self.assertEqual(len(skill_files), 200)
 
         neg_trigger_count = 0
         est_entry_chars = 0

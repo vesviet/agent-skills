@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare Sparrow SAST Audit"
+  short_description: "Build Sparrow SAST audit checklists and triage SARIF"
+  default_prompt: "Use $prepare-sparrow-sast-audit to build a MOIS 49/OWASP readiness checklist and triage Sparrow SAST findings."

@@ -51,6 +51,29 @@
       ]
     },
     {
+      "id": "prepare-sparrow-sast-audit",
+      "name": "Prepare Sparrow Sast Audit",
+      "description": "Build Sparrow SAST checklists for MOIS 49/KISA, OWASP, CWE, MISRA, and SARIF waivers. Use when passing Sparrow SAST audits; not general pentests.",
+      "tags": [
+        "security",
+        "pack"
+      ],
+      "inputModes": [
+        "text",
+        "json",
+        "data"
+      ],
+      "outputModes": [
+        "json",
+        "text"
+      ],
+      "output_schema_refs": [
+        "ai-risk-register.json",
+        "incident-report.json",
+        "security-audit.json"
+      ]
+    },
+    {
       "id": "threat-model-system",
       "name": "Threat Model System",
       "description": "Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10 (MCP01-10), blast radius, and PQC CBOM. Use when mapping threats before freeze.",

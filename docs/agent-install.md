@@ -37,17 +37,17 @@ Use `--path <dir>` to override `--target` and install to any custom directory. O
 
 ## Task-First Presets (`--preset`)
 
-Presets load focused subsets from `core/policies/harness-presets.json` without copying all 199 skills into active context:
+Presets load focused subsets from `core/policies/harness-presets.json` without copying all 200 skills into active context:
 
 | Preset | Skills | Roles | Hook Profile | Purpose |
 |---|---|---|---|---|
 | `review` | 8 | 3 | `standard` | Code, service, security, and quality-gate reviews |
-| `security-audit` | 11 | 2 | `strict` | Threat modeling, OWASP ASI/AST10, red-teaming, secrets |
+| `security-audit` | 12 | 2 | `strict` | Threat modeling, OWASP ASI/AST10, red-teaming, secrets |
 | `debug` | 10 | 3 | `standard` | Root-cause analysis, profiling, observability, regression tests |
 | `backend-api` | 15 | 3 | `standard` | API endpoints, migrations, auth, caching, MCP servers |
 | `frontend-ui` | 18 | 3 | `standard` | UI components, design systems, accessibility, browser tests |
 | `architect` | 14 | 4 | `strict` | System design, multi-agent decomposition, delivery plans |
-| `full` | 199 | 40 | `standard` | Complete catalog (185 core + 14 overlay skills) |
+| `full` | 200 | 40 | `standard` | Complete catalog (186 core + 14 overlay skills) |
 
 ## Per-Repository Scoping (`.agent-skills.yaml`)
 

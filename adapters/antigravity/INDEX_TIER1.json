@@ -1046,6 +1046,13 @@
       "digest": "sha256:71adc7428140a9b0352270de0149b9ab9f0c7d2ce99eb97a1c1bd2fa43104fc9"
     },
     {
+      "name": "prepare-sparrow-sast-audit",
+      "type": "skill-md",
+      "description": "Build Sparrow SAST checklists for MOIS 49/KISA, OWASP, CWE, MISRA, and SARIF waivers. Use when pa...",
+      "url": "core/skills/security-data/prepare-sparrow-sast-audit/SKILL.md",
+      "digest": "sha256:fd653d6b765a32e04401d1eb9d553c53f14fda7c65074e1f4f1655cb3ffe4745"
+    },
+    {
       "name": "prioritize-roadmap",
       "type": "skill-md",
       "description": "Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte Carlo P85, and Kill-Earl...",

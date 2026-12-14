@@ -56,7 +56,7 @@ class TestProfileScoping(unittest.TestCase):
 
         catalog = self.mod.discover_catalog(REPO_ROOT)
         self.assertEqual(len(catalog["roles"]), 40)
-        self.assertEqual(len(catalog["skills"]), 199)
+        self.assertEqual(len(catalog["skills"]), 200)
         self.assertEqual(len(catalog["taxonomies"]), 22)
 
         for name, pdata in presets.items():
@@ -77,7 +77,7 @@ class TestProfileScoping(unittest.TestCase):
 
         full = presets["full"]
         self.assertEqual(len(full["roles"]), 40)
-        self.assertEqual(len(full["skills"]), 199)
+        self.assertEqual(len(full["skills"]), 200)
         self.assertEqual(len(full["taxonomies"]), 22)
 
     def test_cli_self_test_and_list_presets(self) -> None:
@@ -87,7 +87,7 @@ class TestProfileScoping(unittest.TestCase):
         res_lp = _run([sys.executable, str(PROFILE_SCOPE_SCRIPT), "--list-presets", "--json"])
         self.assertEqual(res_lp.returncode, 0, res_lp.stderr)
         payload = json.loads(res_lp.stdout)
-        self.assertEqual(payload["total_catalog_skills"], 199)
+        self.assertEqual(payload["total_catalog_skills"], 200)
         self.assertEqual(len(payload["presets"]), 9)
 
         res_ba = _run([sys.executable, str(PROFILE_SCOPE_SCRIPT), "--preset", "backend-api", "--resolve", "--json"])

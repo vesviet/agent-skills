@@ -192,6 +192,7 @@ Contracts owned by other roles — do not author these as Reviewer:
 - `accessibility-review`
 - `navigate-service`
 - `security-audit`
+- `prepare-sparrow-sast-audit`
 - `performance-profiling`
 - `meeting-review`
 - `anti-ui-slop-finish-gate`

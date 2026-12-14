@@ -260,8 +260,8 @@ class TestDeterministifyAndRepoPins(unittest.TestCase):
 
         core_skills = list((REPO_ROOT / "core" / "skills").glob("*/*/SKILL.md"))
         overlay_skills = list((REPO_ROOT / "overlays").glob("*/skills/*/SKILL.md"))
-        self.assertEqual(len(core_skills), 185)
-        self.assertEqual(len(core_skills) + len(overlay_skills), 199)
+        self.assertEqual(len(core_skills), 186)
+        self.assertEqual(len(core_skills) + len(overlay_skills), 200)
 
         val_all = (REPO_ROOT / "core" / "scripts" / "validate-all.py").read_text(encoding="utf-8")
         self.assertNotIn("deterministify.py", val_all)

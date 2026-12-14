@@ -41,7 +41,14 @@ class TestSecurityEngineerSotaUpgrade(unittest.TestCase):
 
         prim, _ = _toolbox("security-engineer")
         self.assertTrue(
-            {"security-audit", "threat-model-system", "red-team-ai-system", "respond-security-incident"} <= prim
+            {
+                "security-audit",
+                "prepare-sparrow-sast-audit",
+                "threat-model-system",
+                "red-team-ai-system",
+                "respond-security-incident",
+            }
+            <= prim
         )
 
     def test_02_checklists_expanded_and_phantom_free(self) -> None:
@@ -61,6 +68,7 @@ class TestSecurityEngineerSotaUpgrade(unittest.TestCase):
 
     def test_03_three_new_security_trinity_skills_and_clis(self) -> None:
         trinity = [
+            (SKILLS_DIR / "security-data" / "prepare-sparrow-sast-audit", "sparrow_sarif_checklist.py"),
             (SKILLS_DIR / "security-data" / "threat-model-system", "audit_threat_model.py"),
             (SKILLS_DIR / "security-data" / "red-team-ai-system", "evaluate_red_team_asr.py"),
             (SKILLS_DIR / "security-data" / "respond-security-incident", "triage_cve_sla.py"),
@@ -78,6 +86,7 @@ class TestSecurityEngineerSotaUpgrade(unittest.TestCase):
         skill_paths = [
             SKILLS_DIR / "backend" / "implement-auth" / "SKILL.md",
             SKILLS_DIR / "security-data" / "security-audit" / "SKILL.md",
+            SKILLS_DIR / "security-data" / "prepare-sparrow-sast-audit" / "SKILL.md",
             SKILLS_DIR / "security-data" / "manage-secrets" / "SKILL.md",
             SKILLS_DIR / "security-data" / "prompt-injection-defense" / "SKILL.md",
             SKILLS_DIR / "security-data" / "skill-preflight-ast-check" / "SKILL.md",

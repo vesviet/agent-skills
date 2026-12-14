@@ -20,7 +20,7 @@ See [`docs/agent-install.md`](agent-install.md) for non-interactive setup, `.age
 
 1. **Obtain the Pack**: Clone `https://github.com/vesviet/agent-skills.git` or install `@vesviet/agent-skills`.
 2. **Place Skills in Your Tool's Config Directory**:
-   - Core skills live under `core/skills/<category>/<skill>/SKILL.md` (185 skills across 22 categories).
+   - Core skills live under `core/skills/<category>/<skill>/SKILL.md` (186 skills across 22 categories).
    - Overlay skills live under `overlays/<overlay>/skills/<skill>/SKILL.md` (14 skills across 21 overlays).
 3. **Add Root Context File**: Copy `AGENTS.md` to your repository root so any AI assistant discovers the rules, roles, and workflows.
 
@@ -42,7 +42,7 @@ See [`docs/agent-install.md`](agent-install.md) for non-interactive setup, `.age
 ## Core Catalog
 
 - **Roles (40)**: `core/roles/README.md` (`@<role>` invocations and skill toolboxes)
-- **Skills (199)**: `core/skills/README.md` (185 core + 14 overlay skills)
+- **Skills (200)**: `core/skills/README.md` (186 core + 14 overlay skills)
 - **Workflows (29)**: `core/workflows/README.md` (multi-step SOPs)
 - **Contracts (63)**: `core/contracts/schemas/INDEX.md` (JSON Schema Draft 2020-12)
 - **Overlays (21)**: `overlays/README.md` (14 repo-specific overlay skills)

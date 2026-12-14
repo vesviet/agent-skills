@@ -129,6 +129,12 @@
       "expect": "implement-ai-disclosure"
     },
     {
+      "id": "tune-19",
+      "set": "tune",
+      "text": "Build a Sparrow SAST audit readiness checklist for MOIS 49 KISA 7 categories, Maven build capture, MyBatis SQLi fixes, and signed SARIF waivers",
+      "expect": "prepare-sparrow-sast-audit"
+    },
+    {
       "id": "holdout-01",
       "set": "holdout",
       "text": "Map trust boundaries and unmitigated Critical threats for an autonomous A2A tool gateway using MAESTRO and MCP10 prior to architecture freeze",
@@ -235,6 +241,12 @@
       "set": "holdout",
       "text": "Mount a browser-native navigator.modelContext WebMCP provider with a default-deny action allowlist, strict inputSchema, HttpOnly cookie isolation, and HITL modal approval",
       "expect": "implement-webmcp"
+    },
+    {
+      "id": "holdout-19",
+      "set": "holdout",
+      "text": "Prepare our codebase to pass a Sparrow On-Demand MISRA and OWASP audit by validating SARIF triage reports, waiver expirations, and shared sanitizers",
+      "expect": "prepare-sparrow-sast-audit"
     }
   ]
 }

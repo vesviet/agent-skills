@@ -18,5 +18,5 @@ A skill is flagged as a **Cut / Merge Candidate** when any two of the following 
 
 ## 3. Current Consolidation Watchlist (`v6.3.0`)
 
-- Legacy preset breadth is preserved for backwards compatibility in `--preset full`, while **new users are routed to `--preset core-10` or `--preset frontier-minimal`** so runtime context stays minimal even when all 199 skills remain installable.
+- Legacy preset breadth is preserved for backwards compatibility in `--preset full`, while **new users are routed to `--preset core-10` or `--preset frontier-minimal`** so runtime context stays minimal even when all 200 skills remain installable.
 - Candidate overlaps between overlapping documentation/content skills are monitored via `core/scripts/evolve-harness.py analyze` before any removal in the next major release.

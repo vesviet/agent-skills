@@ -1,7 +1,7 @@
 # Agent-Skills Master Index & Router
 
 > **Location:** `core/` & `overlays/` | **Version:** `6.3.2` (A2A 1.0 + Antigravity)
-> **Total Catalog:** **40 Roles** | **199 Skills** (185 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
+> **Total Catalog:** **40 Roles** | **200 Skills** (186 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
 
 ---
 
@@ -63,7 +63,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@reverse-engineer`** | Reverse Engineer | `@reverse-engineering`, `@re`, `@rev`, `@binary-analyst`, `@malware-analyst` | `reverse-engineer-binary` | [`core/roles/reverse-engineer.md`](./core/roles/reverse-engineer.md) |
 | **`@reviewer`** | Reviewer | `@code-reviewer`, `@pr-reviewer` | `review-code`, `review-service`, `discernment-nudge` *(+1 more)* | [`core/roles/reviewer.md`](./core/roles/reviewer.md) |
 | **`@sdet`** | SDET | `@test-automation`, `@automation-engineer` | `agent-evaluation`, `combinatorial-testing`, `playwright-evidence-qa` *(+2 more)* | [`core/roles/sdet.md`](./core/roles/sdet.md) |
-| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `threat-model-system`, `red-team-ai-system` *(+8 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
+| **`@security-engineer`** | Security Engineer | `@security`, `@sec`, `@appsec`, `@secops` | `security-audit`, `prepare-sparrow-sast-audit`, `threat-model-system` *(+9 more)* | [`core/roles/security-engineer.md`](./core/roles/security-engineer.md) |
 | **`@seo-analyst`** | SEO Analyst | `@seo`, `@seo-specialist`, `@seo-expert` | `optimize-seo`, `audit-technical-seo`, `implement-schema-markup` | [`core/roles/seo-analyst.md`](./core/roles/seo-analyst.md) |
 | **`@solution-architect`** | Solution Architect | `@architect`, `@solution-arch`, `@solutions-architect` | `system-design`, `write-tech-radar`, `meeting-review` | [`core/roles/solution-architect.md`](./core/roles/solution-architect.md) |
 | **`@sre`** | Site Reliability Engineer | `@reliability` | `debug-runtime-platform`, `troubleshoot-service`, `add-telemetry-instrumentation` *(+3 more)* | [`core/roles/sre.md`](./core/roles/sre.md) |
@@ -79,7 +79,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 ---
 
-## 🛠️ Skill Directory (199 Skills)
+## 🛠️ Skill Directory (200 Skills)
 
 ### Category: `agent` (25 skills)
 
@@ -420,7 +420,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@review-service`** | Audit an entire service for release readiness across contracts, migrations, deps, SLOs, and rollout ... | [`core/skills/repo-ops/review-service/SKILL.md`](./core/skills/repo-ops/review-service/SKILL.md) |
 | **`@troubleshoot-service`** | Isolate failing build, startup, runtime, dependency, or env layers and confirm recovery. Use when a ... | [`core/skills/repo-ops/troubleshoot-service/SKILL.md`](./core/skills/repo-ops/troubleshoot-service/SKILL.md) |
 
-### Category: `security-data` (13 skills)
+### Category: `security-data` (14 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
@@ -429,6 +429,7 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 | **`@manage-secrets`** | Add, rotate, or audit credentials, keys, and secret stores per repo access-control and rollout rules... | [`core/skills/security-data/manage-secrets/SKILL.md`](./core/skills/security-data/manage-secrets/SKILL.md) |
 | **`@manage-vietnam-accounting`** | Audit Vietnam VAS/IFRS accounting controls, reconciliations, e-invoices, and period-close evidence o... | [`core/skills/security-data/manage-vietnam-accounting/SKILL.md`](./core/skills/security-data/manage-vietnam-accounting/SKILL.md) |
 | **`@optimize-olap-database`** | Tune ClickHouse/DuckDB and Iceberg v3 granules (8192 rows), <1000 partitions, MinMax skipping, and E... | [`core/skills/security-data/optimize-olap-database/SKILL.md`](./core/skills/security-data/optimize-olap-database/SKILL.md) |
+| **`@prepare-sparrow-sast-audit`** | Build Sparrow SAST checklists for MOIS 49/KISA, OWASP, CWE, MISRA, and SARIF waivers. Use when passi... | [`core/skills/security-data/prepare-sparrow-sast-audit/SKILL.md`](./core/skills/security-data/prepare-sparrow-sast-audit/SKILL.md) |
 | **`@prompt-injection-defense`** | Use when hardening AI agents against prompt injection via bounded tools, delimiter isolation, and ca... | [`core/skills/security-data/prompt-injection-defense/SKILL.md`](./core/skills/security-data/prompt-injection-defense/SKILL.md) |
 | **`@query-analytical-engine`** | Run in-process SQL analytics via DuckDB and chDB over Parquet, Iceberg, Postgres, and Arrow with rea... | [`core/skills/security-data/query-analytical-engine/SKILL.md`](./core/skills/security-data/query-analytical-engine/SKILL.md) |
 | **`@red-team-ai-system`** | Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary leaks, indirect prompt i... | [`core/skills/security-data/red-team-ai-system/SKILL.md`](./core/skills/security-data/red-team-ai-system/SKILL.md) |

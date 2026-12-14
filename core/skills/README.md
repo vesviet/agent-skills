@@ -2,7 +2,7 @@
 
 This directory contains the **portable core** skill inventory for the global engineering pack.
 
-**Counts:** 185 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **199 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
+**Counts:** 186 portable core skills under `core/skills/` + 14 overlay skills under `overlays/*/skills/` = **200 total** (run `validate-skills.py` for the live total, and `validate-indexes.py` to confirm this line matches disk).
 
 ## Taxonomy
 
@@ -258,11 +258,12 @@ E-commerce catalog, checkout, payment, and fulfillment:
 - `manage-product-catalog`
 - `manage-order-fulfillment`
 
-### Security And Data (13)
+### Security And Data (14)
 
 - `manage-secrets`
 - `database-maintenance`
 - `manage-vietnam-accounting`
+- `prepare-sparrow-sast-audit`
 - `red-team-ai-system`
 - `respond-security-incident`
 - `security-audit`
@@ -361,6 +362,7 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 | STRIDE + CSA MAESTRO 7-layer threat modeling, MCP01-10 audit, PQC CBOM | `threat-model-system` | Security Engineer role |
 | Adversarial AI red teaming, Attack Success Rate gates, EU AI Act Art 15 | `red-team-ai-system` | Security Engineer role |
 | NIST CSF GV.RR containment, CVSS4xEPSSxKEV triage, EU CRA 24h SLA | `respond-security-incident` | Security Engineer role |
+| Sparrow SAST / On-Demand MOIS 49/KISA, OWASP, MISRA audit readiness & SARIF waivers | `prepare-sparrow-sast-audit` | Security Engineer role |
 
 ## Backlog (not yet skills)
 

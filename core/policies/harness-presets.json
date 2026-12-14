@@ -41,6 +41,7 @@
         "manage-agent-identity",
         "skill-preflight-ast-check",
         "prompt-injection-defense",
+        "prepare-sparrow-sast-audit",
         "review-code"
       ],
       "taxonomies": [
@@ -167,7 +168,7 @@
       "hook_profile": "strict"
     },
     "full": {
-      "description": "Full engineering pack preset including all 40 roles, 199 skills (185 core + 14 overlay), and all 22 core taxonomies.",
+      "description": "Full engineering pack preset including all 40 roles, 200 skills (186 core + 14 overlay), and all 22 core taxonomies.",
       "roles": [
         "3d-graphics-engineer",
         "agent-coordinator",
@@ -360,6 +361,7 @@
         "plan-technical-delivery",
         "playwright-evidence-qa",
         "pptx",
+        "prepare-sparrow-sast-audit",
         "prioritize-roadmap",
         "profile-game-performance",
         "program-game-shaders",

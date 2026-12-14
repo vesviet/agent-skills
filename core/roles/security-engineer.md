@@ -233,6 +233,7 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 ### Primary Skills
 
 - `security-audit`
+- `prepare-sparrow-sast-audit`
 - `threat-model-system`
 - `red-team-ai-system`
 - `respond-security-incident`

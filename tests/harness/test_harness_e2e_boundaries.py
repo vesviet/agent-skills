@@ -955,9 +955,9 @@ class TestTier2BoundaryAndCorner:
     def test_t2_f11_live_catalog_counts_exact_pins(self) -> None:
         counts = compute_live_counts()
         assert counts["roles"] == 40
-        assert counts["core_skills"] == 185
+        assert counts["core_skills"] == 186
         assert counts["overlay_skills"] == 14
-        assert counts["total_skills"] == 199
+        assert counts["total_skills"] == 200
         assert counts["workflows"] == 29
         assert counts["schemas"] == 63
         assert counts["validators"] == 23
