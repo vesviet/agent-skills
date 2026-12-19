@@ -152,7 +152,7 @@ ECC v2.2.3 runtime hooks & memory vault, `mattpocock/skills` v1.3.2 engineering 
 
 ### Engineering Craftsmanship Heuristics (`mattpocock/skills` v1.3.2)
 - Enriched core skills and roles with Ousterhout Deep Modules / Two-Adapter Rule / Deletion Test (`scaffold-new-service`, `technical-architect.md`, `references/deep-modules-and-seams.md`), two-axis code review + 12 Fowler smells (`review-code`), tight feedback-loop debugging (`systematic-debugging`), tracer-bullet DAG slicing (`plan-technical-delivery`, `build-story-map`), Socratic decision-tree grilling (`elicit-requirements`, `discernment-nudge`), and interactive HITL bash wizard (`setup-deployment`, `references/interactive-hitl-wizard.md`).
-- Added comparative technical report `reports/mattpocock-skills-research.md`.
+- Added comparative technical report `reports/archive/research-dossiers/mattpocock-skills-research.md`.
 
 ### Vietnam Accounting 2025–2026 Statutory Sync
 - Updated `vietnam-accounting-specialist.md`, `vietnam-accounting-specialist-review-checklist.md`, and `manage-vietnam-accounting/SKILL.md` for Circular 99/2025/TT-BTC (effective 01/01/2026, 71 Level-1 accounts), Circular 58/2026/TT-BTC (effective 01/07/2026 replacing Circular 132/2018 for micro-enterprises), Decree 254/2026/NĐ-CP & Circular 32/2025/TT-BTC, VAT Law 48/2024 ($\ge$ 5M VND non-cash payment threshold from 01/07/2025), and Decree 236/2025 (15% Global Minimum Tax, TK 82112).

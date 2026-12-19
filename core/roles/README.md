@@ -4,7 +4,7 @@ This directory defines reusable roles for the full software delivery lifecycle.
 
 > **Master Roles Inventory**: **40 Roles** | **40 Dedicated Review Checklists** (in `references/`) | **A2A 1.0 JSON-RPC/SSE Native**  
 > **SOTA 2026–2027 Standards**: Flagship Tier 1 roles equipped with 12–24 Architectural Guardrail Locks, production tech stacks, and dedicated challenge test suites  
-> **Authoritative Audit Matrix**: [`reports/agent-skills-round-2-audit-report.md`](../../reports/agent-skills-round-2-audit-report.md)
+> **Historical Audit Snapshot (v5.8.0)**: [`reports/archive/historical-audits/agent-skills-round-2-audit-report.md`](../../reports/archive/historical-audits/agent-skills-round-2-audit-report.md)
 
 The roles are global by default. They are meant to adapt to the active repository, product domain, and team structure instead of forcing one process on every project.
 

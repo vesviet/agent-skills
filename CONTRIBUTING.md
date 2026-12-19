@@ -2,9 +2,9 @@
 
 This guide defines the contribution standards and verification protocols for the `agent-skills` engineering pack.
 
-The pack operates at SOTA 2026–2027 standards with **39 Roles**, **187 Skills** (173 portable core + 14 overlays across 22 categories), **25 Workflows**, **63 JSON Contract Schemas**, **39 Dedicated Review Checklists** (in `core/roles/references/`), **17 Packs**, **21 Overlays**, and **21 Core Pack Validators**. It is engineered for autonomous multi-agent swarms, native A2A 1.0 (JSON-RPC 2.0 / SSE) orchestration, and runtime adapters including Google Antigravity (AGY).
+The pack operates at SOTA 2026–2027 standards with **40 Roles**, **200 Skills** (186 portable core + 14 overlays across 22 categories), **29 Workflows**, **63 JSON Contract Schemas**, **40 Dedicated Review Checklists** (in `core/roles/references/`), **17 Packs**, **21 Overlays**, and **23 Core Pack Validators**. It is engineered for autonomous multi-agent swarms, native A2A 1.0 (JSON-RPC 2.0 / SSE) orchestration, and runtime adapters including Google Antigravity (AGY).
 
-Every component has a strict structural standard, non-negotiable architectural guardrail locks, and automated validators. **Changes are not complete until all 21 core validators pass and dual indexes are synchronized with zero drift.**
+Every component has a strict structural standard, non-negotiable architectural guardrail locks, and automated validators. **Changes are not complete until all 23 core validators pass and generated indexes are synchronized with zero drift.**
 
 ---
 
@@ -19,15 +19,15 @@ Every component has a strict structural standard, non-negotiable architectural g
 | **Contract (Schema)** | `core/contracts/README.md` → When To Create A Schema | `validate-contracts.py` & `validate-contract-coverage.py` | JSON Schema draft 2020-12, bundled validation examples, A2A 1.0 Part compatibility |
 | **Pack** | `packs/README.md` → Pack Authoring Rules | `validate-packs.py` | Valid `manifest.yaml`, overlay dependencies, portable skill lists |
 | **Overlay** | `overlays/README.md` → Overlay Authoring Rules | `validate-overlays.py` | `README.md` with tech stack, isolated `rules/` and `skills/`, no core pollution |
-| **Policy / Boundaries** | `core/policies/action-boundaries.yaml` | `validate-policy-consistency.py` | Zero pre-authorized irreversible actions, complete 39-role classification, tool mapping |
+| **Policy / Boundaries** | `core/policies/action-boundaries.yaml` | `validate-policy-consistency.py` | Zero pre-authorized irreversible actions, complete 40-role classification, tool mapping |
 | **A2A / Agent Cards** | `core/a2a/registry/` & `.well-known/` | `validate-a2a-compliance.py` & `validate-agent-cards.py` | A2A 1.0 protocol conformance, agent cards matching role files |
 | **Golden Prompt Evals** | `core/prompts/README.md` | `validate-golden-evals.py` | Valid `manifest.yaml`, $\ge 10$ case pairs (`cases/`), rubric-based expected outputs |
 | **Platform Challenge** | `tests/roles/test_*.py` | `python -m pytest tests/roles/test_<name>.py -q` | Empirical verification of SOTA 2026–2027 invariants, locks, and DoD |
 
-Run all 21 core validators and check index synchronization:
+Run all 23 core validators and check generated index synchronization:
 
 ```bash
-# Run all 21 core pack validators
+# Run all 23 core pack validators
 python core/scripts/validate-all.py
 
 # Check index synchronization across INDEX.md and role-skill indices
@@ -336,7 +336,7 @@ Golden prompt evaluations ensure agent instructions produce deterministic, high-
 
 ---
 
-## The 21 Core Pack Validators
+## The 23 Core Pack Validators
 
 All changes are validated by the centralized test runner `core/scripts/validate-all.py`:
 
@@ -349,7 +349,7 @@ python core/scripts/validate-all.py [--parallel] [--fail-fast] [--format text|js
 | 1 | `validate-rules.py` | Enforces parity across all 7+ adapter files (`.cursorrules`, `CLAUDE.md`, `AGENTS.md`, Copilot, Kiro, KiloCode) and checks meta-rules. |
 | 2 | `validate-skills.py` | Enforces `< 200 lines`, `allowed-tools` correctness, trigger phrases, checklist $\ge 5$ items, and no broken refs. |
 | 3 | `validate-roles.py` | Enforces 19 mandatory sections, section order, minimum depth, primary/supporting skills, and handoffs. |
-| 4 | `validate-workflows.py` | Enforces step roles, prerequisites, checklists, and valid markdown structure across all 25 workflows. |
+| 4 | `validate-workflows.py` | Enforces step roles, prerequisites, checklists, and valid markdown structure across all 29 workflows. |
 | 5 | `validate-packs.py` | Enforces pack manifest integrity, overlays, and skill lists across all 17 packs. |
 | 6 | `validate-overlays.py` | Enforces overlay README, rules, skills, and dependencies across all 21 overlays. |
 | 7 | `validate-2026-compliance.py` | Enforces A2A/contract coverage, coordinator wiring, full policy coverage, and graph orchestration. |
@@ -366,7 +366,9 @@ python core/scripts/validate-all.py [--parallel] [--fail-fast] [--format text|js
 | 18 | `validate-golden-evals.py` | Validates golden prompt test cases, manifests, and rubric definitions across all prompt assets. |
 | 19 | `validate-thirdparty-skills.py` | Validates zero-execution static AST security vetting and third-party skill provenance (OWASP AST01-AST10). |
 | 20 | `validate-skill-security.py` | Validates skill scripts and manifests against the OWASP AST10 lethal trifecta and static security rules. |
-| 21 | `validate-discovery-manifests.py` | Validates `/auth.md`, `INDEX_TIER1.json`, and discovery manifests across the repository. |
+| 21 | `validate-discovery-manifests.py` | Validates discovery manifests and Tier-1 skill index integrity. |
+| 22 | `validate-routing.py` | Validates Tier-1 routing collisions and tune/holdout trigger recall. |
+| 23 | `run-pressure-evals.py` | Validates behavioral pressure scenarios and deterministic response replays. |
 
 ---
 
@@ -426,4 +428,4 @@ This file is part of the `agent-skills` engineering pack. It governs contributio
 - **Skill Toolbox Lock**: Role boundaries are enforced by `core/scripts/validate-skill-ownership.py` and `action-boundaries.yaml`.
 - **Commit / Publish Gate**: Follows the META-RULE in `core/rules/code.md` — no commit, no push, no publish without explicit user confirmation.
 
-Last updated: 2026-10-05
+Last updated: 2026-12-19

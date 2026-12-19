@@ -1,23 +1,22 @@
 # Reports & Research Knowledge Hub
 
-> **Ecosystem:** `agent-skills` (v5.8.0)  
+> **Ecosystem:** `agent-skills` (v6.3.2)
 > **Governance Standard:** `core/rules/knowledge.md` (Root Directory Limit $\le 5$ files, zero scratch files)  
 > **Classification:** Living Platform Index & Historical Archive Directory  
 
-This directory serves as the centralized repository for strategic engineering roadmaps, authoritative audits, active pack research, and deep domain research dossiers.
+This directory serves as the centralized repository for current platform reports, dated audit snapshots, and research dossiers. Historical reports retain their original version, dates, and catalog figures; they are not current baselines.
 
 ---
 
-## 1. Active Platform Reports (Root Directory)
+## 1. Current Navigation and Reference Documents (Root Directory)
 
-The root of `reports/` is strictly constrained to living, authoritative platform documents:
+The root of `reports/` is limited to current navigation, roadmap, and research documents. Point-in-time audits and comparative research snapshots belong in the archive subdirectories.
 
 | Document | Purpose & Scope | Status | Last Updated |
 | :--- | :--- | :---: | :---: |
-| [`INDEX.md`](INDEX.md) | Master navigation directory and archival taxonomy index. | **Living** | 2026-11-08 |
-| [`agent-skills-round-2-audit-report.md`](agent-skills-round-2-audit-report.md) | Authoritative Round 2 Forensic Audit baseline evaluating 39 roles, 183 skills, 25 workflows, and test coverage. | **Active Baseline** | 2026-11-08 |
-| [`ROADMAP_2026_2027.md`](ROADMAP_2026_2027.md) | Multi-phase strategic engineering modernization and capability expansion plan. | **Active** | 2026-10-30 |
-| [`RESEARCH_2026_2027_SOTA.md`](RESEARCH_2026_2027_SOTA.md) | Comprehensive state-of-the-art architectural research across AI, backend, platform, and edge technologies. | **Active** | 2026-10-30 |
+| [`INDEX.md`](INDEX.md) | Master navigation directory and archival taxonomy index. | **Living** | 2026-12-19 |
+| [`ROADMAP_2026_2027.md`](ROADMAP_2026_2027.md) | Dated modernization roadmap retained for decision history; verify release targets before reuse. | **Historical snapshot** | 2026-10-30 |
+| [`RESEARCH_2026_2027_SOTA.md`](RESEARCH_2026_2027_SOTA.md) | Dated standards research and comparative gap analysis; verify current specifications before applying recommendations. | **Historical research** | 2026-10-30 |
 
 ---
 
@@ -65,6 +64,13 @@ Baseline audits and milestone transition reports:
 | [`role-skill-matrix-sota-audit-2026-2027.md`](archive/historical-audits/role-skill-matrix-sota-audit-2026-2027.md) | 2026-10-05 | 35-role / 137-skill matrix audit evaluating SOTA 2026–2027 modernization. |
 | [`roles-standardization-audit-2026.md`](archive/historical-audits/roles-standardization-audit-2026.md) | 2026-10-15 | Milestone M1 standardization audit for principal roles and review checklists. |
 | [`sprint-2-modernization-completion-report.md`](archive/historical-audits/sprint-2-modernization-completion-report.md) | 2026-10-28 | Sprint 2 modernization completion report and transition sign-off. |
+| [`agent-skills-round-2-audit-report.md`](historical-audits/agent-skills-round-2-audit-report.md) | 2026-11-08 | Round 2 v5.8.0 forensic audit; historical snapshot, not current baseline. |
+| [`KIRO_INDEX_REVIEW_AUDIT.md`](historical-audits/KIRO_INDEX_REVIEW_AUDIT.md) | 2026-12 (day unspecified) | v6.0.0 index/review audit snapshot; source dates are placeholders. |
+
+### 3.3 Archived Ecosystem Research
+
+- [`mattpocock-skills-research.md`](research-dossiers/mattpocock-skills-research.md) — comparative research snapshot (2026-11-16).
+- [`ECOSYSTEM_BENCHMARK_2026_12.md`](research-dossiers/ECOSYSTEM_BENCHMARK_2026_12.md) — ecosystem benchmark snapshot (2026-12-08).
 
 ---
 
