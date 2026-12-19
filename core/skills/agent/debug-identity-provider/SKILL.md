@@ -47,7 +47,7 @@ Use this skill to diagnose failures when `isitagentready.com` or another WorkOS 
    ```json
    {
      "agent_auth": {
-       "skill": "https://yourdomain.com/.well-known/auth.md",
+       "skill": "https://yourdomain.com/auth.md",
        "register_uri": "https://auth.yourdomain.com/agent/register",
        "claim_uri": "https://auth.yourdomain.com/agent/claim",
        "anonymous": {

@@ -23,9 +23,10 @@ Use this skill when work spans multiple phases or roles and linear sequencing is
 - never advance past a gate without evidence that satisfies that phase's exit criteria
 - emit or update a `coordination-plan.json` artifact when acting as supervisor
 - delegate phase execution via `a2a-task.json`; collect results via `a2a-artifact.json`
-- merge parallel branch results before opening dependent phases
+- integrate accepted parallel diffs into the root working tree and verify them before opening dependent phases; do not create commits or cherry-pick commits without explicit user authorization
+- follow `action-boundaries.yaml` for approval/denial; pause independently on failed evidence, low confidence, identity or budget gates
 - reopen earlier phases when new evidence invalidates prior conclusions
-- implement LangGraph 1.2.x durable execution with checkpoint persistence using SqliteSaver and RedisSaver
+- implement LangGraph durable execution only when that runtime is selected; document checkpoint persistence and resume guarantees actually provided
 - utilize interrupts and resume cycles via the `interrupt()` function and `Command(resume=...)` API
 - formalize graph schemas and message flows adhering to Open Agent Schema Framework (OASF) standards
 - support parallel branch execution with Send API, dynamic fan-out, and custom reducer functions
@@ -106,8 +107,8 @@ Skip emission for single-agent direct executions with no delegation graph.
 | "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
 | "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
 | "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Kill the worker now to clean up; I'll grab its diff later" | Integrate accepted diffs into the root working tree and verify before teardown; this does not require a commit. |
+| "Let me pause and ask the user if I should run task 2" | Continue only when policy allows and all approval/evidence gates pass; otherwise pause or decline. |
 
 ## Red Flags
 

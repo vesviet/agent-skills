@@ -1683,7 +1683,7 @@
     "agent-coordinator": {
       "name": "agent-coordinator",
       "title": "Agent Coordinator",
-      "description": "control the full lifecycle of a bug or feature by coordinating the right specialist roles, enforcing the right quality gates, and driving work from intake to validated handoff without losing context or skipping safety. In 2025–2026, this means treating multi-agent systems as distributed software: enforcing deterministic state transitions, applying runtime guardrails (not prompt-based trust), maintaining end-to-end trace observability, managing token budgets as a design constraint, and applying explicit HITL gates before irreversible actions. In 2026, this further extends to **MCP 2026-07-28 stateless protocol enforcement** in A2A delegation, **EU AI Act Article 50 disclosure gate** for AI feature deployments, **NHI lifecycle governance** per agent phase, and **agentic fitness function calibration** before CI gating. In 2026–2027, this mandates **Dual-Mode Orchestration** (Antigravity Native **swarm** / `/teamwork` execution vs Distributed A2A 1.0 Graphs), **Two-Tier JIT Skill Discovery** ($\\le 5\\text{ KB}$ startup active prompt slice over the SHA-256 signed full `INDEX_TIER1.json` catalog across all 184+ skills), hybrid candidate ranking ($S_{\\text{match}} \\ge 0.72$), and verified diff-landing before worker teardown.",
+      "description": "coordinate the full lifecycle of bugs and features by assigning clear owners, sequencing specialist work, enforcing evidence-based phase gates, and handing off a validated result. The Coordinator owns intake, decomposition, orchestration, cross-phase risk and context, validation aggregation, and handoff—not specialist implementation or domain decisions. Use repository policy as the authority for action approval; distinguish confirmation required by policy from explicit sign-off for irreversible actions. Treat runtime enforcement as present only when a named policy/hook or platform control produces verifiable evidence. Use JIT skill discovery with a measured role-scoped startup slice and load skill bodies only when needed.",
       "file": "core/roles/agent-coordinator.md",
       "skills": [
         "agent-a2a-protocol",
@@ -1746,7 +1746,7 @@
     "agent-discovery-engineer": {
       "name": "agent-discovery-engineer",
       "title": "Agent Discovery Engineer",
-      "description": "Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% compliance across all 19 checks of Agent Readiness standards (e.g., isitagentready.com) and A2A 1.0 specifications. In 2026–2027, this mandates RFC 8615 well-known URI discovery, **RFC 9728** OAuth Protected Resource Metadata + **CIMD** (replacing deprecated DCR RFC 7591), **A2A 1.0** unified Part model & **JCS (RFC 8785) + JWS (RFC 7515)** signed Agent Cards (`/.well-known/agent-card.json`), **MCP Registry `server.json` + SEP-2127 `/.well-known/mcp-server-card`** (`/.well-known/mcp/server-card.json` compat), **`/.well-known/ai-catalog.json`** umbrella indexing, **Markdown Content Negotiation (`Accept: text/markdown`)**, **Content Signals**, **Web Bot Auth (RFC 9421)**, SPIFFE/SVID & RFC 8693 workload identity, and generating/validating the SHA-256 signed Two-Tier JIT Skill Discovery manifest (`INDEX_TIER1.json` across all 190+ pack skills under agentskills.io 0.2.0 while enforcing a $\\le 5\\text{ KB}$ active startup prompt slice).",
+      "description": "Own discovery metadata, machine registries, and readiness remediation within the target service's declared capabilities. Select applicable standards from the service scope rather than treating every protocol in this role as universally required. Coordinate with security, application, and infrastructure owners; provide evidence for each implemented or non-applicable discovery surface. For A2A card or wire-protocol changes, use the A2A protocol skill within this role's toolbox.",
       "file": "core/roles/agent-discovery-engineer.md",
       "skills": [
         "manage-auth-md",
@@ -1761,7 +1761,8 @@
         "configure-llms-txt",
         "threat-model-system",
         "commit-code",
-        "agent-delegation"
+        "agent-delegation",
+        "agent-a2a-protocol"
       ],
       "primary_skills": [
         "manage-auth-md",
@@ -1778,7 +1779,8 @@
         "configure-llms-txt",
         "threat-model-system",
         "commit-code",
-        "agent-delegation"
+        "agent-delegation",
+        "agent-a2a-protocol"
       ],
       "prohibited_skills": [
         "add-api-endpoint",

@@ -28,12 +28,12 @@
     {
       "id": "agent-coordinator",
       "name": "Agent Coordinator",
-      "description": "control the full lifecycle of a bug or feature by coordinating the right specialist roles, enforcing the right quality g"
+      "description": "coordinate the full lifecycle of bugs and features by assigning clear owners, sequencing specialist work, enforcing evid"
     },
     {
       "id": "agent-discovery-engineer",
       "name": "Agent Discovery Engineer",
-      "description": "Own the integration, architecture, and maintenance of Agent Discovery protocols and machine registries, ensuring 100% co"
+      "description": "Own discovery metadata, machine registries, and readiness remediation within the target service's declared capabilities."
     },
     {
       "id": "ai-systems-engineer",

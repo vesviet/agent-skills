@@ -77,7 +77,7 @@
       "type": "skill-md",
       "description": "Delegate sub-tasks via A2A contracts, validate artifacts, and triage failures. Use when handing w...",
       "url": "core/skills/agent/agent-delegation/SKILL.md",
-      "digest": "sha256:549939ade21ae2a90018d4ab8cf3deb75667cd50a10fdcc0e4a00e28a8080f75"
+      "digest": "sha256:226c77667439e49c0dda89beba441822d9def7188ec069738eba28b92170dd0f"
     },
     {
       "name": "agent-evaluation",
@@ -91,7 +91,7 @@
       "type": "skill-md",
       "description": "Orchestrate multi-phase DAG delivery with parallel branches, phase gates, and A2A handoffs. Use w...",
       "url": "core/skills/agent/agent-graph-orchestration/SKILL.md",
-      "digest": "sha256:4004c37191b9a351d71e9094ffffa26067e4a1cf1db6336dd51ee65bc05c3c06"
+      "digest": "sha256:669827bc623250bc0e63c769d32cc64d8ade8fb66b70f9528a5cb0cdf5b46d25"
     },
     {
       "name": "agent-handoff",
@@ -154,7 +154,7 @@
       "type": "skill-md",
       "description": "Sequence tool calls via action-boundaries gates, writable path scope freeze, parallel reads, and...",
       "url": "core/skills/agent/agent-tool-orchestration/SKILL.md",
-      "digest": "sha256:ef55fdc0522b72f0b30e461fee34a66e19983c94a354164f77856872a8ed31ce"
+      "digest": "sha256:bc2ed29dd0b9d648efd26d86c9379fbf641e368bf51acc99cd02802afdcc29aa"
     },
     {
       "name": "agents-sdk",
@@ -455,7 +455,7 @@
       "type": "skill-md",
       "description": "Diagnose WorkOS SSO, DNS, agent_auth schema, and 530 scanner errors. Use when OAuth/OIDC discover...",
       "url": "core/skills/agent/debug-identity-provider/SKILL.md",
-      "digest": "sha256:801403a86cb3926398d3389ffa5130cf0d7f6fea8531aad1e74395a130136d0c"
+      "digest": "sha256:e5465c393b78a251051d1e47eac2cb25729238c0d691ef620ac3ac1d8fafeef6"
     },
     {
       "name": "debug-runtime-platform",

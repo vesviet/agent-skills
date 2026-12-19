@@ -60,7 +60,9 @@ class TestSecurityEngineerSotaUpgrade(unittest.TestCase):
 
         ade_txt = (CHK_DIR / "agent-discovery-engineer-review-checklist.md").read_text(encoding="utf-8")
         self.assertNotIn("agent-discovery-report.json", ade_txt)
-        self.assertNotIn("184+ skills", ade_txt)
+        self.assertNotIn("190+ skills", ade_txt)
+        self.assertIn("not applicable", ade_txt)
+        self.assertIn("5,120 bytes", ade_txt)
 
         sec_chk = (CHK_DIR / "security-engineer-review-checklist.md").read_text(encoding="utf-8")
         for script_name in ("audit_threat_model.py", "evaluate_red_team_asr.py", "triage_cve_sla.py"):

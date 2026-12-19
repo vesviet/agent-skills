@@ -30,7 +30,8 @@ Use this skill when a task needs disciplined tool selection and sequencing acros
 - do not let a task move to the next phase without enough evidence for that phase
 - when available, prefer MCP-compatible tool servers over ad-hoc integrations
 - validate tool inputs and outputs against their declared contracts
-- check `core/policies/action-boundaries.yaml` before any state-changing action when a role is active
+- check `core/policies/action-boundaries.yaml` before any state-changing action when a role is active; `allowed`, `requires_approval`, and `denied` are authoritative tiers
+- distinguish procedural guidance from runtime enforcement; claim a gate is enforced only when a named hook/platform control and evidence exist
 - check `core/policies/data-classification.yaml` before logging, returning, or persisting sensitive data
 - enable parallel tool execution as default using `asyncio.gather` or thread pools for non-interdependent operations
 - choose between ReAct (linear action spaces) and LATS (Monte Carlo Tree Search tree exploration) based on task complexity
@@ -45,14 +46,14 @@ Before state-changing tools (write, delete, shell that mutates, install, migrati
 2. map the attempted action to a policy action id (for example `write_file`, `run_migration`, `push_to_production`)
 3. read `core/policies/action-boundaries.yaml` for that role:
    - **allowed**: proceed
-   - **requires_approval**: stop and request explicit user approval with risk summary
-   - **denied**: stop and explain the boundary; recommend the owning role
+   - **requires_approval**: pause and obtain the approval required by the active policy/runtime before acting
+   - **denied**: do not execute or delegate the action; route to a permitted owner or report the boundary
 4. if output may contain customer, credential, or PII data, classify it with `data-classification.yaml`:
    - **restricted** or **confidential**: do not log full payloads; redact in handoff artifacts
 5. when no role entry exists, apply `default_policy: requires_approval`
 6. map IDE/MCP tool names through `core/policies/mcp-tool-map.yaml` when the platform tool label differs from policy action ids
 
-*Policies complement `core/rules/code.md`; isolate high-risk tool execution per `core/policies/execution-sandbox.md`. Optional runtime: `core/scripts/hooks/check-policy.py`.*
+Policies complement `core/rules/code.md`; `action-boundaries.yaml` is the policy source. The hook `core/scripts/hooks/check-policy.py` is an optional runtime integration unless enabled by the active harness; prose alone does not prove enforcement.
 
 For the deep 2026 patterns (parallel execution, LATS vs ReAct, budget
 enforcement, OTel instrumentation), see

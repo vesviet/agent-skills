@@ -1,6 +1,10 @@
 ## Agent Discovery Engineer Review Checklist
 
-This reference checklist provides operational agentic web standards, protocol discovery, machine-readable metadata, and registry federation criteria to meet SOTA 2026–2027 standards. It establishes non-negotiable verification gates across canonical `auth.md` formatting, RFC 8414/8707 OAuth authorization metadata, Model Context Protocol (MCP) server cards, RFC 8288 HTTP link header discovery, agentic commerce protocols (x402 / UCP / MPP / ACP), zero secret leakage in public metadata, SPIFFE/SVID workload federation, and automated agent-readiness scanner compliance (19/19 score).
+This reference checklist provides operational checks for applicable discovery and registry capabilities. For each surface, record `verified`, `not implemented`, or `not applicable`, plus evidence and owner. Treat protocol requirements as mandatory only when the target service implements the corresponding capability and the governing specification/version has been verified; scanner results cover only the scanner's stated checks.
+
+### Applicability Record
+
+For the applicability record, include: surface, status (`verified` / `not implemented` / `not applicable`), evidence/command or reason, owner, and blocker or residual risk. Do not fail a service for a capability it does not expose. Do not mark a surface verified solely because a local schema validator passes when a live endpoint check is required.
 
 ### 1. Canonical `/auth.md` Specification Adherence
 - **Exact Syntax & Header Conformance**:
@@ -31,14 +35,16 @@ This reference checklist provides operational agentic web standards, protocol di
   - authorization requests must specify the exact `resource` URI parameter matching the intended target API
   - wildcards or omitted resource parameters in cross-domain agent delegations rejected fail-closed
 
-### 3. Model Context Protocol (MCP) Server Card, Registry & AI Catalog (`MCP-SERVER-INTEGRITY LOCK`)
+### 3. MCP Server Card, Registry & AI Catalog (when MCP is enabled)
 - **Standardized Server Card Manifest & Registry**:
-  - remote servers expose `/.well-known/mcp-server-card` (SEP-2127 extension) alongside `/.well-known/mcp/server-card.json` (scanner compatibility), while installable packages register `server.json` on the Official MCP Registry with DNS/GitHub namespace verification
-  - card accurately advertises supported transport types (`http` streamable stateless HTTP + SSE response encoding), tool registry endpoints, and authentication requirements
-  - `/.well-known/ai-catalog.json` indexes typed `application/mcp-server-card+json` and `application/a2a-agent-card+json` entries without stale `/.well-known/agent.json` references
-- **Tool Schema Sandboxing**:
-  - tool input parameters must provide strict JSON Schema definitions with complete descriptions
-  - parameter injections containing unescaped shell meta-characters (`$()`, `&&`, `;`, `|`) are filtered before tool execution
+  - validate the endpoint and package registration against the currently applicable MCP specification/registry; record extension or scanner-compatibility status separately
+  - cards advertise only transports, tools, and authentication actually supported by the server
+  - AI Catalog entries reference only live, supported card types and canonical paths
+
+
+
+- **Operational Telemetry (when exported and SLOs are agreed)**:
+  - record discovery success/latency metrics against the service's agreed SLO; do not apply example PromQL thresholds as universal pass criteria
 
 ### 4. RFC 8288 HTTP Web Linking & Response Headers
 - **Link Header Discovery Injection**:
@@ -74,7 +80,7 @@ This reference checklist provides operational agentic web standards, protocol di
     }
     ```
 
-### 6. SPIFFE/SVID Workload Federation & RFC 8693 Token Exchange (`SPIFFE-WORKLOAD-IDENTITY-LOCK`)
+### 6. SPIFFE/SVID Workload Federation & RFC 8693 Token Exchange (when cross-boundary workload identity is in scope)
 - **Cryptographic Workload Identity & Down-Scoping**:
   - inter-agent service calls across cloud or cluster boundaries mandate mutual TLS (mTLS) with SPIFFE X.509 SVID certificates:
     `spiffe://cluster.internal/ns/agent-system/sa/agent-discovery`
@@ -89,13 +95,13 @@ This reference checklist provides operational agentic web standards, protocol di
     ```
   - maximum token TTL clamped to $\le 1\text{h}$; automatic key rotation verified
 
-### 7. Agentic Commerce Protocols (`x402 v2`, `MPP`, `UCP`, `ACP`, `AP2`) Verification
+### 7. Agentic Commerce Protocols (only when capability is implemented)
 - **Machine-to-Machine Payment Standards**:
   - x402 v2 endpoints return HTTP `402 Payment Required` with challenge in `PAYMENT-REQUIRED` header + JSON body, accept signed proof in `PAYMENT-SIGNATURE`, and emit receipts in `PAYMENT-RESPONSE` (never emit legacy `X-PAYMENT` or `X-402-*` headers from server)
   - Stripe **MPP** (Machine Payments Protocol) verifies cryptographic proofs with idempotency + velocity caps
   - Google+Shopify **UCP** (**Universal Commerce Protocol**, `/.well-known/ucp`) handles product/checkout negotiation, OpenAI+Stripe **ACP** exposes REST checkout/payment feeds, and Google/FIDO **AP2** governs signed delegated purchase mandates (keep UCP checkout separate from AP2 authorization)
 
-### 8. Content Negotiation, Content Signals & Web Bot Auth (RFC 9421)
+### 8. Content Negotiation, Content Signals & Web Bot Auth (only when supported by the service)
 - **Markdown Negotiation & Content Signals**:
   - pages supporting agent reading respond to `Accept: text/markdown` with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, and token counts (`x-markdown-tokens`)
   - `robots.txt` declares explicit **Content Signals** (`ai-train`, `search`, `ai-input`) alongside `/llms.txt`
@@ -106,29 +112,33 @@ This reference checklist provides operational agentic web standards, protocol di
 - **Zero Secrets in Public Discovery Files**:
   - discovery files (`auth.md`, well-known JSON, server cards) thoroughly audited to ensure zero private keys, API secrets, or OAuth client secrets are exposed
 - **Live Resolvable Domains Only**:
-  - placeholder domains (`example.com`, `dummy.local`) strictly prohibited; all URLs in discovery files must be live, resolvable HTTPS endpoints owned by the deployment
+  - for live deployments, reject placeholder domains and verify that advertised URLs are resolvable and controlled by the operator; for local examples, use clearly marked reserved placeholders and never treat them as deployment evidence
 
-### 10. Registry Synchronization & Dual-Index SHA-256 Invariant (`ZERO-DRIFT-REGISTRY-LOCK`)
-- **Zero-Drift Registry Parity**:
-  - machine registry (`core/a2a/.well-known/agent-registry.json`) and Antigravity adapter index (`adapters/antigravity/role-skill-index.json`) must maintain exact 100% bitwise SHA-256 synchronization:
-    $$H_{\text{core}} \equiv H_{\text{adapter}} = \text{SHA256}(\text{role-skill-index.json})$$
-- **PromQL Operational Telemetry**:
-  ```promql
-  # Discovery resolution success rate (must be >= 99.5%)
-  sum(rate(agent_discovery_requests_total{status="200"}[5m])) / sum(rate(agent_discovery_requests_total[5m])) * 100 >= 99.5
-  
-  # P99 Discovery endpoint latency (must be < 150ms)
-  histogram_quantile(0.99, rate(agent_discovery_duration_seconds_bucket[5m])) < 0.150
-  ```
-- **DNS Record Validation**:
-  - TXT and SRV discovery records verified with DNSSEC validation across authoritative nameservers (`dig +dnssec _agent._tcp.domain.internal SRV`)
+- **DNSSEC**:
+  - verify signed records only when the zone policy or service requirement calls for DNSSEC; otherwise record not applicable with reason and owner
+
+### 10. Tier 1 Manifest, Artifact Parity & Operational Evidence
+- **Startup slice vs full catalog**:
+  - role-scoped startup prompt slice is at most 5,120 bytes; measure the injected slice, not `INDEX_TIER1.json`
+  - the complete manifest may exceed that limit; it must omit instruction bodies and pass schema, asset-reference, ordering, and digest validation
+  - use disk-derived skill counts rather than fixed catalog numbers
+- **Tier 1 freshness and digest evidence**:
+  - run `python core/scripts/generate-tier1-index.py --check` to confirm generated Tier 1 freshness
+  - run `python core/scripts/validate-discovery-manifests.py` to check schema, assets, and digests
+- **Cross-artifact parity claims**:
+  - name the exact artifacts compared and the command that compares them
+  - Tier 1 freshness does not prove parity with `INDEX.md`, A2A registry, `ai-catalog.json`, or other indexes without a separate comparison gate
+- **Conditional telemetry and DNS checks**:
+  - discovery SLOs apply only when the service exports the required telemetry and an SLO is agreed; otherwise record not applicable and owner
+  - DNSSEC checks apply when the deployed zone is expected to sign the relevant records; otherwise record status/reason rather than fail the whole checklist by default
 
 ### 11. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **Auth.md & Markdown Syntax** | `# Auth.md` & `Accept: text/markdown` | `curl -sS https://domain.internal/auth.md` | H1 `# Auth.md` & `"agentic registration"` present; `Vary: Accept` on markdown |
-| **Scanner Check** | 19/19 checks passing (L0–L5) | `curl -s "https://isitagentready.com/check?url=YOUR_DOMAIN"` | Score 19/19 or documented blockers with owner |
-| **Tier 1 Manifest & Parity** | Schema 0.2.0 + SHA-256 digests | `python core/scripts/validate-discovery-manifests.py` & `python core/scripts/generate-tier1-index.py --check` | Exit code 0; zero drift across 190+ skills |
-| **A2A Schema Parity** | Structural Part validation | `python core/scripts/validate-contracts.py` & `python core/scripts/validate-a2a-compliance.py` | 100% conforming to unified Part model |
-| **Zero Secrets Gate** | Entropy $\le 4.5$, 0 leaked keys | `python core/scripts/compact-context.py --validate` / TruffleHog | 0 secret findings in `core/a2a/` and well-known JSON |
-| **DNSSEC Integrity** | RRSIG authenticated | `dig +dnssec domain.internal TXT` | `ad` flag set in DNS response |
+| **Auth.md** | Canonical root path and required content when in scope | Local content check + deployment probe by owning role | `/auth.md`; evidence or not applicable |
+| **Readiness Scanner** | Applicable scanner checks | Named scanner, timestamp, scope | Results/blockers recorded; no unsupported universal score claim |
+| **Tier 1 Manifest** | Schema and digest correctness | `python core/scripts/validate-discovery-manifests.py` | Exit code 0 |
+| **Tier 1 Freshness** | Generated manifest matches skill files | `python core/scripts/generate-tier1-index.py --check` | Exit code 0 |
+| **A2A** | Card/contract conformance when A2A is in scope | `python core/scripts/validate-contracts.py` and `python core/scripts/validate-a2a-compliance.py` | Applicable checks pass; evidence recorded |
+| **Public Metadata Secrets** | No secrets in public metadata | Repo-local secret scanner + human review | Findings resolved or documented |
+| **DNSSEC** | Signed DNS records where zone policy requires it | `dig +dnssec` against authoritative nameservers | Pass or not-applicable reason/owner |

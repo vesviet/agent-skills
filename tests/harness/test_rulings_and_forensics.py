@@ -181,18 +181,19 @@ class TestP1RulingsAndForensics(unittest.TestCase):
             self.assertIn("spans.jsonl:2", proc.stdout)
             self.assertIn("2000", proc.stdout)
 
-    def test_04_coordinator_and_delegation_codify_rulings_not_stalls(self) -> None:
+    def test_04_coordinator_and_delegation_codify_policy_approval_and_no_commit_landing(self) -> None:
         coord = COORDINATOR_ROLE.read_text(encoding="utf-8")
         chk = COORDINATOR_CHECKLIST.read_text(encoding="utf-8")
         deleg = DELEGATION_SKILL.read_text(encoding="utf-8")
 
-        self.assertIn("Rulings, Not Stalls", coord)
-        self.assertIn("4 Hard Stop Conditions", coord)
-        self.assertIn("Ruling: <what was decided>", coord)
-        self.assertIn("Rulings, Not Stalls", chk)
-        self.assertIn("diagnose-session.py", chk)
-
-        self.assertIn("Rulings, Not Stalls", deleg)
+        self.assertIn("action-boundaries.yaml", coord)
+        self.assertIn("denied", coord)
+        self.assertIn("actions requiring approval", coord)
+        self.assertNotIn("4 Hard Stop Conditions", coord)
+        self.assertIn("integrate accepted diffs into the root working tree", coord)
+        self.assertIn("does not mean committing", coord)
+        self.assertIn("checklist text alone is not proof of enforcement", chk)
+        self.assertIn("no commit", deleg)
         self.assertIn("## Red Flags", deleg)
         self.assertLess(len(deleg.splitlines()), 200)
         self.assertLess(DELEGATION_SKILL.stat().st_size, 20_000)

@@ -17,26 +17,40 @@ Companion reference to [`../agent-coordinator.md`](../agent-coordinator.md). Loa
 - block closure when bug reproduction, fix evidence, regression coverage, or findings disposition is missing
 - produce a final handoff that states what changed, what passed, what remains risky, and what must happen next
 
+### Action Classification & Approval Semantics
+
+Use `core/policies/action-boundaries.yaml` as the authority for action decisions:
+
+| Policy tier | Coordinator action |
+|---|---|
+| `allowed` | Proceed within the active task scope and repository rules. |
+| `requires_approval` | Pause before execution or delegation; obtain the approval required by the active policy/runtime. If approval is unavailable, leave the action unperformed and report the blocker. |
+| `denied` | Do not execute or delegate. Route to the permitted owner or explain the boundary. |
+
+For irreversible actions, obtain explicit in-session user sign-off only when policy permits approval; a denied action remains denied. Shared-workspace or external side effects also require the approval specified by policy. Do not treat action classification as a substitute for confidence, identity, evidence, or phase gates: pause independently when any such gate fails. In parallel groups, do not start approval-gated work before approval; routine independent work may proceed only if it is isolated and policy permits it.
+
+Routine reversible ambiguities may be resolved as `Ruling: <decision> — <why> — <rework cost>` only when no policy approval, user decision, or evidence gate is required. Rulings cannot override denied actions or failed gates.
+
 ### Topology Selection & Antigravity Swarm / Teamwork Execution
 
 Select the lightest execution topology before spawning agents — never over-orchestrate single-file edits:
 
 | Mode | Trigger Scope | Isolation & Dispatch | Model Policy | Communication Protocol |
 |---|---|---|---|---|
-| **1. Direct / Single Subagent** | $\le 2$ coupled files, 1 bounded question | `workspace:"inherit"` mode; zero swarm overhead | Session model | Direct return summary |
+| **1. Direct / Single Subagent** | $\le 2$ coupled files, Coordinator-owned intake, planning, read-only investigation, validation, or handoff; specialist implementation is delegated | `workspace:"inherit"` mode; zero swarm overhead | Session model | Direct return summary |
 | **2. Antigravity Swarm / `/teamwork`** | $\ge 3$ independent slices, multi-angle research/review, or author + verifier tracks | Authors use `workspace:"share"` or `workspace:"branch"`; Readers/Verifiers use `workspace:"inherit"`; `/teamwork` isolates `explorer/spec_miner` $\rightarrow$ worker phase $\rightarrow$ `reviewer/challenger` $\rightarrow$ auditor gate | **Keep coordinator model by default** (omit model field on add); switch via `swarm{action:"model"}` only on user request or quota exhaustion — never kill & re-add | Board `@mention` = wakeup doorbell only; cite posts via `#seq` (never copy-paste); end completed work with `[done]`; split into `#channels` at $> 8$ workers; use `fork:"<member>"` for warm context; maintain **1 Verifier : 2–4 Authors**; spawn **narrator** and **monitor** watchdogs when available |
 | **3. Distributed A2A 1.0 Graph** | Cross-service remote agents or CI pipelines | External runtime / HTTP SSE | `agent-model-routing` cascade by risk tier | Signed `agent-card.json` (JCS+JWS) + `a2a-task.json` + SPIFFE/RFC 8693 |
 
-- **Never do worker labor while coordinating a live Swarm**: keep Coordinator turns short (judge `#seq` outputs, resolve blockers, route to the next `@name`), and always land/cherry-pick changes from share or branch workspaces before calling `swarm{action:"kill"}` (killing deletes the workspace permanently).
+- **Never do worker labor while coordinating a live Swarm**: keep Coordinator turns focused on phase control. Integrate accepted, verified diffs into the root working tree before worker teardown; this means applying changes, not creating or cherry-picking a commit. Obtain separate explicit user approval before any commit, push, tag, release, or publish action.
 - **Swarm Watchdog Recovery**: on `@coordinator [stall]` from **monitor**, inspect the cited `#seq` posts and wake the stalled member or switch its model; after a server restart, immediately post `@<monitor> resume` and `read_board{since:0}` to rehydrate.
 
 ### Two-Tier JIT Skill Discovery & Progressive Disclosure
 
-- enforce Two-Tier Progressive Disclosure across all delegated phases: keep active startup prompt skill metadata within a strict $\le 5\text{ KB}$ role-scoped slice (~40 tokens/skill) rather than dumping raw `SKILL.md` bodies into context, while resolving full metadata and `sha256:` digests from `adapters/antigravity/INDEX_TIER1.json` (complete pack manifest across all 184+ skills)
-- prevent context saturation: strictly reject monolithic skill catalog pre-loading (> 274,000 tokens) in favor of scoped JIT skill retrieval (1–3 active skills, 2,000–4,500 tokens)
-- apply candidate ranking threshold gate ($S_{\text{match}} = 0.45 \cdot \text{BM25} + 0.55 \cdot \text{Dense} \ge 0.72$): if match confidence is below 0.72, pause and surface clarification to the user rather than delegating an unverified skill
-- enforce Prohibited Skills disqualification: reject candidate skills appearing in the delegate role's `### Prohibited Skills` list regardless of match score
-- mandate cryptographic verification: require delegates to verify the SHA-256 digest of retrieved `SKILL.md` assets against `INDEX_TIER1.json` prior to execution sandbox ingestion (OWASP AST02)
+- keep only the role-scoped startup slice within 5,120 bytes; this budget does not constrain the full on-disk `INDEX_TIER1.json`
+- validate manifest freshness with `generate-tier1-index.py --check` and schema/assets/digests with `validate-discovery-manifests.py`; report exactly what each tool checked
+- fetch only task-relevant skill bodies when needed, subject to the active role toolbox and prohibited skills
+- candidate thresholds apply only when the configured scorer, score range, and normalization are known; otherwise use explicit role/toolbox selection or ask for clarification rather than inventing a numeric score
+- reject below-threshold candidates only when the threshold and scorer are part of the active, verifiable router configuration
 
 ### Steer-or-Kill Action Classification
 
@@ -71,17 +85,13 @@ Apply the **Dual-Ledger Coordination Loop** (Outer Task Ledger for goal/assumpti
 - **plan drift**: if the current execution deviates from the coordination-plan.json by more than one phase without a documented re-plan, pause and re-align
 - when a circuit breaker fires: document the trigger in coordination-plan.json (or via `compact-context.py --merge --reconcile-git`), surface to user with current state, and require explicit approval to resume or re-plan
 
-### Rulings, Not Stalls — Continuous Execution & 4 Hard Stop Conditions
+### Rulings, Not Stalls — Approval and Stop Conditions
 
-When executing an approved multi-step plan, keep forward momentum instead of parking the session on low-stakes check-ins ("Should I continue?"):
+Resolve minor reversible ambiguities only when policy allows the action and required evidence is intact. Use the action-tier table above for approval; pause independently for failed exit criteria, insufficient confidence, identity/registry failures, budget breaches, or no-progress loops. These are execution gates, not separate authorization tiers. A ruling cannot override a policy approval, user decision, denied action, or failed gate.
 
-- **Record Rulings, Keep Moving**: Resolve minor ambiguities, ordering choices, or recoverable plan gaps using the spec as binding authority, log each decision in the Outer Task Ledger as `Ruling: <what was decided> — <why> — <what it costs if wrong>`, and continue execution. A reversible ruling can be inspected and undone; a stalled session wastes the entire window.
-- **4 Hard Stop Conditions (and only these)**: Halt for human sign-off only when encountering:
-  1. **Irreversible or destructive operation** (schema drops, force push, production deletion, commit/push/tag/publish without explicit approval).
-  2. **Security-sensitive or privilege-escalating action** (credentials/secrets handling, IAM/auth policy edits, trust-boundary relaxation).
-  3. **Unapproved side effect outside the active workspace** (external API writes, public PRs/comments, third-party spend or deployment).
-  4. **Unresolvable blocker after bounded recovery** (contradictory spec requirements with high rework cost, missing credentials/dependencies, or 3+ repeated loop failures).
-- **Fresh Task-Scoped Review + Broad Final Review**: Dispatch a fresh task-scoped reviewer/verifier after each implementation slice (confirming covering tests, exact command run, and raw output before re-dispatching on fixes), then run one broad whole-branch final review before delivery.
+- Record justified rulings as `Ruling: <what> — <why> — <rework cost>` in the coordination state.
+- In parallel groups, do not start approval-gated work until approval is recorded; isolated routine phases may proceed only if policy permits.
+- Require task-scoped review evidence before re-dispatching a reviewer after a fix, then perform a broad final review before handoff.
 
 ### Token Budget Governance
 

@@ -220,13 +220,12 @@ class TestTier1FeatureCoverage(unittest.TestCase):
             "ANTIGRAVITY.md must document human escalation for below-threshold candidates",
         )
 
-    def test_t1_r2_tier1_budget_limit_documented(self):
-        """R2.4: Verify ANTIGRAVITY.md documents the < 5 KB Tier 1 footprint constraint."""
+    def test_t1_r2_tier1_budget_applies_to_startup_slice_not_full_manifest(self):
+        """Verify startup-slice wording separates its byte budget from full catalog bytes."""
         content = ANTIGRAVITY_SPEC_PATH.read_text(encoding="utf-8")
-        self.assertTrue(
-            "5 KB" in content or "5KB" in content or "5,120" in content or "40 tokens" in content,
-            "ANTIGRAVITY.md must document Tier 1 footprint budget (< 5 KB or ~40 tokens/skill)",
-        )
+        self.assertIn("5,120 bytes", content)
+        self.assertIn("full on-disk manifest is a separate catalog", content)
+
 
     def test_t1_r2_ast02_digest_verification_documented(self):
         """R2.5: Verify ANTIGRAVITY.md documents AST02 cryptographic verification against INDEX_TIER1.json."""
@@ -320,48 +319,40 @@ class TestTier1FeatureCoverage(unittest.TestCase):
     # --- Requirement R5: Reconcile Role Configurations (Features 7, 8) ---
 
     def test_t1_r5_agent_coordinator_responsibilities(self):
-        """R5.1: Verify agent-coordinator.md contains Two-Tier JIT governance responsibilities."""
+        """Verify coordinator JIT guidance separates catalog facts from runtime routing."""
         self.assertTrue(ROLE_COORDINATOR_PATH.is_file(), f"Missing {ROLE_COORDINATOR_PATH}")
         content = ROLE_COORDINATOR_PATH.read_text(encoding="utf-8")
         self.assertIn("Two-Tier", content, "agent-coordinator.md must govern Two-Tier progressive disclosure")
-        self.assertIn("INDEX_TIER1.json", content, "agent-coordinator.md must reference INDEX_TIER1.json")
-        self.assertIn("0.72", content, "agent-coordinator.md must enforce candidate ranking threshold 0.72")
+        self.assertIn("INDEX_TIER1.json", content)
+        self.assertIn("5,120 bytes", content)
+        self.assertIn("complete `INDEX_TIER1.json` manifest", content)
+        self.assertIn("configured scorer and score normalization are known", content)
 
-    def test_t1_r5_agent_coordinator_guardrail_locks(self):
-        """R5.2: Verify agent-coordinator.md contains JIT-PROGRESSIVE-DISCLOSURE and DISCOVERY-RANKING locks."""
+    def test_t1_r5_agent_coordinator_runtime_boundary_wording(self):
+        """Verify coordinator distinguishes policy boundaries from runtime enforcement."""
         content = ROLE_COORDINATOR_PATH.read_text(encoding="utf-8")
-        self.assertIn(
-            "JIT-PROGRESSIVE-DISCLOSURE LOCK",
-            content,
-            "agent-coordinator.md missing JIT-PROGRESSIVE-DISCLOSURE LOCK",
-        )
-        self.assertIn(
-            "DISCOVERY-RANKING LOCK",
-            content,
-            "agent-coordinator.md missing DISCOVERY-RANKING LOCK",
-        )
+        self.assertIn("action-boundaries.yaml", content)
+        self.assertIn("denied", content)
+        self.assertIn("actions requiring approval", content)
+        self.assertIn("only when a named policy/hook", content)
+        self.assertIn("low confidence", content)
+
 
     def test_t1_r5_agent_discovery_engineer_responsibilities(self):
-        """R5.3: Verify agent-discovery-engineer.md contains Tier 1 manifest governance and routing."""
+        """R5.3: Verify Discovery has explicit JIT parity evidence and A2A toolbox use."""
         self.assertTrue(ROLE_DISCOVERY_ENGINEER_PATH.is_file(), f"Missing {ROLE_DISCOVERY_ENGINEER_PATH}")
         content = ROLE_DISCOVERY_ENGINEER_PATH.read_text(encoding="utf-8")
-        self.assertIn("INDEX_TIER1.json", content, "agent-discovery-engineer.md must own INDEX_TIER1.json")
-        self.assertIn("generate-tier1-index.py", content, "agent-discovery-engineer.md must cite generator script")
-        self.assertIn("Deliverable Routing", content, "agent-discovery-engineer.md must have Deliverable Routing table")
+        self.assertIn("zero-drift", content)
+        self.assertIn("generate-tier1-index.py --check", content)
+        self.assertIn("all current", content)
+        self.assertIn("agent-a2a-protocol", content)
 
     def test_t1_r5_agent_discovery_engineer_guardrail_locks(self):
-        """R5.4: Verify agent-discovery-engineer.md contains TIER1-BUDGET-LOCK and JIT-DIGEST-VERIFY-LOCK."""
+        """R5.4: Verify Discovery separates startup slice bytes from catalog size."""
         content = ROLE_DISCOVERY_ENGINEER_PATH.read_text(encoding="utf-8")
-        self.assertIn(
-            "TIER1-BUDGET-LOCK",
-            content,
-            "agent-discovery-engineer.md missing TIER1-BUDGET-LOCK",
-        )
-        self.assertIn(
-            "JIT-DIGEST-VERIFY-LOCK",
-            content,
-            "agent-discovery-engineer.md missing JIT-DIGEST-VERIFY-LOCK",
-        )
+        self.assertIn("TIER1-BUDGET-LOCK", content)
+        self.assertIn("5,120 bytes", content)
+        self.assertIn("full on-disk `INDEX_TIER1.json` catalog", content)
 
     def test_t1_r5_role_standard_structure_and_lock_density(self):
         """R5.5: Verify both updated roles conform to role-standard guardrail lock density (12 to 24 locks)."""
@@ -688,11 +679,11 @@ class TestTier4RealWorldAcceptanceScenarios(unittest.TestCase):
         """T4.4: Simulate complete Two-Tier JIT skill resolution runtime workflow.
 
         Simulates:
-        1. Agent startup: reads INDEX_TIER1.json (< 5 KB footprint, ~7.3k tokens total).
-        2. Runtime query matching: evaluates BM25 and dense representation against candidates.
-        3. Threshold gating: tau = 0.72 gate filters noise and triggers clarification if < 0.72.
+        1. Agent startup: loads a role-scoped startup slice; the full on-disk manifest may be larger than the slice budget.
+        2. Runtime query matching: evaluates a test-only deterministic scorer against candidates.
+        3. Candidate selection: verifies role/toolbox constraints; it does not claim the test scorer is the production router.
         4. Prohibited skills filter: disqualifies prohibited skills even if matching high score.
-        5. AST02 JIT asset retrieval: verifies SHA-256 digest from disk before executing.
+        5. JIT asset retrieval: verifies SHA-256 digest from disk before use.
         """
         # 1. Startup: Load Tier 1 manifest
         self.assertTrue(INDEX_TIER1_PATH.is_file())
@@ -725,28 +716,20 @@ class TestTier4RealWorldAcceptanceScenarios(unittest.TestCase):
         candidates.sort(key=lambda x: x[1], reverse=True)
         top_skill, top_score = candidates[0]
 
-        # 3. Threshold check
-        tau = 0.72
+        # 3. This test scorer is a local fixture, not evidence of the configured runtime router.
+        tau = 0.72  # fixture-only threshold used for deterministic sample ranking
         self.assertEqual(top_skill, "reverse-engineer-binary")
-        self.assertGreaterEqual(
-            top_score,
-            tau,
-            f"Candidate score {top_score:.3f} must exceed threshold tau = {tau}",
-        )
+        self.assertGreaterEqual(top_score, tau)
 
-        # 3b. Ambiguous query simulation: score must be < tau, triggering HITL escalation
+        # 3b. Fixture-only ambiguous query check; production escalation is runtime-dependent.
         ambiguous_tokens = {"general", "task", "help", "do", "something"}
         ambiguous_scores = [
             0.45 * simulate_bm25_score(item["description"], ambiguous_tokens)
             + 0.55 * simulate_dense_score(name, ambiguous_tokens)
             for name, item in skills.items()
         ]
-        max_ambiguous_score = max(ambiguous_scores)
-        self.assertLess(
-            max_ambiguous_score,
-            tau,
-            f"Ambiguous query score ({max_ambiguous_score:.3f}) must fail below tau ({tau}) and trigger HITL",
-        )
+        self.assertLess(max(ambiguous_scores), tau)
+
 
         # 4. Check prohibited skills filter for role "agent-discovery-engineer"
         # In agent-discovery-engineer.md, reverse-engineer-binary is NOT prohibited, but add-api-endpoint IS prohibited.
