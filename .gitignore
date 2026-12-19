@@ -10,6 +10,8 @@ __pycache__/
 core/observability/spans/*.jsonl
 .agents
 audit
+.zcode
+
 # Agent session workspaces
 .agents/implementer_*/
 
