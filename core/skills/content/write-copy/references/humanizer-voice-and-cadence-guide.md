@@ -32,9 +32,9 @@ Every copy deliverable must be screened against this blacklist. Any occurrence w
 
 ---
 
-## 2. The 20/60/20 Sentence Burstiness Calibration
+## 2. Sentence Cadence Calibration (Diagnostic)
 
-A universal signature of synthetic LLM writing is **rhythmic monotony**: generating paragraph after paragraph of medium-length sentences (14–18 words) with uniform clause structures. Human speech and persuasive copy possess **high burstiness**: short, punchy declarative statements mixed with detailed explanatory mechanics and complex conditional clauses.
+Synthetic LLM writing often shows rhythmic monotony: paragraph after paragraph of medium-length sentences (14–18 words) with uniform clause structures. Persuasive copy usually mixes short declarative statements with detailed mechanics and conditional clauses. Use the distribution below as a diagnostic guide where the format and language make cadence meaningful; it is not an authorship detector or a mechanical quota.
 
 ```
 +---------------------------------------------------------------------------------------+
@@ -76,9 +76,9 @@ A universal signature of synthetic LLM writing is **rhythmic monotony**: generat
 
 ---
 
-## 3. Active Voice Agency Mandate (≥85%)
+## 3. Active Voice Agency Guidance
 
-In high-conversion copywriting, the reader or the product must be the direct grammatical subject taking decisive action. Passive voice obscures responsibility, weakens emotional impact, and sounds evasive.
+In high-conversion copywriting, the reader or the product is usually the direct grammatical subject taking decisive action. Passive voice can obscure responsibility, weaken emotional impact, and sound evasive; use active construction when it improves clarity and accountability, and allow passive where it is clearer or the actor is irrelevant.
 
 ### 3.1 Passive vs. Active Transformations
 

@@ -1,67 +1,53 @@
 # Content Writer Anti-AI Standards & Editorial Discipline
 
-This reference document defines the mandatory editorial standards, Anti-AI Clichés blacklist, burstiness targets, active voice benchmarks, and empirical proof requirements for [`content-writer`](../content-writer.md).
+This reference defines editorial guidance for Content Writer. Cadence and active-voice measures are review diagnostics, not standalone proxies for factual accuracy, quality, or human authorship. Apply wording checks to authored prose; exclude quotations, source titles, code, and required technical terms, and document justified exceptions.
 
 ---
 
-## 1. Anti-AI Clichés Blacklist & Replacement Catalog
+## 1. Style Patterns & Replacement Suggestions
 
-Large Language Models (LLMs) default to predictable, high-probability tokens and figurative clichés that signal low-effort, synthetic generation. Search engine spam filters, AI search extractors, and discerning human readers aggressively penalize these patterns.
+The following terms and patterns are editorial review prompts, not evidence of AI authorship or factual quality. Review authored prose for clarity, precision and audience fit; allow quotations, titles, technical terminology and justified uses. Automated matches prompt contextual review, not automatic failure.
 
-### 1.1 Zero-Tolerance Vocabulary Blacklist
+| Word / Phrase | Possible Concern | Editorial Alternative |
+| :--- | :--- | :--- |
+| **delve / delve into** | Generic transition | inspect, analyze, test, examine |
+| **tapestry / rich tapestry** | Abstract metaphor | architecture, system, sequence |
+| **testament / testament to** | Inflated emphasis | shows, demonstrates, confirms |
+| **unlock / unlock the power** | Promotional hype | configure, enable, use |
+| **game-changer** | Overstatement | describe the specific change or trade-off |
+| **beacon / beacon of** | Dramatic filler | name the concrete model or standard |
+| **pinnacle / pinnacle of** | Unsupported superlative | provide a supported comparative description |
+| **foster / foster innovation** | Vague verb | build, generate, produce |
+| **realm / in the realm of** | Throat-clearing | in, across, for |
+| **crucial / vital / paramount** | Unsubstantiated urgency | required, prerequisite, or state the actual importance |
+| **harness / harness the power** | Generic tech filler | run, use, query |
+| **navigating / navigating the** | Unclear framing | evaluate, migrate, choose |
+| **intertwined / interlinked** | Abstract relation | depends on, triggers, blocks |
+| **multifaceted** | Unspecified complexity | name the distinct parts |
+| **underpin / underpins** | Abstract structure | supports, enforces, operates beneath |
+| **cornerstone** | Metaphorical filler | primary dependency or prerequisite |
+| **elevate / elevate your** | Promotional vagueness | improve, refine, or specify the result |
+| **shed light / shed light on** | Unnecessary flourish | clarify, explain, measure |
+| **ever-evolving** | Empty temporal claim | state what changed and when |
+| **dive deep / deep dive** | Colloquial filler | teardown, audit, or trace |
+| **at the forefront** | Unsupported leadership claim | document adoption or deployment evidence |
+| **spearhead** | Corporate jargon | led, created, initiated |
+| **seamless / seamlessly** | Absolute friction claim | specify the actual integration behavior |
+| **robust / robustness** | Vague reliability claim | name tested tolerances or failure behavior |
+| **groundbreaking / revolutionary** | Inflated novelty claim | substantiate the novelty or describe it precisely |
+| **cutting-edge** | Quickly dated label | state the version, date or maturity |
+| **a holistic approach** | Unspecified scope | state the components and boundaries |
+| **leverage / utilize / facilitate** | Corporate or weak agency | use, apply, automate, route where accurate |
 
-The following words and phrases are prohibited in all published articles. Any draft containing them fails the Anti-AI Quality Gate:
 
-| Forbidden Word / Phrase | Why LLMs Overuse It | Editorial Failure | Mandatory Human / Active Replacements |
-| :--- | :--- | :--- | :--- |
-| **delve / delve into** | High-probability academic filler | Pretentious, empty transition | inspect, analyze, test, trace, examine, profile, measure |
-| **tapestry / rich tapestry** | Metaphorical hallucination | Abstract, meaningless ornamentation | architecture, system, stack, ecosystem, sequence, set |
-| **testament / testament to** | Synthetic gravitas | False historical weight | shows, demonstrates, proves, confirms, highlights |
-| **unlock / unlock the power** | Marketing boilerplate | Generic hype; unearned promise | configure, enable, accelerate, compute, reduce, achieve |
-| **game-changer** | Sensationalism | Overblown hyperbole | major shift, decisive trade-off, 10x throughput gain, milestone |
-| **beacon / beacon of** | Dramatic figurative filler | Melodramatic and vague | model, reference implementation, verified standard |
-| **pinnacle / pinnacle of** | Exaggerated superlative | Unsubstantiated perfection | highest tier, upper limit, benchmark ceiling |
-| **foster / foster innovation** | Corporate euphemism | Weak verb masking lack of detail | build, generate, write, produce, trigger, establish |
-| **realm / in the realm of** | Archaic domain framing | Academic throat-clearing | in, across, within, for, during engineering of |
-| **crucial / vital / paramount** | False urgency | Weak intensifier without proof | required, critical-path, prerequisite, blocking, necessary |
-| **harness / harness the power** | Utility metaphor | Cliché tech filler | run, execute, deploy, use, index, query |
-| **navigating / navigating the** | Journey metaphor | Aimless narrative wandering | evaluating, migrating, choosing, auditing, configuring |
-| **intertwined / interlinked** | Abstract relationship | Obscures causal mechanics | depends on, triggers, couples with, blocks, calls |
-| **multifaceted** | Evasive complexity | Refuses to name specific facets | has 3 distinct layers, involves [X, Y, and Z] |
-| **underpin / underpins** | Architectural metaphor | Robotic structural filler | supports, enforces, backs, runs under, powers |
-| **cornerstone** | Architectural cliché | Overused foundation metaphor | primary dependency, core prerequisite, baseline model |
-| **elevate / elevate your** | Marketing jargon | Patronizing, vague upgrade claim | improve, optimize, speed up, streamline, refine |
-| **shed light / shed light on** | Revelation cliché | Unnecessary journalistic flourish | clarify, explain, benchmark, reveal, document |
-| **ever-evolving** | Temporal platitude | Meaningless truism about tech | modern, current, 2026, active, fast-changing |
-| **dive deep / deep dive** | Colloquial filler | Trite idiom replacing substance | technical teardown, code audit, line-by-line trace |
-| **at the forefront** | Superiority trope | Unverified leadership claim | leads adoption of, deployed in, standardized on |
-| **spearhead** | Corporate buzzword | Clunky pseudo-military phrasing | led, created, initiated, architected, authored |
-| **seamless / seamlessly** | Unrealistic friction claim | Untrue marketing fiction | automatic, direct, unified, zero-copy, non-blocking |
-| **robust / robustness** | Empty durability claim | Vague; avoids stating specific tolerances | resilient to network drops, memory-safe, fault-tolerant |
-| **groundbreaking** | Inflated novelty | Historical exaggeration | novel, first published, unreleased, benchmark-leading |
-| **revolutionary** | Promotional hype | Lack of objective perspective | architectural departure, new primitive, paradigm shift |
-| **cutting-edge** | Tech brochure jargon | Dated within months | latest, late-2026, experimental, current stable |
-| **a holistic approach** | Hand-waving generality | Fails to define execution scope | end-to-end plan, full-stack audit, unified architecture |
-| **leverage** (as verb) | Corporate obfuscation | Pretentious substitution for "use" | use, apply, exploit, operate, build on |
-| **utilize** | Bureaucratic stiffness | Unnecessary syllables | use |
-| **facilitate** | Weak agency | Obscures who or what does the work | help, automate, route, coordinate, simplify |
+### 1.2 Editorial Patterns to Review
 
-### 1.2 Prohibited Rhetorical Templates
+The examples below illustrate generic patterns that often weaken copy; they are prompts for editorial judgment, not prohibited strings. Retain wording when it is quoted, required, accurate, or clearer for the audience. Rewrite only when a pattern is vague, repetitive, misleading, or unsupported.
 
-AI generators rely on boilerplate transitional structures. The following four structural formulas must be eradicated:
-
-1. **Introduction Openers (The Broad Context Fallacy):**
-   - *Prohibited:* "In today's fast-paced digital world...", "In the ever-evolving landscape of software development...", "As organizations increasingly turn to cloud computing..."
-   - *Remedy:* Lead with the specific technical anomaly, operational constraint, benchmark number, or breaking change immediately in Sentence 1.
-2. **Section Transition Fillers (The Artificial Tour Guide):**
-   - *Prohibited:* "Now that we have explored X, let us delve into Y.", "Having covered the basics of caching, it is time to examine...", "With that in mind, let's take a closer look at..."
-   - *Remedy:* Jump directly into the next core argument or technical primitive. Allow clear H2/H3 headings and natural logical flow to carry the transition.
-3. **Conclusion Summaries (The Passive Regurgitation):**
-   - *Prohibited:* "In conclusion, we have seen that...", "By following the steps outlined in this article, you can unlock...", "Hopefully, this guide has shed light on the multifaceted realm of..."
-   - *Remedy:* Conclude with an architectural decision matrix, an explicit implementation caveat, production telemetry thresholds, or a direct call-to-action.
-4. **Academic Hedge Phrases (The Responsibility Shirk):**
-   - *Prohibited:* "It is worth noting that...", "Generally speaking...", "It could be argued that...", "It goes without saying that..."
-   - *Remedy:* Delete the hedge entirely and make the direct factual assertion backed by data, or state the specific boundary condition under which the claim holds true.
+1. Broad context openers may delay the actual answer; prefer the specific question, finding, or constraint when that improves the piece.
+2. Transition fillers may repeat the preceding section; keep transitions that genuinely orient the reader.
+3. Conclusion summaries may add little; prefer an actionable takeaway when useful, but do not force a CTA into informational work.
+4. Hedges should accurately reflect uncertainty; remove empty hedging, but retain calibrated uncertainty and boundary conditions.
 
 ---
 
@@ -69,9 +55,9 @@ AI generators rely on boilerplate transitional structures. The following four st
 
 Robotic text is marked by flat, uniform sentence lengths (typically hovering between 15 and 20 words) and monotonic clause cadences. Human engineering prose exhibits high *burstiness* (sharp variance in sentence lengths) and natural *perplexity* (precise, domain-grounded vocabulary rather than high-probability generic tokens).
 
-### 2.1 The 20/60/20 Sentence Distribution Standard
+### 2.1 Sentence Cadence Diagnostic
 
-All drafted technical content must comply with the **20/60/20 cadence distribution**:
+Use the 20/60/20 distribution as an editorial diagnostic for prose where varied cadence fits the format: short 3–7 words, medium 8–18 words, complex 19–28 words. Do not force the distribution in headlines, tables, code, quotations, legal copy, UI text, or short-form formats. Sentence-length statistics do not prove human authorship or content quality.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -84,27 +70,16 @@ All drafted technical content must comply with the **20/60/20 cadence distributi
 └───────────────────┴────────────────────────────────┴───────────────────┘
 ```
 
-- **Short Sentences (3–7 words) [~20%]:** Deliver impact, declare immutable facts, reset the reader's attention, and establish definitive conclusions.
-  - *Example:* "Latency collapsed immediately."
-  - *Example:* "Never expose secret keys client-side."
-- **Medium Sentences (8–18 words) [~60%]:** Advance the primary technical explanation, describe configuration mechanics, and convey linear relationships.
-  - *Example:* "The Envoy gateway routes inbound gRPC requests directly to worker pods using consistent hashing."
-- **Complex Sentences (19–28 words) [~20%]:** Unpack architectural trade-offs, conditional failure modes, and multi-variable constraints.
-  - *Example:* "While asynchronous replication eliminates write latency on the primary node, network partitions can force replicas to serve stale reads during leader election."
+### 2.2 Cadence Review Questions
 
-### 2.2 Rhythm Rules & Anti-Monotony Guardrails
-
-- **The Three-Sentence Monotony Rule:** Never write three consecutive sentences of approximately the same length (within ±2 words of each other).
-- **Opening Variety:** Vary sentence starters across every paragraph:
-  - Open with an action verb or imperative command.
-  - Open with a prepositional or conditional clause ("Under high packet loss, ...").
-  - Open with a quantitative metric ("Across 10,000 requests, ...").
-  - Prohibit opening consecutive sentences with "The [noun]...", "This [noun]...", or "By [verb]ing...".
+- Vary sentence openings when repetition distracts from meaning.
+- Avoid repeated sentence lengths where it makes prose monotonous; do not enforce a rigid three-sentence cutoff.
+- Keep domain-exact terminology, but prefer clarity over substitutions made only to avoid a word list.
 
 ### 2.3 Natural Perplexity Heuristic
 
-- Replace high-probability generic verbs (*enhance, facilitate, optimize, manage*) with mechanical, domain-exact verbs (*clamp, truncate, buffer, demultiplex, serialize, pipeline, cache, evict*).
-- Never use a three-word abstract phrase when a single standard industry noun exists (e.g., replace "system for managing distributed transactions" with "two-phase commit coordinator").
+- Replace generic verbs with domain-exact verbs when that improves precision; prefer clarity over substitutions made only to avoid a word list.
+- Avoid unnecessarily abstract phrasing when a standard industry term is clearer; do not distort terminology for “natural perplexity.”
 
 ---
 
@@ -112,14 +87,13 @@ All drafted technical content must comply with the **20/60/20 cadence distributi
 
 Passive voice obscures technical accountability and dilutes reader confidence. In software architecture and engineering documentation, readers need to know exactly *who* or *what* executes an action.
 
-### 3.1 The ≥85% Active Voice Benchmark
+### 3.1 Active Voice Review
 
-- Across all narrative sections, at least **85% of sentences must be in active voice**.
-- Passive voice is permissible only when the receiver of the action is the strict focal point and the actor is truly unknown or irrelevant (e.g., "Packets dropped by upstream ISP hardware cannot be recovered").
+Prefer explicit agency when it improves accountability. An ≥85% target may be used as a diagnostic for narrative prose when the language and measurement method support it; automated counts are estimates. Record sampling/method and limitations when reporting a percentage, and allow passive voice when clearer, accurate, or the actor is unknown/irrelevant.
 
 ### 3.2 Strict Subject Agency
 
-Every sentence must identify the concrete subject performing the action:
+Use explicit subject agency when it improves accountability; passive construction is acceptable when it is clearer or more accurate, particularly when the actor is unknown or irrelevant.
 - *Weak / Passive:* "A 40% reduction in memory overhead was observed when compression was enabled."
 - *Active / Agentic:* "Enabling zstd compression slashed worker memory overhead by 40%."
 - *Weak / Agentless:* "Configurations should be updated before deployments are initiated."
@@ -136,15 +110,15 @@ Every sentence must identify the concrete subject performing the action:
 
 ---
 
-## 4. Mandatory First-Hand Empirical Proof (E-E-A-T) Framework
+## 4. Evidence, Experience & Media Provenance
 
-Modern search engines and AI generative engines (Google AI Overviews, Perplexity, SearchGPT) aggressively devalue commoditized paraphrases. Every technical article must integrate **at least two distinct forms of empirical proof**.
+This section distinguishes (a) evidence that supports factual claims, (b) firsthand experience signals, and (c) media provenance. Do not substitute a C2PA credential, screenshot, or code sample for evidence of an unrelated claim. For technical/evaluative articles, aim for two distinct applicable evidence types; for other formats/topics, use sources appropriate to the claims and record unavailable proof without inventing it.
 
-### 4.1 Taxonomy of Empirical Proof Types
+### 4.1 Evidence types (not interchangeable)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   4 FORMS OF EMPIRICAL PROOF (MIN 2)                   │
+│                   APPLICABLE EVIDENCE TYPES (NOT A QUOTA)                │
 ├────────────────────┬────────────────────┬──────────────────────────────┤
 │ 1. Primary Data    │ 2. System Logs     │ 3. Production Case Study     │
 │ Telemetry & Stats  │ Traces & Repros    │ Real Architectural Trade-off │
@@ -154,46 +128,37 @@ Modern search engines and AI generative engines (Google AI Overviews, Perplexity
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **Primary Data with Timestamps & Sources:**
-   - Exact numerical metrics, latency benchmarks, throughput numbers, or cost figures.
-   - Must cite the test environment, sample size, hardware profile, and timestamp.
-   - *Example:* "Benchmarked on AMD EPYC 7763 (64 cores, 256GB RAM), Ubuntu 24.04, k6 v0.50.0, 10,000 virtual users sustained over 15 minutes."
-2. **System Execution Artifacts (Logs, Traces, Diffs):**
-   - Verbatim terminal commands, shell outputs, configuration diffs (`git diff`), or minimal reproducible code examples.
-   - Real error stack traces accompanied by the exact remediation patch.
-3. **Production Case Studies & Concrete Trade-offs:**
-   - Firsthand accounts of architectural migrations, incident postmortems, or breaking changes.
-   - Honest enumeration of downsides, edge-case failure modes, and what broke during initial rollouts.
-4. **Visual Proof with C2PA Provenance:**
-   - Original architectural flowcharts, database entity relationship diagrams, or memory profiling flamegraphs.
-   - Must include descriptive alt text, captions explaining the data flow, and C2PA Content Credentials metadata (`digitalSourceType` compliant).
+1. **Primary Data with Timestamped Sources:** Cite source, verification date, and test environment when reporting metrics.
+2. **Execution Artifacts:** Use logs, traces, diffs, or reproducible examples to support claims they actually demonstrate.
+3. **Production Case Studies:** Attribute first-hand deployment, incidents, and trade-offs to an authorized source; redact confidential details.
+4. **Media Provenance:** Record source and rights/consent context for visuals; C2PA credentials describe media provenance, not the truth of article claims.
 
 ---
 
-## 5. Four-Pass Editorial Research Protocol
+## 5. Research Depth & Source Verification
 
-To ensure articles exhibit genuine depth rather than superficial AI synthesis, Content Writers must execute (or verify Researcher completion of) the **Four-Pass Editorial Protocol**:
+Use an appropriate research depth for the brief, claim risk and source material. Four passes are a useful in-line workflow for novel or contested technical claims, but are not mandatory when a verified Researcher report or supplied-source brief already covers the claims. Researcher synthesis must include traceable sources and unresolved gaps.
 
 | Pass | Focus | Deliverables & Verification |
 | :--- | :--- | :--- |
 | **Pass 1: Architecture & Intent Mapping** | Map user search intent, query fan-out sub-questions, and competitor SERP landscape. | Structured outline with H2/H3 hierarchy; intent classification; identified SERP gaps. |
-| **Pass 2: Empirical Proof & Asset Gathering** | Collect primary data, reproduction code, execution logs, and architectural diagrams. | Minimum 2 empirical proof assets verified; hardware/environment specs documented. |
-| **Pass 3: Answer-First (BLUF) Drafting** | Draft section by section with ≤30w definitive answer + ≤30w metric proof; enforce 20/60/20 burstiness. | Draft body; answer-first blocks complete; quantitative comparison tables constructed. |
-| **Pass 4: Anti-AI Line Polish & Gate Audit** | Run full blacklist scan; check active voice ≥85%; eliminate boilerplate; verify citations. | Anti-AI Gate passed (`gate_passed: true`); word substitution complete; handoff generated. |
+| **Pass 2: Evidence & Asset Gathering** | Gather sources and evidence appropriate to the claims and risk. | Claim-to-source notes; record any unavailable proof or SME review need. |
+| **Pass 3: Answer-First Drafting** | Apply BLUF requirements from the brief; keep claims tied to evidence. | Draft body and query coverage; note when a requested metric proof is unavailable. |
+| **Pass 4: Editorial Review & Handoff** | Review for clarity, evidence, voice, and applicable quality gates. | Record diagnostic results, exceptions, open claims, and handoff status. |
 
 ---
 
 ## 6. Anti-Slop Self-Scan Procedure & Verification Gates
 
-Before submitting any deliverable or emitting `content-handoff.json`, the Writer must complete this mandatory self-scan:
+Before submitting publishable work or a requested handoff, review the applicable items and record evidence and exceptions. A mechanical check prompts review; it does not automatically determine authorship, factual accuracy, or publication eligibility.
 
 1. **The Isolation Test:** Read each section independently outside the context of the article. Ask: *"Could this paragraph appear unchanged on a competitor's blog or a generic AI summary?"* If yes, it is boilerplate. Rewrite with specific codebase, product, or benchmark details.
-2. **The Blacklist Grep:** Run an exact string search across the markdown draft for all prohibited words in Section 1.1. Zero occurrences are permitted.
-3. **The Active Voice Audit:** Calculate the percentage of passive constructions in narrative text. Ensure active voice exceeds 85%.
-4. **The Cadence Audit:** Check sentence length variance. Confirm short punchy sentences (3–7 words) and complex sentences (19–28 words) bracket the medium narrative sentences.
-5. **The Empirical Gate:** Confirm at least 2 distinct empirical proof items are present, attributed, and verified.
-6. **Handoff Documentation:** Record results in the `Anti-Slop Gate` block of the Output Template and emit structured fields into `contracts/schemas/content-handoff.json`.
+2. **Cliché review:** search for listed patterns in authored prose and review context; exclude quotes, code, titles, and required terminology.
+3. **Voice review:** use a repeatable sampling method where an active-voice percentage is requested; report method and uncertainty.
+4. **Cadence review:** inspect sentence variation where suitable for the format; do not optimize solely for a numeric distribution.
+5. **Evidence review:** verify material claims against cited sources; separate claim support, experience signals, and media rights/provenance.
+6. **Handoff Documentation:** Record applicable review results, evidence gaps and exceptions in `content-handoff.json`; omit diagnostics that are not meaningful for the format.
 
 ---
 
-Last updated: 2026-09-05
+Last updated: 2026-12-19

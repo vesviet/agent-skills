@@ -1,12 +1,12 @@
 # Anti-AI Style Guide & Natural Cadence Standards
 
-Reference guide for `write-article` and the `content-writer` role. This specification establishes actionable rules to eliminate robotic AI writing patterns, mandate empirical voice, and achieve human-grade sentence burstiness and perplexity.
+Reference guide for `write-article` and the `content-writer` role. Use these patterns as editorial review prompts—not a detector of authorship or a mechanical publication gate. The canonical style reference is `core/roles/references/content-writer-anti-ai-standards.md`; this file provides examples and format-specific guidance.
 
 ---
 
-## 1. Prohibited AI Clichés Blacklist
+## 1. Style Patterns To Review
 
-The following words and expressions are strictly prohibited in technical, architectural, and thought leadership articles. Their presence triggers immediate rejection during editorial review:
+The examples below are prompts for contextual editing, not literal banned strings. Retain terms and structures that are quoted, required, accurate, or clearer for the audience.
 
 ### English Blacklist
 - **Verbs**: delve, unlock, harness, foster, revolutionize, elevate, underpin, shed light on, demystify, embark, empower.
@@ -19,48 +19,29 @@ The following words and expressions are strictly prohibited in technical, archit
 
 ---
 
-## 2. Sentence Cadence & 20/60/20 Burstiness Rule
+## 2. Sentence Cadence Review
 
-AI language models default to low-perplexity, uniform sentence lengths (averaging 15–20 words monotonously), creating a flat, hypnotic drone. Human writing exhibits high sentence burstiness.
+AI-generated language may exhibit repetitive sentence patterns, but cadence is format-, language- and author-dependent. Apply the canonical diagnostic only where useful; don't treat a pattern as an authorship signal or publication gate.
 
-All drafts must satisfy the **20/60/20 sentence distribution**:
-- **~20% Short Sentences (< 12 words)**: Deliver emphatic conclusions, direct BLUF answers, punchy transitions, and clear boundaries.
-- **~60% Medium Sentences (12–25 words)**: Explain mechanisms, link cause and effect, and describe standard implementation steps.
-- **~20% Long / Complex Sentences (> 25 words)**: Articulate nuanced engineering trade-offs, multi-variable constraints, or comparative benchmarks.
-
-### Cadence Evaluation Metric
-- Standard deviation of sentence length across any 500-word block must be $\ge 6.5$ words.
-- Monotonous blocks (three consecutive sentences within $\pm 2$ words of each other) must be broken up during editorial pass.
+Apply sentence variation where it suits the format. The cadence categories, where useful, follow the canonical reference; don't force them into tables, quotes, UI or short copy.
 
 ---
 
-## 3. Active Voice & Subject Agency Mandate (>= 85%)
+## 3. Active Voice Review
 
-- At least **85%** of sentences must use active voice where the actor (engineer, compiler, kernel, cache, system) directly performs the action.
-- Eliminate passive evasion where responsibility is obscured (e.g., "Latency was observed to be increased" -> "The garbage collector introduced 120ms stop-the-world pauses").
-- Reserve passive voice exclusively when the recipient of the action is the explicit focal topic or the actor is genuinely unknown.
+- Prefer clear agency when it improves comprehension. An ≥85% target may be used as a diagnostic where language, format and measurement method make it meaningful; report method/uncertainty and allow accurate passive constructions.
 
 ---
 
 ## 4. Before vs. After Rewrite Exemplars
 
-| Dimension | AI Cliché Draft (Reject) | Senior Engineer Voice (Approved) |
-| :--- | :--- | :--- |
-| **Intro / Hook** | In today's fast-paced digital landscape, microservices stand as a testament to modern engineering, unlocking unprecedented agility. | Monolithic architectures fail when team count exceeds thirty engineers. Microservices decouple deployment pipelines at the cost of network latency. |
-| **Explanation** | Let us delve into how distributed caching fosters seamless performance across multifaceted cloud environments. | Redis read replicas absorb 85,000 QPS of read traffic, preventing PostgreSQL connection pool exhaustion during traffic spikes. |
-| **Trade-offs** | It is crucial to remember that distributed transactions require careful navigation of complex trade-offs. | Two-phase commit guarantees consistency across shards but spikes p99 write latency from 12ms to 180ms under high network jitter. |
-| **Conclusion** | In conclusion, adopting event-driven architecture is a pivotal game-changer that elevates developer productivity. | Event sourcing provides an immutable audit log and zero-loss replays. Do not adopt it unless your domain requires temporal event queries. |
+| **Context opener** | "In today's fast-paced digital landscape, microservices stand as a testament to modern engineering, unlocking unprecedented agility." | The opening delays the point and overstates the outcome; state the actual claim and its boundary. |
+| **Generic explanation** | "Let us delve into how distributed caching fosters seamless performance across multifaceted cloud environments." | Identify the workload, mechanism and measured impact when supported. |
+| **Unqualified trade-off** | "It is crucial to remember that distributed transactions require careful navigation of complex trade-offs." | Describe the specific consistency, latency or operational trade-off with evidence. |
+| **Conclusion inflation** | "In conclusion, adopting event-driven architecture is a pivotal game-changer that elevates developer productivity." | State the applicable benefit, limitation or decision criterion. |
 
 ---
 
-## 5. Source-Faithful Claim Inventory & Structural AI-Tells Catalog
+## 5. Claim Preservation During Style Editing
 
-Eliminating lexical clichés alone leaves structural AI tells intact while risking accidental deletion of numbers or nuance. Execute this 2-pass convergence protocol before final sign-off:
-
-1. **Pre-Rewrite Claim & Literal Inventory**: Extract every concrete claim, number/unit, quoted source, command/symbol identifier, and target reader register into a checklist first; verify 100% preservation after editing prose.
-2. **Structural AI-Tells Audit**: Strip these five non-lexical patterns on every pass:
-   - **False-dichotomy cadence**: `"It's not just X — it's Y"` / `"This isn't merely A; it's B"`. State `Y` directly.
-   - **Symmetric Rule-of-Three filler lists**: Unneeded triads (`"fast, reliable, and scalable"`) padded solely for cadence. Keep only distinct facts.
-   - **Throat-clearing openers**: `"In order to understand..."`, `"When it comes to..."`, `"Before we begin..."`. Open directly with the subject or conclusion.
-   - **Significance-inflation endings**: `"This represents a major step forward for the ecosystem."` End on a concrete next step, limit, or falsifiable metric.
-   - **Uniform bold-lead-in bullets**: Repeated `- **Label**: 1-sentence gloss` walls where prose paragraphs or comparison tables carry clearer causality.
+Before rewriting, preserve material claims, numbers/units, citations, commands and symbols. Review structural patterns for clarity and repetition; retain useful lists, transitions, signposting and calibrated uncertainty. Do not optimize prose by removing qualifications or by forcing a fixed multi-pass procedure.

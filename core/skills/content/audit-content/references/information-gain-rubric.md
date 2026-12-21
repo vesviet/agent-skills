@@ -1,12 +1,7 @@
-# Information Gain Score Rubric (100-Point SERP Diff Matrix)
+# Information Gain Rubric (100-Point SERP Differential Assessment)
 
-Reference evaluation matrix for `audit-content` and the `content-manager` role. Measures the net-new value that a refreshed or newly-drafted article contributes beyond existing Top 10 SERP results.
+Use this canonical rubric when a brief requires competitive differentiation. It assesses reader-relevant value beyond sampled search results; it is not a universal requirement, factuality test, or prediction of ranking/citation outcomes.
 
-This file is the **single canonical scoring matrix** for the Top 10 SERP Information Gain / Non-Commodity Score. `content-manager-governance-standards.md` (§1) and `design-content-strategy/references/information-gain-and-decay-triage.md` (§1.2) mirror these weights and bands — change them here first, then mirror.
-
-SME credential verification is enforced separately by the Expert Authenticity Verification Protocol and is not scored here.
-
----
 
 ## 1. Five-Vector Information Gain Scoring Matrix
 
@@ -28,16 +23,16 @@ The Information Gain Score evaluates an article across five empirical vectors, a
 Total Information Gain Score = Vector 1 + Vector 2 + Vector 3 + Vector 4 + Vector 5
 ```
 
-| Score Band | Rating | Gate Decision | Rationale & Action |
-| :---: | :--- | :---: | :--- |
-| **85 – 100** | **Exceptional** | **PASS** | High citability for Google AI Overviews and ChatGPT Search; industry-defining reference piece. |
-| **75 – 84** | **Strong** | **PASS** | Clear information gain verified against top 10 competitors; approved for publication. |
-| **50 – 74** | **Moderate** | **FAIL / HOLD** | Contains minor unique elements but largely overlaps with top 10 SERP; requires additional telemetry or benchmarks. |
-| **30 – 49** | **Low** | **FAIL / REJECT** | Derivative synthesis of existing articles; must not be published. |
-| **0 – 29** | **Zero** | **FAIL / REJECT** | Direct paraphrasing or skyscraper regurgitation of competitors; immediate rejection. |
+| Score Band | Rating | Interpretation | Suggested Action |
+| :---: | :--- | :--- | :--- |
+| **85–100** | **Exceptional** | Strong differentiated value under the scored scope; no outcome is guaranteed. | Record evidence and proceed to editorial judgment. |
+| **75–84** | **Strong** | Meets the rubric's current minimum when this assessment is required. | Record evidence and proceed to editorial judgment. |
+| **50–74** | **Moderate** | Differentiation gaps may remain for the stated query/sample. | Revise, rescope or document a justified exception. |
+| **30–49** | **Low** | Little demonstrated differentiation in the assessed scope. | Review audience need and evidence before deciding. |
+| **0–29** | **Minimal** | Little or no differentiated value demonstrated in the assessed scope. | Rescope, seek evidence or record why scoring is not applicable. |
 
-### Minimum Passing Threshold
-- An article or content refresh must achieve **≥ 75 points** (rating: **"strong"** or **"exceptional"**) to clear the Information Gain Quality Gate. The same ≥75/100 Non-Commodity Score threshold is enforced by the Content Manager commission gate and approve gate.
+### Applicable Threshold
+The canonical rubric threshold is 75/100 when competitive differentiation is explicitly required by the brief/site policy. A score is not an automatic publication decision and does not guarantee search performance.
 
 ---
 
@@ -45,7 +40,7 @@ Total Information Gain Score = Vector 1 + Vector 2 + Vector 3 + Vector 4 + Vecto
 
 1. **Top 10 Competitor Baseline**: Scan the top 10 organic results for the target query. Extract the core arguments, shared diagrams, and commonly cited statistics.
 2. **Overlap Isolation**: Identify sections in the draft that merely repeat what the top 10 competitors already state.
-3. **Net-New Delta Verification**: Verify that the article introduces at least **two concrete assets** (e.g. telemetry chart, custom benchmark, decision matrix) absent from the competitor set.
-4. **Contract Recording**: Document `information_gain_rating` and `net_new_assets` in `contracts/schemas/content-handoff.json` or `contracts/schemas/content-audit-report.json`.
+3. **Document the Differential**: When this assessment is in scope, record the meaningful additions and supporting evidence; there is no universal minimum number or type of asset.
+4. **Contract Recording**: When assessed, record `information_gain_score`, rubric/version, scope, evidence and any exception in the applicable handoff/audit contract. Keep qualitative rating distinct.
 
 Last updated: 2026-10-13

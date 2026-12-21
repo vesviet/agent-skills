@@ -549,6 +549,74 @@ def test_learning_handoff_numeric_bounds_and_formats():
 
 
 # ============================================================================
+# 5. assumptions-ledger.json Tests
+# ============================================================================
+
+def test_assumptions_ledger_valid_example():
+    schema, validator = load_schema("assumptions-ledger.json")
+    assert "examples" in schema and len(schema["examples"]) > 0
+    for idx, ex in enumerate(schema["examples"]):
+        errs = validate_payload(validator, ex)
+        assert errs == [], f"Example {idx} failed validation: {errs}"
+
+
+def test_assumptions_ledger_nested_required_enums_and_bounds():
+    schema, validator = load_schema("assumptions-ledger.json")
+    base = copy.deepcopy(schema["examples"][0])
+
+    nested_required = [
+        "assumption_id",
+        "statement",
+        "category",
+        "confidence_rating",
+        "impact_assessment",
+        "unblocking_verification_path",
+        "status",
+    ]
+    for field in nested_required:
+        mutated = copy.deepcopy(base)
+        del mutated["assumptions"][0][field]
+        errs = validate_payload(validator, mutated)
+        assert any(field in e and "required" in e for e in errs), (
+            f"Expected missing nested required error for assumptions[0].{field}, got: {errs}"
+        )
+
+    enum_mutations = [
+        ("category", lambda p: p["assumptions"][0].update({"category": "marketing"})),
+        ("impact_assessment", lambda p: p["assumptions"][0].update({"impact_assessment": "severe"})),
+        ("status", lambda p: p["assumptions"][0].update({"status": "open"})),
+    ]
+    for label, mutator in enum_mutations:
+        mutated = copy.deepcopy(base)
+        mutator(mutated)
+        errs = validate_payload(validator, mutated)
+        assert any("is not one of" in e or "enum" in e for e in errs), (
+            f"Expected enum failure on {label}, got: {errs}"
+        )
+
+    bound_mutations = [
+        ("confidence_rating > 1.0", lambda p: p["assumptions"][0].update({"confidence_rating": 1.5})),
+        ("confidence_rating < 0.0", lambda p: p["assumptions"][0].update({"confidence_rating": -0.1})),
+        ("confidence_rating wrong type", lambda p: p["assumptions"][0].update({"confidence_rating": "high"})),
+        ("assumptions empty array", lambda p: p.update({"assumptions": []})),
+        ("contract_type discriminator", lambda p: p.update({"contract_type": "feature-ticket"})),
+    ]
+    for label, mutator in bound_mutations:
+        mutated = copy.deepcopy(base)
+        mutator(mutated)
+        errs = validate_payload(validator, mutated)
+        assert len(errs) > 0, f"Expected validation failure for '{label}', but passed!"
+
+    unresolved_status = copy.deepcopy(base)
+    unresolved_status["assumptions"][0].update(
+        {"status": "invalidated", "confidence_rating": 0.2}
+    )
+    assert not validate_payload(validator, unresolved_status), (
+        "Schema models ledger rows as data; it must not invent gate semantics for status/confidence"
+    )
+
+
+# ============================================================================
 # Standalone Runner & Summary Reporting
 # ============================================================================
 
@@ -651,8 +719,132 @@ def test_all_63_contract_schemas_comprehensive_coverage() -> None:
                 )
 
 
+def test_content_handoff_release_lifecycle_conditions() -> None:
+    schema, validator = load_schema("content-handoff.json")
+    draft = copy.deepcopy(schema["examples"][0])
+
+    editorial_review = {
+        "review_type": "editorial",
+        "reviewer_role": "content-manager",
+        "reviewer_id": "reviewer-1",
+        "status": "approved",
+        "reviewed_at": "2026-12-19T10:00:00Z",
+        "evidence_reference": "review://editorial/1",
+    }
+    common = {
+        **draft,
+        "status": "release_ready",
+        "information_gain_required": False,
+        "editorial_decision": {
+            "status": "approved",
+            "approver_role": "content-manager",
+            "approver_id": "manager-1",
+            "decided_at": "2026-12-19T10:00:00Z",
+            "evidence_reference": "review://decision/1",
+        },
+        "review_records": [editorial_review],
+        "claims": [
+            {
+                "claim_id": "claim-1",
+                "claim_type": "factual",
+                "verification_status": "verified",
+                "source_ids": ["source-1"],
+            }
+        ],
+        "claim_sources": [
+            {
+                "source_id": "source-1",
+                "url_or_reference": "https://example.org/source",
+                "credibility": "Primary",
+                "accessed_at": "2026-12-19T09:00:00Z",
+                "verified_at": "2026-12-19T09:00:00Z",
+            }
+        ],
+        "ai_semantic_flaw_score": {
+            "flaw_score": 5,
+            "gate_passed": True,
+            "cliche_count": 0,
+            "active_voice_percentage": 80,
+        },
+        "human_review_status": "approved",
+        "release_confirmation": {
+            "status": "not_requested",
+            "target": "https://example.org/article",
+            "artifact_digest": "sha256:" + "a" * 64,
+        },
+    }
+    assert not validate_payload(validator, common), "release_ready should validate with editorial evidence and unrequested confirmation"
+
+    awaiting = copy.deepcopy(common)
+    awaiting["status"] = "awaiting_user_confirmation"
+    awaiting["release_confirmation"]["status"] = "requested"
+    assert not validate_payload(validator, awaiting), "awaiting_user_confirmation should validate when confirmation is requested"
+
+    bad_awaiting = copy.deepcopy(awaiting)
+    bad_awaiting["release_confirmation"]["status"] = "not_requested"
+    assert validate_payload(validator, bad_awaiting), "awaiting_user_confirmation must reject not_requested confirmation"
+
+    bad_editor = copy.deepcopy(common)
+    bad_editor["editorial_decision"]["approver_role"] = "publisher"
+    assert validate_payload(validator, bad_editor), "editorial approval must be attributed to Content Manager"
+
+    published = copy.deepcopy(awaiting)
+    published["status"] = "published"
+    published["release_confirmation"].update(
+        {
+            "status": "confirmed",
+            "confirmed_by": "user-1",
+            "confirmed_at": "2026-12-19T11:00:00Z",
+        }
+    )
+    published["publication_authority"] = "publisher"
+    published["publication_record"] = {
+        "publisher_role": "publisher",
+        "publisher_id": "publisher-1",
+        "target": "https://example.org/article",
+        "published_at": "2026-12-19T11:05:00Z",
+        "result": "published",
+        "evidence_reference": "release://deploy/1",
+    }
+    assert not validate_payload(validator, published), "published should validate with explicit confirmation and publisher record"
+
+    missing_confirmation = copy.deepcopy(published)
+    del missing_confirmation["release_confirmation"]
+    assert validate_payload(validator, missing_confirmation), "published must reject missing release confirmation"
+
+    legal_release = copy.deepcopy(published)
+    legal_release["eeat_signals"]["ymyl_domain"] = True
+    legal_release["eeat_signals"]["ymyl_domain_category"] = "legal"
+    legal_release["ymyl_review"] = {
+        "category": "legal",
+        "status": "approved",
+        "reviewer_role": "vietnam-legal-counsel",
+        "reviewer_id": "legal-1",
+        "reviewed_at": "2026-12-19T11:00:00Z",
+        "evidence_reference": "review://legal/1",
+    }
+    assert not validate_payload(validator, legal_release), "legal YMYL release should require qualified counsel review"
+
+    unqualified_legal_review = copy.deepcopy(legal_release)
+    unqualified_legal_review["ymyl_review"]["reviewer_role"] = "content-manager"
+    assert validate_payload(validator, unqualified_legal_review), "legal YMYL review must reject Content Manager as legal reviewer"
+
+    health_release = copy.deepcopy(published)
+    health_release["eeat_signals"]["ymyl_domain"] = True
+    health_release["eeat_signals"]["ymyl_domain_category"] = "health"
+    health_release["ymyl_review"] = {
+        "category": "health",
+        "status": "approved",
+        "reviewer_role": "qualified-sme",
+        "reviewer_id": "sme-1",
+        "reviewed_at": "2026-12-19T11:00:00Z",
+        "evidence_reference": "review://health/1",
+    }
+    assert not validate_payload(validator, health_release), "non-legal YMYL may be reviewed by a qualified domain reviewer"
+
+
 ALL_TESTS: list[tuple[str, Callable[[], None]]] = [
-    ("all 63 contract schemas: meta-schema, examples, and adversarial mutations", test_all_63_contract_schemas_comprehensive_coverage),
+    ("content-handoff: lifecycle conditions", test_content_handoff_release_lifecycle_conditions),
     ("period-end-closing-report: valid bundled example", test_period_end_closing_report_valid_example),
     ("period-end-closing-report: missing required fields", test_period_end_closing_report_missing_required),
     ("period-end-closing-report: invalid enums", test_period_end_closing_report_invalid_enums),
@@ -673,6 +865,8 @@ ALL_TESTS: list[tuple[str, Callable[[], None]]] = [
     ("learning-handoff: grade universal types (int/str)", test_learning_handoff_grade_universal_types),
     ("learning-handoff: invalid enums", test_learning_handoff_invalid_enums),
     ("learning-handoff: numeric bounds and formats", test_learning_handoff_numeric_bounds_and_formats),
+    ("assumptions-ledger: valid bundled example", test_assumptions_ledger_valid_example),
+    ("assumptions-ledger: nested required, enums, and bounds", test_assumptions_ledger_nested_required_enums_and_bounds),
     ("deep edge-case attacks: types, bounds, regex, and consts", test_deep_edge_case_attacks),
 ]
 

@@ -46,7 +46,7 @@ Use skill: `conduct-research`
 
 Role: **Content Writer**, **SEO Analyst**, **Content Manager**, **Technical Lead**
 
-Follow [content-publishing](content-publishing.md) steps 3–8 in full: draft against the brief, self-check, SEO audit, revise, and publish with explicit user approval. That workflow owns the detailed checklist and field-level requirements for `content-handoff.json`, `seo-audit-report.json`, and `publish-log.md` — this entry point exists only to prepend the planning and research steps above it.
+Follow [content-publishing](content-publishing.md) steps 3–8: draft against the brief, self-check, SEO audit, editorial decision, then separate release confirmation and authorized publisher execution. That workflow owns the field-level requirements for `content-handoff.json`, `seo-audit-report.json`, and the publish log. This entry point prepends planning and research only.
 
 ### Checklist
 
@@ -55,8 +55,9 @@ Follow [content-publishing](content-publishing.md) steps 3–8 in full: draft ag
 - [ ] research-report.json produced with data points and E-E-A-T evidence
 - [ ] draft written per content-publishing workflow steps 3–5 (brief-aligned, self-checked)
 - [ ] SEO audit and metadata produced per content-publishing workflow step 5
-- [ ] Blocking findings resolved per content-publishing workflow step 6
-- [ ] article published and publish-log.md updated per content-publishing workflow steps 7–8
+- [ ] Content Manager editorial decision recorded separately from user release confirmation
+- [ ] applicable review findings resolved or explicitly routed before release-ready
+- [ ] publisher execution and publish log recorded before marking published
 
 ### Related Workflows
 
@@ -74,7 +75,7 @@ Follow [content-publishing](content-publishing.md) steps 3–8 in full: draft ag
 ### Failure Modes
 
 - **Plan without pillar**: a topic is added to the board without a pillar page anchor. **Mitigation:** every topic must declare its pillar URL and cluster position before planning begins; reject plans that cannot anchor.
-- **Stale E-E-A-T proof**: a piece is shipped without verifying the experience proof and author entity. **Mitigation:** enforce the E-E-A-T gate for YMYL; require human expert review before publish.
+- **Stale or high-impact claim**: a piece includes unsupported or time-sensitive material. **Mitigation:** verify against appropriate current sources and route regulated/YMYL claims to qualified reviewers; do not infer approval from a score or author profile.
 - **Cannibalization introduced**: a refresh creates overlap with a newer URL. **Mitigation:** check cannibalization as part of the post-update SEO audit; escalate to SEO Analyst when overlap is found.
 
 ### Output Contracts

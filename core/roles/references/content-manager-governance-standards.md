@@ -1,147 +1,91 @@
 # Content Manager Governance Standards & Quality Protocols
 
-This reference document defines the operational governance standards for [`content-manager`](../content-manager.md), covering Top 10 SERP Information Gain evaluation, Expert Authenticity verification, 3-tier content decay triage, safe multi-channel distribution, and anti-slop publishing gates.
+This reference documents the decision aids Content Manager may use for commissioning, reviews and portfolio triage. Thresholds are signals or rubric criteria, not guarantees of search performance; apply them with documented scope, sources, measurement windows and exceptions. Approval here means editorial approval only, not permission to publish, deploy or modify URLs.
 
 ---
 
-## 1. Top 10 SERP Information Gain Differential Matrix
+## 1. Information Gain Rubric Use (when required)
 
-Modern generative search engines (Google AI Overviews and AI Mode, ChatGPT Search, Perplexity) reward primary sources and discard commodity rewrites. Merely compiling or paraphrasing existing search results ("skyscraper content") produces zero non-commodity value, resulting in algorithmic devaluation or extraction suppression.
+Use the canonical rubric in `core/skills/content/audit-content/references/information-gain-rubric.md` only when competitive differentiation is in scope. It owns dimensions, weights, score bands and applicable threshold; record evidence and limitations rather than duplicating a second scoring matrix here.
 
-### 1.1 The 5 Information Gain Vectors
+### 1.1 Value dimensions (descriptive)
 
-Before commissioning or approving any content piece, Content Managers must verify that the content delivers net-new value across at least one (and preferably multiple) of the **Five Information Gain Vectors**:
+| Dimension | Operational description | Review prompt |
+| :--- | :--- | :--- |
+| **Primary data & benchmarks** | Original measurements or authorized telemetry when relevant and available. | Is the method reproducible, scoped and useful to the reader? |
+| **Production cases** | Authorized incident, migration or field evidence. | Is it genuine, permissioned and safely disclosed? |
+| **Architecture & frameworks** | Useful workflows, decision models or integration patterns. | Is it relevant beyond public documentation without exposing confidential details? |
+| **Nuanced trade-offs** | Evidence-backed analysis of alternatives and constraints. | Are alternatives represented fairly and accurately? |
+| **Interactive assets** | Tools, calculators or reproducible artifacts. | Do they improve understanding and have a maintenance owner? |
 
-| Vector | Operational Description | Concrete Example | Rejection Criteria If Missing |
-| :--- | :--- | :--- | :--- |
-| **Vector 1: Primary Data & Benchmarks** | Original, unreleased measurements, production telemetry, or stress-test metrics. | Running 1M requests through an Envoy proxy vs HAProxy under identical CPU constraints. | Reject if statistics are merely cited from third-party aggregators without original test runs. |
-| **Vector 2: Production Postmortems & Case Evidence** | Real-world failure modes, edge-case breakdowns, incident timelines, and remediation logs. | Teardown of a memory leak in Go runtime garbage collection under high alloc rates. | Reject if all scenarios are sanitized toy examples without real-world edge cases. |
-| **Vector 3: Proprietary Architecture** | Custom workflows, in-house architectural blueprints, or specialized integration patterns. | Documenting a zero-trust multi-cluster Kubernetes service mesh deployment pattern. | Reject if the architecture diagram is a generic redraw of official vendor docs. |
-| **Vector 4: Counter-Consensus Analysis** | Defensible challenge to common industry assumptions backed by empirical trade-offs. | Explaining why Microservices introduced 4x cloud latency and arguing for a Modular Monolith. | Reject if the article presents only standard industry cheerleading without trade-off analysis. |
-| **Vector 5: Interactive Assets & Tools** | Calculators, interactive MDX widgets, reproduction repositories, or config generators. | An interactive subnet calculator embedded directly into the article body. | Reject if complex quantitative concepts are described only with static descriptive prose. |
-
-### 1.2 Information Gain Scoring Matrix (0–100 Rubric)
-
-The Content Manager scores candidate briefs and final drafts against the canonical 100-point differential rubric in [`../../skills/content/audit-content/references/information-gain-rubric.md`](../../skills/content/audit-content/references/information-gain-rubric.md) — the single scoring matrix for this gate. Weights are mirrored here:
-
-| Dimension | Maximum Points |
-| :--- | :---: |
-| 1. Novel Empirical Data & Benchmarks | 35 points |
-| 2. Production Telemetry, Postmortems & Case Evidence | 25 points |
-| 3. Proprietary Architecture & Frameworks | 20 points |
-| 4. Contrarian / Nuanced Trade-Offs | 10 points |
-| 5. Interactive Assets & Tools | 10 points |
-
-- **85–100 (Exceptional):** Major primary benchmark or authoritative postmortem; introduces industry-first data points or architecture.
-- **75–84 (Strong — Minimum Approval Threshold):** Distinct empirical data, verifiable trade-offs, and novel angles exceeding all top 10 search competitors.
-- **50–74 (Moderate — Revision Required):** Contains minor proprietary insight but largely mirrors top-10 SERP structure. Sent back for deeper SME extraction.
-- **30–49 (Low) / 0–29 (Zero — Outright Rejection):** Derivative synthesis or generic skyscraper rewrite that paraphrases existing search results. Blocked at the commission or approve gate.
 
 ---
 
-## 2. Expert Authenticity Verification Protocol
+## 2. SME Expertise, Attribution & Consent
 
-Search engines and readers demand verifiable E-E-A-T (Experience, Expertise, Authoritativeness, and Trustworthiness). The Content Manager enforces strict verification to eliminate synthetic personas, AI hallucinated quotes, and unverified bylines.
+Verify identity and relevant qualifications to the degree required by the content and audience. Minimize personal data collection and retention; profile links or markup are not substitutes for qualification review.
 
-### 2.1 SME Credential Verification Checklist
+Before recording or using interview material, document consent for purpose, attribution, intended channels and reuse, access, retention, and withdrawal. Use only authorized material, redact confidential or personal information, and honor withdrawal and retention requirements. Trace attributed claims to an authorized source reference and timestamp when available.
 
-Before publishing content under an author or expert byline, the Content Manager must confirm:
-
-1. **Identity & Digital Footprint:**
-   - Active, verifiable professional presence across independent platforms (LinkedIn, GitHub/GitLab, Google Scholar, personal domain, or registered corporate directory).
-   - Documented track record in the specific technical or business domain discussed (e.g., published papers, merged open-source code, conference speaking).
-2. **Schema.org Person Binding:**
-   - Author entity explicitly bound to Schema.org `Person` markup.
-   - At least two valid, verified external profile URLs mapped in the `sameAs` array.
-3. **Interview Transcript & Audio Provenance:**
-   - For internal SME collaboration, raw transcripts (or audio recordings) must be archived in internal editorial records.
-   - Every direct quote or attributed architectural decision must trace directly to a timestamped line in the SME transcript.
-4. **Anti-Synthetic Persona Prohibition:**
-   - Prohibit fictitious author personas, stock-photo profile avatars, and pseudonym bylines pretending to hold real-world engineering credentials.
-   - If an article is co-written with AI, transparently disclose AI assistance while assigning authorship to the supervising human expert.
+Do not invent or imply credentials, quotes, experience, or endorsements. If AI assistance disclosure may apply, record the applicable platform/jurisdiction check and route uncertain legal interpretation to Vietnam Legal Counsel. Editorial approval does not substitute for consent or legal review.
 
 ---
 
-## 3. Three-Tier Content Decay Monitoring System
+## 3. Content Health Signals & Lifecycle Triage
 
-High-performing content deteriorates over time due to algorithmic search shifts, generative engine citation drops, and technological staleness. Content Managers must classify and remediate decaying URLs according to three distinct tiers.
+Use ranking, citation and factual-freshness metrics to prioritize human review. Define data source, baseline, query/locale scope, comparison window, sample size and confidence. AI citation metrics are volatile; do not infer site-wide decay from a single sampling run.
 
-### 3.1 Decay Tier Definitions
+### 3.1 Review signals
+- Search performance: compare like-for-like impressions and position over a documented period.
+- AI-answer visibility: use repeated, dated samples per engine and query; record sampling method and uncertainty.
+- Factual/temporal risk: verify version-sensitive claims against current authoritative sources; age alone is a cue to review, not proof of error.
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                     3-TIER CONTENT DECAY TRIAGE                        │
-├─────────────────────────┬─────────────────────────┬────────────────────┤
-│ Tier 1: Algorithmic     │ Tier 2: GEO Citation    │ Tier 3: Factual    │
-│ - Organic Rank Drops >3 │ - AI Citations -15%     │ - Data >18 Mo Old  │
-│ - Impressions -25% MoM  │ - Lost AI Overview Slot │ - Deprecated APIs  │
-└─────────────────────────┴─────────────────────────┴────────────────────┘
-```
+### 3.2 Triage actions, response targets and approvals
+Set a response target after triage; it controls when to review or decide, not an automatic content change.
 
-1. **Tier 1: Algorithmic SERP Decay:**
-   - *Detection:* Google Search Console shows an average position drop >3 spots or a sustained >25% MoM drop in organic search impressions over 60 days.
-   - *Root Cause:* Competitor content out-optimizing intent, or search algorithms re-evaluating topical freshness.
-2. **Tier 2: Generative Engine / GEO Citation Decay:**
-   - *Detection:* Citations in Google AI Overviews and AI Mode, ChatGPT Search, or Perplexity decline by ≥15% over a rolling 30-day window; AI engines begin citing competing URLs for primary query fan-outs.
-   - *Root Cause:* Answer-first structure degraded, schema broken, or facts superseded by more recent competitor benchmarks.
-3. **Tier 3: Factual & Temporal Decay:**
-   - *Detection:* Article references statistics older than 18 months, documents deprecated CLI commands/APIs, or contains broken external outbound links.
-   - *Root Cause:* Natural technological evolution and codebase version updates.
+| Action | Typical evidence/decision | Execution control |
+| :--- | :--- | :--- |
+| Quick patch / rewrite | Verified factual, quality or intent gap; scoped brief | Writer authors; Content Manager approves editorially |
+| Consolidation / redirect | Cannibalization evidence, URL map, traffic/backlink impact | Human approval and rollback plan; authorized implementation |
+| Retirement / 410 | Obsolescence, obligations, traffic/backlink and replacement review | Explicit approval and recovery plan; authorized publisher/deployer executes |
 
-### 3.2 Four-Tier Triage Action Plan
-
-| Triage Action | Trigger Threshold | Execution SLA | Assigned Workflow |
-| :--- | :--- | :--- | :--- |
-| **Action 1: Quick Patch** | Tier 3 decay isolated to broken links or minor CLI syntax updates. | ≤15 business days | Writer updates broken commands and timestamps. |
-| **Action 2: Structural Rewrite** | Tier 1 or Tier 2 decay on a mission-critical pillar URL (>25% drop). | ≤30 business days | Full re-briefing: update benchmarks, restructure for BLUF, fresh SME interview. |
-| **Action 3: Consolidation / 301** | Two cannibalizing URLs split traffic with neither ranking in Top 5. | ≤20 business days | Merge best assets into primary pillar; 301-redirect secondary URL. |
-| **Action 4: Decommission (410)** | Obsolete technology with near-zero traffic and no topical authority value. | ≤10 business days | Remove URL, return HTTP 410 Gone, prune internal links. |
+Review cadence and target dates should reflect impact, uncertainty, legal obligations and available capacity. Never automatically rewrite, redirect, decommission or delete based only on a metric threshold. Preserve evidence and obtain required owner/policy approval before URL changes; define rollback or recovery where feasible.
 
 ---
 
 ## 4. Safe Multi-Channel Distribution & Semantic Drift Prevention
 
-Pillar technical content is frequently repurposed into short-form assets (LinkedIn posts, X/Twitter threads, newsletters, video scripts). During format compression, there is severe risk of **Semantic Drift** — where crucial engineering trade-offs, security warnings, configuration prerequisites, or failure modes are omitted to create punchy social copy.
+During compression, retain material trade-offs, prerequisites, safety warnings and failure modes. Review attribution and source scope where applicable; adapt the checks to the target format and channel policy.
 
 ### 4.1 Format Conversion Guidelines
 
-| Source Format | Repurposed Target | Allowed Reductions | Forbidden Reductions (Semantic Drift) |
+| Source Format | Repurposed Target | Possible Reductions | Preserve When Material |
 | :--- | :--- | :--- | :--- |
-| **Deep-Dive Article** | **LinkedIn Post** | Omit detailed code blocks; summarize setup steps. | **Never omit** the primary architectural trade-off or downside. |
-| **Deep-Dive Article** | **X / Twitter Thread** | Break narrative into sequential modular tweets. | **Never present** an optimization without stating boundary conditions. |
-| **Deep-Dive Article** | **Executive Summary** | Focus on business impact, cost, and team velocity. | **Never omit** security caveats or migration dependencies. |
-| **Deep-Dive Article** | **Video Script** | Visualize architecture; use spoken conversational tone. | **Never state** claims as absolute truth without prerequisite context. |
+| **Technical article** | **LinkedIn post** | Detailed code blocks; secondary setup steps | Primary trade-off, qualification or downside |
+| **Technical article** | **Short thread** | Long derivations; redundant context | Boundary conditions, evidence and source link |
+| **Technical article** | **Executive summary** | Implementation details outside the audience's scope | Security caveats, dependencies and impact limits |
+| **Technical article** | **Video script** | Dense prose, nonessential tables | Prerequisites and accurate claim context |
 
 ### 4.2 Semantic Drift Prevention Checklist
 
-Before clearing any repurposed asset for distribution, the Content Manager verifies:
+Before distribution, check that derivatives preserve material claims, constraints, caveats and source attribution appropriate to their channel. Confirm rights/consent when repurposed material includes people or assets, and route external publication to the authorized publisher.
 
-- [ ] **Trade-Off Preservation:** Does the short-form variant explicitly state when *not* to use the recommended pattern?
-- [ ] **Prerequisite Fidelity:** Are hardware, software, and version constraints accurately summarized?
-- [ ] **Security & Failure Safeguards:** Are critical warnings (e.g., "Do not run in production without rate limiting") retained?
-- [ ] **Canonical Attribution:** Does the social asset or external newsletter link back to the canonical pillar URL using proper UTM tracking?
-- [ ] **Zero Fabricated Claims:** Are all statistics in the repurposed copy directly sourced from the verified pillar article?
-
----
-
-## 5. Anti-Slop Commission & Approve Gates
-
-The Content Manager operates two mandatory quality checkpoints that frame the editorial lifecycle:
-
-### 5.1 Gate 1: Commission Gate (Pre-Drafting)
-Before assigning any brief to Content Writer:
-1. Confirm the topic has an explicit `unique_angle` that cannot be replicated by prompting an off-the-shelf LLM.
-2. Flag `boilerplate_risk` for introductory or definitional topics ("What is...", "Getting Started with...").
-3. Mandate at least one non-negotiable substance element (original telemetry, internal SME quote, production postmortem).
-4. If a brief cannot satisfy these requirements, reject the topic or escalate to Researcher.
-
-### 5.2 Gate 2: Approve Gate (Pre-Publishing)
-Before signing off on any draft:
-1. Verify the Writer's Anti-Slop Gate is fully documented with `gate_passed: true`.
-2. Spot-check the lead paragraph: reject if it opens with generic context-setting ("In today's fast-paced world...").
-3. Spot-check the conclusion: reject if it merely restates the introduction without an actionable takeaway.
-4. Verify the Non-Commodity Score meets or exceeds 75/100 against top 10 search competitors.
+- [ ] **Trade-Off Preservation:** Are material alternatives and limitations retained?
+- [ ] **Prerequisite Fidelity:** Are relevant hardware, software, audience or version constraints accurately summarized?
+- [ ] **Safety & Failure Context:** Are material warnings and failure conditions retained?
+- [ ] **Attribution:** Is source/canonical attribution included where required by channel or policy?
+- [ ] **Claim Fidelity:** Are derivative claims supported by the authorized source material?
 
 ---
 
-Last updated: 2026-09-05
+## 5. Editorial Review Principles
+
+Before commissioning or approving content, assess whether the brief has a clear audience need, defensible angle, suitable evidence plan and appropriate reviewers. Require original data, SME input or interactive assets only when they are relevant, available and authorized; otherwise record the limitation, rescope or request research.
+
+During review, check factual accuracy, source traceability, audience fit, useful differentiation when required, contextual style, privacy/consent, applicable legal/SME review and the requested deliverable. A style diagnostic or Information Gain score is evidence for editorial judgment, not an automatic approval or rejection. Record the Content Manager's decision and rationale in the handoff.
+
+Editorial approval means the reviewed revision meets editorial requirements. It does not authorize production deployment, publication, URL changes, commit or push. A separately authorized publisher/user must confirm the exact artifact revision and target under repository policy before release.
+
+---
+
+Last updated: 2026-12-19

@@ -65,11 +65,12 @@ class TestLeaseTeamPackV5(unittest.TestCase):
     def test_workflow_contract(self):
         self.assertTrue(LEASE_WORKFLOW.exists(), "publish-real-estate-content.md must exist")
         wf_text = LEASE_WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("Phase 1: Planning", wf_text)
-        self.assertIn("Phase 2: Masterclass Drafting", wf_text)
-        self.assertIn("Phase 3: Parallel Editorial & Legal Audit", wf_text)
-        self.assertIn("Phase 4: GEO/AEO", wf_text)
-        self.assertIn("Phase 5: Build Verification", wf_text)
+        self.assertIn("Phase 1: Topic Selection & SEO Brief", wf_text)
+        self.assertIn("Phase 2: Research & Drafting", wf_text)
+        self.assertIn("Phase 3: Applicable Editorial & Domain Reviews", wf_text)
+        self.assertIn("Phase 4: SEO/Technical Audit When Applicable", wf_text)
+        self.assertIn("Phase 5: Build/Preview & Release-Ready Handoff", wf_text)
+        self.assertIn("Phase 6: User-Confirmed Production Release", wf_text)
 
     def test_live_corpus_consistency(self):
         if LEASE_REPO.exists():

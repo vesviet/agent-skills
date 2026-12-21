@@ -1,6 +1,6 @@
 ---
 name: publish-real-estate-content
-description: End-to-end 6-step content production workflow enforcing the 5-Pillar strategy and 7-day mix guardrails for real estate portal.
+description: Content production workflow for the real-estate portal, from brief through editorial approval and separately authorized release.
 version: 1.1.0
 roles:
   - content-writer
@@ -19,45 +19,47 @@ Before beginning a sprint, the `Task Planner` or `Content Manager` must ensure:
 - **Link Equity**: At least 1 post/week strengthens links to high-value property listing pages.
 - **Trust Maintenance**: At least 1 post/week in scam/trust category.
 
-## 6-Step Production Workflow
+## Production Flow
 
 ### Step 1: SEO Briefing (`seo-analyst`)
 - Consume target keywords and generate `seo-content-brief.json`.
-- Specify Answer-First requirements, Fact Density, and E-E-A-T proof type.
+- Specify the target intent, relevant sources, review/data requirements, and any conditional word-count or structured-data requirements.
 
 ### Step 2: Research & Outline (`content-writer` / `researcher`)
-- Consult minimum 2-3 verifiable sources (official government sites, batdongsan, GSO).
-- Produce outline matching the selected core template (Radar, Guide, Scam, Neighborhood).
+- Consult sources appropriate to the claims, jurisdiction and date; record references and capture/verification dates for changing facts.
+- Do not use interview material unless consent covers recording/attribution/reuse; flag unavailable evidence rather than inventing it.
 
 ### Step 3: Drafting (`content-writer`)
-- Author in `.mdx` using the `<AnswerFirst>` component.
-- Maintain minimum length of 1,400+ words.
-- Execute anti-slop self-scan (remove fluff and hedge words).
+- Use the overlay's current frontmatter/components; meet length/link targets only when the brief and site requirements call for them.
+- Perform contextual style review; record relevant claim/source and media rights/consent evidence.
+- Leave unsupported legal/property claims unresolved for qualified review; don't fabricate data.
 
 ### Step 4: Internal Link Insertion (`content-writer`)
-- Insert minimum 3 contextual internal links to existing cluster pages.
-- Insert 1+ link to a relevant property listing page.
-- (Optional) Insert up to 2 cloaked affiliate links (`/go/partner`) if contextually relevant and NOT a trust-safety article.
+- Add contextual links required by the brief and verified against the site.
+- Affiliate links are optional only where allowed, clearly disclosed, and not inappropriate to the article's trust/safety purpose.
 
 ### Step 5: Schema & Metadata Verification (`seo-analyst`)
-- Verify frontmatter: `title` (≤60 chars), `description` (120-155 chars), `unique_angle`, `anti_slop_gate`.
-- Verify JSON-LD Schema (e.g., FAQPage if applicable).
-- Emit `seo-audit-report.json`.
+- Verify required frontmatter and structured data against the current site schema; include optional markup only when supported.
+- Audit claims, intent, link integrity and the brief's requested answer formats; record scope/date/findings.
+- Emit `seo-audit-report.json`; SEO audit does not approve editorial or production release.
 
-### Step 6: Publish & Record (`content-manager`)
-- Verify `anti_slop_gate.gate_passed: true`.
-- Execute local build (`npm run build`). If exit 0, commit and push to Cloudflare.
-- Log entry into weekly publish tracker.
+### Step 6: Content Manager Editorial Approval
+- Review the SEO audit, source/claim inventory, consent/rights, and applicable SME/legal findings.
+- Record editorial approval or revision in `content-handoff.json`.
+- Editorial approval does not authorize deployment, commit or push.
+
+### Step 7: Authorized Release
+- Present the reviewed artifact revision, target URL and known risks to the authorized publisher/user.
+- Obtain explicit user confirmation for a production release.
+- The authorized publisher/deployer runs the approved release process and records result and evidence in the handoff and weekly log.
+- Do not commit, push or deploy unless the specific action is approved under repository policy.
 
 ### Failure Modes
 
-- **Cannibalization in the 7-day mix**: two posts in the same week target the same primary keyword intent. **Mitigation:** the 7-Day Content Mix Guardrails section requires a non-repeated intent; reject the plan that violates the guardrail.
-- **Brief published without anti-slop gate**: a brief ships without `anti_slop_gate: { gate_passed: true }`. **Mitigation:** Step 5 enforces the gate; reject the brief when the gate flag is missing.
-- **Answer-first blockquote used instead of `<AnswerFirst>`**: a draft uses `> **Quick Answer:**` instead of the component. **Mitigation:** the GEO/AEO 2026 standards forbid the blockquote pattern; reject the draft and refactor.
-- **Word count below 1,400**: a long-form article ships too short. **Mitigation:** Step 3 requires the 1,400-word minimum; reject the draft when the count is below the threshold.
-- **Internal links below 4**: a post ships with fewer than 3 contextual links plus 1 commercial link. **Mitigation:** Step 4 enforces the link count; reject the draft when the count is below.
-- **Affiliate link on a trust-safety article**: a cloaked `/go/partner` link lands in a scam/trust post. **Mitigation:** Step 4 forbids cloaked links in trust-safety articles; reject the link.
-- **Build failure on publish**: `npm run build` exits non-zero. **Mitigation:** Step 6 requires exit 0; do not commit when the build fails.
+- **Intent collision signal**: overlapping topics are reviewed against query, locale, evidence and performance; log a plan rather than enforce a universal seven-day rule.
+- **Non-applicable format requirement**: answer-first/component/word-count isn't required by the brief or site schema. **Mitigation:** document applicability and use the overlay's actual frontmatter/component contract.
+- **Unverified property/legal claim**: price, deposit, title or legal assertion lacks a source or qualified review. **Mitigation:** keep out of release-ready state until sourced and reviewed by the appropriate SME/Legal Counsel.
+- **Inappropriate affiliate use**: commercial link is hidden or inappropriate to a trust/safety post. **Mitigation:** require clear disclosure and omit affiliate links where they conflict with purpose or policy.
 
 ### Output Contracts
 
@@ -65,4 +67,4 @@ When this workflow produces a structured handoff, emit:
 
 - **`contracts/schemas/seo-content-brief.json`** from Step 1, capturing the H2 outline, the answer-first guidance, the FAQ, the internal-link targets, the word-count band, the GEO/AEO fields, the schema requirements, and the E-E-A-T gates.
 - **`contracts/schemas/seo-audit-report.json`** from Step 5, capturing the four-axis scores (overall, SEO, AEO, readability) and the projected post-fix score.
-- **`contracts/schemas/content-handoff.json`** (or markdown frontmatter block) from Step 6, capturing the publish event, the human review status, and the week log entry.
+- **`contracts/schemas/content-handoff.json`** from Step 6, capturing lifecycle status, source/claim evidence, Content Manager editorial decision, applicable SME/legal/rights reviews and any release authorization/result at the appropriate stage.

@@ -9,60 +9,55 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill with the **Content Writer** role when the deliverable is a publishable article (Markdown, MDX, or Hugo/Astro content files). Articles must optimize for three discovery surfaces simultaneously: traditional search (SEO), direct-answer engines (AEO), and generative AI citation (GEO).
 
-The specific thresholds below (answer-first ≤60 words, fact density, E-E-A-T proof types) are the same GEO/AEO/E-E-A-T standard defined in `optimize-seo`'s Core Rules. The anti-AI style metrics (blacklist, 20/60/20 burstiness, active voice) are defined canonically in `core/roles/references/content-writer-anti-ai-standards.md`. This skill is where a Content Writer **implements** those standards while drafting, not a second definition of them. If the two ever disagree, update the canonical source first, then mirror the change here.
+The specific thresholds below are defaults only where the active SEO brief/site policy calls for them. The canonical editorial style guidance is `core/roles/references/content-writer-anti-ai-standards.md`; apply its diagnostics contextually rather than treating style measures as proof of authorship, factuality, ranking, or citation.
 
 ## When to Use
 
 - drafting guides, reviews, or announcements
 - narrative long-form content (not API runbooks)
 - aligning with an SEO brief + GEO/AEO
-- applying E-E-A-T and information-gain gates
+- applying E-E-A-T and Information Gain guidance when relevant to the brief
 
 ## Core Rules
 
-### Anti-AI Style & Natural Cadence
-- **Zero-tolerance Anti-AI clichés blacklist**: prohibit "delve", "tapestry", "testament", "unlock", "game-changer", "foster", etc. per [`references/anti-ai-style-guide.md`](references/anti-ai-style-guide.md)
-- **Burstiness & natural cadence**: enforce the 20/60/20 sentence length distribution (~20% short 3–7 words, ~60% medium 8–18 words, ~20% complex 19–28 words) to avoid robotic monotony; cadence std dev ≥ 6.5 words
-- **Active voice mandate**: require ≥85% active voice with clear subject agency; eliminate passive evasion
+### Editorial Style Review
+- **Cliché review**: use [`references/anti-ai-style-guide.md`](references/anti-ai-style-guide.md) as an example list; assess authored-prose context and permit required/quoted terminology.
+- **Cadence**: prefer varied, readable prose; 20/60/20 and numeric cadence scores are diagnostic only where format/language makes them meaningful.
+- **Voice**: prefer clear agency; active-voice percentages are estimates and not a proxy for quality or human authorship.
 
-### Answer-First & Section BLUF Structure (AEO/GEO mandatory)
-- open each H2 section with an atomic **BLUF answer ≤60 words** before narrative elaboration — mandatory for RAG passage extraction by AI Overviews and ChatGPT Search
-- do not bury the answer: eliminate slow-burn introductions that delay the takeaway past paragraph 2–3
-- mirror H2 headings to natural language queries; address sub-questions with H3 subheadings
+### Answer-First & Section Structure
+- follow the brief's answer-first requirement; when applicable, put a direct ≤60-word answer under the H2 before elaboration
+- mirror headings to user intent and use H3s for required sub-questions without padding the outline
 
-### Information Gain & Shallow Synthesis Prevention
-- **Shallow synthesis prevention**: reject drafts that merely synthesize top 10 SERP results without firsthand engineering commentary, benchmarks, or telemetry
-- every article must document what it adds beyond the top 10 SERP results (acceptable types: original_data, firsthand_account, expert_interview, unique_framework)
-- inject unique human insight, local knowledge, or original empirical data as the documented non-commodity element
+### Information Gain & Differentiation
+- when the brief requires competitive differentiation, use the canonical rubric in `audit-content/references/information-gain-rubric.md` and record scope, sources and evidence
+- do not claim that Information Gain scores guarantee ranking or AI citations; request research or explain limitations when evidence is unavailable
 
-### Authentic Sourcing & Fact Density
-- enforce Tier 1/2 source credibility taxonomy per [`references/authentic-source-matrix.md`](references/authentic-source-matrix.md); prohibit unverified blogs and AI summaries
-- mandate minimum **3 verifiable data points** (statistics, numbers, sourced quotes) per 500 words
-- require at least two empirical proof types (production telemetry, reproduction logs, benchmark numbers, C2PA media)
-- write citation-ready sentences: tight, factual, ≤25 words
+### Evidence & Source Fidelity
+- choose sources appropriate to claim type and risk; record material claims against sources and verification dates when relevant
+- use experience/SME proof only when genuine and authorized; provenance labels do not validate unrelated claims
+- fact-density figures are brief-specific diagnostics, not a universal quota
+- source credibility tiers and citation rules are defined in [`references/authentic-source-matrix.md`](references/authentic-source-matrix.md)
 
-### Scanability & Machine Readability
-- preferred sentence length: **≤20 words** for body text; vary for rhythm; paragraphs **2–4 lines**
-- use bullet points for unranked lists; numbered lists for sequential steps; comparison tables for feature/price/spec data
-- FAQ block at end formatted as `## FAQ` with `### Question?` subheadings for schema compatibility
-- **JSON-LD structured data is mandatory**: include `Article` schema with author `Person` entity; add `FAQPage` when FAQ block is present
-- **Atomic modular content**: structure each H2 section as a self-contained semantic module with a BLUF answer ≤60 words for atomic RAG chunking
+### Format & Structured Data
+- use lists, tables and short paragraphs when they improve scanability; avoid imposing universal word-count limits on each sentence
+- follow the site's current schema/frontmatter and SEO brief; prepare structured data only when it is required and validated by the owning SEO/implementation role
+- FAQ markup is conditional on the brief and site schema; valid structured data does not guarantee a search rich result
 
 ### E-E-A-T Experience Signals
-- implement the experience proof type specified in the SEO brief: original photo, firsthand account, documented test result, expert interview, or case study
-- do not fabricate experience signals — flag gaps and escalate
-- include trust signals: source citations with links, verifiable claims, contact/policy references
+- implement experience requirements in the brief only with real evidence; if proof is unavailable, report the gap and route for SME/human decision
+- record byline/entity and trust sources when required by the brief or site policy
 
 ## Research Depth Decision
 
 | Situation | Action |
 | --------- | ------ |
-| User supplied complete sources or repo exemplars | No net-new research; document sources used; non-commodity value via synthesis angle or firsthand context |
-| Editorial article, familiar domain, moderate claims | **3–4 passes** logged in handoff; non-commodity element required |
-| Regulated, YMYL, novel market, or disputed facts | Delegate to **Researcher** first; draft from research-report.json; elevated E-E-A-T signals |
-| SEO sprint with seo-content-brief.json | Brief supplies outline/links; research only for gaps; implement GEO/AEO fields |
-| Technical behavior claims | Align with Technical Writer / engineering source-of-truth |
-| Cannot achieve non-commodity value from supplied sources | Flag to user; request additional sources or Researcher delegation |
+| User supplied complete sources or repo exemplars | Document sources; synthesize only within supplied scope and record gaps |
+| Topic, claim risk or brief warrants new research | Use Researcher or an appropriate verified research pass; record sources and dates |
+| Regulated, YMYL, disputed or novel claims | Request deeper research and qualified human/SME/legal review before release |
+| SEO brief supplied | Implement requested structure and metadata; SEO Analyst owns keyword strategy and formal audit |
+| Technical behavior claims | Verify against engineering source-of-truth or Technical Writer/SME evidence |
+| Differentiation requirement cannot be met | Flag the limitation; request sources, rescope, or record the exception rather than invent novelty |
 
 ## Suggested Process
 
@@ -72,17 +67,18 @@ The full 6-step process (define question, research with CoVe + AEO discovery, ou
 
 When AI support is used anywhere in drafting, apply three disciplines — full templates live in [references/ai-drafting-playbook.md](references/ai-drafting-playbook.md):
 
-1. **SERP-grounded outline loop**: build the prompt from all five components (role, brief, constraints, SERP reference, output format), ground on top 10 results, audit heading hygiene, iterate until depth — never one-shot the outline.
-2. **Brief-driven images**: every generated image gets a structured brief (subject, composition, style, context, technical) plus kebab-case filename, 80-125 char alt-text, and `image_provenance` in the handoff.
-3. **Five-component draft frame**: role + brief + signed-off structure + keyword policy + visual/media spec kept inline per drafting call; any missing component statistically produces boilerplate.
+1. **Outline and source plan**: reflect the brief, claim risk, audience and source needs; iterate when review finds a gap.
+2. **Media briefs (when media is requested)**: record subject, source/provenance, rights/consent and required alt-text/disclosure details before creating or selecting an asset.
+3. **Drafting frame**: include role, brief, constraints, approved structure, keyword policy and media requirements when applicable; missing material input should be requested or recorded.
 
 ## Checklist
 
-- [ ] **Research & Outline**: audience/goal/format explicit, research depth matches topic, 5-component SERP top-10 outline iterated until depth, clean H1 -> H2 (intent) -> H3 hierarchy
-- [ ] **AI Image Briefs (when used)**: structured brief per visual (subject/composition/style/context/technical), kebab-case filename, 80–125 char alt-text with keyword, `image_provenance` & YMYL disclosure recorded
-- [ ] **Non-Commodity Value**: explicit `non_commodity` POV/original evidence documented beyond top-10 SERP, plus query fan-out sub-questions answered on-page (zero page-per-variant spam)
-- [ ] **Anti-AI Style & GEO/AEO**: `≤60`-word answer-first BLUF after each H2, 0 banned clichés (`anti-ai-style-guide.md`), 20/60/20 burstiness (`std dev >= 6.5`), `>= 85%` active voice, Tier 1/2 citations, `>= 3` verified facts/500w, FAQ block when needed
-- [ ] **Scanability, E-E-A-T & Handoff**: `<= 20`-word sentences / 2–4 line paragraphs, experience proof & trust signals present, facts separated from judgment, `content-handoff.json` complete, SEO audit requested before publish when required
+- [ ] **Editorial Style**: contextual style review completed; diagnostics and justified exceptions recorded where the brief requests them
+- [ ] **Evidence and claims**: material claims are source-linked or labeled by type/status; risk-appropriate evidence and missing proof are documented
+- [ ] **Rights and reviews**: media permission/consent/disclosure and applicable SME/legal review are documented
+- [ ] **Information Gain**: when required by the brief, canonical rubric assessment and evidence are included; no ranking/citation outcome is promised
+- [ ] **Brief execution**: answer-first, query fan-out, facts, structured data and internal links follow brief/overlay requirements
+- [ ] **Handoff**: lifecycle status accurately reflects review, approval and release state
 
 ## Common Rationalizations
 
@@ -100,13 +96,11 @@ When AI support is used anywhere in drafting, apply three disciplines — full t
 
 ## Failure Modes
 
-- **Hallucinated fact published**: a statistic or quote appears in the article that is not in the source. Mitigation: trace every claim to a primary source; flag unsourced claims as drafts.
-- **AI-drafted claim unverified**: an AI-generated claim is published without CoVe verification. Mitigation: enforce Chain-of-Verification on every material claim; reject unverified claims for YMYL topics.
-- **Answer-first block missing**: an H2 lacks a ≤60-word direct answer. Mitigation: enforce the answer-first structure; reject articles without answer-first blocks.
-- **E-E-A-T proof absent**: a YMYL-adjacent article ships without experience proof, author entity, or trust signals. Mitigation: enforce the E-E-A-T gate for YMYL; require human expert review.
-- **Information gain absent**: the article paraphrases existing top results without unique value. Mitigation: require an information-gain asset (original data, firsthand account, expert interview) before drafting.
-- **Schema invalid**: structured data markup is hand-typed and drifts from the spec. Mitigation: auto-generate schema from the source; validate against the current schema.
-- **AI label missing on AI-assisted content**: AI-assisted publishing without the required disclosure. Mitigation: apply the platform's AI content label policy before publish.
+- **Material claim lacks support**: record the claim/source gap and keep the handoff non-publishable until the claim is resolved, removed or explicitly qualified.
+- **Consent or rights scope is unclear**: don't use the interview/media asset; request permission or replace it with an authorized source.
+- **YMYL/legal review is missing**: request qualified SME/legal review and leave the release gate blocked.
+- **Structured data conflicts with site schema**: defer to the active site/SEO specification; validate the generated markup before release.
+- **AI-drafted content presented as verified**: the handoff implies factual verification or human approval that has not occurred. **Mitigation:** record provenance and actual review status; distinguish editorial approval from release authorization.
 
 ## Security Guardrails (OWASP ASI)
 
@@ -121,8 +115,8 @@ When AI support is used anywhere in drafting, apply three disciplines — full t
 
 When completing article drafting and preparing a publishable content handoff for editorial review, emit:
 
-- **`contracts/schemas/content-handoff.json`** — Emitted upon completing an article or editorial piece, documenting word counts, target keywords, E-E-A-T signals, answer-first/GEO/AEO compliance, and non-commodity (unique POV/evidence) additions. Set `produced_by_role: content-writer`.
-- **`contracts/schemas/series-article.json`** — Schema for a series article output, validating required frontmatter fields, weight, series taxonomy, and body structure before publishing. Set `produced_by_role: content-writer`.
+- emit `content-handoff.json` for cross-role editorial/publishing flow with the lifecycle state and evidence applicable at that stage
+- emit `series-article.json` only for series content when that schema/overlay applies; validate against current frontmatter contract
 
 Skip emission for quick copy snippets or internal note drafting with no publishing workflow.
 

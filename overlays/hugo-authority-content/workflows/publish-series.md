@@ -82,15 +82,12 @@ Role: `backend-developer` or `content-writer` (via `commit-code`)
 
 ### Step 8 — Go Live
 
-Role: `content-manager` or `backend-developer`
+Role: authorized publisher/user for production release; Content Manager retains editorial approval only.
 
-1. When ready to publish live and approved by the user, toggle `draft: false` on all parts across both repos.
-2. Run `hugo --gc --minify` on both sites to verify zero build warnings, zero broken internal links, and valid rendered HTML.
-3. **Explicit User Approval Gate (Go-Live Commit & Push)**:
-   - Present the draft toggle diff to the user with proposed commit message: `fix(content): publish <series-name> series`.
-   - Require explicit user confirmation before committing.
-   - Require separate explicit user confirmation before pushing to production branches.
-4. Verify pages render correctly on both live sites.
+1. Only after separate user confirmation for the production release tied to the target and reviewed artifact, an authorized publisher updates `draft: false` as part of the approved release process. The prior approval to commit or push is not production-release confirmation.
+2. Run `hugo --gc --minify` on both sites and record actual build/link validation results.
+3. Execute the release under repository policy and record target, artifact revision, publisher identity, timestamp, result and evidence in the lifecycle handoff.
+4. Verify live pages only after publisher execution is recorded; do not infer publication from a draft-flag change alone.
 
 ## Checklist
 
@@ -98,12 +95,10 @@ Role: `content-manager` or `backend-developer`
 - [ ] `_index.md` created with TOC and `draft: false`
 - [ ] All parts drafted with required structure (prerequisite, failure story, CTA)
 - [ ] Code snippets pass linting (no unused imports, valid syntax)
-- [ ] AI Governance passed (no hallucinations, Information Gain verified)
-- [ ] English translation parallelized and completed for Authority Blog site
-- [ ] Cross-site links use absolute URLs
-- [ ] Reviewer approved both Vietnamese and English versions
-- [ ] Explicit user confirmation obtained for staging, commit, and push on both repos
-- [ ] Draft flags toggled and committed/pushed under explicit user confirmation for go-live
+- [ ] Content Manager editorial decision recorded separately from technical/domain reviews
+- [ ] applicable code, source, consent and review checks completed for the content
+- [ ] User confirmation for the exact production target/revision recorded separately from commit/push approvals
+- [ ] Authorized publisher execution and result recorded before setting published status
 
 ### Failure Modes
 

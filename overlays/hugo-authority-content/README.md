@@ -11,11 +11,11 @@ Content + SEO overlay for the authority blog (English flagship, authority-blog.e
 - `rules/seo-authority.md`: twin SEO authority model — canonical/duplication policy (2026-2027 spam rules), AI citation readiness (GEO 2027), entity consistency, on-page technical SEO, per-engine citation KPIs.
 
 ### Workflows
-- `workflows/content-audit-refresh.md`: 4-sprint remediation for `authority-blog` (Schema Repair, Expansion, Topology, Consolidation).
+- `workflows/content-audit-refresh.md`: evidence-based content-health review for `authority-blog` (schema checks, refresh, links, consolidation proposals).
 - `workflows/affiliate-publishing.md`: affiliate/hybrid SEO content production for `learn`.
-- `workflows/masterclass-batch-upgrade.md`: deep-research batch upgrades (100 rounds → 20 posts) that produced Batches 1–5.
+- `workflows/masterclass-batch-upgrade.md`: evidence-based batch refresh of selected technical posts.
 - `workflows/publish-series.md`: bilingual series production across both sites.
-- `workflows/series-sync-upgrade.md`: per-post 100-round deep research and synchronized twin upgrade of a full series (researcher → content-writer → technical-writer → seo-analyst → reviewer pipeline).
+- `workflows/series-sync-upgrade.md`: synchronized series refresh across `learn` and `authority-blog` with applicable reviews and separate authorized release.
 
 ### Skills
 - `skills/write-hugo-twin-content` (`content-writer`): drafting skill implementing the 2027 gates, twin model, and affiliate trust requirements.

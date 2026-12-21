@@ -10,64 +10,64 @@
 This workflow governs the end-to-end multi-agent creation, legal vetting, GEO/AEO optimization, and edge release of editorial articles and property dossiers for the **Real Estate Portal** platform.
 
 ```mermaid
-flowchart LR
-    P1["Phase 1: Planning\n(@task-planner)"] --> P2["Phase 2: Drafting\n(@content-writer)"]
-    P2 --> P3["Phase 3: Dual Audit\n(@content-manager &\n@technical-writer)"]
-    P3 --> P4["Phase 4: GEO/SEO Audit\n(@seo-analyst)"]
-    P4 --> P5["Phase 5: Release Gate\n(@reviewer)"]
+flowchart TD
+    P1[Brief and risk-appropriate research] --> P2[Draft and claim/source handoff]
+    P2 --> P3[Applicable editorial and legal/SME reviews]
+    P3 --> P4[SEO/site audit when applicable]
+    P4 --> P5[Build/preview and release-ready handoff]
+    P5 --> P6[User confirmation tied to target and artifact]
+    P6 --> P7[Authorized publisher executes and records result]
 ```
 
 ---
 
 ## 2. Execution Phases
 
-### Phase 1: Topic Selection & Keyword Strategy
+### Phase 1: Topic Selection & SEO Brief
 - **Owner**: `@task-planner` & `@seo-analyst`
-- **Inputs**: `plan/CONTENT_INDEX.md`, target search query, target expat intent (Family, Digital Nomad, Executive, Diplomat).
+- **Inputs**: Content inventory, target query/audience, business objective and site policy.
 - **Actions**:
-  1. Verify target slug does not duplicate any of the 482 existing posts.
-  2. Select author persona from the 98-persona E-E-A-T registry matching subject domain.
-  3. Map article to one of the 5 Pillars (Intelligence, Information, Insights, Neighborhoods, Integration).
-  4. Identify at least 2 relevant property targets in `src/data/property/` for bidirectional link equity.
-- **Exit Gate**: Topic Brief approved with declared author, category, pillar, and target properties.
+  1. Review slug, topic overlap and intent against available evidence.
+  2. Use an authorized, real author/byline appropriate to the subject; do not select fictional personas.
+  3. Map the topic to a pillar/category when relevant; document standalone exceptions.
+  4. Identify property links only where they are relevant and verified.
+- **Output**: Brief with audience, scope, sources, applicable data/review needs and metadata requirements.
 
-### Phase 2: Masterclass Drafting & Answer-First Formulation
-- **Owner**: `@content-writer`
-- **Skill**: `write-real-estate-astro-data`, `write-article`
+### Phase 2: Research & Drafting
+- **Owner**: `@content-writer` (with Researcher/SME when warranted)
+- **Skills**: `write-real-estate-astro-data`, `write-article` as applicable.
 - **Actions**:
-  1. Author frontmatter with all required fields (`title`, `description`, `pubDate`, `author`, `category`, `canonicalURL`).
-  2. Formulate `<AnswerFirst>` block: strictly $\le 60$ words, containing $\ge 3$ verified quantitative facts.
-  3. Author comprehensive body ($\ge 1,800$ words) structured with BLUF subheadings.
-  4. Embed comparison table comparing minimum 3 property developments or lease terms.
-  5. Include actionable bilingual negotiation phrasebook or legal checklist.
-  6. Embed bidirectional links to target `src/data/property/` files.
-- **Output Artifact**: Markdown/MDX file staged in `src/data/post/{category}/{slug}.md` and `content-handoff.json`.
+  1. Follow the active frontmatter/component contract.
+  2. Apply answer-first structure, length, comparison or legal checklist requirements when called for by the brief/site schema.
+  3. Source material claims appropriately; don't invent quantitative facts or legal advice.
+  4. Add relevant, verified property links; preserve rights, consent and disclosure scope for media/interviews.
+- **Output Artifact**: Markdown/MDX draft and `content-handoff.json` at `draft_ready` or applicable review state.
 
-### Phase 3: Parallel Editorial & Legal Audit
-- **Sub-phase 3A: Editorial & Tone Governance (`@content-manager`)**:
-  - Scan text against Anti-Slop Ban List (*oasis, bustling, seamlessly, nestled*).
-  - Check quantitative density ($\ge 3$ data points per 500 words).
-  - Verify E-E-A-T author persona alignment.
-- **Sub-phase 3B: Legal & Technical Factual Audit (`@technical-writer`)**:
-  - Verify Vietnamese legal citations (Housing Law 2023, Decree 95/2024/ND-CP).
-  - Check price calculations, currency conversion rates (USD/VND), and deposit escrow guidelines.
-  - Verify property profile paths and apartment specification metrics.
-- **Exit Gate**: Both auditors record approval in `content-handoff.json`.
 
-### Phase 4: GEO/AEO & Entity Topology Audit
-- **Owner**: `@seo-analyst`
-- **Skill**: `optimize-seo`, `audit-content`, `implement-schema-markup`
-- **Actions**:
-  1. Verify `<AnswerFirst>` complies with AI Overview snippet constraints.
-  2. Validate Schema.org JSON-LD graph (`Article`, `BreadcrumbList`, `RealEstateListing`).
-  3. Verify zero broken relative internal links.
-  4. Confirm at least 3 lateral cluster links within the same category.
-- **Output Artifact**: `seo-audit-report.json`.
+### Phase 3: Applicable Editorial & Domain Reviews
+- **Editorial Review (`@content-manager`)**:
+  - Review the brief, claim/source inventory, permission scope, factual gaps and editorial requirements.
+  - Record `editorial_decision` with status, identity, timestamp, rationale and evidence in `content-handoff.json`.
+  - Editorial approval does not authorize release.
+- **SME / Legal Review (when required)**:
+  - Route housing-law, contract, deposit/escrow or other regulated claims to Vietnam Legal Counsel or an appropriately qualified reviewer.
+  - Record reviewer role, disposition, timestamp, findings and evidence; technical edit review is not legal sign-off.
+- **State**: Keep draft/review status while applicable blockers are pending; record approvals separately.
 
-### Phase 5: Build Verification & Release Gating
-- **Owner**: `@reviewer`
-- **Actions**:
-  1. Execute `node check_mdx.js` to ensure zero syntax or parser errors.
-  2. Run `npm run build` or `astro check` verifying clean compilation.
-  3. Validate zero orphan pages.
-  4. Commit and merge to `main`.
+### Phase 4: SEO/Technical Audit When Applicable
+- **Owner**: `@seo-analyst` and assigned technical reviewer
+- Review applicable answer-first, structure, Schema.org graph, overlay fields, internal links and claims against the brief/site policy.
+- Record scope, date, evidence and findings; do not claim ranking or feature eligibility.
+- **Output**: `seo-audit-report.json` when required.
+
+### Phase 5: Build/Preview & Release-Ready Handoff
+- **Owner**: `@reviewer` (verification), **Content Writer** (handoff)
+- Run applicable MDX/build/preview checks and report exact command/result.
+- Validate status and evidence; no commit, merge, push or deployment occurs in this phase.
+- Set `release_ready` only after applicable reviews are complete; include the artifact revision/digest and release target.
+
+### Phase 6: User-Confirmed Production Release
+- **Owner**: Authorized Publisher or User
+- Present target URL/site, exact revision/digest, editorial decision, outstanding risks and recovery path for explicit user confirmation.
+- After confirmation, the authorized publisher executes under action-boundary policy and records identity, target, timestamp, result and evidence in `publication_record`.
+- Without confirmation, keep status at `release_ready` or `awaiting_user_confirmation`; do not mark `published`.

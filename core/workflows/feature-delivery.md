@@ -116,11 +116,11 @@ Role: **Technical Lead**, **Product Manager**
 
 Use skill: `meeting-review`
 
-Complete human-in-the-loop sign-off and assemble the release package:
-
-- Review verification evidence: test execution proof, mutation score (>= 75%), static analysis report, and adversarial review sign-off.
+Complete human-in-the-loop sign-off and assemble the release package. Keep the three authorities distinct:
+- **Product Owner (value acceptance)**: confirms the increment meets DoD value/outcome intent and Sprint Goal; records acceptance separately.
+- **Technical Lead / QA (engineering verification)**: reviews verification evidence — test execution proof, mutation score targets set by risk tier, static analysis report, and adversarial review sign-off — and confirms technical readiness.
+- **Release approval (authorized authority per policy)**: explicit human approval for release branch staging, PR creation, merge, or deployment under `action-boundaries.yaml`; engineering or PO acceptance alone does not authorize production release.
 - Verify that blast radius remains bounded within the initial assessment.
-- Confirm explicit human approval for release branch staging or pull request creation.
 - Assemble and emit `pull-request-spec.json` documenting PR metadata, test reports, touched files, and reviewer attestations.
 
 ### Checklist
@@ -130,14 +130,16 @@ Complete human-in-the-loop sign-off and assemble the release package:
 - [ ] Automated tests authored and verified failing deterministically in Red stage
 - [ ] Minimal implementation completed and verified passing in Green stage
 - [ ] Tests and mutation analysis executed in isolated sandbox tier
-- [ ] Mutation kill rate meets or exceeds the 75% threshold
+- [ ] Mutation kill rate meets the risk-tier target agreed for this change (default baseline 75% for AI/agentic core logic where applicable)
 - [ ] Adversarial review completed covering anti-vibe-slop and OWASP ASI guardrails
 - [ ] Code review findings classified as Blocking, Important, or Follow-Up with all Blocking items resolved
 - [ ] All 5 parallel review personas invoked with identical context package
 - [ ] Each persona emits valid schema contract matching persona table
 - [ ] Coordinator merges findings, no single persona veto without evidence
 - [ ] Decision recorded with rationale in `coordination-plan.json`
-- [ ] Human-in-the-loop architectural and product sign-off obtained
+- [ ] Product Owner value acceptance recorded separately from engineering verification
+- [ ] Human-in-the-loop technical and product sign-off obtained
+- [ ] Explicit release approval recorded separately under policy before staging/PR/merge/deploy
 - [ ] `pull-request-spec.json` assembled and validated with full execution proofs
 
 ### Related Workflows

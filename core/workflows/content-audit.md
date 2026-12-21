@@ -53,7 +53,8 @@ Role: **Content Manager**, **Content Writer**
 - read each in-scope piece in full — map thesis, section structure, claims, data points, links, and CTA
 - inventory existing E-E-A-T assets (author bio, firsthand accounts, original data, expert quotes) so the refresh preserves them
 - scan for legacy AI clichés ("delve", "tapestry", "testament", "unlock", "game-changer", "pinnacle", "foster", "realm", "crucial", "harness", "navigating", "intertwined", "multifaceted", "underpin", "cornerstone", "elevate", "shed light", "ever-evolving") and robotic cadence
-- measure current Information Gain gap against newer SERP competitors and AI engine answers
+- assess Information Gain against current SERP/AI-answer samples only when the brief requires competitive differentiation; record scope, date and methodology
+
 - list every factual claim with its current source; mark claims that are stale, unsourced, or unverifiable
 - record the current pillar–cluster position and internal linking
 
@@ -65,7 +66,8 @@ Use skill: `conduct-research`
 
 - verify each stale or flagged claim against current, credible sources; record source and capture date
 - research the latest standards for the topic: updated regulations, changed best practices or tooling, and current SERP and AI-answer patterns for the primary keyword
-- run competitive Information Gain analysis against Top 10 SERP results and AI engine answers (Google AI Overviews, SearchGPT, Perplexity): identify specific empirical data, benchmarks, or proprietary assets needed to surpass competitors
+- assess competitive Information Gain only when required by the brief; document the sample, date, scope and evidence rather than assuming original assets are mandatory
+
 - SEO Analyst confirms whether the topical-authority position and target intent still hold; escalate deep or YMYL verification to full research rather than a lightweight pass
 
 #### 5. Update The Content
@@ -76,8 +78,8 @@ Use skill: `write-article`
 
 - the Content Manager delegates the refresh to the Content Writer (`agent-delegation`) with the audit findings, claim list, and information-gain gaps as input
 - correct outdated facts, refresh statistics, replace dead links, and add the missing information-gain sections
-- enforce Anti-AI Cliché blacklist (zero tolerance for banned terms), natural burstiness (sentence length std dev ≥ 6.5 words), active voice (≥85%), and BLUF answer-first formatting (≤60 words per H2) during content refresh
-- preserve and strengthen (never strip) E-E-A-T signals; keep to the brand voice guide
+- review style and cadence diagnostics in context; record relevant findings and justified exceptions when requested by the brief
+- preserve and strengthen (never strip) applicable experience/trust signals; follow the brand voice guide
 - record a change log: what was updated, corrected, added, and why — the refresh must be reconstructable
 
 #### 6. SEO / GEO-AEO Re-Audit
@@ -87,22 +89,21 @@ Role: **SEO Analyst**
 Use skill: `optimize-seo`
 
 - execute post-update SEO / GEO-AEO re-audit against current on-page + GEO/AEO standards; emit `seo-audit-report.json` and updated `seo-metadata.json`
-- validate Anti-AI Semantic Audit: verify `ai_semantic_flaw_score <= 15`, zero blacklisted clichés, and active voice ≥ 85%
-- validate Non-Commodity Audit: verify that the non-commodity gap is closed and rating achieves `information_gain_rating` ≥ "strong" ("exceptional" or "strong")
-- verify GEO readiness checklist: answer-first BLUF, entity salience, structured tables, fact density (≥3 data points per 500w), valid Schema.org, and llms.txt compatibility
-- confirm AI bot crawlability and that the last-reviewed date is updated while slug/canonical/publish-date remain unchanged unless a change was explicitly approved
-- Blocking findings must be resolved before publish
+- record SEO/GEO/AEO findings, scope, method, evidence and date; address material findings according to the brief and risk, documenting limitations or exceptions
+- assess Information Gain with the canonical rubric only when required by the brief; do not infer scores from qualitative ratings or promise ranking/citation outcomes
+- verify answer formats, entity information, structured data, fact density or crawler directives only when applicable to the content/site policy
+- confirm AI discovery/crawlability only where in scope and keep slug/canonical/publish-date unchanged unless an authorized owner approves a change
+- unresolved material accuracy, safety, consent or legal issues must be routed for decision before release
 
-#### 7. Publish Decision And Record
+#### 7. Editorial Decision And Release Handoff
 
 Role: **Content Manager**
 
-- execute the Content Manager dual quality gate sign-off: verify that both Anti-AI Semantic Audit (`ai_semantic_flaw_score <= 15`, zero clichés) and Non-Commodity Audit (`information_gain_rating` ≥ "strong") gates are passed; publish is blocked if either gate fails
-- apply the human editorial review gate; confirm the YMYL/SME and AI-assisted-edit review gates are satisfied before approving republish
-- emit `content-audit-report.json` to record the lifecycle audit verdict, URL ROT classifications, and refresh actions
-- confirm a distribution plan exists for pillar content before shipping the refreshed piece
-- the user or publisher controls the actual deployment — do not commit, push, or deploy without explicit user approval
-- after publish, update the content inventory: new last-reviewed date, refresh change log reference, and post-refresh performance re-check date
+- review the audit report, claim/source inventory, consent/rights and applicable SME/legal findings; record an editorial decision and rationale in `content-handoff.json`
+- emit `content-audit-report.json` with lifecycle verdict, URL ROT classifications and proposed refresh actions
+- confirm the distribution plan is appropriate when pillar distribution is in scope
+- editorial approval does not authorize production release or URL changes; a separately authorized publisher/user confirms the exact artifact revision and target under repository policy
+- after publisher execution is recorded, update the content inventory with last-reviewed date, change-log reference and performance re-check date
 
 ### Checklist
 
@@ -112,14 +113,15 @@ Role: **Content Manager**
 - [ ] non-refresh actions escalated; only refresh/expand continued
 - [ ] full content read; E-E-A-T assets, legacy AI clichés, and factual claims inventoried
 - [ ] stale claims verified against current sources with capture dates
-- [ ] competitive Information Gain analysis run against Top 10 SERP and AI engine answers
-- [ ] content updated with Anti-AI rules, BLUF formatting, and net-new empirical assets; facts corrected, links fixed, gaps closed
+- [ ] Information Gain comparison completed when required, with scope and methodology recorded
+
+- [ ] contextual style review completed where useful; applicable exceptions documented
+- [ ] evidence-based Information Gain assessment completed only when required by brief
 - [ ] change log recorded — refresh is reconstructable
-- [ ] post-update SEO/GEO/AEO re-audit completed; seo-audit-report.json and seo-metadata.json emitted; Blocking findings resolved
-- [ ] Content Manager dual quality gate sign-off completed (Anti-AI and Information Gain gates cleared)
-- [ ] content-audit-report.json emitted recording audit verdict and URL classifications
-- [ ] YMYL and AI-assisted-edit review gates satisfied; distribution plan confirmed
-- [ ] republished with explicit user approval; content inventory and last-reviewed date updated
+- [ ] post-update SEO/GEO/AEO review completed; report and metadata emitted when required; material unresolved risks routed
+- [ ] Content Manager editorial decision and rationale recorded; applicable SME/legal/rights evidence present
+- [ ] content-audit-report.json emitted with audit verdict and URL classifications
+- [ ] publisher/user confirmation and execution recorded separately before marking content published
 
 ### Related Workflows
 
@@ -138,9 +140,10 @@ Role: **Content Manager**
 ### Failure Modes
 
 - **Audit before baseline**: a content piece is updated before the baseline metrics are recorded. **Mitigation:** record rank, traffic, and conversion rate pre-update; the audit evidence decides the action, not assumption.
-- **AI-assisted edit published unedited**: an AI-suggested edit ships without human review. **Mitigation:** enforce the human editorial sign-off before publish; track `reviewed_by` and `reviewed_at`.
-- **YMYL refresh without SME**: a finance/health/legal update ships without expert review. **Mitigation:** require human SME sign-off for YMYL-adjacent pages; reject unverified claims.
-- **Stale content kept alive**: a redundant or outdated page is refreshed instead of consolidated. **Mitigation:** classify the action explicitly; route redirect/retire to Content Manager.
+- **AI-assisted edit lacks editorial review**: an AI-suggested edit proceeds without a recorded Content Manager decision. **Mitigation:** record the human editorial decision and applicable AI disclosure/review evidence; release confirmation remains separate.
+- **YMYL refresh lacks qualified review**: a high-impact claim changes without domain/legal review where applicable. **Mitigation:** route it to a qualified reviewer and document their disposition before release.
+
+- **Stale content health signal**: a page is changed or kept solely due to a noisy metric. **Mitigation:** document evidence, scope and uncertainty; route consolidation proposals for separate decision.
 
 ### Output Contracts
 

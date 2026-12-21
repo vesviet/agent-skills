@@ -206,7 +206,7 @@ legal-compliance-review.json
 | `document-manifest.json` | Content Writer, Data Analyst, Technical Writer, UI/UX Designer | Reviewer, QA Engineer, Publisher, Stakeholders |
 | `ux-flow-spec.json` | UI/UX Designer | Frontend Developer, Backend Developer, QA Engineer, Technical Lead |
 | `ui-component-spec.json` | UI/UX Designer | Frontend Developer, Mobile Engineer, QA Engineer |
-| `content-handoff.json` | Content Writer | SEO Analyst, Publisher, Editor |
+| `content-handoff.json` | Content Writer | SEO Analyst, Content Manager (editorial approval), Publisher/User (release), Reviewer, Vietnam Legal Counsel when applicable |
 | `documentation-handoff.json` | Technical Writer | DevOps Engineer, SRE, Publisher |
 | `learning-handoff.json` | Teacher | Learner, Content Writer |
 | `learning-assessment-report.json` | Teacher | Learner, Senior Faculty, Curriculum Coordinator, human educators |

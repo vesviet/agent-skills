@@ -23,7 +23,7 @@ Size: 4,683 bytes
 #### `content-handoff.json`
 
 **Content Handoff**
-Structured handoff from Content Writer to SEO Analyst, Reviewer, or publisher upon completing an article. Includes typed information gain gate (`information_gain.type` enum with 6 categories), GEO/AEO execution evidence (`geo_aeo_fields_applied`: answer-first, fan-out coverage, answer formats, fact density), E-E-A-T signal audit (`eeat_signals`: experience proof type, YMYL flag), and source credibility tracking aligned with research-report.json source hierarchy. Pairs with seo-metadata.json for final publication metadata.
+Lifecycle-aware handoff from Content Writer to SEO/editorial reviewers and an authorized publisher. Draft states may be incomplete; later states conditionally require Content Manager editorial decision, applicable review evidence, claim/source references, rights/consent, and separate artifact-specific release confirmation and publisher result. Schema validation checks structure, not truth, identity, consent validity, or legal correctness.
 
 Required fields: `contract_type`, `content_path`, `status`
 Size: 12,064 bytes

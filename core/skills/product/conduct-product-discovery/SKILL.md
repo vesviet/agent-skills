@@ -33,7 +33,7 @@ Use this skill to reduce product waste by validating Value, Usability, Feasibili
 Synthesize quantitative drop-off telemetry, support queues, and past-behavior interviews (`ai-checkout-assistant-discovery.md` shows a full worked example in `examples/`).
 
 ### 2. Build Opportunity Solution Tree & Score Assumptions
-Anchor on one Desired Business Outcome, branch into verified customer opportunities, compare $\ge 3$ competing solutions, and record risk-scored assumptions in JSON. Run `python3 scripts/score_assumptions.py --input assumptions.json` to fail closed on unvalidated risks $\ge 15$.
+Anchor on one Desired Business Outcome, branch into verified customer opportunities, compare $\ge 3$ competing solutions, and record risk-scored assumptions in JSON. Run `python3 scripts/score_assumptions.py --input assumptions.json` to fail closed on unvalidated risks $\ge 15$ (default threshold). The scorer accepts both the discovery shape (`impact`/`confidence` 1–5) and the canonical `assumptions-ledger.json` shape (`impact_assessment`/`confidence_rating`); it validates risk scores, not the adequacy of evidence sources.
 
 ### 3. Execute Prototype & Model-Interview Probes
 Test highest-risk Value and Usability assumptions using clickable prototypes, and test Feasibility via small real-data model evals.

@@ -1,7 +1,7 @@
 schema_version: "2"
 
 name: hugo-authority-team
-description: Content + SEO swarm pack for the Hugo twin sites. Enforces mandatory 100-round deep research before any article creation or upgrade, orchestrates a 4-role pipeline (@content-writer drafting, @content-manager & @technical-writer auditing editorial and technical depth, @seo-analyst auditing SEO/AEO/GEO authority), satisfies the Technical Article Standard 2027 (7 gates), maintains the 10 Anchor Pillar Hubs, and enforces the one-way learn-to-authority-blog authority flow.
+description: Content + SEO workflows for Hugo twin sites. Selects research and technical validation depth by brief, claim risk and artifact; separates Content Manager editorial approval from user confirmation and authorized publisher execution.
 version: 5.0.0
 
 tags:
@@ -80,26 +80,19 @@ content_focus:
     - content-publishing
 
 deep_research_protocol:
-  rounds: 100
-  mandatory_before_action: true
-  clusters: 5
-  rounds_per_cluster: 20
-  cluster_breakdown:
-    cluster_1: "Architecture Roots, Whitepapers & Historical Context (Rounds 01-20)"
-    cluster_2: "Core Algorithms, Distributed Models & Complexity Analysis (Rounds 21-40)"
-    cluster_3: "Quantitative Benchmarks, Hardware Conditions & Latency P95/P99 (Rounds 41-60)"
-    cluster_4: "Production Outages, Edge Cases & Failure Mode Retrospectives (Rounds 61-80)"
-    cluster_5: "Trade-off Matrices, Alternatives Rejected & SOTA 2026-2027 Standards (Rounds 81-100)"
+  description: Optional research depth selected for the brief and claim risk.
+  mandatory_before_action: false
   output_dossier:
     json: "reports/research/{slug}-dossier.json"
     markdown: "reports/research/{slug}-research-notes.md"
 
 swarm_pipeline:
-  phase_1: "Deep Research (100 rounds across 5 clusters) -> research dossier"
-  phase_2: "Drafting / Upgrading (@content-writer) -> 7 Technical Content Gates"
-  phase_3: "Dual Audit: Editorial (@content-manager) + Technical Validity & Code (@technical-writer)"
-  phase_4: "SEO & Authority Audit (@seo-analyst) -> Answer-First, One-Way links, Schema"
-  phase_5: "Reviewer sign-off & Index synchronization"
+  phase_1: "Brief and risk-appropriate research when warranted"
+  phase_2: "Drafting / upgrading (@content-writer) -> content-handoff.json"
+  phase_3: "Applicable editorial and technical review; decisions recorded separately"
+  phase_4: "SEO/site audit when required by brief or policy"
+  phase_5: "Content Manager editorial decision and release-ready handoff"
+  phase_6: "User confirmation and authorized publisher execution/result record"
 
 corpus:
   snapshot: "2026-10-05"

@@ -27,32 +27,28 @@ This reference checklist provides comprehensive, actionable criteria for evaluat
 - **Radical Risk Reversal**: Guarantees, trial terms, cancellation policies, and rollback paths are explicitly defined in plain English with zero hidden lock-in clauses.
 - **Ethical Reciprocity & Loss Aversion**: Substantive value (actionable checklists, calculators, templates) is delivered before any commercial request; loss aversion highlights genuine risks of inaction (e.g. security vulnerabilities, maintenance overhead) without fear-mongering or shame framing ("No, I don't want to grow").
 
-### 4. Anti-AI Humanizer Verification & Cadence Discipline
-- **Zero Blacklisted AI Clichés**: Grep audit verifies 0 occurrences of banned robotic tropes ("delve", "tapestry", "testament", "unlock", "game-changer", "beacon", "pinnacle", "foster", "realm", "crucial", "harness", "navigating", "intertwined", "multifaceted", "underpin", "cornerstone", "elevate", "shed light", "ever-evolving", "in today's digital landscape").
-- **20/60/20 Burstiness Distribution**: Sentence lengths follow natural human variation (~20% punchy short sentences 3–7 words, ~60% medium expository sentences 8–18 words, ~20% complex analytical sentences 19–28 words; cadence standard deviation ≥6.5 words).
-- **Anti-Monotony Guardrail**: Draft contains zero instances of 3 or more consecutive sentences of identical word length (within ±2 words).
-- **Active Voice Benchmark (≥85%)**: All narrative and conversion sections achieve ≥85% active voice with explicit subject agency (naming the specific engineer, tool, protocol, or system component executing the action).
-- **Four Boilerplate Types Cut**: Complete elimination of broad context openers, tour-guide section transitions ("Now that we have explored..."), conclusion regurgitations ("In summary, we have discussed..."), and evasive hedge phrases ("It is worth noting that...").
+### 4. Contextual Style Review
+- **Cliché Review Prompts**: use the canonical reference's example list as review prompts; retain quoted, required or accurate terminology, and record justified uses.
+- **Cadence Review**: check sentence variation where the format benefits; 20/60/20 and numeric cadence scores are diagnostics, not authorship or publication tests.
+- **Anti-Monotony Review**: address repetitive sentence rhythm where it hurts readability; do not enforce a rigid three-sentence cutoff.
+- **Active Voice Review**: prefer explicit agency when it improves accountability; an ≥85% target is a diagnostic requiring stated measurement method, with passive voice allowed when clearer.
+- **Boilerplate Review**: assess whether openers, transitions and summaries genuinely orient the reader; rewrite only when they add no value.
 
-### 5. Empirical Proof & E-E-A-T Authenticity
-- **Dual Empirical Proof Mandate**: Every technical or evaluative piece incorporates at least two distinct types of verified empirical evidence:
-  1. *Primary Data & Telemetry*: Documented benchmarks, latency profiles, load test results with explicit hardware/testbed specifications.
-  2. *System Execution Artifacts*: Shell command outputs, terminal transcripts, configuration diffs (`git diff`), or minimal reproducible code examples.
-  3. *Production Case Studies*: Real architectural trade-offs, incident postmortems, or migration retrospectives documenting operational downsides.
-  4. *Visual Proof with Provenance*: Architectural diagrams, flamegraphs, or screenshots compliant with C2PA Content Credentials.
-- **Zero Fabricated Evidence**: All claims trace directly to reproducible evidence or verified SME transcripts; hypothetical data is explicitly labeled as such.
+### 5. Evidence & E-E-A-T Authenticity
+- **Evidence Appropriate To Claims**: match evidence type and depth to each material claim and its risk; primary data, execution artifacts, case evidence and provenance-labeled media are evidence types, not a mandatory quota.
+- **Zero Fabricated Evidence**: all material claims trace to reproducible evidence or authorized sources; hypothetical data is labeled and unavailable proof recorded as a gap.
 
-### 6. Information Gain & SERP Differentiation
-- **Non-Commodity Threshold (≥75/100)**: Evaluated against the top 10 search competitors; content must achieve an Information Gain score ≥75 by offering net-new knowledge unavailable in ranking competitor pages.
-- **Substantive Differentiation Vectors**: Content delivers genuine delta across at least one vector: novel benchmark data, proprietary architectural patterns, counter-consensus trade-off analyses, production failure postmortems, or custom interactive calculators.
-- **Zero Skyscraper Paraphrasing**: Outright rejection of articles that merely synthesize, summarize, or reword existing top-10 search results without introducing original primary insights.
+### 6. Information Gain (when required by brief)
+- **Canonical Rubric**: apply `core/skills/content/audit-content/references/information-gain-rubric.md` only when competitive differentiation is in scope; record score, rubric version, query/scope and evidence.
+- **Substantive Differentiation**: document the meaningful delta and its evidence when required; there is no universal minimum asset count.
+- **No Misrepresentation**: never label a qualitative rating as a numeric score, and never promise rankings or AI citations from a score.
 
 ### 7. Omnichannel Repurposing & Semantic Drift Prevention
-- **Preservation of Technical Invariants**: Derivative assets (LinkedIn posts, X/Twitter threads, newsletters, short video scripts) strictly preserve all core architectural trade-offs, security warnings, prerequisite dependencies, and failure modes.
+- **Preservation of Technical Invariants**: Derivative assets (LinkedIn posts, X/Twitter threads, newsletters, short video scripts) preserve material architectural trade-offs, security warnings, prerequisite dependencies, and failure modes appropriate to the channel.
 - **Entity & Version Fidelity**: Exact version numbers, configuration flags, and performance figures remain identical between parent articles and short-form snippets.
 - **Channel-Native Structuring**: Variants respect native platform formats (hook + value + discussion prompt for LinkedIn, threaded tension + proof + CTA for X) without copying and pasting raw article excerpts.
 
 ### 8. Technical & Format Hygiene
-- **Frontmatter Schema Compliance**: Target CMS frontmatter (Astro MDX, Hugo YAML) validates with mandatory explicit `slug`, author entity, canonical URL, and tag arrays.
-- **Machine Contract Emission**: `contracts/schemas/content-handoff.json` is fully populated with empirical proof items, anti-AI gate status, burstiness scores, and active voice percentages.
-- **Media Asset Provenance**: All illustrations, charts, and diagrams feature descriptive alt text (80–125 characters), kebab-case filenames, and verified C2PA provenance records.
+- **Frontmatter Schema Compliance**: Target CMS frontmatter (Astro MDX, Hugo YAML) validates against the active site schema, including required slug/author/canonical/tag fields where the site requires them.
+- **Machine Contract Emission**: `contracts/schemas/content-handoff.json` records lifecycle status, claim/source evidence, applicable reviews and rights; style diagnostics are optional evidence, not gates.
+- **Media Asset Provenance**: Media includes descriptive alt text (80–125 characters) and appropriate source/rights/consent records; C2PA applies where required by policy for provenance.

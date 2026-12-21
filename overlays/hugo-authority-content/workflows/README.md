@@ -2,10 +2,11 @@
 
 Overlay-specific content publishing or maintenance workflows:
 
-- `article-creation-and-upgrade-lifecycle.md` — end-to-end 100-round research and 4-role swarm publishing/upgrade pipeline\n- `content-audit-refresh.md` — 4-sprint remediation for `authority-blog`
+- `article-creation-and-upgrade-lifecycle.md` — evidence-based drafting, review and authorized-release lifecycle for technical articles
+- `content-audit-refresh.md` — evidence-based content-health review and remediation planning for `authority-blog`
 - `affiliate-publishing.md` — affiliate/hybrid SEO production for `learn`
-- `masterclass-batch-upgrade.md` — deep-research batch upgrades (100 rounds → 20 posts)
+- `masterclass-batch-upgrade.md` — evidence-based batch refresh of selected technical posts
 - `publish-series.md` — bilingual series production across both sites
-- `series-sync-upgrade.md` — per-post 100-round deep research and synchronized twin upgrade of a full series (researcher → content-writer → technical-writer → seo-analyst → reviewer pipeline)
+- `series-sync-upgrade.md` — synchronized series refresh across `learn` and `authority-blog` with applicable reviews and separate authorized release
 
-Last updated: 2026-09-08
+Last updated: 2026-12-20

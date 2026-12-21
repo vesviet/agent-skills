@@ -224,7 +224,7 @@
       "type": "skill-md",
       "description": "Refresh published posts by auditing decay metrics, updating primary-source facts/schema, and chec...",
       "url": "core/skills/content/audit-content/SKILL.md",
-      "digest": "sha256:475b196a48b1bf6280ffe3d1b6df0cdb049f678e9e2ceeca233f7968cc169a77"
+      "digest": "sha256:900ad752347c0f2c99d6add27061d2734702ee68a77dc0f4dcd5490e52cc61d3"
     },
     {
       "name": "audit-technical-article",
@@ -336,7 +336,7 @@
       "type": "skill-md",
       "description": "Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees, and kill criteria. Us...",
       "url": "core/skills/product/conduct-product-discovery/SKILL.md",
-      "digest": "sha256:f2793bf46da033223e889cf5582b65f80a51a2f5c53b3f5467123ae77328e7da"
+      "digest": "sha256:d451ef9341e53818eba9c7a585b371dc66c38e4ceeae488f32b4526554c3ef58"
     },
     {
       "name": "conduct-research",
@@ -532,7 +532,7 @@
       "type": "skill-md",
       "description": "Architect site pillar-cluster taxonomies, TOFU/MOFU/BOFU funnels, Information Gain, and decay tri...",
       "url": "core/skills/content/design-content-strategy/SKILL.md",
-      "digest": "sha256:4cbd1e2e50051b0b0014441bbcdf5a4b68a04675e66efa31c5052ac3c8a83035"
+      "digest": "sha256:9570e83cd1db01adc93f0b389ef7e5bfdf1bfea6b3caf43554ddf4b054b761ef"
     },
     {
       "name": "design-learning-plan",
@@ -882,7 +882,7 @@
       "type": "skill-md",
       "description": "Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing, Evals Triad, and 70/30...",
       "url": "core/skills/product/manage-product-backlog/SKILL.md",
-      "digest": "sha256:f33c95e6c38002a99e8a68a9f25045e10191dc9109145dd3704bec4cb39c84f5"
+      "digest": "sha256:89c27850786c9fb66fc36de93c525a98b8c0ecb602323f9cd4954863c1ef90b9"
     },
     {
       "name": "manage-product-catalog",
@@ -896,7 +896,7 @@
       "type": "skill-md",
       "description": "Plan human-agent schedules via Kahn DAGs, CPM, Monte Carlo P85, Token FinOps breakers, and HITL S...",
       "url": "core/skills/product/manage-project-delivery/SKILL.md",
-      "digest": "sha256:24c4a8e8ac8af15518f018e71f270d50f9233297bfe4e17977a0ba9584b382f7"
+      "digest": "sha256:464e5b10785d5ecd18767e32e6e2f3e419eb0bf7d10b2d3fe4844e630a820d01"
     },
     {
       "name": "manage-scene-lifecycle",
@@ -1330,7 +1330,7 @@
       "type": "skill-md",
       "description": "Draft long-form articles with evidence discipline, <=60w answer-first BLUF, GEO/AEO, and E-E-A-T....",
       "url": "core/skills/content/write-article/SKILL.md",
-      "digest": "sha256:406432e8aff91602efd292c96f9ddf63b48a2d2b018675cd387d83595f49f75b"
+      "digest": "sha256:6794a6afa347a4355f6d488de2910e599b93dd168e13a4c56a93c057f611817e"
     },
     {
       "name": "write-copy",
@@ -1365,7 +1365,7 @@
       "type": "skill-md",
       "description": "Author product briefs clarifying user value, business outcomes, preserved behavior, and acceptanc...",
       "url": "core/skills/foundation/write-product-brief/SKILL.md",
-      "digest": "sha256:6beb9f4a4f3e2dad01ce0a7b0e96b6f700824dd13bd6a6bf1b2b472ecf3a7857"
+      "digest": "sha256:0e51c1d86aafef1cbfb1b5a313e1733b2238e31b3ad5c2b5f0e96e2d7b37372f"
     },
     {
       "name": "write-real-estate-astro-data",

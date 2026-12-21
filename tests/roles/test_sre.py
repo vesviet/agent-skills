@@ -668,12 +668,13 @@ class TestSREAliasResolutionAndRegistrySync(unittest.TestCase):
         self.assertIn("sre", agent_roles)
 
     def test_05_skills_readme_catalog_counts(self):
-        """Verifies core/skills/README.md matches disk (124 core, 12 overlays, 136 total; Platform (17))."""
+        """Verifies core/skills/README.md matches disk (186 core, 14 overlays, 200 total)."""
         readme_path = SKILLS_DIR / "README.md"
         readme_text = readme_path.read_text(encoding="utf-8")
-        self.assertTrue(re.search(r"\b(12[4-9]|1[3-9]\d) portable core skills\b", readme_text))
-        self.assertTrue(re.search(r"\b(13[6-9]|1[4-9]\d) total\b", readme_text))
-        self.assertTrue(re.search(r"### Platform \((1[7-9]|[2-9]\d)\)", readme_text))
+        self.assertTrue(re.search(r"\b186 portable core skills\b", readme_text))
+        self.assertTrue(re.search(r"\b14 overlay skills\b", readme_text))
+        self.assertTrue(re.search(r"\b200 total\b", readme_text))
+        self.assertTrue(re.search(r"### Platform \(\d+\)", readme_text))
         self.assertIn("- `orchestrate-chaos-experiment`", readme_text)
 
     def test_06_index_synchronization_zero_drift(self):

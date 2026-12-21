@@ -21,11 +21,13 @@ Use this skill as the Product Owner operational engine to keep the Product Backl
 
 - **Goal-Anchored Ordering**: align every Sprint Goal with an active Product Goal and rank candidate backlog slices economically (WSJF / RICE); reject disjoint "bag-of-tickets" sprints
 - **DEEP Backlog Discipline**: top 1–2 sprints stay **D**etailed appropriately, **E**stimated with engineering, **E**mergent from Sprint Review telemetry, and **P**rioritized transparently
-- **Enforce 10-Point Definition of Ready (DoR)**: refuse stories lacking actor/value statement, preserved-vs-changed boundaries, Single-Action BDD acceptance criteria (`When` has 1 discrete verb), negative/exception states, resolved dependencies, or $\le 3$-day slice size
+- **Enforce 10-Point Definition of Ready (DoR)**: refuse stories lacking actor/value statement, preserved-vs-changed boundaries, Single-Action BDD acceptance criteria (`When` has 1 discrete verb), negative/exception states, resolved dependencies, or a bounded vertical slice (default $\le 3$ engineering days; risk-scoped overrides recorded)
 - **SPIDR Vertical Slicing**: split big initiatives across *Spike, Paths, Interfaces, Data, Rules*; ban horizontal layer tickets (DB-only, UI-only)
-- **Probabilistic AI Acceptance (Evals Triad)**: require code assertions (schema/latency) + calibrated LLM-as-Judge ($\ge 85\%$ human agreement) + targeted SME HITL checks against versioned Golden Datasets ($\ge 100$ cases, hallucination $< 1.0\%$)
+- **Probabilistic AI Acceptance (Evals Triad)**: require code assertions (schema/latency) + calibrated LLM-as-Judge (human-agreement target set by risk tier; a common default is $\ge 85\%$) + targeted SME HITL checks against versioned Golden Datasets sized by risk tier; every threshold records measurement method, sample/window, owner and fallback, and any significance claim names the test, power and sample method
 - **Graceful Degradation Mandatory**: every AI story must specify deterministic/fail-closed behavior on low confidence, timeout, or guardrail refusal
-- **70/30 Capacity & Prompt/Context Debt Guardrail**: cap feature capacity at $\le 70\%$ and protect $\ge 30\%$ for bugs, refactoring, and prompt/eval/RAG hygiene
+- **70/30 Capacity & Prompt/Context Debt Guardrail**: protect a configurable hygiene budget (default $\ge 30\%$) for bugs, refactoring, and prompt/eval/RAG hygiene; record any split override with its risk rationale
+- **Policy Authority & Authority Separation**: `core/policies/action-boundaries.yaml` is authoritative over this skill's declared tools; PO value acceptance is recorded separately from engineering verification and release approval, and never authorizes release
+- **Machine screen scope**: `audit_backlog_readiness.py` is a deterministic structural screen over the canonical `feature-ticket.json` shape (adapter fields documented in its header) plus the legacy pack shape; threshold adequacy, evidence quality and SME judgment still require manual review
 - Reference rubrics and templates: [`references/dor-dod-and-probabilistic-acceptance.md`](references/dor-dod-and-probabilistic-acceptance.md)
 
 ## Suggested Process
@@ -55,10 +57,10 @@ At Sprint Review, verify CI tests, $\ge 75\%$ mutation score, Evals Triad benchm
 
 - [ ] Active Sprint Goal ties directly to a Product Goal and states explicit Sprint Non-Goals
 - [ ] Top backlog horizon satisfies DEEP hygiene and WSJF economic ordering
-- [ ] 100% of sprint-committed tickets pass `audit_backlog_readiness.py` (10/10 DoR)
-- [ ] Stories are vertically sliced via SPIDR (no horizontal layer tickets, $\le 3$ days each)
-- [ ] AI stories pass Evals Triad thresholds and verify graceful degradation + HITL escalation
-- [ ] 70/30 sprint capacity split protects defects, refactoring, and prompt/context debt
+- [ ] 100% of sprint-committed tickets pass the applicable `audit_backlog_readiness.py` criteria (DoR 10 reported as not-applicable for non-AI tickets, never silently skipped)
+- [ ] Stories are vertically sliced via SPIDR (no horizontal layer tickets; default slice cap with recorded overrides)
+- [ ] AI stories pass Evals Triad thresholds with method/owner/fallback recorded, and verify graceful degradation + HITL escalation
+- [ ] Hygiene capacity split protects defects, refactoring, and prompt/context debt (default 70/30, overrides recorded)
 - [ ] Shipped increments strictly satisfy the 10-point DoD before stakeholder acceptance
 
 ## Output Contracts

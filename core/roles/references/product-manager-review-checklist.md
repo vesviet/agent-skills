@@ -54,11 +54,10 @@ This reference checklist provides operational product discovery, outcome governa
   - fully autonomous execution in high-stakes domains (financial transactions, employment/hiring decisions, medical/legal advice) is strictly prohibited
 
 ### 6. Probabilistic Acceptance Criteria & Quality Envelopes (`PROBABILISTIC-ACCEPTANCE LOCK`)
-- **Statistical Quality Targets & Hallucination Ceilings**:
-  - generative AI features define probabilistic acceptance envelopes with statistical confidence intervals ($p < 0.05$):
-    - precision $\ge 90\%$, recall $\ge 85\%$, and F1 score $\ge 0.87$ on benchmark evaluation corpora
-    - maximum hallucination tolerance threshold locked at $< 1.0\%$ on verified ground truth
-    - P95 latency envelopes and graceful degradation fallbacks specified for high-load windows
+- **Statistical Quality Targets & Hallucination Ceilings (risk-scoped defaults)**:
+  - every generative AI feature defines probabilistic acceptance envelopes with a stated measurement method, sample/window and confidence approach; thresholds are approved per use case and risk tier, not universal constants
+  - baseline starting points (revise with evidence and record the rationale): precision/recall targets calibrated to the use case, a hallucination ceiling where unsupported claims carry user/business impact, and P95 latency envelopes with graceful degradation fallbacks
+  - any significance claim ($p$-value) must state the test, power, sample method and applicability; do not inherit a default alpha without a designed test
 - **Continuous Evaluation Harness Configuration**:
   ```yaml
   # promptfoo evaluation configuration gate
@@ -75,13 +74,15 @@ This reference checklist provides operational product discovery, outcome governa
 
 ### 7. Golden Evaluation Datasets & Benchmark Curation (`EVAL-DATASET LOCK`)
 - **Git-Versioned Benchmark Repositories**:
-  - product managers must curate and version Golden Evaluation datasets ($\ge 100$ ground-truth test cases) covering edge cases, adversarial prompts, and diverse domain inputs
-  - automated CI/CD eval gates block prompt or model migrations if benchmark score regresses by $> 2.0\%$
+  - before promoting prompt/model changes with material user impact, curate and version a Golden Evaluation dataset covering edge cases, adversarial prompts, and diverse domain inputs; size and composition follow the feature's risk tier and are recorded with rationale (a fixed case count is an example default)
+  - automated CI/CD eval gates block prompt or model migrations when the agreed regression tolerance is exceeded; record the configured tolerance
 
 ### 8. EU AI Act Article 50 & Transparency Compliance (`ARTICLE-50 TRANSPARENCY LOCK`)
-- **Mandatory AI Disclosure Notices**:
-  - conversational AI interfaces and synthetic content generators specify prominent user-facing disclosure notices complying with EU AI Act Article 50 (live August 2026)
-  - machine-readable provenance metadata (`data-ai-generated="true"`) and C2PA Content Credentials cryptographic watermarking incorporated into PRD specifications
+- **Disclosure, Marking & Provenance (separate applicability decisions)**:
+  - conversational AI: specify prominent user-facing interaction disclosure where the user interacts with AI and the obligation applies
+  - AI-generated content: specify machine-readable marking (`data-ai-generated`) where content-type/platform applicability requires it
+  - synthetic media: specify C2PA Content Credentials/provenance where media is generated or materially altered
+  - each item is classified applicable/not applicable with jurisdiction, platform and date evidence; legal uncertainty escalates to counsel
 
 ### 9. Agentic PRD Goal & Constraint Envelopes vs Static Task Lists
 - **Goal-Oriented Specification Structure**:
@@ -113,12 +114,12 @@ This reference checklist provides operational product discovery, outcome governa
 ### 11. Gate Review & Contract Conformance Verification Table
 | Verification Gate | Target Invariant | Required Tool / Command | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **4-Risk Discovery Gate** | Unvalidated risks $< 15$ | `python3 core/skills/product/conduct-product-discovery/scripts/score_assumptions.py --self-test` | 0 blocking high-risk assumptions |
-| **4-Pillar ROI Margin** | $ROI_{\text{Agent}} \ge 200\%$ | Financial modeling spreadsheet audit | All 4 pillars quantified with data |
-| **CPVO Unit Margin** | Gross margin $\ge 60\%$ | Billing & token telemetry audit | $CPVO \le 0.40 \times \text{Price}$ |
-| **Golden Eval Dataset** | Cases $\ge 100$, Git-versioned | `ls evals/golden/*.json \| wc -l` | $\ge 100$ verified ground-truth pairs |
-| **Hallucination Ceiling**| Hallucination rate $< 1.0\%$ | `promptfoo eval -c eval-config.yaml` | Hallucination $< 1.0\%$ on golden set |
-| **EU Article 50 Gate**  | C2PA & banner present | DOM inspector / `c2patool inspect` | Disclosure visible; metadata signed |
-| **Brief & Ticket Schema** | Valid `solution-brief.json` & `feature-ticket.json` | `python3 core/scripts/validate-contracts.py` | 100% schema compliant |
-| **HITL Tier Boundaries** | Blast radius $\le \text{Tier 2}$ | Security policy validator | Tier 3/4 require explicit approval |
+| **4-Risk Discovery Gate** | Unvalidated risks $< 15$ (default threshold) | `python3 core/skills/product/conduct-product-discovery/scripts/score_assumptions.py --input <ledger-or-pack>.json` | 0 blocking high-risk assumptions |
+| **4-Pillar ROI Margin** | ROI target set per initiative | Financial modeling review | All applicable pillars quantified; assumptions recorded |
+| **CPVO Unit Margin** | Margin target set per pricing model | Billing & token telemetry audit | $CPVO$ within approved envelope |
+| **Golden Eval Dataset** | Risk-scoped coverage, Git-versioned | `ls evals/golden/*.json` (project-local path; example) | Dataset ref + version recorded; tolerance agreed |
+| **Hallucination Ceiling**| Approved per-risk ceiling | `promptfoo eval -c <config>` (when configured) | Within approved ceiling on the agreed sample |
+| **EU Article 50 Gate**  | Applicability classified per obligation | DOM inspect / `c2patool inspect` when applicable | Disclosure/marking/provenance state matches classification |
+| **Brief & Ticket Schema** | Valid `solution-brief.json` & `feature-ticket.json` when used | `python3 core/scripts/validate-contracts.py` | 100% schema compliant |
+| **HITL Tier Boundaries** | Blast radius within approved autonomy tier | Security policy review | Tiers requiring approval have recorded approval |
 | **Kill Criteria Defined**| Clear pivot metric set | Product brief sign-off | Documented quantitative kill signal |

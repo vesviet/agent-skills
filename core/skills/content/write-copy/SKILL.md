@@ -27,9 +27,9 @@ Use this skill with the **Content Writer** role to craft high-conversion direct-
 - state the chosen framework in the deliverable frontmatter before drafting body copy
 
 ### Humanizer Voice & Anti-AI Slop Standards
-- **Zero-tolerance marketing cliché blacklist**: strictly prohibit "supercharge", "unleash", "skyrocket", "cutting-edge", "game-changer", "all-in-one solution", "seamless integration", "elevate your", "look no further", "delve", "tapestry", "revolutionize" per [`references/humanizer-voice-and-cadence-guide.md`](references/humanizer-voice-and-cadence-guide.md)
-- **20/60/20 copy cadence**: enforce sentence burstiness (~20% punchy hooks 3–7 words; ~60% explanatory value mechanisms 8–18 words; ~20% persuasive conditional/trade-off clauses 19–28 words); reject monotonic paragraph drones
-- **Active voice agency (≥85%)**: customer or product acts directly; eliminate passive evasion ("X can be achieved" → "You cut latency by 45%")
+- **Marketing cliché review prompts**: review the pattern list ("supercharge", "unleash", "skyrocket", "cutting-edge", "game-changer", "all-in-one solution", "seamless integration", "elevate your", "look no further", "delve", "tapestry", "revolutionize") per [`references/humanizer-voice-and-cadence-guide.md`](references/humanizer-voice-and-cadence-guide.md); retain quoted, required or accurate wording and record justified uses.
+- **Copy cadence review**: prefer sentence variation where it aids persuasion (~20% punchy hooks 3–7 words; ~60% explanatory value mechanisms 8–18 words; ~20% persuasive conditional/trade-off clauses 19–28 words are diagnostic guides, not mechanical quotas)
+- **Active voice agency**: customer or product acts directly; prefer active construction ("X can be achieved" → "You cut latency by 45%") when it improves clarity and accountability
 - **Clarity over cleverness**: lead with plain, unambiguous customer value rather than abstract puns or figurative metaphors
 
 ### Ethical Behavioral Psychology (Zero Dark Patterns)
@@ -53,7 +53,7 @@ Use this skill with the **Content Writer** role to craft high-conversion direct-
 3. **Draft Above-the-Fold & Value Stack**: Author hero headline, subhead, primary CTA with microcopy; construct feature-advantage-benefit stack translating technical specs into tangible customer outcomes.
 4. **Layer Proof & Behavioral Triggers**: Integrate verifiable social proof metrics, authoritative case studies, loss-aversion framing, and genuine scarcity signals.
 5. **Architect Risk Reversal & Objection Handling**: Embed guarantee terms, trial policies, and direct answers to top purchase hesitations.
-6. **Execute Humanizer Audit**: Run automated cliché grep (0 allowed), verify 20/60/20 burstiness, audit active voice (≥85%), and verify zero dark patterns before submission.
+6. **Execute Humanizer Audit**: review copy against the pattern prompts, verify readable cadence, audit active-voice agency where meaningful, and verify zero dark patterns before submission.
 
 ## Checklist
 
@@ -66,16 +66,16 @@ Use this skill with the **Content Writer** role to craft high-conversion direct-
 - [ ] behavioral triggers (loss aversion, authority, scarcity) applied ethically without dark patterns
 - [ ] comprehensive risk reversal mechanism included (guarantee, frictionless trial, or SLA)
 - [ ] primary CTA uses first-person active verb paired with risk-reducing microcopy
-- [ ] anti-AI cliché scan passed (0 occurrences of banned marketing buzzwords)
-- [ ] 20/60/20 sentence burstiness verified with zero 3-sentence length monotony
-- [ ] active voice agency confirmed at ≥85% across all body sections
+- [ ] marketing cliché review completed; justified/quoted usages recorded
+- [ ] sentence cadence readable; monotony addressed where it hurts persuasion
+- [ ] active-voice agency reviewed where meaningful for the format
 - [ ] top purchase objections handled in dedicated FAQ or inline proof blocks
 
 ## Output Contracts
 
 When completing a copy deliverable (landing page copy, sales email sequence, value proposition deck) for review or publication, emit:
 
-- **`contracts/schemas/content-handoff.json`** — Documents copy word counts, target persona, awareness stage, active voice percentage (≥85%), burstiness metrics, empirical proof citations, and Anti-AI Gate verification. Set `produced_by_role: content-writer`.
+- **`contracts/schemas/content-handoff.json`** — Documents copy word counts, target persona, awareness stage, optional style diagnostics (with method/limitations), evidence citations, and lifecycle status. Set `produced_by_role: content-writer`.
 
 Skip emission for quick ad-hoc micro-copy tweaks or button labels that do not cross a role boundary.
 

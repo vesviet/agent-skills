@@ -7,74 +7,67 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 # Design Content Strategy
 
-Use this skill with the **Content Manager** role to architect, govern, and optimize a website's overall content asset portfolio. This skill bridges business objectives and editorial execution: establishing topical authority through pillar-cluster taxonomies, balancing the TOFU/MOFU/BOFU audience journey, enforcing Top 10 SERP Information Gain moats, triaging 3-tier decay, and engineering safe multi-channel distribution loops.
+Use this skill with the **Content Manager** role to architect, govern, and optimize a website's content portfolio. Align topical structure and audience journeys with business goals, capacity and evidence; use the canonical Information Gain rubric when required, triage content-health signals for human review, and plan safe multi-channel distribution.
 
 ## When to Use
 
 - architecting site-wide content taxonomies, pillar-cluster hierarchies, and Silo internal linking
-- mapping content production to audience lifecycle stages (TOFU awareness, MOFU consideration, BOFU decision)
-- building prioritized editorial calendars balancing publishing cadence and team capacity
-- gating topic briefs against Top 10 SERP competitors to enforce non-commodity Information Gain (≥75/100)
-- triaging portfolio content decay across 3 tiers (Algorithmic SERP drops, GEO AI Citation loss, Factual obsolescence)
+- map production to the full audience journey; portfolio mix is selected for business goals, audience evidence, site stage and capacity
+- build prioritized editorial calendars with documented assumptions and review cadence
+- assess Information Gain only when competitive differentiation is in scope, using the canonical rubric and evidence
+- triage portfolio health signals for human review; do not treat signals as automatic rewrite, redirect or retirement instructions
 - designing omnichannel distribution loops with strict semantic drift prevention
 
 ## Core Rules
 
-### Pillar-Cluster Hub-and-Spoke Topology
-- model each core topic as a central **Pillar Page** (broad entity overview, definitive guide) bidirectionally linked to 6–12 specialized **Cluster Pages** (sub-intents, long-tail queries)
-- enforce strict **Silo internal link topology**: cluster pages link up to their parent pillar with descriptive anchor text; pillar links out to all clusters; cross-cluster links are restricted to pages within the same topical silo
-- map entities to official knowledge bases (Wikidata QIDs) to reinforce machine-readable topical authority
+### Pillar-Cluster Architecture
+- model core topics with hub/cluster relationships where they support audience journeys and site structure
+- apply internal-link patterns appropriate to the content's assigned role; record exceptions rather than enforcing a universal topology
+- map entities to canonical knowledge sources when relevant to the content/site
 
 ### Funnel Lifecycle Balance (TOFU / MOFU / BOFU)
-- balance production and portfolio mix across the full customer journey:
-  - **TOFU (40%)**: Educational/symptom queries ("Why is X slow?"); KPI: organic traffic, newsletter signups
-  - **MOFU (40%)**: Architecture comparisons, benchmarks, evaluation guides ("X vs Y"); KPI: trials, whitepapers
-  - **BOFU (20%)**: High-intent migration guides, pricing teardowns, ROI calculators ("Migrate from X"); KPI: sales, conversion
-- every asset must incorporate an explicit contextual bridge guiding the reader to the next down-funnel stage
+- **Portfolio mix**: select an allocation appropriate to business goals, audience evidence, site stage and capacity; record rationale and review it against performance data
+- assets may guide readers to relevant next steps where that serves audience needs and business goals
 
-### Top 10 SERP Information Gain Gate (≥75/100)
-- mandate differential evaluation against all Top 10 ranking SERP competitors before commissioning briefs per [`references/information-gain-and-decay-triage.md`](references/information-gain-and-decay-triage.md)
-- reject zero-gain skyscraper rewrites that merely synthesize existing search results
-- require at least one of the **5 Information Gain Vectors** in every topic brief: (1) primary data & telemetry, (2) production incident teardowns & case evidence, (3) proprietary architecture/code, (4) counter-consensus trade-off analysis, (5) interactive tools/models — weights and bands per the canonical rubric in `audit-content/references/information-gain-rubric.md`
-- briefs scoring < 75/100 on the Non-Commodity Matrix must be rejected or revised with net-new empirical assets
+### Information Gain (When Required)
+- when competitive differentiation is part of the brief, use the canonical rubric to record score, rubric/version, scope, sources, evidence and limitations; see [`references/information-gain-and-decay-triage.md`](references/information-gain-and-decay-triage.md)
+- do not reject a topic/draft solely due to an inapplicable numeric score; record limitations and rescope or request human decision if evidence is insufficient
+- never claim the score guarantees ranking or AI citations
 
-### 3-Tier Content Decay Monitoring & Lifecycle SLAs
-- continuously monitor content health across 3 distinct decay tiers:
-  - *Tier 1: Algorithmic SERP Decay*: >3 position loss or >25% MoM organic traffic decline
-  - *Tier 2: Generative GEO Citation Decay*: ≥15% citation frequency drop in AI Overviews, AI Mode, ChatGPT, or Perplexity over 30 days
-  - *Tier 3: Factual & Temporal Decay*: statistics >18 months old, deprecated API versions, broken outbound links
-- assign and enforce remediation SLAs: Quick Patch (≤15 days), Structural Rewrite (≤30 days), Consolidation/301 (≤20 days), Decommission/410 (≤10 days)
+### Portfolio Health & Decay Triage
+- monitor performance, citation visibility and factual freshness using documented scope, baselines, sources and comparison windows
+- set review targets based on impact and capacity; thresholds signal human review and never automatically trigger rewriting, redirects or decommissioning
+- URL consolidation or retirement requires owner/policy approval, impact evidence and a recovery plan where feasible
 
 ### Safe Multi-Channel Distribution & Semantic Drift Prevention
 - design distribution flywheels converting published pillar assets into social threads, newsletters, and video scripts per [`references/distribution-loops-and-drift-prevention.md`](references/distribution-loops-and-drift-prevention.md)
-- enforce the **Semantic Drift Prevention Checklist**: short-form repurposed assets must never strip architectural constraints, security caveats, or operational trade-offs for social engagement
+- review derivatives for material claim/qualification drift; external publication remains a separate authorized action
 - enforce canonical URL attribution and UTM tracking governance across all distribution channels
 
 ## Suggested Process
 
 1. **Entity & Domain Modeling**: Audit domain focus, identify target audience segments, and map primary knowledge graph entities per [`references/pillar-cluster-and-funnel-playbook.md`](references/pillar-cluster-and-funnel-playbook.md).
 2. **Architect Pillar-Cluster Taxonomy**: Structure core pillar hubs and cluster spokes; specify Silo internal linking patterns and URL path schemas.
-3. **Map Audience Journey & Funnel Balance**: Categorize candidate topics into TOFU (40%), MOFU (40%), and BOFU (20%); verify inter-funnel bridge CTAs for each topic.
-4. **Execute Top 10 SERP Differential Gate**: Audit top 10 search results for candidate topics; verify Information Gain Vectors; calculate Non-Commodity Score (require ≥75/100).
-5. **Sequence Editorial Calendar**: Construct calendar with assigned writers, deadlines, format specs, and growth-stage publishing cadences.
-6. **Execute 3-Tier Decay Triage**: Audit existing inventory for Algorithmic, GEO Citation, and Factual decay; assign remediation SLAs and ROT classifications (keep, refresh, merge, retire).
-7. **Deploy Distribution Loops & Drift Guardrails**: Map repurposing matrices; verify that short-form derivative assets preserve 100% of technical trade-offs.
+3. **Map Audience Journey & Portfolio Mix**: categorize topics into TOFU/MOFU/BOFU and select a mix justified by business goals, audience and capacity; record assumptions and review cadence.
+4. **Assess Differentiation When Required**: Use the canonical Information Gain rubric when the brief calls for competitive analysis; document evidence, scope and limitations.
+5. **Sequence Editorial Calendar**: Construct calendar with assigned writers, deadlines, format specs, and publishing cadences appropriate to capacity.
+6. **Triage Portfolio Health**: Review documented performance/freshness signals; assign human review targets and route irreversible URL actions for explicit approval.
+7. **Plan Distribution**: Map repurposing matrices; verify that derivatives preserve material trade-offs, constraints and safety context.
 
 ## Checklist
 
-- [ ] pillar-cluster taxonomy designed with explicit hub-and-spoke relationship and Silo link rules
-- [ ] entity bindings verified with canonical knowledge graph sources (Wikidata / Schema.org)
-- [ ] portfolio mix balanced across audience journey stages (TOFU 40%, MOFU 40%, BOFU 20%)
-- [ ] inter-funnel bridge pathways defined from educational TOFU to commercial BOFU assets
-- [ ] Top 10 SERP differential analysis completed; Non-Commodity Score verified ≥75/100
-- [ ] at least one of 5 Information Gain Vectors validated and documented for each brief
-- [ ] editorial calendar scheduled with explicit owners, deadlines, and publishing cadences
-- [ ] 3-tier content decay triage executed across Algorithmic, GEO Citation, and Factual vectors
-- [ ] decay remediation actions assigned with enforceable SLAs (Quick Patch, Rewrite, Merge, Retire)
-- [ ] topic cannibalization resolved through consolidation plans or 301-redirect mappings
-- [ ] omnichannel distribution flywheels mapped for all primary pillar assets
-- [ ] semantic drift prevention checklist verified: zero technical trade-offs stripped in short-form copy
-- [ ] canonical URL attribution and UTM parameter taxonomy configured for external distribution
+- [ ] pillar-cluster relationships and internal links reviewed where applicable
+- [ ] entity/source bindings reviewed where relevant
+- [ ] funnel mix rationale documented against goals, audience evidence, site stage and capacity
+- [ ] next-step pathways included where they serve the audience
+- [ ] Information Gain assessment completed when required by the brief; rubric evidence and limitations documented
+- [ ] editorial calendar and owners fit documented goals, assumptions and capacity
+- [ ] portfolio health signals reviewed with scope and evidence; response targets assigned
+- [ ] URL consolidation or retirement decisions have required approval and recovery planning
+- [ ] topic overlap/cannibalization reviewed; consolidation or redirect proposed only when evidence supports it
+- [ ] distribution plan recorded for priority assets and channels in scope
+- [ ] derivative review preserves material claims, constraints and caveats
+- [ ] canonical URL and UTM tracking configured where applicable
 
 ## Output Contracts
 
@@ -89,22 +82,21 @@ When completing portfolio strategy planning, lifecycle audits, or editorial cale
 | Rationalization Thought | Reality |
 |---|---|
 | "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+| "Content audit is optional" | Use evidence and audience needs to decide when audit/refresh is worthwhile; scope the review to its risk and purpose. |
 
 ## Red Flags
 
-- No technical SEO audit before publishing
-- Missing schema markup implementation
-- Content repurposed without audit
-- No keyword/intent validation
+- SEO or structured-data review missing when the brief/site policy requires it
+- content repurposed without checking material claim, permission or context changes
+- no keyword/intent validation when search strategy is in scope
 
 ## Failure Modes
 
-- **Commodity skyscraper rewrites**: commissioning content that summarizes top search results without proprietary insight. Mitigation: enforce Top 10 SERP Information Gain Gate; reject briefs scoring < 75/100.
-- **Unstructured flat content**: publishing disconnected blog posts without Silo linking or pillar hierarchy. Mitigation: enforce hub-and-spoke pillar-cluster architecture.
-- **Funnel imbalance**: generating high TOFU traffic that never converts due to missing MOFU/BOFU assets. Mitigation: enforce 40/40/20 portfolio balance and inter-funnel bridge CTAs.
-- **Unmonitored content decay**: allowing legacy pillars to bleed organic rankings and AI engine citations unnoticed. Mitigation: run monthly 3-tier decay scans; enforce SLA-governed remediation.
-- **Semantic drift in distribution**: social snippets distort technical claims or omit critical safety caveats. Mitigation: enforce Semantic Drift Checklist before releasing repurposed assets.
+- **Commodity summary without a reader benefit**: assess audience need and evidence; add meaningful differentiation when the brief requires it, otherwise rescope or explain limits.
+- **Unstructured flat content**: use a topic hierarchy and internal links where they support navigation and site architecture.
+- **Portfolio imbalance**: compare the observed mix with goals, audience needs and capacity; adjust deliberately rather than enforcing a universal ratio.
+- **Unmonitored content health**: review documented signals on an agreed cadence; treat alerts as triage inputs, not automatic changes.
+- **Semantic drift in distribution**: review derivatives for changed claims, lost constraints or omitted material caveats.
 
 ## Security Guardrails (OWASP ASI)
 
@@ -115,7 +107,7 @@ When completing portfolio strategy planning, lifecycle audits, or editorial cale
 
 ## Related Skills
 
-- **audit-content**: Granular refresh execution on individual URLs, fact checking, and AI semantic flaw scoring
+- audit-content: Evidence-based refresh execution on individual URLs, claim review and content-health triage
 - **write-article**: Long-form editorial drafting executed by Content Writer
 - **write-copy**: High-conversion landing page copy, value propositions, and sales funnel copy
 - **optimize-seo**: Keyword intent analysis, on-page briefs, and Schema.org `@graph` specifications

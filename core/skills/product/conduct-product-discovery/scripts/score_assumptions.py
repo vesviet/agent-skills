@@ -10,50 +10,88 @@ from pathlib import Path
 from typing import Any
 
 HIGH_RISK_THRESHOLD = 15
+IMPACT_TIERS = {"critical": 5, "high": 4, "medium": 3, "low": 2}
+RESOLVED_STATUSES = {"validated", "invalidated", "superseded"}
+
+
+def _coerce_impact(item: dict[str, Any]) -> int | None:
+    impact = item.get("impact")
+    if isinstance(impact, int) and 1 <= impact <= 5:
+        return impact
+    tier = str(item.get("impact_assessment", "")).strip().lower()
+    return IMPACT_TIERS.get(tier)
+
+
+def _coerce_confidence(item: dict[str, Any]) -> int | None:
+    confidence = item.get("confidence")
+    if isinstance(confidence, int) and 1 <= confidence <= 5:
+        return confidence
+    rating = item.get("confidence_rating")
+    if isinstance(rating, (int, float)) and 0.0 <= float(rating) <= 1.0:
+        return max(1, min(5, round(float(rating) * 5)))
+    return None
 
 
 def evaluate_discovery_pack(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
-    """Compute risk scores (impact * (6 - confidence)) and verify gate readiness."""
+    """Compute risk scores (impact * (6 - confidence)) and verify gate readiness.
+
+    Accepts either the discovery scoring shape (impact/confidence 1-5) or the
+    canonical assumptions-ledger shape (impact_assessment/confidence_rating).
+    """
     errors: list[str] = []
+    warnings: list[str] = []
     scored: list[dict[str, Any]] = []
 
     kill_criteria = payload.get("kill_criteria") or []
-    if not isinstance(kill_criteria, list) or len(kill_criteria) == 0:
-        errors.append("Missing pre-committed kill_criteria list (KILL-EARLY LOCK violation)")
+    kill_reference = str(payload.get("kill_criteria_reference", "")).strip()
+    if (not isinstance(kill_criteria, list) or len(kill_criteria) == 0) and not kill_reference:
+        errors.append("Missing pre-committed kill criteria (provide kill_criteria or kill_criteria_reference) [KILL-EARLY LOCK violation]")
 
     assumptions = payload.get("assumptions")
     if not isinstance(assumptions, list) or len(assumptions) == 0:
         errors.append("Assumptions list is missing or empty")
-        return False, {"passed": False, "errors": errors, "scored": scored}
+        return False, {"passed": False, "errors": errors, "warnings": warnings, "scored": scored}
 
     for idx, item in enumerate(assumptions):
-        aid = item.get("id") or f"ASM-{idx + 1:02d}"
-        impact = item.get("impact")
-        confidence = item.get("confidence")
-        status = str(item.get("status", "pending")).lower()
-        experiment = str(item.get("validation_experiment", "")).strip()
-
-        if not isinstance(impact, int) or not (1 <= impact <= 5):
-            errors.append(f"{aid}: impact must be integer 1..5 (got {impact!r})")
+        if not isinstance(item, dict):
+            errors.append(f"ASM-{idx + 1:02d}: assumption entry must be an object (got {type(item).__name__})")
             continue
-        if not isinstance(confidence, int) or not (1 <= confidence <= 5):
-            errors.append(f"{aid}: confidence must be integer 1..5 (got {confidence!r})")
+        aid = item.get("id") or item.get("assumption_id") or f"ASM-{idx + 1:02d}"
+        impact = _coerce_impact(item)
+        confidence = _coerce_confidence(item)
+        status = str(item.get("status", "pending")).lower()
+        experiment = str(
+            item.get("validation_experiment") or item.get("unblocking_verification_path") or ""
+        ).strip()
+
+        if impact is None:
+            errors.append(
+                f"{aid}: provide integer impact 1..5 or impact_assessment critical|high|medium|low"
+            )
+            continue
+        if confidence is None:
+            errors.append(
+                f"{aid}: provide integer confidence 1..5 or confidence_rating 0.0..1.0"
+            )
             continue
 
         risk_score = impact * (6 - confidence)
+        resolved = status in RESOLVED_STATUSES
         scored.append(
             {
                 "id": aid,
                 "risk_score": risk_score,
                 "status": status,
-                "blocking": risk_score >= HIGH_RISK_THRESHOLD and status != "validated",
+                "blocking": risk_score >= HIGH_RISK_THRESHOLD and not resolved,
             }
         )
+        if status not in RESOLVED_STATUSES and status not in {"pending", "untested"}:
+            warnings.append(f"{aid}: unrecognized status '{status}' treated as unresolved")
 
-        if risk_score >= HIGH_RISK_THRESHOLD and status != "validated":
+        if risk_score >= HIGH_RISK_THRESHOLD and not resolved:
             if status in {"pending", "untested"} and not experiment:
                 errors.append(
-                    f"{aid}: risk_score={risk_score} (>= {HIGH_RISK_THRESHOLD}) has no validation_experiment"
+                    f"{aid}: risk_score={risk_score} (>= {HIGH_RISK_THRESHOLD}) has no validation experiment"
                 )
             else:
                 errors.append(
@@ -63,11 +101,12 @@ def evaluate_discovery_pack(payload: dict[str, Any]) -> tuple[bool, dict[str, An
     passed = len(errors) == 0
     return passed, {
         "passed": passed,
-        "initiative": payload.get("initiative", "unknown"),
+        "initiative": payload.get("initiative") or payload.get("project_or_ticket_ref", "unknown"),
         "total_assumptions": len(assumptions),
         "blocking_count": sum(1 for s in scored if s["blocking"]),
         "scored": scored,
         "errors": errors,
+        "warnings": warnings,
     }
 
 
@@ -107,7 +146,33 @@ def run_self_test() -> int:
     bad, report_bad = evaluate_discovery_pack(blocked_pack)
     assert not bad and report_bad["blocking_count"] == 1, f"Expected fail-closed, got {report_bad}"
     assert len(report_bad["errors"]) >= 2
-    print("score_assumptions.py --self-test PASSED (validated pass & fail-closed gate)")
+
+    canonical_ledger = {
+        "contract_type": "assumptions-ledger",
+        "ledger_id": "ASM-2026-12-20-checkout",
+        "project_or_ticket_ref": "FT-2026-12-20-checkout",
+        "kill_criteria_reference": "solution-brief://checkout#decision-criteria",
+        "assumptions": [
+            {
+                "assumption_id": "ASM-001",
+                "statement": "Guests prefer one-click checkout",
+                "category": "user_experience",
+                "confidence_rating": 0.8,
+                "impact_assessment": "high",
+                "unblocking_verification_path": "Prototype test with 8 users",
+                "status": "validated",
+            }
+        ],
+    }
+    ok_ledger, report_ledger = evaluate_discovery_pack(canonical_ledger)
+    assert ok_ledger and report_ledger["scored"][0]["risk_score"] == 8, f"Expected canonical ledger pass, got {report_ledger}"
+
+    malformed_pack = {"kill_criteria": ["abort"], "assumptions": ["not-an-object"]}
+    not_ok, report_malformed = evaluate_discovery_pack(malformed_pack)
+    assert not not_ok and "must be an object" in report_malformed["errors"][0], (
+        f"Expected graceful malformed-entry rejection, got {report_malformed}"
+    )
+    print("score_assumptions.py --self-test PASSED (canonical + discovery shapes, fail-closed, malformed input)")
     return 0
 
 

@@ -570,23 +570,18 @@ class TestGovernanceAndContractDefects(unittest.TestCase):
     Stress-tests JSON Schema contract constraints and tooling claims.
     """
 
-    def test_01_content_handoff_role_enum_discrepancy(self):
-        """
-        EMPIRICAL FINDING: content-handoff.json restricts recommended_next_roles
-        to an enum that excludes 'content-manager' (only allows 'editor').
-        """
+    def test_01_content_handoff_routes_to_editorial_approver_and_publisher(self):
+        """Content handoffs name Content Manager as editorial approver and keep release separate."""
         schema_path = PROJECT_ROOT / "core" / "contracts" / "schemas" / "content-handoff.json"
         with open(schema_path, "r", encoding="utf-8") as f:
             schema = json.load(f)
 
         roles_enum = schema["properties"]["recommended_next_roles"]["items"].get("enum", [])
-        self.assertIn("technical-writer", roles_enum)
-        self.assertIn("seo-analyst", roles_enum)
-        # Empirical proof of defect: content-manager is missing from schema enum
-        self.assertNotIn("content-manager", roles_enum,
-                         "Proves defect: content-manager is omitted from content-handoff schema enum")
-        self.assertIn("editor", roles_enum,
-                       "Legacy role 'editor' is present instead of 'content-manager'")
+        self.assertIn("content-manager", roles_enum)
+        self.assertIn("publisher", roles_enum)
+        self.assertNotIn("editor", roles_enum)
+        self.assertEqual(schema["properties"]["editorial_decision"]["properties"]["approver_role"]["const"], "content-manager")
+        self.assertNotIn("content-manager", schema["properties"]["publication_record"]["properties"]["publisher_role"]["enum"])
 
     def test_02_seo_audit_schema_defect_investigation(self):
         """
@@ -652,24 +647,18 @@ class TestDeepResearchProtocolAndDualAuditBoundaries(unittest.TestCase):
         cls.wf_pack_text = (AUTHORITY_PACK_DIR / "workflows" / "article-creation-and-upgrade-lifecycle.md").read_text(encoding="utf-8")
         cls.wf_overlay_text = (HUGO_OVERLAY_DIR / "workflows" / "article-creation-and-upgrade-lifecycle.md").read_text(encoding="utf-8")
 
-    def test_manifest_and_workflow_cluster_breakdown_integrity(self):
-        proto = self.manifest.get("deep_research_protocol", {})
-        self.assertEqual(proto.get("rounds"), 100)
-        self.assertEqual(proto.get("clusters"), 5)
-        self.assertEqual(proto.get("rounds_per_cluster"), 20)
-        self.assertTrue(proto.get("mandatory_before_action"))
-        breakdown = proto.get("cluster_breakdown", {})
-        self.assertEqual(len(breakdown), 5)
+    def test_research_depth_is_configurable_and_reviews_are_separated(self):
+        protocol = self.manifest.get("deep_research_protocol", {})
+        self.assertFalse(protocol.get("mandatory_before_action"))
+        self.assertIn("risk-appropriate research", self.wf_pack_text.lower())
+        self.assertIn("release_ready", self.wf_pack_text)
+        self.assertIn("authorized publisher", self.wf_pack_text.lower())
 
-        for wf_text in [self.wf_pack_text, self.wf_overlay_text]:
-            for idx in range(1, 6):
-                self.assertIn(f"Cluster {idx}", wf_text)
-
-    def test_explicit_negative_boundaries_and_dual_signoff(self):
-        self.assertIn("Negative Boundary**: `@content-manager` does NOT", self.wf_pack_text)
-        self.assertIn("Negative Boundary**: `@technical-writer` does NOT", self.wf_pack_text)
-        self.assertIn("Negative Boundary**: `@seo-analyst` does NOT", self.wf_pack_text)
-        self.assertIn("`@content-writer` Does NOT", self.wf_pack_text)
+    def test_explicit_role_boundaries_and_release_separation(self):
+        self.assertIn("Content Manager independently records the editorial decision", self.wf_pack_text)
+        self.assertIn("Neither decision authorizes production release", self.wf_pack_text)
+        self.assertIn("neither decision authorizes production release", self.wf_pack_text.lower())
+        self.assertIn("Only an authorized publisher/user may confirm and execute production release", self.wf_pack_text)
 
     def test_seo_audit_report_bundled_example_validates(self):
         schema_path = PROJECT_ROOT / "core" / "contracts" / "schemas" / "seo-audit-report.json"

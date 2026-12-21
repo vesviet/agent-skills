@@ -38,8 +38,8 @@ Before drafting, identify what unique value this article will provide:
 After drafting, run the mandatory quality gate:
 - **BLUF Verification**: confirm every H2 opens with a direct, quotable answer ≤60 words
 - **Anti-AI Clichés Scan**: verify 0 occurrences of banned buzzwords ("delve", "tapestry", "unlock", "game-changer") against `references/anti-ai-style-guide.md`
-- **Burstiness & Rhythm Check**: enforce 20/60/20 sentence length distribution (<12 words: ~20%, 12–25 words: ~60%, >25 words: ~20%)
-- **Active Voice Benchmark**: verify ≥85% active voice with explicit subject agency
+- **Cadence Review**: check sentence rhythm where useful (20/60/20 distribution is a diagnostic, not a quota)
+- **Active Voice Review**: prefer explicit agency; report a percentage only with a reproducible sampling method
 - **Scanability**: paragraphs 2–4 lines, list-worthy items converted to bullets/tables with bolded lead-ins
 - **FAQ Block**: validate against Schema.org FAQPage requirements when present
 
@@ -47,7 +47,7 @@ After drafting, run the mandatory quality gate:
 
 Emit content-handoff.json with:
 - path, word_count, passes, unverified claims
-- `ai_semantic_flaw_score`: flaw score (≤15 to pass), cliché count (0), active voice percentage (≥85%)
+- `ai_semantic_flaw_score`: optional diagnostics (method/scope recorded); not an automatic pass/fail gate
 - `information_gain`: unique value added, type, and competitor SERP overlap analysis
 - `answer_first_implemented`: true/false (BLUF verified across all H2s)
 - `geo_aeo_fields_applied`: [answer-first, fan-out, answer_format, fact_density, comparison_tables]

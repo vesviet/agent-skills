@@ -1,6 +1,6 @@
 ---
 name: article-creation-and-upgrade-lifecycle
-description: Standard operating lifecycle for creating new technical articles or upgrading existing posts across the authority-blog and learn twin Hugo sites, enforcing 100-round deep research and the 4-role swarm pipeline.
+description: Lifecycle for drafting, reviewing and handing off technical articles across the authority-blog and learn Hugo sites, with risk-appropriate research and separate authorized release.
 version: 5.0.0
 roles:
   - content-writer
@@ -12,7 +12,7 @@ roles:
 
 # Article Creation & Upgrade Lifecycle Workflow (`authority-blog` + `learn`)
 
-Use this workflow whenever a new technical article is drafted or an existing article is upgraded across the **Authority Blog** (`authority-blog.example.com`) and **Learn** (`learn.authority-blog.example.com`) twin Hugo sites. It mandates a strict 100-round deep research protocol prior to drafting, orchestrates a specialized 4-role swarm delivery pipeline (`@content-writer`, `@content-manager`, `@technical-writer`, `@seo-analyst`, signed off by `@reviewer`), enforces non-overlapping audit boundaries, and validates all transitions via structured Agent-to-Agent (A2A) contracts.
+Use this workflow when creating or upgrading technical articles across the **Authority Blog** and **Learn** Hugo sites. It selects research and validation depth from the brief, artifact type and claim risk, assigns independent editorial/technical/SEO reviews where relevant, records handoffs with structured contracts, and reserves production release for an authorized publisher/user.
 
 ---
 
@@ -62,218 +62,72 @@ Before initiating this workflow, the following prerequisites must be verified:
 
 ---
 
-## 3. The 5-Phase Production Pipeline
+## 3. Evidence-Based Production, Review & Release Lifecycle
 
-Publishing new technical articles or upgrading existing posts follows a strict 5-phase sequential delivery pipeline:
+The lifecycle adapts research depth and validation to the brief, artifact type and claim risk. Applicable technical checks remain required where code, configuration, calculations or diagrams are included; editorial approval, technical review, and production release are recorded as separate decisions.
 
 ```mermaid
 flowchart TD
-    subgraph P1["Phase 1: Deep Research (100 Rounds)"]
-        A1["@seo-analyst + Researchers"] --> A2["5 Technical Clusters x 20 Rounds"]
-        A2 --> A3["Emit: research-report.json + Dossier"]
-    end
-
-    subgraph P2["Phase 2: Masterclass Drafting"]
-        B1["@content-writer"] --> B2["Implement 7 Technical Content Gates"]
-        B2 --> B3["Length >= 2,500w | Active >= 85% | Burstiness 20/60/20"]
-        B3 --> B4["Emit: content-handoff.json"]
-    end
-
-    subgraph P3["Phase 3: Dual Parallel Audit"]
-        C1["content-handoff.json"] --> C2["Stream A: Editorial Audit (@content-manager)<br/>- Brand Voice & Hierarchy<br/>- Information Gain >= 75<br/>- E-E-A-T Authenticity<br/>- Twin Non-Duplication"]
-        C1 --> C3["Stream B: Technical Audit (@technical-writer)<br/>- Code Compilability & Version Pins<br/>- K8s / Cloudflare Config Schemas<br/>- Benchmark Testbed Conditions<br/>- Mermaid AST Validity"]
-        C2 --> C4["Dual Sign-off Gate"]
-        C3 --> C4
-    end
-
-    subgraph P4["Phase 4: SEO Authority & Link Topology"]
-        D1["@seo-analyst"] --> D2["Answer-First BLUF <= 60w"]
-        D2 --> D3["One-Way Flow (Zero learn links on authority-blog)"]
-        D3 --> D4["10 Anchor Hub Connectivity (>=3 links, 0 orphans)"]
-        D4 --> D5["Connected Schema.org @graph JSON-LD"]
-        D5 --> D6["Emit: seo-audit-report.json"]
-    end
-
-    subgraph P5["Phase 5: Reviewer Sign-off & Index Sync"]
-        E1["@reviewer"] --> E2["Final 7-Gate Score Clearance"]
-        E2 --> E3["Refresh CONTENT_INDEX.md (authority-blog + learn)"]
-        E3 --> E4["validate-all.py (17 Validators Exit 0)"]
-        E4 --> E5["Human Approval Gate (META-RULE)"]
-    end
-
-    P1 --> P2
-    P2 --> P3
-    P3 --> P4
-    P4 --> P5
+    P1[Brief and risk-appropriate research] --> P2[Draft and content handoff]
+    P2 --> P3[Applicable technical and editorial reviews]
+    P3 --> P4[SEO audit and site checks when applicable]
+    P4 --> P5[Editorial decision and release-ready handoff]
+    P5 --> P6[Explicit user confirmation for target and artifact]
+    P6 --> P7[Authorized publisher executes and records result]
 ```
 
----
-
-### Phase 1: Deep Research (100 Rounds)
-
-- **Owners**: `@seo-analyst` and specialized research agents.
-- **Skills Activated**: `conduct-research`, `optimize-seo`.
-- **Input**: Topic brief, target keywords, primary hypothesis, and target site assignment.
-- **Protocol**: Execute 100 distinct research rounds structured into 5 technical clusters (20 rounds each):
-  - **Cluster 1 (Rounds 01–20): Architecture Roots, Whitepapers & Context**: Original system designs, RFCs, foundational whitepapers, academic specifications, and historical evolution.
-  - **Cluster 2 (Rounds 21–40): Core Algorithms, Distributed Models & Math**: Consensus algorithms (Raft, Paxos), formal state machines, time complexity, and distributed concurrency models.
-  - **Cluster 3 (Rounds 41–60): Quantitative Benchmarks, Hardware Conditions & Latency P95/P99**: Empirical performance metrics, memory allocations (`allocs/op`), P50/P95/P99 latency profiles, throughput under load, and precise testbed hardware specifications.
-  - **Cluster 4 (Rounds 61–80): Production Outages, Edge Cases & Failure Mode Retrospectives**: Real-world incident post-mortems, cascading failures, split-brain scenarios, thundering herds, and operational recovery paths.
-  - **Cluster 5 (Rounds 81–100): Trade-off Matrices, Alternatives Rejected & SOTA 2026–2027 Standards**: Multi-dimensional decision matrices, competing architectures rejected with concrete rationale, and modern ecosystem patterns (Go 1.26, eBPF, WebMCP, Cloudflare Workers).
-- **Protocol Constraints**:
-  - **Tier 1 Primary Sourcing**: $\ge 70\%$ of citations must originate from primary sources (official RFCs, system architecture whitepapers, official GitHub repository releases, or author-conducted benchmark logs).
-  - **AI Source Lock**: Generative AI tools may formulate search queries only. AI-generated summaries must **NEVER** be cited as primary sources or evidentiary support.
-  - **Evidence Dossier Persistence**: Save findings to `reports/research/<slug>-dossier.json` and mirror in markdown at `reports/research/<slug>-research-notes.md`.
-- **Handoff Contract Emitted**: `core/contracts/schemas/research-report.json`.
-- **Quality Gate**: **DEPTH LOCK** — exactly 100 rounds recorded, `sources_analyzed >= 25`, `grounding_completeness_pct == 100`.
 
 ---
 
-### Phase 2: Masterclass Drafting
+### Phase 1: Research As Needed
+
+- **Owners**: `@seo-analyst` and Researcher when the brief, novelty or claim risk warrants it.
+- **Skills Activated**: `conduct-research`, `optimize-seo` as applicable.
+- **Input**: Topic brief, target audience, primary questions, and target site.
+- **Protocol**: Select research scope and sources proportionate to material claims. Record source references, dates, uncertainty and research limitations; do not manufacture rounds, source quotas or firsthand evidence.
+- **Handoff**: Emit `research-report.json` when structured research is commissioned.
+
+---
+
+### Phase 2: Drafting
 
 - **Owner**: `@content-writer`.
-- **Skills Activated**: `write-hugo-twin-content`, `write-article`.
-- **Input**: Validated `research-report.json` and research dossier from Phase 1.
-- **Protocol**: Draft the article from the evidence dossier, rigorously satisfying all **7 Technical Content Gates** (`rules/technical-article-2027.md`):
-  - **Gate 1: Answer-First Summary & Section BLUFs**:
-    - Post opens immediately with `> **Answer-first:**` ($\le 60$ words) stating the architectural pattern, key constraint, and quantified outcome.
-    - Every H2 section opens with its own Bottom Line Up Front (BLUF $\le 60$ words) for atomic RAG chunking; no slow-burn narrative intros.
-  - **Gate 2: Production-Grade Version-Pinned Code**:
-    - Zero pseudo-code. All code snippets must be complete, runnable, and version-pinned (e.g., Go 1.26, Kubebuilder v4, Dapr 1.15).
-    - Conceptually compilable: includes package declarations, explicit imports, error handling, and `context.Context` propagation.
-    - Configuration artifacts (Kubernetes manifests, Cloudflare `wrangler.toml`, Dockerfiles) must be deployable specifications.
-  - **Gate 3: Quantitative Depth**:
-    - Minimum 3 verifiable data points per 500 words with primary source citations.
-    - Comparison tables must feature numeric criteria (P50/P95/P99 latency, TPS, allocs/op, $/request) rather than superficial feature checkboxes.
-    - All benchmarks must state experimental conditions (CPU, RAM, OS, dataset size, runtime flags).
-  - **Gate 4: Architecture Visualization**:
-    - Valid Mermaid diagram syntax (`flowchart TD`, `sequenceDiagram`, `C4Context`).
-    - Standalone readability: explicit component names and descriptive edge labels (no generic "Service A $\rightarrow$ Service B").
-    - Hugo frontmatter must specify `mermaid: true`.
-  - **Gate 5: Production Reality & Failure Analysis**:
-    - Must incorporate at least one standardized Production Failure story using the official template:
-      ```markdown
-      > 🔥 **[Production Failure]: <Incident Title>**
-      > **Symptom:** <What failed in production>
-      > **Root Cause:** <Underlying technical defect or bottleneck>
-      > 📊 **Impact:** <Quantitative downtime, data loss, or latency degradation>
-      > 📈 **Resolution:** <Engineered fix and architectural mitigation>
-      > *(Source: <Primary post-mortem citation or telemetry log>)*
-      ```
-  - **Gate 6: Trade-off Framing 2027**:
-    - Every architectural recommendation must explicitly articulate competing options and why specific alternatives were rejected.
-    - Multi-option comparisons must include structured trade-off matrices.
-  - **Gate 7: Verifiable Claims & Anti-Hallucination**:
-    - Every technical claim must trace to a verified citation in the research dossier.
-    - Uncited figures must be explicitly labeled as the author's own measurements with conditions documented.
-- **Word Count Targets**:
-  - Flagship Masterclasses (`authority-blog`): $\ge 2,500$ words ($> 20\text{ KB}$).
-  - Deep Research Notes (`learn`): $\ge 1,400$ words.
-- **Style & Anti-AI Formatting Standards**:
-  - **Voice**: Active voice $\ge 85\%$.
-  - **Burstiness**: Sentence rhythm standard deviation $\ge 6.0$ with 20/60/20 distribution (20% short $<10$w, 60% medium 10–25w, 20% complex $>25$w).
-  - **Cliché Elimination**: 0 banned AI filler words ("delve", "tapestry", "revolutionize", "crucial", "leverage", "furthermore").
-- **Handoff Contract Emitted**: `core/contracts/schemas/content-handoff.json` (`status: "draft_ready"`).
-- **Quality Gate**: Self-check passed; `ai_semantic_flaw_score.flaw_score <= 15`, `active_voice_percentage >= 85`.
+- **Skills Activated**: site authoring skill and `write-article` as applicable.
+- **Input**: Brief, authorized source material and research synthesis where supplied.
+- **Protocol**: Follow the active Hugo/site schema. Include code, configuration, benchmarks, diagrams, answer-first structure, word counts and comparison tables only when relevant to the artifact or requested by the brief. Technical claims must be traceable to suitable sources; code/config artifacts require applicable validation.
+- **Style**: Apply canonical style guidance contextually. Numeric cadence, active-voice and lexical checks are diagnostics, not authorship or release tests.
+- **Handoff**: Emit `content-handoff.json` with accurate draft status, claims/sources and applicable evidence.
 
 ---
 
-### Phase 3: Dual Parallel Audit (Editorial & Technical)
+### Phase 3: Applicable Technical & Editorial Review
 
-Phase 3 executes a dual parallel audit separating editorial strategy from engineering verification. Both streams must approve the draft before progression to Phase 4.
-
-```
-                     ┌────────────────────────────────────────┐
-                     │   Phase 2: content-handoff.json Draft  │
-                     └───────────────────┬────────────────────┘
-                                         │
-                    ┌────────────────────┴────────────────────┐
-                    ▼                                         ▼
-┌──────────────────────────────────────┐   ┌──────────────────────────────────────┐
-│  Stream A: Editorial & Brand Audit   │   │  Stream B: Technical & Code Audit    │
-│  Owner: @content-manager             │   │  Owner: @technical-writer            │
-├──────────────────────────────────────┤   ├──────────────────────────────────────┤
-│ • Brand voice & tone integrity       │   │ • Runnable code execution validity   │
-│ • TOC & heading hierarchy (H1-H2-H3) │   │ • Exact dependency version pins      │
-│ • Top 10 SERP Information Gain >= 75 │   │ • K8s/Cloudflare manifest schemas    │
-│ • Twin differentiation vs learn      │   │ • Benchmark testbed condition audit  │
-│ • E-E-A-T & SME author authenticity  │   │ • Mermaid AST & syntax compilation   │
-└──────────────────┬───────────────────┘   └──────────────────┬───────────────────┘
-                    │                                         │
-                    └────────────────────┬────────────────────┘
-                                         ▼
-                     ┌────────────────────────────────────────┐
-                     │          Dual Sign-off Gate            │
-                     │  (Gate 2, 6, 7 failures are BLOCKING)  │
-                     └────────────────────────────────────────┘
-```
-
-#### Stream A: Editorial & Brand Audit (`@content-manager`)
-- **Skill Activated**: `audit-content`.
-- **Responsibilities**:
-  1. **Structure & Voice**: Review tone consistency, narrative flow, logical progression, and strict heading hierarchy (H1 $\rightarrow$ H2 $\rightarrow$ H3).
-  2. **Top 10 SERP Information Gain**: Compare draft against existing top 10 search results. Calculate the Non-Commodity Information Gain Score (must be $\ge 75/100$). Reject generic skyscraper paraphrasing.
-  3. **Twin Differentiation**: When auditing an English flagship on `authority-blog`, verify that it provides tangible incremental value (international case studies, deeper failure modes, unique benchmarks) beyond the Vietnamese twin on `learn`.
-  4. **E-E-A-T & SME Proof**: Verify author entity signals, practitioner experience claims, and citation provenance.
-- **Negative Boundary**: `@content-manager` does NOT validate code syntax, test compilation, or audit Kubernetes/Cloudflare configuration files.
-
-#### Stream B: Technical & Code Audit (`@technical-writer`)
-- **Skills Activated**: `write-documentation`, `review-service`, `review-code`.
-- **Responsibilities**:
-  1. **Code Execution Validity**: Verify syntax, correct imports, context cancellation (`ctx.Done()`), error handling, and graceful termination across all code blocks.
-  2. **Version Pinning Conformance**: Verify explicit dependency version pins (Go 1.26, Kubebuilder v4, Dapr 1.15, Cloudflare Workers runtime). Reject unpinned generic references.
-  3. **Configuration Schema Validation**: Audit Kubernetes manifests, Dockerfile multi-stage builds, and Cloudflare `wrangler.toml` fragments against official schemas.
-  4. **Benchmark Testbed Verification**: Verify that all quantitative claims specify CPU architecture, RAM, OS kernel, dataset scale, and latency percentiles (P50/P95/P99).
-  5. **Mermaid AST Validation**: Verify diagram syntax compiles to a clean Abstract Syntax Tree (AST) without rendering errors, using concrete component identifiers.
-- **Negative Boundary**: `@technical-writer` does NOT audit brand voice, SERP competitive differentiation, or search intent alignment.
-
-- **Dual Sign-off Gate**: Both `@content-manager` and `@technical-writer` must approve the draft in `content-handoff.json`. Any failure in Gate 2 (code validity), Gate 6 (trade-offs), or Gate 7 (verifiable claims) is a **Blocking finding** that immediately returns the draft to Phase 2.
+For content containing code, configuration, calculations or diagrams, a Technical Writer reviews the relevant artifacts and records scope, findings and evidence. Content Manager independently records the editorial decision against the brief, source/claim inventory, rights and applicable review results. Neither decision authorizes production release.
 
 ---
 
-### Phase 4: SEO Authority & Link Topology Audit
+
+### Phase 4: SEO & Site Audit (when applicable)
 
 - **Owner**: `@seo-analyst`.
-- **Skills Activated**: `audit-technical-article`, `optimize-seo`.
-- **Input**: Approved draft and dual sign-off from Phase 3.
-- **Protocol**:
-  1. **Answer-First BLUF Compliance**: Audit opening summary block to guarantee it is strictly $\le 60$ words, begins with `> **Answer-first:**`, and delivers direct architectural takeaway and metric proof. Verify per-H2 BLUFs.
-  2. **One-Way Authority Rule Enforcement**:
-     - Verify Vietnamese post on `learn` correctly includes the up-link badge to `authority-blog.example.com`.
-     - **Verify ZERO `learn.authority-blog.example.com` links on `authority-blog`**. Any cross-link from `authority-blog` back to `learn` is a critical gate failure requiring immediate removal.
-  3. **Canonical Independence**: Verify each site declares `canonicalURL` on its own domain; zero cross-host canonicalization.
-  4. **10 Anchor Pillar Hub Connectivity**:
-     - Confirm article contains $\ge 3$ contextual internal links.
-     - Confirm at least one link anchors upward to one of the 10 Anchor Pillar Hubs.
-     - Confirm **zero orphan pages** are introduced.
-  5. **Connected Schema.org `@graph` JSON-LD**:
-     - Verify structured microdata connecting `TechArticle`, `Person` (author entity), `FAQPage` (mirroring on-page FAQ), and `BreadcrumbList`.
-  6. **GEO/AEO Extractability Audit**:
-     - Verify GEO Extractability Index score is $\ge 80/100$.
-     - Verify content formatting supports clean retrieval by AI crawlers (ChatGPT, Perplexity, Claude, Google SGE).
-- **Negative Boundary**: `@seo-analyst` does NOT rewrite code snippets or alter brand voice.
-- **Handoff Contract Emitted**: `core/contracts/schemas/seo-audit-report.json` and `core/contracts/schemas/seo-metadata.json`.
-- **Quality Gate**: **SEO AUTHORITY CLEARANCE** — 0 critical issues, 0 reverse links, GEO score $\ge 80$, topical authority pillar link verified.
+- **Skills Activated**: `audit-technical-article`, `optimize-seo` as required.
+- **Input**: Draft and applicable technical review findings from Phase 3.
+- **Protocol**: Check requested answer-first/metadata/structured-data requirements; verify canonical and link topology against the active site's rules; review crawler/AI retrieval settings only when in scope. Record evidence, scope and exceptions. Validate generated code/schema artifacts using current authoritative specs.
+- **Review Output**: Record actual SEO findings and report reference. SEO review does not confer editorial approval or production release authority.
 
 ---
 
-### Phase 5: Reviewer Sign-off & Index Synchronization
+### Phase 5: Applicable Review, Index Synchronization & Release Handoff
 
-- **Owner**: `@reviewer`.
-- **Skills Activated**: `review-code`, `audit-content`.
-- **Input**: Final draft, approved `content-handoff.json`, and cleared `seo-audit-report.json`.
+- **Owner**: `@reviewer` for assigned review scope; authorized publisher/user for production release.
+- **Input**: Draft, editorial decision, applicable technical/SEO review findings and validated handoff.
 - **Protocol**:
-  1. **7-Gate Final Scoring**: Execute complete verification pass confirming all 7 Technical Content Gates are satisfied with 0 blocking defects.
-  2. **Corpus Index Synchronization**:
-     - Update `learn/plan/CONTENT_INDEX.md` with new/upgraded Vietnamese post counts, word counts, and compliance state.
-     - Update `authority-blog/reports/CONTENT_INDEX.md` with new/upgraded English flagship counts, word counts, and compliance state.
-  3. **Repository Validation Suite**:
-     - Execute `python core/scripts/validate-all.py` from repository root.
-     - All 17 validators must pass cleanly with exit code 0.
-  4. **Human Oversight Gate**:
-     - Stage completed changes for human review.
-     - Strictly enforce the META-RULE from `core/rules/code.md`: no automated git commits or remote pushes without explicit user confirmation.
-- **Quality Gate**: **FINAL REPOSITORY INTEGRITY** — 17/17 validators pass with 0 errors; corpus indexes synchronized.
+  1. Record review findings, disposition, identity reference, date and evidence for the assigned scope; unresolved material risks return to the owning role or qualified reviewer.
+  2. Synchronize the relevant content indexes with accurate lifecycle status and review evidence.
+  3. Run repository validation checks required by the site/repository workflow and record actual results; don't assert a fixed validator count.
+  4. Content Manager records editorial approval or revision in `content-handoff.json`. Only an authorized publisher/user may confirm and execute production release for the exact artifact and target under repository policy.
+- **Release State**: `release_ready` means applicable reviews are complete; user confirmation and publisher execution are separate subsequent steps.
+
 
 ---
 
@@ -283,21 +137,21 @@ To prevent role conflict, duplicated effort, or ambiguous accountability during 
 
 | Dimension / Quality Gate | Phase 2: Drafting (`@content-writer`) | Phase 3: Editorial Audit (`@content-manager`) | Phase 3: Technical Audit (`@technical-writer`) | Phase 4: SEO & Topology Audit (`@seo-analyst`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Research Sourcing** | Synthesizes provided dossier into draft narrative | Verifies SME quote provenance & digital footprint | Validates benchmark testbed hardware conditions | Co-executes Phase 1 100-round research protocol |
-| **Tone & Brand Voice** | **Drafts**: Active voice $\ge 85\%$, burstiness 20/60/20, zero clichés | **Audits**: Brand voice consistency, no marketing fluff | *No audit responsibility* | *No audit responsibility* |
-| **Information Gain** | Implements unique architectural POV & telemetry | **Audits**: Non-Commodity Score $\ge 75$ vs Top 10 SERP | *No audit responsibility* | Analyzes SERP consensus gap in brief |
-| **Twin Relationship** | Drafts VI notes or EN flagship | **Audits**: Verifies EN flagship adds value beyond translation | *No audit responsibility* | **Audits**: Zero reverse links & canonical independence |
-| **Code & Configs** | Implements version-pinned, runnable snippets | *No audit responsibility* | **Audits**: Syntax, imports, context, K8s manifests, Dockerfiles | *No audit responsibility* |
-| **Benchmarks & Math** | Injects $\ge 3$ data points / 500 words | Verifies business relevance & logic | **Audits**: Verifies hardware, dataset, latency P95/P99 | Audits quantitative table formatting |
-| **Mermaid Diagrams** | Creates diagrams (`mermaid: true`) | Checks conceptual narrative clarity | **Audits**: Validates syntax, AST compliance, real labels | Verifies frontmatter `mermaid: true` |
-| **Answer-First BLUF** | Writes `> **Answer-first:**` block | Checks answer clarity & substance | *No audit responsibility* | **Audits**: Word count $\le 60$w, entity salience, RAG chunking |
-| **Link Topology** | Injects $\ge 3$ internal links from brief | Checks learning path relevance | *No audit responsibility* | **Audits**: Anchor Pillar Hub link, zero reverse links, 0 orphans |
-| **Schema.org Microdata**| Formats FAQ block (`## FAQ`) | *No audit responsibility* | Validates tool schema definitions | **Audits**: Validates connected `@graph` JSON-LD |
-| **Index Synchronization**| *No responsibility* | Tracks editorial calendar status | *No responsibility* | Verifies crawler zero-orphan count |
+| **Research Sourcing** | Synthesizes sources appropriate to the draft | Reviews authorized SME provenance | Checks benchmark method when present | Supports research/SEO brief when commissioned |
+| **Tone & Brand Voice** | Drafts to the brief; contextual style review | Reviews audience fit and voice | No audit responsibility | No audit responsibility |
+| **Information Gain** | Records assessment only when required | Reviews evidence/scope when required | No audit responsibility | Advises on search evidence when requested |
+| **Twin Relationship** | Adapts content for locale/site purpose | Reviews added value where twin strategy applies | No audit responsibility | Reviews canonical/link rules where applicable |
+| **Code & Configs** | Includes relevant, sourced examples | No audit responsibility | Reviews syntax, versions and schemas when present | No audit responsibility |
+| **Benchmarks & Math** | Uses cited data or documents original method | Reviews relevance and claim qualification | Reviews test conditions when quantitative claims are present | Reviews formatting when in SEO scope |
+| **Diagrams** | Creates diagrams when useful | Reviews narrative clarity | Validates syntax when diagram is in scope | Reviews presentation where requested |
+| **Answer-First** | Implements brief requirements | Reviews clarity and usefulness | No audit responsibility | Reviews requested answer format |
+| **Link Topology** | Adds links relevant to brief and site | Reviews reader journey | No audit responsibility | Reviews canonical/link policy |
+| **Structured Data** | Provides content data when required | No audit responsibility | Validates technical artifacts when assigned | Reviews required schema against current spec |
+| **Index Synchronization** | No responsibility | Tracks editorial status | No responsibility | Records SEO findings when assigned |
 
 ### Explicit Negative Boundaries
 
-- **`@content-writer` Does NOT**: Self-approve drafts, invent benchmark numbers without research backing, or skip the 100-round research dossier.
+- **`@content-writer` Does NOT**: Self-approve drafts, invent benchmark numbers, or claim unverified firsthand evidence.
 - **`@content-manager` Does NOT**: Inspect Go compiler errors, validate Kubernetes manifest syntax, or perform SEO crawler sweeps.
 - **`@technical-writer` Does NOT**: Rewrite narrative voice, evaluate search volume, or judge brand tone.
 - **`@seo-analyst` Does NOT**: Rewrite code implementations or modify editorial storytelling.
@@ -309,68 +163,37 @@ To prevent role conflict, duplicated effort, or ambiguous accountability during 
 All phase transitions are mediated by structured JSON contracts conforming to schemas in `core/contracts/schemas/`:
 
 ```
-Phase 1: Deep Research ──────► core/contracts/schemas/research-report.json
+Phase 1: Risk-Appropriate Research ─► research-report.json when commissioned
                                       │
                                       ▼
-Phase 2: Masterclass Drafting ──► core/contracts/schemas/content-handoff.json
+Phase 2: Drafting ───────────────────► content-handoff.json (draft/revision)
                                       │
                                       ▼
-Phase 3: Dual Audit ─────────► [Annotated content-handoff.json (status: approved)]
+Phase 3: Applicable Reviews ─────────► editorial/technical review records
                                       │
                                       ▼
-Phase 4: SEO Authority Audit ──► core/contracts/schemas/seo-audit-report.json
+Phase 4: SEO/Site Checks ────────────► seo-audit-report.json when required
                                       │
                                       ▼
-Phase 5: Sign-off & Refresh ──► Updated CONTENT_INDEX.md + validate-all.py
+Phase 5: Editorial Decision ─────────► release_ready / needs_revision
+                                      │
+                                      ▼
+User Confirmation + Publisher Run ──► published/scheduled/failed record
 ```
 
-### 5.1 Phase 1 Contract: `research-report.json`
+### 5.1 Research Handoff: `research-report.json`
 - **Schema**: `core/contracts/schemas/research-report.json`
-- **Discriminator**: `contract_type: "research-report"`
-- **Key Assertions**:
-  - `execution_metrics.depth_mode`: `"deep"`
-  - `execution_metrics.total_rounds`: `100` (exactly 100 rounds across 5 clusters)
-  - `execution_metrics.sources_analyzed`: $\ge 25$ primary sources
-  - `raw_data_references`: Tier 1 primary source URLs (RFCs, whitepapers, Git release notes)
-  - `information_gain.unique_insights`: Net-new angles absent in Top 10 SERP
-  - `information_gain.firsthand_evidence_available`: `true`
-  - `cove_log`: Chain-of-Verification log verifying factual statements
-  - `ai_source_discipline.grounding_completeness_pct`: `100` (zero AI citations)
+- Emit when structured research is commissioned; accurately describe actual scope, methods, sources and limitations.
 
-### 5.2 Phase 2 Contract: `content-handoff.json`
+### 5.2 Draft Handoff: `content-handoff.json`
 - **Schema**: `core/contracts/schemas/content-handoff.json`
-- **Discriminator**: `contract_type: "content-handoff"`
-- **Key Assertions**:
-  - `handoff_id`: `"YYYY-MM-DD-<slug>"`
-  - `site`: `"authority-blog"` or `"learn"`
-  - `content_path`: Repo-relative path to the Hugo post (e.g., `authority-blog/content/posts/<slug>.md`)
-  - `status`: `"draft_ready"`
-  - `word_count`: $\ge 2,500$ (masterclass) or $\ge 1,400$ (research notes)
-  - `information_gain.gate_passed`: `true`
-  - `geo_aeo_fields_applied.answer_first_implemented`: `true` ($\le 60$ words)
-  - `geo_aeo_fields_applied.fact_density_met`: `true` ($\ge 3$ data points per 500w)
-  - `ai_semantic_flaw_score.flaw_score`: $\le 15$
-  - `ai_semantic_flaw_score.active_voice_percentage`: $\ge 85$
-  - `ai_semantic_flaw_score.cliche_count`: `0`
-  - `internal_links_added`: Array of $\ge 3$ internal links
-  - `recommended_next_roles`: `["content-manager", "technical-writer"]`
+- Record the actual `draft_ready`/revision status, path/site, claims and source references, applicable style/research diagnostics, reviews requested and next roles. Do not invent evidence or imply approval.
 
-### 5.3 Phase 3 Endorsement: Annotated `content-handoff.json`
-- Both `@content-manager` and `@technical-writer` review and endorse the handoff artifact.
-- `status` updated to `"approved"`.
-- Dual approval signatures recorded in `editorial_passes` and verification notes.
-
-### 5.4 Phase 4 Contract: `seo-audit-report.json`
-- **Schema**: `core/contracts/schemas/seo-audit-report.json`
-- **Discriminator**: `contract_type: "seo-audit-report"`
-- **Key Assertions**:
-  - `audit_type`: `"pre_publish"`
-  - `traditional_seo.internal_links_audit.passes`: `true` ($\ge 3$ links present)
-  - `topical_authority_audit.pillar_page_link_present`: `true` (anchored to 1 of 10 hubs)
-  - `ai_extractability.answer_first_structure.status`: `"pass"` ($\le 60$w)
-  - `ai_extractability.overall_score`: $\ge 80$
-  - `schema_compliance_audit.types_validated`: `["TechArticle", "Person", "FAQPage", "BreadcrumbList"]`
-  - `handoff.status`: `"approved_to_publish"`
+### 5.3 Review And Release States
+- Content Manager records editorial decision as `editorial_approved` or `needs_revision` with identity, date, rationale and evidence.
+- `release_ready` means applicable review evidence is complete; it is not user confirmation.
+- Use `awaiting_user_confirmation` only after presenting the exact release target and artifact digest for confirmation.
+- Only `published`/`scheduled` after a separately authorized publisher/user confirms and executes; record target, identity, date, result and evidence.
 
 ---
 
@@ -379,22 +202,17 @@ Phase 5: Sign-off & Refresh ──► Updated CONTENT_INDEX.md + validate-all.py
 This lifecycle workflow serves as the core delivery engine, interconnecting with three specialized operational workflows in the `hugo-authority-team` pack:
 
 ### 6.1 `masterclass-batch-upgrade.md`
-- **Purpose**: Batch modernization of existing architecture posts (reference: Batches 1–5, 70 posts upgraded).
-- **Linkage**: Employs the 100-round deep research protocol partitioned across 5 clusters (20 rounds each), mapped 1:1 to groups of 4 target posts (20 posts per batch).
-- **Execution**: Emits an internal research batch report on `learn` (`deep-research-batch-N-100-rounds-report.md` with `draft: true`), then executes Phase 2 through Phase 5 of this lifecycle workflow for each of the 20 target posts.
+- **Purpose**: Refresh selected architecture posts based on evidence, audience value and capacity.
+- **Linkage**: Uses the batch workflow to select targets and research depth; its phases follow the applicable lifecycle above.
 
 ### 6.2 `series-sync-upgrade.md`
-- **Purpose**: Chapter-by-chapter synchronized twin upgrades for entire Hugo series (reference: `prompt-standard` with 251 series files).
-- **Linkage**: Unlike batch upgrades, executes the full 100-round research protocol **per chapter** (1 dossier per chapter).
-- **Execution**: Coordinates baseline series content indexes (`<series>-content-index.md`), chapter-by-chapter drafting on `learn`, English flagship authoring on `authority-blog`, documentation hygiene by `@technical-writer`, and campaign close with Hugo `--minify` AST validation.
+- **Purpose**: Synchronized updates for related Hugo series content.
+- **Linkage**: Applies the evidence-based lifecycle per chapter, with research depth proportionate to claims and audience.
+- **Execution**: Coordinates content indexes, language/site adaptations, technical hygiene and Hugo validation when applicable.
 
 ### 6.3 `content-audit-refresh.md`
-- **Purpose**: Quarterly technical debt remediation and link topology governance for `authority-blog`.
-- **Linkage**: Identifies and remediates underperforming content to feed into this lifecycle workflow:
-  - *Sprint 1 (Schema & GEO)*: Injects Answer-First blocks and repairs Schema.org metadata across the top 50 posts.
-  - *Sprint 2 (Technical Depth)*: Identifies posts under 1,400 words and triggers Phase 2 drafting upgrades.
-  - *Sprint 3 (Link Topology)*: Sweeps repo crawler to eliminate orphans and inject upward links to the 10 Anchor Pillar Hubs.
-  - *Sprint 4 (Consolidation)*: Consolidates thin content ($<1,000$w) and configures 301 Permanent Redirects under explicit user confirmation.
+- **Purpose**: Evidence-based content-health review and remediation planning for `authority-blog`.
+- **Linkage**: Selects audits, refreshes, link changes and consolidation proposals according to evidence, applicability and authorized review.
 
 ---
 
@@ -404,7 +222,7 @@ This lifecycle workflow serves as the core delivery engine, interconnecting with
 |---|---|---|---|---|
 | 1 | **Drafting without Research Dossier** | Phase 2 Pre-check | `@content-writer` | **Block Drafting**: Author is strictly prohibited from drafting without validated `research-report.json`. |
 | 2 | **Pseudo-code or Missing Context (Gate 2)** | Phase 3 Stream B | `@technical-writer` | **Blocking Rejection**: Code snippet using placeholder logic or unpinned libraries returns draft to Phase 2 for runnable code. |
-| 3 | **Commodity Skyscraper Copy (< 75 Score)** | Phase 3 Stream A | `@content-manager` | **Editorial Rejection**: Paraphrased competitor content without net-new telemetry or production post-mortems is rejected. |
+| 3 | **Insufficient differentiation when required** | Editorial review | Content Manager | **Review Decision**: Record evidence gaps and revise, rescope or document an approved exception under the canonical rubric. |
 | 4 | **Translation-Only English Twin** | Phase 3 Stream A | `@content-manager` | **Twin Gate Rejection**: English draft on `authority-blog` that merely translates Vietnamese notes without additional value is blocked. |
 | 5 | **Reverse Authority Link (`authority-blog` $\rightarrow$ `learn`)** | Phase 4 Audit | `@seo-analyst` | **Zero-Tolerance Removal**: Any `learn.authority-blog.example.com` link on `authority-blog` triggers immediate build rejection. |
 | 6 | **Cross-Site Canonicalization** | Phase 4 Audit | `@seo-analyst` | **Configuration Rejection**: Any post pointing `canonicalURL` across hosts is rejected; must be self-referential. |

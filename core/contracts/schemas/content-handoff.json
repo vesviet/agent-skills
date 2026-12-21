@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "content-handoff",
   "title": "Content Handoff",
-  "description": "Structured handoff from Content Writer to editor, SEO Analyst, or publisher upon completing an article, post, or content piece. Consumed by SEO Analyst (for post-draft audit), Reviewer (for editorial check), and the publishing workflow. Pairs with seo-metadata.json for final publication metadata. Includes GEO/AEO execution evidence, typed non-commodity value (unique POV / first-hand evidence; schema field names keep the information_gain prefix for compatibility), E-E-A-T signals, and aligned source credibility per the research-report.json source hierarchy.",
+  "description": "Lifecycle-aware handoff from Content Writer to SEO/editorial reviewers and the authorized publisher. Draft states may be incomplete; publication states require conditional evidence and distinct editorial, human release, and publisher records. The schema validates structure and status gates, not factual truth, identity authenticity, consent validity, legal correctness, or search outcomes.",
   "type": "object",
   "properties": {
     "contract_type": {
@@ -16,7 +16,7 @@
     },
     "image_provenance": {
       "type": "array",
-      "description": "Provenance classification for every media asset in the draft. Required whenever the draft embeds images, diagrams, or screenshots.",
+      "description": "Legacy source classification for images; retain for existing consumers. New media should use media_assets.",
       "items": {
         "type": "object",
         "required": [
@@ -36,7 +36,7 @@
               "licensed_stock",
               "unknown"
             ],
-            "description": "C2PA-aligned source classification. unknown is not publishable; resolve before handoff."
+            "description": "Source classification for the image; it does not attest to license, consent, disclosure, or truth of claims."
           },
           "alt_text": {
             "type": "string",
@@ -44,6 +44,57 @@
           }
         }
       }
+    },
+    "publication_authority": {
+      "type": "string",
+      "enum": [
+        "publisher",
+        "user"
+      ],
+      "description": "Release executor type; separate from Content Manager editorial approval."
+    },
+    "editorial_decision": {
+      "type": "object",
+      "description": "Editorial approval by Content Manager; does not authorize release.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "needs_revision",
+            "rejected"
+          ]
+        },
+        "approver_role": {
+          "type": "string",
+          "const": "content-manager"
+        },
+        "approver_id": {
+          "type": "string",
+          "description": "Opaque identity reference, not a signature."
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_reference": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "approver_role",
+        "approver_id",
+        "decided_at",
+        "evidence_reference"
+      ]
     },
     "handoff_id": {
       "type": "string",
@@ -66,10 +117,15 @@
       "enum": [
         "draft_ready",
         "needs_revision",
-        "approved",
-        "published"
+        "editorial_approved",
+        "release_ready",
+        "awaiting_user_confirmation",
+        "published",
+        "scheduled",
+        "publish_failed",
+        "needs_human_review"
       ],
-      "description": "Content status at time of handoff."
+      "description": "Lifecycle status. Editorial approval is not release authorization; published requires confirmation and a publication record."
     },
     "primary_keyword": {
       "type": "string",
@@ -82,11 +138,11 @@
     "editorial_passes": {
       "type": "integer",
       "minimum": 0,
-      "description": "Number of editorial passes completed before this handoff. Minimum 3 when editorial research was performed without Researcher delegation."
+      "description": "Number of editorial passes, if tracked; not a minimum quality gate."
     },
     "research_sources": {
       "type": "array",
-      "description": "Sources used in the content. Credibility aligned with research-report.json source hierarchy.",
+      "description": "Evidence references for the claim sources; these records do not prove support without human review.",
       "items": {
         "type": "object",
         "properties": {
@@ -124,7 +180,7 @@
     },
     "information_gain": {
       "type": "object",
-      "description": "Typed non-commodity value (unique POV/first-hand evidence) gate — documents what unique value this article adds beyond existing top SERP results. Mandatory quality gate; not optional.",
+      "description": "Optional editorial Information Gain assessment when relevant; numeric score is distinct from qualitative rating and never predicts ranking or citation.",
       "properties": {
         "type": {
           "type": "string",
@@ -155,11 +211,11 @@
     },
     "geo_aeo_fields_applied": {
       "type": "object",
-      "description": "Machine-readable GEO/AEO execution evidence. Consumed by SEO Analyst for post-draft audit and A2A pipeline validation.",
+      "description": "Optional, brief-specific GEO/AEO execution notes; they do not predict search visibility.",
       "properties": {
         "answer_first_implemented": {
           "type": "boolean",
-          "description": "Direct answer block (≤60 words) placed after each H2 heading for informational/commercial queries."
+          "description": "Direct answer block included where specified by brief/site requirements; word limits are brief-specific."
         },
         "query_fanout_covered": {
           "type": "array",
@@ -191,7 +247,7 @@
         },
         "fact_density_met": {
           "type": "boolean",
-          "description": "True when ≥3 verifiable data points (statistics, specific numbers, sourced expert quotes) per 500 words."
+          "description": "Set true only when any brief-specific fact-density target is met."
         },
         "fact_density_notes": {
           "type": "string",
@@ -199,7 +255,7 @@
         },
         "faq_implemented": {
           "type": "boolean",
-          "description": "True when FAQ block is present (brief or SERP competitors required it)."
+          "description": "True when a requested FAQ is present and validated against the active site contract."
         },
         "heading_hierarchy_clean": {
           "type": "boolean",
@@ -214,7 +270,7 @@
     },
     "eeat_signals": {
       "type": "object",
-      "description": "E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) signal audit. Consumed by SEO Analyst and Reviewer.",
+      "description": "True when requested E-E-A-T or experience signals are supported by genuine evidence.",
       "properties": {
         "experience_proof_type": {
           "type": "string",
@@ -246,7 +302,18 @@
         },
         "ymyl_domain": {
           "type": "boolean",
-          "description": "True when content touches health, legal, financial, or safety domains. Elevated E-E-A-T and Researcher delegation required."
+          "description": "True when the content falls within a domain/claim scope considered YMYL by applicable policy; this flag alone is not reviewer sign-off."
+        },
+        "ymyl_domain_category": {
+          "type": "string",
+          "enum": [
+            "health",
+            "finance",
+            "legal",
+            "safety",
+            "critical_infrastructure",
+            "other"
+          ]
         }
       },
       "required": [
@@ -276,13 +343,14 @@
         "type": "string",
         "enum": [
           "seo-analyst",
+          "content-manager",
           "reviewer",
           "publisher",
-          "editor",
-          "technical-writer"
+          "technical-writer",
+          "vietnam-legal-counsel"
         ]
       },
-      "description": "Roles that should act on this content next. technical-writer when content must align with technical source-of-truth docs."
+      "description": "Roles recommended for the next lifecycle step. Content Manager owns editorial approval; publisher executes authorized release; Vietnam Legal Counsel reviews legal claims when applicable."
     },
     "source_data": {
       "type": "string",
@@ -294,22 +362,22 @@
     },
     "ai_semantic_flaw_score": {
       "type": "object",
-      "description": "Anti-AI semantic flaw evaluation. Measures robotic patterns, blacklisted cliches, burstiness, and ungrounded claims.",
+      "description": "Optional contextual style diagnostics; values are not authorship detection or universal approval criteria.",
       "properties": {
         "flaw_score": {
           "type": "integer",
           "minimum": 0,
           "maximum": 100,
-          "description": "Composite penalty score from 0 (flawless) to 100 (heavily flawed). Max 15 allowed to pass."
+          "description": "If reported, document method and scope. Not a universal approval threshold."
         },
         "gate_passed": {
           "type": "boolean",
-          "description": "True when flaw_score <= 15, zero blacklisted cliches detected, and active voice >= 85%."
+          "description": "Optional contextual diagnostic result; not a universal publication gate."
         },
         "cliche_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Count of blacklisted AI clichés found ('delve', 'tapestry', 'testament', 'unlock', etc.). Must be 0."
+          "description": "Count of reviewed lexical matches, if measured; not a zero-tolerance criterion."
         },
         "cliches_detected": {
           "type": "array",
@@ -321,18 +389,18 @@
         "burstiness_std_dev": {
           "type": "number",
           "minimum": 0,
-          "description": "Standard deviation of sentence lengths in words. Natural human cadence requires >= 6.5."
+          "description": "Optional sentence-length variation metric where the language and format support meaningful measurement."
         },
         "active_voice_percentage": {
           "type": "number",
           "minimum": 0,
           "maximum": 100,
-          "description": "Percentage of sentences constructed in active voice. Target >= 85%."
+          "description": "Estimated active-voice percentage when reported with a method and limitations; not a universal threshold."
         },
         "ungrounded_claims_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Number of factual claims lacking empirical sources or firsthand evidence. Must be 0."
+          "description": "Optional estimate of claims needing source follow-up; editorial review should resolve material gaps."
         }
       },
       "required": [
@@ -341,6 +409,467 @@
         "cliche_count",
         "active_voice_percentage"
       ]
+    },
+    "information_gain_required": {
+      "type": "boolean",
+      "description": "Set true when this brief/content type requires competitive Information Gain scoring; set false or omit otherwise."
+    },
+    "information_gain_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Numeric score from the canonical Information Gain rubric when required by the brief. It is distinct from information_gain_rating and must not be inferred from that rating."
+    },
+    "information_gain_assessment": {
+      "type": "object",
+      "properties": {
+        "rubric_reference": {
+          "type": "string"
+        },
+        "rubric_version": {
+          "type": "string"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assessor_role": {
+          "type": "string"
+        },
+        "query_scope": {
+          "type": "string"
+        },
+        "evidence_reference": {
+          "type": "string"
+        },
+        "exception_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rubric_reference",
+        "assessed_at",
+        "query_scope"
+      ]
+    },
+    "review_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "review_type": {
+            "type": "string",
+            "enum": [
+              "seo",
+              "editorial",
+              "sme",
+              "legal",
+              "rights"
+            ]
+          },
+          "reviewer_role": {
+            "type": "string"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "description": "Opaque identity reference, not a credential or signature."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "requested",
+              "approved",
+              "needs_revision",
+              "rejected",
+              "not_applicable"
+            ]
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_reference": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "not_applicable_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "review_type",
+          "reviewer_role",
+          "status"
+        ]
+      }
+    },
+    "human_review_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "pending",
+        "approved",
+        "needs_revision",
+        "rejected"
+      ]
+    },
+    "ymyl_review": {
+      "type": "object",
+      "description": "Qualified human review record when the content is in a YMYL/high-impact domain; a boolean flag alone is not evidence of review.",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "health",
+            "finance",
+            "legal",
+            "safety",
+            "critical_infrastructure",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "pending",
+            "approved",
+            "needs_revision",
+            "rejected"
+          ]
+        },
+        "reviewer_role": {
+          "type": "string"
+        },
+        "reviewer_id": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_reference": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "category",
+        "status"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "description": "Material-claim inventory. JSON Schema cannot establish that a source substantively supports the claim; editorial review must check the relationship.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "content_location": {
+            "type": "string"
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "factual",
+              "quantitative",
+              "product",
+              "firsthand",
+              "opinion",
+              "legal"
+            ]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "unverified",
+              "firsthand_with_consent",
+              "opinion",
+              "removed"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "verification_status",
+          "source_ids"
+        ]
+      }
+    },
+    "claim_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "url_or_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "credibility": {
+            "type": "string",
+            "enum": [
+              "Primary",
+              "Secondary",
+              "Tertiary",
+              "AI-generated"
+            ]
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "supports_claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "url_or_reference",
+          "credibility",
+          "accessed_at",
+          "verified_at"
+        ]
+      }
+    },
+    "ai_gate_evidence": {
+      "type": "object",
+      "properties": {
+        "assessment_method": {
+          "type": "string"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tool_or_report_reference": {
+          "type": "string"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "assessment_method",
+        "assessed_at"
+      ]
+    },
+    "release_confirmation": {
+      "type": "object",
+      "description": "User/authorized release confirmation for a specific target and artifact revision. This is distinct from editorial_decision.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "requested",
+            "confirmed",
+            "rejected",
+            "expired"
+          ]
+        },
+        "confirmed_by": {
+          "type": "string",
+          "description": "Opaque user/authorized approver identity reference."
+        },
+        "confirmed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "target": {
+          "type": "string"
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    "publication_record": {
+      "type": "object",
+      "description": "Observed release/deployment result recorded by the authorized publisher or user; not an authorization grant.",
+      "properties": {
+        "publisher_role": {
+          "type": "string",
+          "enum": [
+            "publisher",
+            "user"
+          ]
+        },
+        "publisher_id": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "published",
+            "scheduled",
+            "failed",
+            "rolled_back"
+          ]
+        },
+        "evidence_reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "publisher_role",
+        "target",
+        "result"
+      ]
+    },
+    "media_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "asset_path": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio",
+              "video",
+              "diagram",
+              "screenshot",
+              "other"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "original",
+              "ai_generated",
+              "licensed",
+              "public_domain",
+              "unknown"
+            ]
+          },
+          "rights_status": {
+            "type": "string",
+            "enum": [
+              "owned",
+              "licensed",
+              "permission_granted",
+              "public_domain",
+              "pending",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "rights_reference": {
+            "type": "string"
+          },
+          "consent_status": {
+            "type": "string",
+            "enum": [
+              "not_required",
+              "pending",
+              "granted",
+              "withdrawn",
+              "unknown"
+            ]
+          },
+          "consent_reference": {
+            "type": "string"
+          },
+          "permitted_uses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "retention_until": {
+            "type": "string",
+            "format": "date"
+          },
+          "disclosure_status": {
+            "type": "string",
+            "enum": [
+              "not_required",
+              "pending",
+              "applied",
+              "verified"
+            ]
+          },
+          "alt_text": {
+            "type": "string"
+          },
+          "c2pa_reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "media_type",
+          "provenance",
+          "rights_status",
+          "consent_status"
+        ]
+      }
     },
     "information_gain_rating": {
       "type": "string",
@@ -351,11 +880,11 @@
         "low",
         "zero"
       ],
-      "description": "Information gain rating evaluated against Top 10 SERP competitors. 'exceptional' or 'strong' required for publish."
+      "description": "Qualitative Information Gain assessment where performed; not a substitute for a required numeric rubric score and not a ranking/citation prediction."
     },
     "geo_readiness_checklist": {
       "type": "object",
-      "description": "Generative Engine Optimization (GEO) readiness checklist for AI Search visibility (Google AI Overviews, SearchGPT, Perplexity).",
+      "description": "Optional GEO/AEO assessment fields; include only those required by the active brief or site policy.",
       "properties": {
         "answer_first_bluf_verified": {
           "type": "boolean",
@@ -432,6 +961,598 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "editorial_approved",
+              "release_ready",
+              "awaiting_user_confirmation",
+              "published",
+              "scheduled"
+            ]
+          },
+          "information_gain_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "status",
+          "information_gain_required"
+        ]
+      },
+      "then": {
+        "required": [
+          "information_gain_score",
+          "information_gain_assessment"
+        ],
+        "properties": {
+          "information_gain_score": {
+            "minimum": 75
+          },
+          "information_gain_rating": {
+            "enum": [
+              "strong",
+              "exceptional"
+            ]
+          },
+          "information_gain_assessment": {
+            "properties": {
+              "rubric_reference": {
+                "minLength": 1
+              },
+              "rubric_version": {
+                "minLength": 1
+              },
+              "assessor_role": {
+                "minLength": 1
+              },
+              "query_scope": {
+                "minLength": 1
+              },
+              "evidence_reference": {
+                "minLength": 1
+              }
+            },
+            "required": [
+              "rubric_reference",
+              "rubric_version",
+              "assessed_at",
+              "assessor_role",
+              "query_scope",
+              "evidence_reference"
+            ]
+          },
+          "information_gain": {
+            "properties": {
+              "gate_passed": {
+                "const": true
+              }
+            },
+            "required": [
+              "type",
+              "description",
+              "gate_passed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "editorial_approved",
+              "release_ready",
+              "awaiting_user_confirmation",
+              "published",
+              "scheduled"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "editorial_decision",
+          "review_records",
+          "claims",
+          "claim_sources",
+          "information_gain_required"
+        ],
+        "properties": {
+          "editorial_decision": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "approver_role": {
+                "const": "content-manager"
+              },
+              "approver_id": {
+                "minLength": 1
+              },
+              "decided_at": {
+                "format": "date-time"
+              },
+              "evidence_reference": {
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "approver_role",
+              "approver_id",
+              "decided_at",
+              "evidence_reference"
+            ]
+          },
+          "review_records": {
+            "contains": {
+              "properties": {
+                "review_type": {
+                  "const": "editorial"
+                },
+                "reviewer_role": {
+                  "const": "content-manager"
+                },
+                "reviewer_id": {
+                  "minLength": 1
+                },
+                "status": {
+                  "const": "approved"
+                },
+                "reviewed_at": {
+                  "format": "date-time"
+                },
+                "evidence_reference": {
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "review_type",
+                "reviewer_role",
+                "reviewer_id",
+                "status",
+                "reviewed_at",
+                "evidence_reference"
+              ]
+            }
+          },
+          "claims": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "source_ids": {
+                  "minItems": 1
+                },
+                "verification_status": {
+                  "enum": [
+                    "verified",
+                    "firsthand_with_consent",
+                    "opinion",
+                    "removed"
+                  ]
+                }
+              }
+            }
+          },
+          "claim_sources": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "credibility": {
+                  "not": {
+                    "const": "AI-generated"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "editorial_approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "editorial_decision": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "awaiting_user_confirmation"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "release_confirmation": {
+            "properties": {
+              "status": {
+                "const": "requested"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "release_ready",
+              "awaiting_user_confirmation",
+              "published",
+              "scheduled"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "human_review_status",
+          "release_confirmation"
+        ],
+        "properties": {
+          "human_review_status": {
+            "const": "approved"
+          },
+          "editorial_decision": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "release_confirmation": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_requested",
+                  "requested",
+                  "confirmed"
+                ]
+              },
+              "target": {
+                "minLength": 1
+              },
+              "artifact_digest": {
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "status",
+              "target",
+              "artifact_digest"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "published",
+              "scheduled"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "publication_authority",
+          "publication_record"
+        ],
+        "properties": {
+          "publication_authority": {
+            "enum": [
+              "publisher",
+              "user"
+            ]
+          },
+          "release_confirmation": {
+            "properties": {
+              "status": {
+                "const": "confirmed"
+              },
+              "confirmed_by": {
+                "minLength": 1
+              },
+              "confirmed_at": {
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "confirmed_by",
+              "confirmed_at",
+              "artifact_digest"
+            ]
+          },
+          "publication_record": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "published",
+                  "scheduled"
+                ]
+              }
+            },
+            "required": [
+              "publisher_role",
+              "publisher_id",
+              "target",
+              "published_at",
+              "evidence_reference",
+              "result"
+            ]
+          },
+          "media_assets": {
+            "items": {
+              "properties": {
+                "rights_status": {
+                  "enum": [
+                    "owned",
+                    "licensed",
+                    "permission_granted",
+                    "public_domain",
+                    "not_applicable"
+                  ]
+                },
+                "consent_status": {
+                  "enum": [
+                    "not_required",
+                    "granted"
+                  ]
+                }
+              },
+              "required": [
+                "rights_reference"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "scheduled"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "publication_record": {
+            "properties": {
+              "result": {
+                "const": "scheduled"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "publish_failed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "publication_record"
+        ],
+        "properties": {
+          "publication_record": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "failed",
+                  "rolled_back"
+                ]
+              }
+            },
+            "required": [
+              "publisher_role",
+              "publisher_id",
+              "target",
+              "result",
+              "evidence_reference"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "release_ready",
+              "awaiting_user_confirmation",
+              "published",
+              "scheduled"
+            ]
+          },
+          "eeat_signals": {
+            "properties": {
+              "ymyl_domain": {
+                "const": true
+              },
+              "ymyl_domain_category": {
+                "const": "legal"
+              }
+            },
+            "required": [
+              "ymyl_domain",
+              "ymyl_domain_category"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "eeat_signals"
+        ]
+      },
+      "then": {
+        "required": [
+          "ymyl_review"
+        ],
+        "properties": {
+          "ymyl_review": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "reviewer_role": {
+                "const": "vietnam-legal-counsel"
+              },
+              "reviewer_id": {
+                "minLength": 1
+              },
+              "reviewed_at": {
+                "format": "date-time"
+              },
+              "evidence_reference": {
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "reviewer_role",
+              "reviewer_id",
+              "reviewed_at",
+              "evidence_reference"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "release_ready",
+              "awaiting_user_confirmation",
+              "published",
+              "scheduled"
+            ]
+          },
+          "eeat_signals": {
+            "properties": {
+              "ymyl_domain": {
+                "const": true
+              },
+              "ymyl_domain_category": {
+                "enum": [
+                  "health",
+                  "finance",
+                  "safety",
+                  "critical_infrastructure"
+                ]
+              }
+            },
+            "required": [
+              "ymyl_domain",
+              "ymyl_domain_category"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "eeat_signals"
+        ]
+      },
+      "then": {
+        "required": [
+          "ymyl_review"
+        ],
+        "properties": {
+          "ymyl_review": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "reviewer_role": {
+                "minLength": 1,
+                "not": {
+                  "const": "content-manager"
+                }
+              },
+              "reviewer_id": {
+                "minLength": 1
+              },
+              "reviewed_at": {
+                "format": "date-time"
+              },
+              "evidence_reference": {
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "reviewer_role",
+              "reviewer_id",
+              "reviewed_at",
+              "evidence_reference"
+            ]
+          }
+        }
+      }
+    }
+  ],
   "required": [
     "contract_type",
     "content_path",
@@ -516,7 +1637,8 @@
         "experience_proof_notes": "Kết quả đo điện năng thực tế 30 ngày được ghi nhận trong bài với ảnh đồng hồ điện",
         "author_entity_referenced": true,
         "trust_signals_present": true,
-        "ymyl_domain": false
+        "ymyl_domain": false,
+        "ymyl_domain_category": "other"
       },
       "internal_links_added": [
         "/may-lanh/may-lanh-inverter-la-gi",

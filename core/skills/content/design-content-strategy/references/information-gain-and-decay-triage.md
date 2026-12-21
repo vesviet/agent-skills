@@ -1,6 +1,6 @@
 # Information Gain & 3-Tier Decay Triage Playbook
 
-This playbook establishes the operational protocols for enforcing the Top 10 SERP Information Gain Gate (≥75/100 non-commodity threshold) and triaging content decay across search engines and generative AI citation surfaces.
+This playbook describes operational protocols for assessing Information Gain (when competitive differentiation is required, using the canonical rubric in `core/skills/content/audit-content/references/information-gain-rubric.md`) and triaging content-health signals across search engines and generative AI surfaces. Thresholds signal human review; they never automatically authorize rewrites, redirects, or decommissioning.
 
 ---
 
@@ -8,13 +8,13 @@ This playbook establishes the operational protocols for enforcing the Top 10 SER
 
 In an era saturated with automated AI paraphrasing, publishing articles that merely restate existing search engine results creates zero brand authority, risks algorithmic de-indexing (Google Helpful Content / Core Updates), and produces zero citations in generative AI engines (Google AI Overviews, ChatGPT Search, Perplexity).
 
-Every proposed content brief must pass the **Top 10 SERP Information Gain Gate** before production begins.
+When the brief requires competitive differentiation, assess candidate topics against sampled search results and record scope, evidence and limitations before production begins.
 
 ```
        Candidate Topic Proposal
                   │
                   ▼
-   [ Analyze Top 10 SERP Competitors ]
+   [ Sample Current Search/AI Answer Results ]
                   │
                   ▼
       [ Map SERP Consensus Floor ]
@@ -98,7 +98,7 @@ Content is a depreciating asset. Code samples become outdated, search algorithms
   - Search intent shift (e.g. query moved from conceptual definition to software tool comparison).
   - Competitor published a superior asset scoring higher on Information Gain.
   - SERP feature displacement (Google AI Overviews or Video Packs occupying organic real estate above the fold).
-- **Remediation Action**: **Structural Rewrite or Expansion** within **30 days**. Re-evaluate Top 10 SERP consensus, inject new Information Gain vectors, and refresh heading structures.
+- **Review Action (default target: 30 days)**: scoped rewrite/expansion brief through editorial review; record evidence, scope and applicable Information Gain assessment.
 
 ---
 
@@ -111,7 +111,7 @@ Content is a depreciating asset. Code samples become outdated, search algorithms
   - Low factual density (<3 verifiable data points per 500 words).
   - Missing Schema.org entity markup (`about` and `mentions` Wikidata tags).
   - Lack of markdown comparison tables (LLMs heavily weight structured tabular data for synthesis).
-- **Remediation Action**: **GEO Optimization Sprint** within **30 days**. Inject atomic answer blocks, add markdown comparison tables, and refresh Wikidata entity bindings.
+- **Review Action (default target: 30 days)**: assess applicable answer blocks, structured tables and entity markup against current site policy; implement through editorial review.
 
 ---
 
@@ -122,28 +122,26 @@ Content is a depreciating asset. Code samples become outdated, search algorithms
   - Automated link crawler detects HTTP 404/410 non-200 outbound links.
 - **Root Causes**:
   - Natural software obsolescence; platform breaking changes; expired research links.
-- **Remediation Action**: **Quick Patch** within **15 days**. Bump dependency versions, verify code snippets against current LTS runtime, update data points to latest annual figures, and repair broken hyperlinks.
+- **Review Action (default target: 15 days)**: verify code snippets against current LTS runtime, refresh data points and repair broken hyperlinks.
 
 ---
 
-## 3. Remediation Action Types, SLAs & ROT Pruning
+## 3. Triage Action Types, Review Targets & Lifecycle Proposals
 
-When auditing portfolio inventory, assign every URL to one of four lifecycle actions governed by strict Service Level Agreements (SLAs):
+Use health signals to prioritize human review. Response targets below are configurable defaults; a target governs when the decision happens, not an automatic content change. Redirects, consolidation, decommissioning and removal require evidence, owner/policy approval, a recovery/rollback plan, and authorized implementation.
 
-| Action Classification | Trigger & Condition | Scope of Work | Enforceable SLA |
+| Action | Typical trigger/condition | Scope of work | Default review target |
 | :--- | :--- | :--- | :--- |
-| **1. Quick Patch** | Tier 3 decay; broken links, outdated stats, minor version bump | Update facts, replace stale numbers, fix links, verify CLI flags | **≤15 days** from triage |
-| **2. Structural Rewrite** | Tier 1 or Tier 2 decay on high-value asset; high historical authority | Re-run Top 10 SERP audit; inject fresh telemetry; restructure BLUF and schema | **≤30 days** from triage |
-| **3. Consolidation (301)**| Keyword cannibalization; 2–3 thin articles competing for same query | Merge strongest sections into primary pillar; implement 301 redirect on deprecated URLs | **≤20 days** from triage |
-| **4. Decommission (410)** | Zero traffic, zero backlinks, outdated topic, ROT trivial asset | Issue HTTP 410 Gone; remove internal links; reclaim crawl equity | **≤10 days** from triage |
+| Quick patch | Verified factual staleness, broken links, minor version drift | Update facts, refresh data, fix links | ≤15 days from triage |
+| Structural rewrite | Sustained search/citation decline on a high-value asset with documented evidence | Scoped brief, restructured draft through editorial review | ≤30 days from triage |
+| Consolidation (redirect) | Cannibalization evidence and URL map; traffic/backlink impact assessed | Merge strongest content; propose 301 with recovery plan | ≤20 days from triage |
+| Decommission (410) | Obsolescence/obligations evidence and replacement review | Propose removal; record approval and rollback/restore plan | ≤10 days from triage |
 
-### 3.1 ROT Pruning Methodology (Redundant, Outdated, Trivial)
+### 3.1 ROT Review Methodology (Redundant, Outdated, Trivial)
 
-Zombie pages that generate zero traffic and hold zero backlinks harm site-wide crawl efficiency and dilute domain topical authority. Apply the ROT criteria monthly:
+Flag candidates for human review; do not automatically delete:
 
-- **Redundant (Cannibalizing)**:
-  - URLs targeting identical search queries with overlapping title tags. Merge them into the highest-performing URL via permanent 301 redirects.
-- **Outdated (Beyond Economical Repair)**:
-  - Articles covering abandoned technologies, retired product lines, or one-off event announcements from >2 years ago. If they hold external backlinks, 301 redirect to the closest thematic pillar. If zero backlinks, return HTTP 410 Gone.
-- **Trivial (Low Quality / Zero Engagement)**:
-  - 300-word thin posts that generate <5 organic visits over a 180-day window and score <40 on Information Gain. Decommission permanently with HTTP 410 Gone.
+- **Redundant (Cannibalizing)**: URLs targeting identical intents with overlapping titles. Propose merging into the strongest URL via a mapped redirect with impact evidence.
+- **Outdated (Beyond Economical Repair)**: Content covering abandoned technologies or retired product lines. If it holds backlinks, propose a redirect to the closest thematic pillar; otherwise record decommissioning as a proposal.
+- **Trivial (Low Value / Zero Engagement)**: Thin posts with negligible engagement over a documented window. Record the evidence; route decommissioning through owner approval and a recovery plan.
+

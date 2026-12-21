@@ -24,43 +24,39 @@ Before launching a weekly publishing cycle, the `Task Planner` and `SEO Analyst`
 
 ## 6-Step Production Workflow
 
-### Step 1: Technical SEO Briefing (`seo-analyst`)
-- Conduct keyword intent analysis and competitor gap analysis.
-- Define primary keyword, secondary keywords, search volume, and search intent.
-- Specify technical data requirements (e.g., CSPF target, noise level dB(A), room sizing formula).
+### Step 1: SEO Briefing (`seo-analyst`)
+- Conduct keyword/intent analysis and competitor review when appropriate to the brief.
+- Define primary/secondary queries, audience intent and evidence limitations.
+- Specify technical data requirements only where claims require them (e.g., CSPF, noise level, room-sizing method).
 - Emit structured brief using `contracts/schemas/seo-content-brief.json`.
 
-### Step 2: Empirical Research & OEM Manual Inspection (`content-writer`)
-- Extract official technical parameters from manufacturer Service Manuals and Quatest test reports.
-- Gather power consumption measurement logs (Hioki meter data in kWh/night) and acoustic readings.
-- Define the article's `unique_angle` and `substance_requirement`.
+### Step 2: Research & Source Review (`content-writer` / SME)
+- Consult current OEM manuals, standards and test reports appropriate to each technical claim.
+- Use measurement logs only when they exist and are authorized; record methodology and scope.
+- Request qualified review for disputed, safety-sensitive or regulated claims; don't invent empirical proof.
 
-### Step 3: Drafting & Content Formatting (`content-writer`)
+### Step 3: Drafting (`content-writer`)
 - Draft article in `.mdx` under the proper category folder in `src/data/post/<category>/`.
-- Craft a concise Answer-First summary (`> **Answer-first:**`) under 60 words.
-- Structure content with clear H2/H3 headings, data comparison tables, and FAQ block.
-- Embed `<PostCallToAction />` at high-intent decision junctures.
+- Follow answer-first and structured-content requirements when required by the brief/site policy.
+- Use comparison tables, FAQ and `<PostCallToAction />` only when useful and supported by the site's current component contract.
 
-### Step 4: Silo Linking & Commercial Integration (`content-writer`)
-- Insert 3-4 contextual internal links to peer cluster articles.
-- Insert at least 1 contextual link to the specific product model page in `src/data/product/`.
-- Verify all links resolve to valid 200 OK endpoints without redirects.
+### Step 4: Internal Links & Metadata (`content-writer` / `seo-analyst`)
+- Add relevant, verified internal links called for by the brief and site architecture.
+- Check product, pricing or affiliate references for accuracy, disclosure and audience fit.
+- Verify URL/link behavior against current site requirements; record findings and exceptions.
 
-### Step 5: Technical Quality & Anti-Slop Audit (`content-manager` / `reviewer`)
-- Verify frontmatter schema compliance (`title`, `excerpt`, `author`, `anti_slop_gate`).
-- Audit against `governance/quality_gates_antislop.md` (zero generic AI tropes or fluff).
-- Verify energy calculations against TCVN 7830:2021.
-- Sign off `anti_slop_gate: { gate_passed: true, verified_by: "Content Manager" }`.
-- Emit structured handoff artifact using `contracts/schemas/content-handoff.json`.
+### Step 5: Applicable Reviews & Editorial Decision (`reviewer` / SME, then `content-manager`)
+- Verify frontmatter against the active site schema and review technical claims against sources.
+- Record style diagnostics contextually; do not use them as authorship detection or automatic approval.
+- Route safety-sensitive/regulated claims to qualified reviewers and resolve media rights/consent if applicable.
+- Content Manager records an editorial decision in `content-handoff.json`; this does not authorize release.
 
-### Step 6: Build Verification & Cloudflare Deployment (`cloudflare-engineer`)
-- Execute Astro build verification locally:
-  ```bash
-  npm run build
-  ```
-- Verify zero TypeScript or collection schema errors.
-- Commit changes and deploy via Cloudflare Pages.
-- Update tracking logs in `plan/baiviet/`.
+### Step 6: Release Handoff & Execution (`authorized publisher` / `user`)
+- Run required local build/tests and record actual results; build success is not publication authorization.
+- Present the exact artifact revision and target to the authorized user; obtain explicit production confirmation.
+- Authorized publisher executes under repository policy and records target, identity, time, result and evidence.
+- Do not commit, push or deploy unless the specific action is approved under repository policy.
+- Update tracking logs only after the relevant approved action is completed.
 
 ---
 
