@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Run Renovate
         if: ${{ env.RENOVATE_TOKEN != '' }}
-        uses: renovatebot/github-action@v41
+        uses: renovatebot/github-action@v48.0.4
         with:
           configurationFile: renovate.json
 
@@ -57,21 +57,3 @@ jobs:
         with:
           sarif_file: trivy.sarif
           category: dependency-vulnerabilities
-
-  reachability:
-    name: Reachability Analysis
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      ENDORLABS_API_KEY: ${{ secrets.ENDORLABS_API_KEY }}
-      ENDORLABS_NAMESPACE: ${{ secrets.ENDORLABS_NAMESPACE }}
-    steps:
-      - uses: actions/checkout@v7
-      - name: Run Endor Labs reachability
-        if: ${{ env.ENDORLABS_API_KEY != '' && env.ENDORLABS_NAMESPACE != '' }}
-        uses: endorlabs/endorctl-action@v1
-        with:
-          api-key: ${{ secrets.ENDORLABS_API_KEY }}
-          namespace: ${{ secrets.ENDORLABS_NAMESPACE }}
-        continue-on-error: true

@@ -144,4 +144,3 @@ Flag candidates for human review; do not automatically delete:
 - **Redundant (Cannibalizing)**: URLs targeting identical intents with overlapping titles. Propose merging into the strongest URL via a mapped redirect with impact evidence.
 - **Outdated (Beyond Economical Repair)**: Content covering abandoned technologies or retired product lines. If it holds backlinks, propose a redirect to the closest thematic pillar; otherwise record decommissioning as a proposal.
 - **Trivial (Low Value / Zero Engagement)**: Thin posts with negligible engagement over a documented window. Record the evidence; route decommissioning through owner approval and a recovery plan.
-

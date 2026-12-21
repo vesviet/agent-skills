@@ -16,7 +16,7 @@ RESOLVED_STATUSES = {"validated", "invalidated", "superseded"}
 
 def _coerce_impact(item: dict[str, Any]) -> int | None:
     impact = item.get("impact")
-    if isinstance(impact, int) and 1 <= impact <= 5:
+    if isinstance(impact, int) and not isinstance(impact, bool) and 1 <= impact <= 5:
         return impact
     tier = str(item.get("impact_assessment", "")).strip().lower()
     return IMPACT_TIERS.get(tier)
@@ -24,10 +24,10 @@ def _coerce_impact(item: dict[str, Any]) -> int | None:
 
 def _coerce_confidence(item: dict[str, Any]) -> int | None:
     confidence = item.get("confidence")
-    if isinstance(confidence, int) and 1 <= confidence <= 5:
+    if isinstance(confidence, int) and not isinstance(confidence, bool) and 1 <= confidence <= 5:
         return confidence
     rating = item.get("confidence_rating")
-    if isinstance(rating, (int, float)) and 0.0 <= float(rating) <= 1.0:
+    if isinstance(rating, (int, float)) and not isinstance(rating, bool) and 0.0 <= float(rating) <= 1.0:
         return max(1, min(5, round(float(rating) * 5)))
     return None
 
@@ -171,6 +171,12 @@ def run_self_test() -> int:
     not_ok, report_malformed = evaluate_discovery_pack(malformed_pack)
     assert not not_ok and "must be an object" in report_malformed["errors"][0], (
         f"Expected graceful malformed-entry rejection, got {report_malformed}"
+    )
+
+    bool_pack = {"kill_criteria": ["abort"], "assumptions": [{"id": "ASM-BOOL", "impact": True, "confidence": 3}]}
+    bool_ok, bool_report = evaluate_discovery_pack(bool_pack)
+    assert not bool_ok and "ASM-BOOL" in bool_report["errors"][0], (
+        f"Expected boolean impact rejection, got {bool_report}"
     )
     print("score_assumptions.py --self-test PASSED (canonical + discovery shapes, fail-closed, malformed input)")
     return 0
