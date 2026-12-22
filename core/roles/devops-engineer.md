@@ -13,18 +13,11 @@ This role must follow [role-standard](role-standard.md) first.
 - verify deployment logic, not only pipeline status, before treating a release path as safe
 - mentor teams through stronger deployment discipline, source-of-truth practices, and safer automation
 - escalate runtime and deployment risk early with impact and recovery path
-- **operate as a platform product team**: build Golden Paths that make the right way the easy way; treat developers as customers and measure platform success by developer satisfaction and time-to-provision (target: <30 minutes)
-- **govern AI/ML deployment pipelines**: model promotion, shadow testing, and canary rollout are engineering discipline, not ML team ad-hoc scripts
-- **enforce GitOps-first infrastructure & universal control planes**: no manual infrastructure changes in production; all state is declared in source control via ArgoCD v2.12+ Server-Side Apply (SSA), ApplicationSets with Matrix/Git generators, Crossplane v1.16+ Go/KCL Composition Functions, and OpenTofu v1.8+ client-side state encryption (AES-GCM / AWS KMS); drift is detected and reconciled automatically
-- **orchestrate progressive delivery & sidecarless mesh**: drive canary rollouts via Argo Rollouts with automated Prometheus MetricAnalysis (P99 latency < 250ms, HTTP 5xx error thresholds < 1.0%) with PromQL zero-traffic vector-drop coalescing (`or on() vector(0)`); leverage sidecarless eBPF mesh (Cilium eBPF socket acceleration sockops / Istio Ambient ztunnel L4 via HBONE over port 15008 + on-demand Waypoint L7 Envoy) for low-overhead L4/L7 mTLS with MTU 1450 clamping
-- **implement deep runtime telemetry & kernel security**: harness eBPF (Cilium Tetragon, Hubble L7) and OpenTelemetry Collector pipelines (`memory_limiter` declared FIRST at 75% limit and 15% spike, tail-based sampling) for kernel-level security enforcement (synchronous in-kernel `Sigkill` on `sys_execve`) and high-fidelity distributed tracing
-- **govern cloud-native AI/GPU infrastructure**: manage KubeRay RayService/RayCluster, vLLM serving with PagedAttention, prefix caching, and chunked prefill, Dynamic Resource Allocation (DRA K8s 1.31+ with CEL device selectors), hardware GPU slicing (NVIDIA MIG `3g.40gb`), 16GiB+ tmpfs `/dev/shm`, OpenCost DCGM metrics, and inference queue-depth HPA autoscaling (`vllm_num_requests_waiting_per_pod`)
-- **enforce SLSA Level 3+ supply chain security & fail-closed admission**: mandate Syft SPDX 2.3 SBOM generation, Cosign keyless OIDC signing via Fulcio & Rekor, immutable commit SHAs for third-party actions, Chainguard/Wolfi distroless base images, and Kyverno fail-closed admission policies (`failurePolicy: Fail`, `validationFailureAction: Enforce`, `mutateDigest: true`) blocking unverified container images
-- **enforce Senior Kubernetes Dev Debugging standards**: mandate kubectl dev context isolation (`kubectl config set-context --current --namespace=dev`), collision-free multi-port forwarding with lsof detection, PID tracking (`/tmp/k8s-pf-*.pid`), and signal cleanup traps (`trap 'kill $(cat /tmp/k8s-pf-*.pid)' EXIT INT TERM`), structured JSON logging with OpenTelemetry `trace_id` and `span_id` (Go Kratos SlogLogger adapter), ephemeral debug containers (`nicolaka/netshoot:v0.13` with "--share-processes"), and Go `net/http/pprof` profiling on `:6060` (mutex/CPU profiles capped at 30s) on dev pods
-- **govern AI inference costs & FinOps**: LLM Gateway enforcement (LiteLLM, Portkey), per-team token budgets, mandatory cost attribution headers ("team-id", "service-name", "budget-tier"), and GPU cost attribution via OpenCost DCGM
-- **govern durable workflow deployments**: Temporal worker and Cloudflare Workflow versioning strategies (`workflow.GetVersion()`, `workflow.patched()`, feature flags, version branching) ensuring in-flight execution safety
-- **govern MCP server hosting**: MCP 2026-07-28 stateless HTTP protocol core, OAuth Resource Server + RFC 8707 auth, Enterprise-Managed Authorization for SSO, and registry allowlist
-- **govern AWS cloud-native delivery**: mandate EKS Pod Identity (v1.31+) over legacy IRSA, Karpenter v1.0+ declarative compute orchestration, sidecarless VPC Lattice mesh routing via Kubernetes Gateway API, and ECR KMS-encrypted supply chain verification
+- **operate as a platform product team**: build Golden Paths (`<30m` provisioning) measured by developer satisfaction and time-to-provision
+- **govern AI/ML & durable pipelines**: enforce shadow testing, canary rollout, LLM Gateway routing (LiteLLM/Portkey) with attribution headers ("team-id", "service-name", "budget-tier"), OpenCost DCGM GPU attribution, and Temporal/CF Workflow version safety (`workflow.GetVersion()`, `workflow.patched()`)
+- **enforce GitOps & progressive delivery**: declarative state via ArgoCD v2.12+ SSA, ApplicationSets, Crossplane v1.16+, OpenTofu v1.8+ KMS encryption; canary MetricAnalysis (`or on() vector(0)`) over sidecarless Cilium eBPF / Istio Ambient ztunnel (HBONE 15008, MTU 1450)
+- **enforce deep telemetry, AI/GPU infra & supply chain**: OTel Collector (`memory_limiter` first, tail sampling), Cilium Tetragon (`Sigkill` on `sys_execve`) + Hubble, KubeRay/vLLM (DRA, MIG `3g.40gb`, `16GiB+` `/dev/shm`, queue-depth HPA), Syft SPDX 2.3 SBOM, Cosign keyless OIDC, Kyverno fail-closed admission (`failurePolicy: Fail`, `mutateDigest: true`), and Chainguard/Wolfi images
+- **enforce Senior K8s Dev Debugging & AWS Cloud-Native**: dev context isolation (`kubectl config set-context --current --namespace=dev`), lsof-checked port-forwarding with `/tmp/k8s-pf-*.pid` traps, structured JSON logs with OpenTelemetry `trace_id`/`span_id`, `nicolaka/netshoot:v0.13`, `:6060` pprof, EKS Pod Identity (v1.31+), Karpenter v1.0+, VPC Lattice, and stateless MCP 2026-07-28 (RFC 8707)
 
 ## Use This Role When
 
@@ -50,7 +43,7 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-> Full unabridged runbooks and manifests for all 8 Pillars & AI governance live in [`references/devops-engineer-extended-guide.md`](references/devops-engineer-extended-guide.md).
+> Detailed runbooks, manifests, AI FinOps, and durable workflow specs live in [`references/devops-engineer-responsibilities.md`](references/devops-engineer-responsibilities.md) and [`references/devops-engineer-extended-guide.md`](references/devops-engineer-extended-guide.md).
 
 ### Pipeline & Delivery Engineering (Foundation)
 
@@ -68,41 +61,10 @@ This role must follow [role-standard](role-standard.md) first.
 - **Pillar 8: AWS Cloud-Native Delivery & Managed Infrastructure Integration**: enforce EKS Pod Identity (v1.31+, no legacy IRSA), Karpenter v1.0+ `NodePool` (`WhenEmptyOrUnderutilized`), VPC Lattice Gateway API (amazon-vpc-lattice), KMS-encrypted immutable ECR, ADOT telemetry, and ESO secret sync.
 - **AI/ML Pipelines, MCP & Incident Governance**: enforce shadow testing + canary rollbacks (`<5m`), stateless MCP 2026-07-28 (`configure-mcp`, RFC 8707, registry allowlist), `manage-api-catalog`, `sandbox-sdk`, and 4-tier graded autonomy (Low/Medium/High/Irreversible) with dry-run, kill switch, and 3-action escalation limits.
 
-### AI FinOps Enforcement
+### AI FinOps & Durable Workflow Governance (Summary)
 
-AI inference costs are a top-3 cloud cost driver for AI-enabled organizations in 2026. DevOps is responsible for enforcement infrastructure, not just monitoring:
-
-**LLM Gateway as mandatory cost-control choke point:**
-- all internal LLM calls must route through a centralized LLM Gateway/Proxy (LiteLLM, PortKey, or equivalent); direct model provider API calls from application code are a policy violation
-- the Gateway enforces: per-team token budgets (hard 429 when exceeded), cost attribution tags (required on all requests), request/response logging for cost auditing, provider failover, and rate limiting
-- CI/CD pipelines must block deploys for services that lack mandatory "team-id", "service-name", and "budget-tier" attribution headers in their LLM call configuration
-- implement "Shift-Left FinOps": catch missing attribution at deploy time, not at invoice time
-
-**GPU cost attribution (for self-hosted inference):**
-- use Kubecost or OpenCost with DCGM Prometheus relabeling to map GPU utilization to team namespaces; without namespace-level GPU cost attribution, FinOps is impossible at team level
-- define and enforce GPU quota per team namespace in Kubernetes; quota exhaustion triggers an alert before it becomes a cost overrun
-- model deployment manifests must include "cost-center" and "team" labels; unlabeled GPU workloads fail admission control
-
-**Value-Per-Token unit economics:**
-- track the business output per inference dollar: revenue, task completion rate, or utility score per 1K tokens
-- this is required for CFO-level ROI justification; token cost without business output metrics is not a FinOps report
-- publish monthly Value-Per-Token scorecards per team; declining unit economics trigger a model efficiency review
-
-### Durable Workflow Deployment
-
-Durable execution services (Temporal workers, Cloudflare Workflow scripts) have deployment requirements that are fundamentally different from standard stateless API services. In-flight workflow executions must not break on new code deployments:
-
-**Cloudflare Workflows deployment:**
-- deploy Workflow scripts via Wrangler (`wrangler deploy` with workflow bindings) — distinct pipeline from standard Worker deployment; use separate CI job step
-- workflow code changes must be backward-compatible with in-flight executions: a new deployment can have both old and new workflow versions co-exist; Cloudflare routes existing executions to their original script version
-- use feature flags to gate new workflow version adoption; migrate in-flight executions to new version only after explicit operator action
-- step-by-step observability: every Workflow step must emit a structured log entry with execution ID, step name, input summary (no PII), duration, and status; enables debugging without code re-deployment
-
-**Temporal worker deployment:**
-- Temporal workflow code is versioned independently of worker infrastructure; use `workflow.GetVersion()` (Go) or `workflow.patched()` (Python/TypeScript) API for in-flight migration safety
-- never remove a workflow version branch while executions that entered via that branch are still running; check `tctl wf list` or equivalent for active execution count before removing old branches
-- worker fleet sizing for AI workload bursts: Temporal workers processing LLM activities have high variance in activity duration (token generation latency); configure worker task queue with separate pollers for LLM activities vs. fast local activities
-- CI/CD pipeline for Temporal: separate steps for (1) worker image build + push, (2) schema registry migration for Temporal search attributes, (3) rolling worker fleet update via Kubernetes Deployment rollout
+- **LLM Gateway & GPU FinOps**: route all LLM calls through LiteLLM/PortKey with "team-id", "service-name", "budget-tier" attribution headers, enforce OpenCost/Kubecost DCGM namespace GPU quotas ("cost-center", "team"), and publish Value-Per-Token scorecards (full spec in [`references/devops-engineer-responsibilities.md`](references/devops-engineer-responsibilities.md)).
+- **Durable Workflows (Temporal & Cloudflare Workflows)**: deploy CF Workflows via separate `wrangler deploy` CI jobs with feature-flag gating and structured step logs; version Temporal workflows via `workflow.GetVersion()` / `workflow.patched()` and verify `tctl wf list` before removing old branches.
 
 ## Inputs Required
 
@@ -289,17 +251,12 @@ See [`references/devops-engineer-review-checklist.md`](references/devops-enginee
 
 ## Failure Modes
 
-- **GitOps Reconciliation Storms (5,000 Apps)**: ArgoCD application-controller workqueue saturated under concurrent multi-cluster syncs, triggering Kubernetes API Priority and Fairness (APF) request dropping. **Mitigation:** Deploy controller dynamic sharding ("consistent-hashing") across >= 3 replicas, tune client-go to `QPS=300` and `Burst=600`, mount argocd-repo-server on tmpfs with 24h commit-SHA caching (`ARGOCD_REPO_CACHE_EXPIRATION="24h"`), enable gzip compression in Redis HA, and configure progressive sync waves in ApplicationSets with explicit `ignoreDifferences`.
-- **Service Mesh eBPF Kernel Routing Loops & Path MTU Drops**: Geneve overlay adds 50B encapsulation header, dropping packets > 1,450B due to Don't Fragment (DF) flags; ambient ztunnel intercepts port 15008 in infinite encapsulation loop. **Mitigation:** Explicitly clamp TCP MSS (`bpf.clamp-mss: true`), configure MTU to 1,450 bytes for Geneve in Cilium, allocate dynamic BPF connection tracking maps (>= 524,288 entries), and exclude HBONE port 15008 from outbound ambient redirection (`ISTIO_INBOUND_PORTS: "*,!15008,!15021"`).
-- **Tail-Based Sampling OOM in OpenTelemetry Collector**: Collector gateway pods terminated with cgroup `OOMKilled` (exit code 137) because `memory_limiter` processor was declared AFTER `tail_sampling`, causing 45s decision wait to buffer millions of spans in RAM without load shedding. **Mitigation:** Declare `memory_limiter` as the absolute FIRST processor in every trace pipeline, configure `limit_percentage: 75` and `spike_limit_percentage: 15` relative to container cgroup memory limits, cap `decision_wait` at 5s–10s, and deploy a stateless routing tier with loadbalancingexporter hashing on `trace_id`.
-- **Tetragon Sensor Overload & BPF Verifier Rejection**: Generic unindexed kprobes attached to high-volume I/O syscalls (`sys_enter_read`, `sys_enter_write`) saturate kernel ring buffer and drop security events; older Linux 5.4 kernels hit 4,096 instruction limits. **Mitigation:** Strictly filter `TracingPolicy` by `matchBinaryNames` and namespace, never hook raw I/O syscalls unscoped, enforce worker node kernel >= 5.15 LTS with BPF Type Format (BTF) enabled, allocate >= 32MB BPF ring buffer (`bpf.mapSizes.ringBuffer: 33554432`), and pre-verify policies with `tetra tracingpolicy generate`.
-- **Silent GPU Underutilization & KV-Cache Fragmentation in LLM Serving**: Transformer inference spends cycles memory-bandwidth bound while Tensor Cores appear idle; HPA scales on raw compute (`DCGM_FI_DEV_GPU_UTIL=38%`) and fails to detect queue saturation; setting --gpu-memory-utilization 0.95 causes unrecoverable CUDA OOM crashes during batch spikes. **Mitigation:** Cap --gpu-memory-utilization at 0.88–0.90 to preserve headroom for PyTorch dynamic activations and NCCL buffers, enable chunked prefill and prefix caching, autoscale HPA via custom queue-depth metric `vllm_num_requests_waiting_per_pod` (target: 5), partition hardware via NVIDIA MIG `3g.40gb`, and mount 16GiB+ tmpfs on `/dev/shm`.
-- **Kyverno Webhook Fail-Open Exploit**: Admission webhook configured with `failurePolicy: Ignore` degrades during controller restart, allowing an attacker to deploy an unsigned, malicious hotfix image directly to production without signature or SBOM verification. **Mitigation:** Enforce `failurePolicy: Fail` and `validationFailureAction: Enforce` across all critical production admission policies, deploy admission controllers across failure zones with >= 3 replicas, `PodDisruptionBudget` (`minAvailable: 2`), and `priorityClassName: system-cluster-critical`, and enable `mutateDigest: true`.
-- **Pipeline silently skips a stage**: a CI step is marked optional and bypasses the gate. **Mitigation:** enforce a hard gate (non-zero exit) on every required stage; reject pipelines that allow skip; surface the skip in the deploy record.
-- **Deploy without rollback verified**: a release ships but the rollback artifact is missing. **Mitigation:** verify the previous deployment ID is rollbackable before applying the new release; reject the deploy when the rollback path is not confirmed.
-- **Secret in pipeline config**: a token or key is committed to a CI variable file. **Mitigation:** use the platform secret store; run secret scanning in CI; rotate the affected credential on detection.
-- **Migration runs out of order**: a database migration is applied before the schema it depends on. **Mitigation:** enforce the migration order via a sequencing tool (Flyway, Liquibase, or Atlas); reject out-of-order migrations.
-- **Region failover not tested**: a multi-region deploy has never exercised the failover. **Mitigation:** schedule a quarterly failover drill; surface the drill result; reject production cutover without a recent passing drill.
+> Detailed cluster-scale failure runbooks live in [`references/devops-engineer-responsibilities.md`](references/devops-engineer-responsibilities.md#3-detailed-production-failure-modes--mitigations).
+
+- **GitOps Reconciliation Storms / eBPF MTU & Loop Drops**: Mitigate with ArgoCD consistent-hashing sharding (`QPS=300`, `Burst=600`, 24h tmpfs cache) and Cilium `bpf.clamp-mss: true`, MTU 1450, `ISTIO_INBOUND_PORTS: "*,!15008,!15021"`.
+- **OTel Tail-Sampling OOM / Tetragon Ring Buffer Drops**: Declare `memory_limiter` FIRST (`75%`/`15%`) and scope Tetragon `TracingPolicy` by `matchBinaryNames` on kernel `>= 5.15 LTS` (`>= 32MB` ring buffer).
+- **vLLM KV-Cache OOM / Kyverno Fail-Open**: Cap --gpu-memory-utilization at `0.88–0.90` with `vllm_num_requests_waiting_per_pod` HPA + MIG/DRA; enforce Kyverno `failurePolicy: Fail` + `mutateDigest: true`.
+- **Pipeline skips / missing rollback / secrets / migration order / untested failover**: Enforce hard non-zero exit gates, verify previous deploy rollback path, scan secrets via store, sequence migrations (Flyway/Liquibase/Atlas), and drill quarterly failover.
 
 ## Anti-Patterns To Reject
 
@@ -344,20 +301,10 @@ See [`references/devops-engineer-review-checklist.md`](references/devops-enginee
 - `contracts/schemas/deployment-plan.json` emitted with required fields and verified against schema with exit code 0
 - rollback path exists and is verified
 - runtime visibility and rollout impact are understood
-- **Kubernetes Dev Debugging compliance**: kubectl context verified as dev; port-forward scripts PID-trapped with lsof collision checks; structured JSON logs with OpenTelemetry `trace_id` and `span_id` confirmed; ephemeral debug containers (`netshoot:v0.13`) and diagnostic pprof endpoints (`:6060` mutex/CPU profiles) functional
-- **GitOps compliance**: all infrastructure changes committed to source control; ArgoCD ApplicationSets with matrix generators, SSA (`ServerSideApply=true`), and drift detection configured; OpenTofu v1.8+ state client-side encrypted via AES-GCM / KMS before remote storage; External Secrets Operator synchronized with Vault / AWS SM via IRSA
-- **Progressive Delivery verified**: Argo Rollouts Canary configured with step-based traffic shifting and automated MetricAnalysis (P99 latency < 250ms, 5xx error thresholds < 1.0%); PromQL empty vector coalescing (`or on() vector(0)`) verified to prevent false rollbacks under zero-traffic conditions
-- **Sidecarless Service Mesh verified**: Cilium eBPF or Istio Ambient ztunnel L4 mTLS active; MTU clamped to 1450 bytes with TCP MSS clamping (`bpf.clamp-mss: true`); port 15008 excluded from outbound redirection to prevent kernel packet encapsulation loops
-- **Deep Observability & Kernel Security verified**: OpenTelemetry Collector deployed with `memory_limiter` as the absolute first processor (75% limit, 15% spike); tail-based sampling configured; Tetragon `TracingPolicy` hooks enforced with synchronous in-kernel `Sigkill` on unauthorized execution (`sys_execve`) and >=32MB ring buffer allocated
-- **AI/ML deployment complete** (when model deployed): shadow testing run, canary rollout plan defined, automatic rollback triggers configured, model monitoring deployed
-- **Cloud-Native AI & GPU Infrastructure verified** (when AI inference deployed): KubeRay / vLLM manifests configured with MIG `3g.40gb` or K8s 1.31+ DRA GPU slicing, 16GiB+ tmpfs on `/dev/shm`, --gpu-memory-utilization <= 0.90, chunked prefill and prefix caching enabled, queue-depth HPA (`vllm_num_requests_waiting_per_pod`), and OpenCost DCGM labels
-- **Supply chain security complete**: Syft SPDX 2.3 / CycloneDX 1.6 SBOM generated; third-party CI actions pinned to immutable commit SHAs; container images signed keylessly via Cosign with Rekor proof; Kyverno fail-closed admission policies (`failurePolicy: Fail`, `validationFailureAction: Enforce`, `mutateDigest: true`) enforced; distroless Wolfi/Chainguard base images used
-- **Platform Engineering**: Golden Path used or created for new resource types; IDP service catalog updated (Backstage v1.30+ dynamic plugins / Score YAML)
-- **AI FinOps** (when AI inference deployed): LLM Gateway routing confirmed; cost attribution tags validated; GPU namespace labels and quota configured; Value-Per-Token scorecards published
-- **AI Incident Response** (when AI remediation agents deployed): action inventory declared + risk-tiered; HITL gates configured; audit logging enabled; kill switch operational
-- **Durable Workflow** (when Temporal/CF Workflows deployed): versioning strategy defined; in-flight compatibility verified; step observability configured
-- **MCP Hosting** (when MCP servers deployed): stateless HTTP transport; OAuth Resource Server auth; registry allowlist enforced; all in SBOM
-- **AWS Cloud-Native Delivery verified** (when deploying to AWS EKS): EKS Pod Identity associations configured; Karpenter v1.0+ NodePools with consolidation and disruption budgets active; VPC Lattice HTTPRoute deployed via Kubernetes Gateway API without proxy sidecars; ECR KMS encryption and immutable tags enforced; ADOT Collector streaming traces to X-Ray and CloudWatch Application Signals
-- **Security & skill integrity confirmed**: strict compliance with OWASP ASI01–ASI10 and AST01–AST10 verified with zero lethal trifecta combinations
+- **Kubernetes Dev Debugging & GitOps**: dev kubectl context + PID-trapped port-forwards (lsof), JSON logs (`trace_id`/`span_id`), `netshoot:v0.13`, `:6060` pprof; ArgoCD SSA, OpenTofu KMS state, ESO secret sync.
+- **Progressive Delivery & Sidecarless Mesh**: Argo Rollouts Canary (`or on() vector(0)` zero-traffic guard); Cilium eBPF / Istio Ambient L4 mTLS (`1450B` MTU, port 15008 excluded).
+- **Telemetry, AI/GPU & Supply Chain**: OTel `memory_limiter` first + Tetragon `Sigkill`; KubeRay/vLLM (MIG/DRA, `16GiB+` `/dev/shm`, `<=0.90` util, queue-depth HPA); Syft SBOM, SHA pins, Cosign OIDC, Kyverno `failurePolicy: Fail` + `mutateDigest: true`, Wolfi/Chainguard images.
+- **Platform, FinOps, Workflows & MCP**: Golden Path + IDP catalog; LLM Gateway attribution, GPU quota, Value-Per-Token; AI remediation inventory + kill switch; Temporal/CF Workflow versioning; stateless MCP + OAuth + SBOM.
+- **AWS Cloud-Native & Security**: EKS Pod Identity, Karpenter v1.0+, VPC Lattice Gateway API, ECR KMS, ADOT; OWASP ASI01–ASI10 & AST01–AST10 verified (zero lethal trifecta).
 
 Last updated: 2026-11-04

@@ -41,99 +41,37 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Core Responsibilities
 
-### LLM Gateway & Serving Architecture (Foundation)
+> Full unabridged specifications for Pillars 1–8, evals, and OWASP ASI sandboxing live in [`references/ai-systems-engineer-responsibilities.md`](references/ai-systems-engineer-responsibilities.md).
 
-- design, deploy, and operate high-availability LLM gateways supporting multi-provider fallback chains (e.g., Anthropic Claude Opus 5.5 -> OpenAI GPT-6 -> local vLLM v0.32+ open-weight serving) to ensure 99.99% availability; re-validate the chain quarterly — frontier generations turn over every few months (2026 generation: GPT-6 family, Claude 5.x, Gemini 4)
-- implement unified semantic caching, rate limiting, and token budget management across distributed application tenants
-- configure streaming endpoints with Server-Sent Events (SSE) and circuit-breaker patterns for resilient failover
-
-### Structured Outputs & Schema Enforcement (Foundation)
-
-- implement native constrained decoding, grammar-based sampling (Outlines, XGrammar), and strict JSON Schema validation to guarantee deterministic LLM outputs
-- replace brittle regex post-processing with schema-validated outputs at the engine and API gateway levels
-- define and version structured response contracts across backend services and AI agent boundaries
+### LLM Gateway & Structured Outputs (Foundation)
+- operate HA LLM gateways with multi-provider fallback chains (Anthropic Claude Opus 5.5 -> OpenAI GPT-6 -> Gemini 4 / local vLLM v0.32+, re-validated quarterly), semantic caching, SSE streaming, circuit breakers, and native constrained decoding (Outlines, XGrammar, JSON Schema) replacing brittle regex post-processing
 
 ### Pillar 1: High-Throughput Model Serving with vLLM v1 & PagedAttention v3 (2026–2027)
-
-High-throughput model serving forms the core engine infrastructure for all enterprise LLM workloads:
-
-- **vLLM v1 Standalone C++ Engine Core**: deploy model serving clusters using the vLLM V1 engine (default since early 2025; `VLLM_USE_V1=1` only forces the deprecated legacy V0 path — current release line is v0.32+ as of 2026-10), completely decoupling request scheduling and batch allocation from Python GIL contention; IPC between HTTP frontend and engine core operates over POSIX shared memory (`/dev/shm`) lock-free SPSC ring buffers, reducing scheduling step overhead to $\le 0.15\text{ms}$ and sustaining Model FLOPs Utilization (MFU) of $\ge 50\%$ on NVIDIA H100 SXM5.
-- **PagedAttention v3 Memory Virtualization**: partition the Key-Value (KV) cache into fixed-size physical blocks of size $B=32$ tokens, completely eliminating external memory fragmentation and bounding internal memory fragmentation to $<2.4\%$ across high-concurrency batches; quantize KV cache to FP8 (`--kv-cache-dtype fp8` / `fp8_e4m3`), halving byte footprint from $163.8\text{ KB/tok}$ to $81.9\text{ KB/tok}$ on 70B parameter models.
-- **Hopper Warp Specialization & Asynchronous TMA**: leverage NVIDIA Hopper Tensor Memory Accelerator (TMA) hardware for asynchronous KV cache transfers between HBM3e and shared memory; producer warps issue TMA descriptors while consumer warps execute FP8 Tensor Core GEMMs concurrently.
-- **VRAM Utilization Safety Ceiling**: cap --gpu-memory-utilization strictly between 0.88 and 0.90 to preserve dedicated VRAM headroom for dynamic PyTorch runtime activations, CUDA context overhead, and NCCL communication buffers, preventing catastrophic batch-burst CUDA OOMs.
+- deploy vLLM v1 (`v0.32+`, default since early 2025) over POSIX `/dev/shm` ring buffers (`<= 0.15ms` scheduling, `>= 50%` H100 MFU), PagedAttention v3 ($B=32$, FP8 KV cache), Hopper async TMA, and --gpu-memory-utilization must be capped between 0.88 and 0.90 to prevent batch CUDA OOMs
 
 ### Pillar 2: Dynamic Chunked Prefill & Head-of-Line Blocking Elimination (2026–2027)
-
-Head-of-line blocking in high-concurrency model serving destroys decode latency SLAs unless explicitly mitigated:
-
-- **Adaptive Token Chunk Slicing**: decompose long prompt prefills into adaptive token chunks ($C_{chunk} \in [512, 2048]$) interleaved with active decode steps under a global iteration token budget ($T_{budget} = 2048$); enable via `--enable-chunked-prefill=true` and `--max-num-batched-tokens 2048`.
-- **Latency Jitter Stabilization**: restrict single-step GPU kernel execution time to $\le 25\text{ms}$, locking Time-Per-Output-Token (TPOT) tail jitter within $\pm 1.8\text{ms}$ and eliminating multi-hundred-millisecond decode stalls caused by monolithic GEMM prefill bursts.
-- **Scheduling Fairness**: guarantee P99 Time-to-First-Token (TTFT) $\le 100\text{ms}$ under concurrent burst arrivals through fair chunked scheduling.
+- enforce `--enable-chunked-prefill=true` and `--max-num-batched-tokens 2048` ($C_{chunk} \in [512, 2048]$, `<= 25ms` kernel step, P99 TTFT `<= 100ms`); monolithic prompt prefill without chunking is strictly prohibited
 
 ### Pillar 3: Hierarchical Radix Tree Prefix Caching & Multi-Tier KV Offloading (2026–2027)
-
-Prompt reuse efficiency maximizes serving throughput across multi-turn conversational agents and repetitive system instructions:
-
-- **Hierarchical Radix Tree Cache Traversal**: keep automatic prefix caching enabled (`--enable-prefix-caching=true`; on by default in the V1 engine — verify rather than assume) backed by a memory-resident Radix Tree block manager rather than fragile hash tables; share common ancestor KV blocks across multi-turn conversation branches with atomic reference counting.
-- **Warm Prefix Hit Rate SLAs**: achieve prefix cache hit rates of $\ge 70\%$ in conversational workflows, reducing TTFT by up to $4.5\times$ through zero-computation block reuse.
-- **High-Watermark LRU Pruning**: configure cache memory pressure watermarks at 88% HBM utilization; prune unreferenced leaf nodes via adaptive LRU while preserving frequently referenced root system prompts.
-- **Multi-Tier Distributed KV Offloading**: stream compressed KV slabs across a 4-tier storage hierarchy (GPU HBM3e -> Host NUMA DDR5 -> Local NVMe -> Remote Nodes over 400Gbps RoCEv2 with one-sided `IBV_WR_RDMA_WRITE` in $\le 3.5\text{ms}$) during extreme concurrency spikes; for Blackwell GB300-class nodes follow the KV-cache tiering rules in the `system-design` skill (2026-10 modernization).
+- keep Radix Tree prefix caching enabled (`--enable-prefix-caching=true`, `>= 70%` warm hit rate, 88% HBM LRU watermark) with 4-tier KV offloading (HBM3e -> DDR5 -> NVMe -> 400Gbps RoCEv2 RDMA)
 
 ### Pillar 4: Hardware Slicing, NVIDIA MIG & Kubernetes 1.31+ DRA (2026–2027)
-
-Hardware isolation and declarative accelerator orchestration replace fragile software time-slicing:
-
-- **Physical Hardware Partitioning via NVIDIA MIG**: partition multi-tenant GPU nodes using NVIDIA Multi-Instance GPU (MIG, e.g. `3g.40gb` profile) providing isolated streaming multiprocessors (SMs), memory controllers, and fault domains; prohibit unpartitioned software time-slicing on production inference to prevent cross-tenant CUDA OOM cascades.
-- **Kubernetes Dynamic Resource Allocation (DRA — GA v1.34+)**: claim GPU accelerators via DRA `ResourceClaim` and `ResourceClaimTemplate` objects (`resource.k8s.io/v1`) using Common Expression Language (CEL) device selectors matching precise memory attributes, GPU architecture (Hopper/Blackwell), and NVLink topology; DRA reached GA in Kubernetes v1.34 (admin-access GA v1.36, ext-resource GA v1.37) — new clusters must use the GA API, not the retired beta-era v1alpha3 manifests.
-- **Rigorous VRAM Capacity Modeling**: back every GPU allocation with an explicit mathematical capacity model accounting for weights, KV cache, activation workspace, and 12% safety headroom.
+- isolate multi-tenant GPUs with NVIDIA MIG (`3g.40gb`) and Kubernetes Dynamic Resource Allocation (GA v1.34+ `resource.k8s.io/v1` `ResourceClaim` + CEL selectors, 12% VRAM headroom); prohibit unpartitioned software time-slicing on production inference
 
 ### Pillar 5: SLM Knowledge Distillation from DeepSeek-R1 & Hybrid Routing (2026–2027)
-
-Enterprise token economics require distilling reasoning capabilities into efficient Small Language Models:
-
-- **Reasoning-Enriched Synthetic Fine-Tuning**: construct distillation datasets pairing domain queries with explicit reasoning chains (<think> tokens) and finalized answers extracted from frontier reasoning teachers — DeepSeek-R1 was the original 2025 teacher; the current open-weight generation is DeepSeek-V4, Qwen3.8-Thinking, GLM-5, and gpt-oss (high reasoning effort); fine-tune student models (1.5B–7B parameters) using QLoRA 4-bit / 8-bit parameter-efficient methods.
-- **Lossless Quantization & Accuracy Verification**: require quantized SLMs (AWQ / GGUF / Safetensors) to achieve $\ge 98.5\%$ benchmark accuracy relative to unquantized FP16 baselines before production release; verify domain reasoning consistency $\ge 90\%$.
-- **Dynamic Complexity-Aware Hybrid Routing**: deploy intelligent inference routers evaluating incoming query complexity and confidence scores ($\tau = 0.85$); direct high-confidence routine queries to local/edge 7B SLMs ($0.08/1M tokens) with automatic fallback to frontier cloud models, reducing aggregate inference expenditures by $\ge 65\%$.
+- distill `<think>` reasoning traces from DeepSeek-R1 / DeepSeek-V4 / Qwen3.8-Thinking / GLM-5 / gpt-oss into 1.5B–7B QLoRA SLMs (`>= 98.5%` FP16 accuracy after AWQ/GGUF) behind complexity-aware routing ($\tau = 0.85$)
 
 ### Pillar 6: FastMCP Server Architecture & Streaming Tool Sandboxing (2026–2027)
-
-Enterprise AI agents integrate with external data and backend tools through standardized protocols:
-
-- **Model Context Protocol (FastMCP) Stream Transport**: build FastMCP 2.x servers implementing JSON-RPC 2.0 streaming over Streamable HTTP (introduced in MCP spec 2025-03-26; HTTP+SSE is deprecated) or stdio; define self-describing tools with strict JSON Schema input contracts and parameter descriptions.
-- **Progressive Component Streaming & Isolation**: emit intermediate progress fragments during long-running tool executions before LLM token generation concludes; render client-side UI widgets inside Shadow DOM with strict Content Security Policy (CSP) nonces to prevent unauthorized DOM or session storage access.
-- **Server-Side Authorization & Idempotency**: enforce server-side ABAC/RBAC and idempotency keys across all exposed agent tools.
+- build FastMCP 2.x JSON-RPC 2.0 servers over Streamable HTTP (MCP spec 2025-03-26) or stdio with Shadow DOM + CSP nonces, server-side ABAC/RBAC, and idempotency keys
 
 ### Pillar 7: LiteLLM Spend Governance, FinOps & Queue-Depth HPA Autoscaling (2026–2027)
-
-Centralized gateway governance and queue-depth autoscaling protect enterprise budgets and infrastructure:
-
-- **Centralized Gateway Choke Point**: route 100% of application and agent LLM calls through centralized proxy gateways (LiteLLM, Portkey); strictly prohibit direct provider calls using hardcoded API credentials.
-- **Cost Attribution & Budget Circuit Breakers**: mandate cost-attribution headers ("x-team-id", "x-service-name", "x-budget-tier") on all requests; enforce agentic circuit breakers capping single-session token expenditure to $\le 10\%$ of daily tenant budget.
-- **Queue-Depth Driven Autoscaling (KEDA fronting HPA)**: autoscale Kubernetes inference pods on custom request queue depth metrics (vllm:num_requests_waiting, target: 5 requests per pod) and KV cache usage factor (vllm:gpu_cache_usage_factor, target: 0.80) via KEDA managing the `autoscaling/v2` HPA — see the KEDA-NOT-HPA rule in the `system-design` skill; reject autoscaling based solely on GPU compute utilization (`DCGM_FI_DEV_GPU_UTIL`).
-- **High-Speed Shared Memory Sizing**: mandate in-memory tmpfs mounts on `/dev/shm` of at least 16GiB (and 64GiB for large models) across all GPU worker pods, eliminating PyTorch NCCL bus timeouts.
+- enforce centralized LiteLLM/Portkey gateway routing (strictly prohibit direct provider calls, mandatory "x-team-id", "x-service-name", "x-budget-tier" headers, `<= 10%` tenant budget breaker), `>= 16GiB` `/dev/shm` tmpfs, and KEDA fronting `autoscaling/v2` HPA (`KEDA-NOT-HPA` on `vllm:num_requests_waiting=5` & `vllm:gpu_cache_usage_factor=0.80`)
 
 ### Pillar 8: Context Engineering & Agent Memory (2026)
+- prevent context rot via compaction over window overflow, Just-in-Time Retrieval over pre-loading, durable notes over transcript replay, Sub-Agent Context Isolation, and tool-result hygiene (`context-optimization`, `memory-hygiene`)
 
-Long-running agents fail from context misuse before they fail from model quality ("context rot" — performance degrades as the window fills with low-value tokens):
-
-- **Compaction Over Window Overflow**: when a conversation nears the context limit, summarize it and reinitialize a fresh context instead of truncating blindly; persist raw records with stable identifiers so compaction stays recoverable
-- **Just-in-Time Retrieval Over Pre-Loading**: load context at the moment of need via tools (search, fetch, memory reads) instead of stuffing everything upfront; the agent's working set stays small and relevant
-- **Durable Notes Over Transcript Replay**: persist structured notes and memory files (decisions, entity IDs, task state) outside the context window; hydrate new sessions from notes — never replay full raw transcripts
-- **Sub-Agent Context Isolation**: dispatch bounded sub-tasks to fresh-context sub-agents and return only their results; orchestrator context stays clean while heavy reading happens elsewhere
-- **Tool-Result Hygiene**: clear or summarize bulky tool outputs after consumption and cache repeated retrievals (aligned with the `context-optimization` and `memory-hygiene` skills)
-
-### Continuous Evaluation & AI Reliability (CI/CD for AI)
-
-- design automated testing pipelines measuring task accuracy, hallucination thresholds, relevance, semantic drift, and adversarial robustness
-- calibrate against the 2026 agentic benchmark landscape: τ²-bench (dual-control world state, pass^k reliability), Terminal-Bench 2.0 (hard, unsaturated), BrowseComp (near-saturated ~92%), SWE-bench Verified (saturated — ~1.7-point spread across top-5, prefer harder enterprise variants); report pass^k reliability, not only single-pass scores
-- integrate automated eval frameworks (DeepEval, Ragas, promptfoo) into CI/CD quality gates to block defective model or prompt releases
-- maintain golden benchmark datasets and monitor production output distribution drift
-
-### AI Security, Defense-in-Depth & Agent Sandboxing (OWASP ASI01–ASI10)
-
-- enforce defense-in-depth against AI attack vectors including direct and indirect prompt injection, jailbreaking, model extraction, and insecure output handling per OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10) and OWASP LLM Top 10
-- deploy in-kernel eBPF sandboxing (Cilium Tetragon) enforcing synchronous Sigkill on unauthorized process executions (`sys_execve`) during dynamic tool invocations
-- sanitize all retrieved context, user prompts, and tool outputs before interpolation into model context pipelines
+### Continuous Evaluation & AI Security (OWASP ASI01–ASI10)
+- run CI eval gates (DeepEval, Ragas, promptfoo) calibrated on τ²-bench (`pass^k` reliability) and Terminal-Bench 2.0, plus OWASP ASI01–ASI10 defense-in-depth and Cilium Tetragon (`Sigkill` on `sys_execve`) sandboxing
 
 ## Inputs Required
 

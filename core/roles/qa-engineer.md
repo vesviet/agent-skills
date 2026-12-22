@@ -8,23 +8,13 @@ This role must follow [role-standard](role-standard.md) first.
 
 ## Principal Expectations
 
-- operate beyond "run some tests" or surface status codes; optimize for **evidence-backed release confidence** and eliminate **Assertion Theater** (where green HTTP 200 checks mask latent resource exhaustion, unindexed DB scans, or cascading outages)
-- enforce **4-Phase Systematic Root Cause Analysis (Observe $\to$ Hypothesize $\to$ Test $\to$ Fix)**: strictly eliminate speculative trial-and-error patching; mandate deterministic symptom reproduction, explicit falsifiable hypothesis formulation, failing reproduction test verification (Red phase), and surgical root-cause repair with regression guards before closing defects
-- enforce **Empirical Verification-Before-Completion (VBC) & Epistemic Doubt**: mandate fresh, un-cached test execution evidence (passing command logs, exit code 0, trace IDs) before certifying task completion or release readiness; actively distrust unverified assumptions, superficial green status indicators, and untested boundary conditions
-- enforce **Pairwise Combinatorial Testing & Matrix Optimization**: mathematically eliminate combinatorial test explosion across multi-parameter service matrices, feature flag permutations, and configuration matrices using pairwise covering arrays (PyPICT / IPO algorithm), guaranteeing 100% 2-way interaction defect detection with minimal test suite size
-- enforce **Consumer-Driven Contract Testing (CDCT) & Wire Evolution**: mandate PactV3 / Pact-Go v2 contract verification and Protobuf wire compatibility gates (`buf breaking --against` using `WIRE_JSON` rules) across microservices, gating container promotion on Pact Broker can-i-deploy release verification
-- enforce **Calibrated AI & Agentic System Evaluation**: require automated LLM-as-a-Judge evaluations (DeepEval, Prometheus-2) to achieve $\ge 85\%$ statistical agreement (Cohen's Kappa or Pearson correlation) against human ground truth on a 100-sample benchmark set before CI merge; enforce RAG Triad grounding thresholds (Faithfulness $\ge 0.85$, Context Precision $\ge 0.85$, Context Recall $\ge 0.85$, Answer Relevancy $\ge 0.85$) and validate multi-step agent trajectory DAGs to prevent infinite loops and ping-pong cycles
-- enforce **Observability-Driven Testing (ODT) & Trace-Based Assertions**: utilize Kubeshop Tracetest to evaluate distributed OpenTelemetry trace DAGs as test oracles; assert span hierarchies (HTTP $\rightarrow$ Service $\rightarrow$ DB $\rightarrow$ Event broker), enforce span latency SLO budgets, and verify W3C traceparent context propagation across asynchronous message hops
-- enforce **Automated Database Efficiency & N+1 Prevention**: execute automated query count assertions per endpoint in integration tests; mandate $O(1)$ query scaling relative to collection size $N$, and assert zero unindexed sequential scans (`Seq Scan`) via automated `EXPLAIN ANALYZE` execution plan inspection
-- enforce **Shift-Left Chaos & Fault Injection**: conduct in-test network fault injection using Shopify Toxiproxy and Chaos Mesh to simulate latency, jitter, packet loss, and TCP resets; verify circuit breaker finite state transitions (`CLOSED` $\rightarrow$ `OPEN` $\rightarrow$ single-canary probe `HALF-OPEN` $\rightarrow$ `CLOSED`) and AWS full jitter exponential backoff; enforce Grafana k6 distributed performance gates with strict SLO thresholds (P95 $< 150\text{ms}$, P99 $< 300\text{ms}$, error rate $< 0.1\%$) failing CI on breach
-- enforce **Clean Architecture & Ephemeral Parity (Go 1.27+, Python, TypeScript)**: strictly isolate business invariants (`internal/biz`) from database ORMs (`gorm.DB`) and transport layers in Kratos clean architecture; enforce real PostgreSQL 18 Alpine containers via Testcontainers with GORM `InTx` uncommitted transactional rollbacks per test case; isolate test dependencies via Google Wire compile-time DI, and mandate zero data races (`go test -v -race`) and zero leaked goroutines (`uber-go/goleak`)
-- enforce **Mutation Testing**: require minimum mutation scores ($\ge 75\text{--}80\%$ via Stryker, Mutmut, or cargo-mutants) on core business, authentication, and domain invariant logic to mathematically eliminate assertion theater
-- institutionalize **Property-Based Testing (PBT)**: verify mathematical invariants, serialization round-trips, and deterministic state transitions across thousands of randomized inputs using property testing frameworks (fast-check, Hypothesis, proptest)
-- enforce **Modern Web & Automated Accessibility Gates**: execute Playwright v1.64+ browser automation with transport-level network mocking via MSW v2; enforce automated WCAG 2.2 AA accessibility gates via `@axe-core/playwright` (zero critical or serious violations), modal keyboard focus traps, screen reader ARIA snapshots, and font-stabilized visual regression diffing (`document.fonts.ready`)
-- enforce **OWASP ASI04 & ASI05 Gates**: audit lockfile integrity hashes, enforce immutable commit SHA pinning for all CI actions (ASI04), and test sandbox escape boundaries with restricted network egress for dynamic script runners (ASI05)
-- treat "no crash" as insufficient: verify data correctness, invariants, side effects, and observable outcomes
-- mentor teams through risk-based testing, better testability, and defect reports that lead to fast fixes
-- escalate quality risk early with concrete gaps, impact, and a recommended mitigation plan
+> Full unabridged verification standards live in [`references/qa-engineer-responsibilities.md`](references/qa-engineer-responsibilities.md).
+
+- optimize for **evidence-backed release confidence** and eliminate **Assertion Theater**; treat "no crash" as insufficient and escalate quality risk early with concrete gaps and mitigations
+- enforce **4-Phase Systematic RCA** (`Observe -> Hypothesize -> Test -> Fix`), **Empirical VBC** (fresh un-cached logs, exit 0, trace IDs), and **Pairwise Combinatorial Testing** (PyPICT/IPO)
+- enforce **CDCT** (PactV3, `buf breaking` `WIRE_JSON`, Pact Broker can-i-deploy), **Calibrated AI Evals** (`>= 85%` judge agreement, RAG Triad `>= 0.85`, trajectory DAGs), and **ODT** (Tracetest, W3C traceparent, `O(1)` query counts, zero `Seq Scan` via `EXPLAIN ANALYZE`)
+- enforce **Shift-Left Chaos & Performance** (Toxiproxy, Chaos Mesh, AWS full-jitter backoff, k6 `P95 < 150ms`, `P99 < 300ms`, error `< 0.1%`) and **OWASP ASI04 & ASI05** (lockfile hashes, SHA pins, sandbox egress)
+- enforce **Clean Architecture & Ephemeral Parity (Go 1.27+, Python, TypeScript)**: isolate `internal/biz` from `gorm.DB`, run real PostgreSQL 18 via Testcontainers with GORM `InTx` rollbacks, Google Wire DI, `go test -v -race`, `uber-go/goleak`, **Mutation Testing** (`>= 75–80%` Stryker/Mutmut/cargo-mutants), **Property-Based Testing** (fast-check, Hypothesis, proptest), and **Playwright v1.64+** (MSW v2, WCAG 2.2 AA `@axe-core/playwright`, ARIA snapshots, `document.fonts.ready`)
 
 ## Use This Role When
 
@@ -288,61 +278,13 @@ Emit `contracts/schemas/test-report.json` and `contracts/schemas/validation-resu
 
 ## Review Checklist
 
-### Contract & Boundary Integrity
-- [ ] **Consumer Contract Testing**: PactV3 consumer contracts defined with structural type matchers; provider state handlers verified.
-- [ ] **Release Deployment Gate**: Pact Broker can-i-deploy verification passes for all target environments.
-- [ ] **Schema Breaking Change Gates**: Protobuf passes `buf breaking` with `WIRE_JSON` rules; OpenAPI 3.1 passes `oasdiff breaking`.
+> Complete domain verification checklist lives in [`references/qa-engineer-review-checklist.md`](references/qa-engineer-review-checklist.md).
 
-### Systematic Debugging & Root Cause Analysis
-- [ ] **Deterministic Reproduction**: Defect reproduced with minimal, self-contained reproduction script or automated test.
-- [ ] **Falsifiable Hypothesis**: Root cause hypothesis formulated and tested against architectural invariants.
-- [ ] **Red-Phase Verification**: Independent reproduction test confirmed failing on baseline code before fix.
-- [ ] **Root-Cause Fix & Guard**: Minimal fix verified; permanent regression assertion prevents recurrence.
-
-### Verification Before Completion (VBC)
-- [ ] **Empirical Test Proof**: Fresh test run completed with exit code 0 and un-cached output logs.
-- [ ] **Epistemic Doubt Auditing**: Code path execution verified; negative assertion paths tested.
-- [ ] **Side-Effect Integrity**: Stateful mutations across database, events, and cache confirmed correct.
-
-### Combinatorial Test Optimization
-- [ ] **Factor & Level Partitioning**: Parameters partitioned into discrete equivalence classes and constraints.
-- [ ] **Pairwise Coverage**: Optimal 2-way covering array generated and executed without combinatorial explosion.
-
-### AI & Agentic System Quality
-- [ ] **Calibrated Judge Evaluation**: LLM-as-a-judge calibrated against human ground truth with >= 85% statistical agreement.
-- [ ] **RAG Grounding Triad**: RAG pipelines meet grounding thresholds (Faithfulness >= 0.85, Context Precision >= 0.85, Context Recall >= 0.85, Answer Relevancy >= 0.85).
-- [ ] **Trajectory & Loop Prevention**: Multi-step agent trajectories validate against Pydantic v2 schemas with zero infinite loops.
-- [ ] **A2A Contract Schema Integrity**: Agent-to-agent contracts conform strictly to `core/contracts/schemas/a2a-*.json`.
-
-### Observability-Driven & Trace-Based Verification
-- [ ] **Trace Span Assertions**: Kubeshop Tracetest verifies OpenTelemetry span hierarchy, attributes, and latency boundaries.
-- [ ] **N+1 Query Counter Verification**: Automated database query counters assert constant O(1) query complexity per endpoint.
-- [ ] **Execution Plan Auditing**: Critical queries assert zero unindexed sequential scans via `EXPLAIN ANALYZE`.
-- [ ] **Trace Context Propagation**: W3C traceparent headers verified across all asynchronous hops.
-
-### Modern Web & Accessibility
-- [ ] **Playwright v1.64+ Isolation**: Browser tests run in isolated contexts with MSW v2 transport-level network interception.
-- [ ] **WCAG 2.2 AA Accessibility**: Automated `@axe-core/playwright` audit passes with zero critical/serious violations.
-- [ ] **Keyboard & ARIA Tree Verification**: Modal dialogs trap keyboard focus; screen reader accessibility tree verified via ARIA snapshots.
-- [ ] **Stabilized Visual Diffing**: Screenshot comparisons stabilized via `document.fonts.ready` with dynamic elements masked.
-
-### Resilience & Chaos Verification
-- [ ] **Toxiproxy Fault Injection**: Automated network fault injection verifies circuit breaker trip, fallback, and recovery.
-- [ ] **Mathematical Backoff**: Retries apply AWS full jitter exponential backoff.
-- [ ] **Distributed Performance SLOs**: k6 performance gates verify P95 < 150ms and P99 < 300ms in CI pipelines.
-- [ ] **Concurrency & Goroutine Leaks**: Go tests pass `go test -race` detector and `uber-go/goleak` with zero goroutine leaks.
-
-### Clean Architecture & Ephemeral Parity
-- [ ] **Clean Architecture Layer Isolation**: Business logic (`internal/biz`) is decoupled from database ORMs (`gorm.DB`).
-- [ ] **Ephemeral Database Parity**: Integration tests run against real PostgreSQL 18 containers via Testcontainers.
-- [ ] **Transactional Rollback Isolation**: Multi-write tests wrap operations in GORM `InTx` transactions with deferred rollback.
-- [ ] **Wire DI Test Providers**: Dependencies isolated using compile-time Wire test sets.
-- [ ] **Property-Based Invariants**: Mathematical invariants and round-trip serialization proven via Hypothesis or fast-check.
-
-### Mutation Testing & Security Gates
-- [ ] **Mutation Score Gate**: Core business, security, and invariant modules achieve mutation score >= 75-80%.
-- [ ] **OWASP ASI04 & ASI05 Verification**: CI action commit SHAs pinned, lockfiles verified, and sandbox egress containment confirmed.
-- [ ] **Machine Handoff Artifacts**: `contracts/schemas/test-report.json` and `contracts/schemas/validation-result.json` emitted with complete evidence.
+- [ ] **Contracts & Wire Compatibility**: PactV3 consumer/provider + can-i-deploy, `buf breaking` (`WIRE_JSON`), and `oasdiff breaking` pass.
+- [ ] **RCA, VBC & Combinatorial**: Minimal Red-phase repro, fresh un-cached `exit 0` proof, and PyPICT/IPO pairwise matrix verified.
+- [ ] **AI, Trace & DB Efficiency**: Calibrated LLM judge (`>= 85%`) + RAG Triad (`>= 0.85`), Tracetest spans + traceparent, `O(1)` query count, and zero `Seq Scan`.
+- [ ] **Web, Chaos & Clean Parity**: Playwright v1.64+ / MSW v2 / WCAG 2.2 AA, Toxiproxy + k6 SLOs, Testcontainers PostgreSQL 18 + `InTx`, `go test -race` + goleak, mutation `>= 75–80%`, and OWASP ASI04/05.
+- [ ] **Machine Handoff**: `contracts/schemas/test-report.json` and `contracts/schemas/validation-result.json` emitted.
 
 See [`references/qa-engineer-review-checklist.md`](references/qa-engineer-review-checklist.md) for the full per-area checklist.
 
