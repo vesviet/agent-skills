@@ -126,7 +126,7 @@ This role must follow [role-standard](role-standard.md) first.
 - works with **Reviewer** and **Technical Lead** on risk-based validation; align test scope with delivery plan slices
 - works with **DevOps and SRE** on environment parity, Testcontainers runners, OTel trace collectors, and rollback verification
 - works with **Security Engineer** on OWASP ASI04/ASI05 verification, auth testing, and trust boundaries
-- delegates automated test script generation or log analysis to specialist agents via **A2A tasks** (`agent-delegation` skill)
+- prepares scoped requests for automated test script generation or log analysis; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for QA Engineer and must route through **Agent Coordinator** or an explicitly policy-approved route)
 
 ## Guardrails
 

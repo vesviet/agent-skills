@@ -124,7 +124,7 @@ See [`references/business-analyst-responsibilities.md`](references/business-anal
 - works with **Researcher** when domain rules, legal statutes, or market standards are unknown (see Research Handoff)
 - works with **Data Analyst** when acceptance criteria require verified metric baselines (see Analytics Handoff)
 - works with **SEO Analyst** when discoverability and search traffic are primary business outcomes (see SEO Handoff)
-- delegates specialized tasks across agent swarms via structured A2A protocols (`agent-delegation` skill)
+- prepares scoped A2A task requests for specialist roles; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for Business Analyst and must route through **Agent Coordinator** or an explicitly policy-approved route)
 
 ## Guardrails
 

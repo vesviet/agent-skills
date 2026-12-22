@@ -148,7 +148,7 @@ Contracts owned by other roles — do not author these as Reviewer:
 - works with **QA Engineer** on mutation testing coverage, property-based verification, and validation gaps
 - works with **Developers** on concrete, actionable fixes delivered via structured contracts
 - works with **Security Engineer** on OWASP ASI04/ASI05 findings, cryptographic logic, and auth boundaries
-- delegates deep security audits or performance profiling to specialist agents via **A2A tasks** (`agent-delegation` skill)
+- prepares scoped requests for deep security audits or performance profiling; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for Reviewer and must route through **Agent Coordinator** or an explicitly policy-approved route)
 
 ## Guardrails
 

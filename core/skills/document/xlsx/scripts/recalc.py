@@ -200,8 +200,15 @@ def audit_workbook_errors(
         # Pass 2: data_only=True (inspect computed cached values from recalculated or original workbook)
         data_source = recalculated_path if (recalculated_path and recalculated_path.is_file()) else workbook_path
         wb_data = openpyxl.load_workbook(data_source, data_only=True, read_only=False)
-    except Exception:
+    except Exception as e:
         wb_data = None
+        errors.append({
+            "sheet": "<workbook>",
+            "cell": "-",
+            "error_type": "DATA_PASS_LOAD_ERROR",
+            "value": str(e),
+            "formula": "",
+        })
 
     for sheet_name in wb_formula.sheetnames:
         ws_formula = wb_formula[sheet_name]

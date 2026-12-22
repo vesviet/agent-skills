@@ -186,7 +186,7 @@ def run_bfs_model(
 def _build_order_model(inject_refund_bug: bool = False) -> dict[str, Any]:
     """Reference 5-action finite order lifecycle model used by check-demo-model and --self-test."""
     def pay(s: dict[str, Any], amt: int) -> dict[str, Any]:
-        if s["status"] != "open" or not isinstance(amt, int) or amt < 1 or s["paid"] + amt > s["total"]:
+        if s["status"] != "open" or isinstance(amt, bool) or not isinstance(amt, int) or amt < 1 or s["paid"] + amt > s["total"]:
             raise ValueError("invalid payment")
         paid = s["paid"] + amt
         return {**s, "paid": paid, "status": "paid" if paid == s["total"] else "open"}

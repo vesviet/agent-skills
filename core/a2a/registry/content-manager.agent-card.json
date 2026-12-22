@@ -4,7 +4,7 @@
   "name": "content-manager",
   "description": "govern a site's content portfolio, editorial priorities, commissioning criteria and lifecycle decisions. Set strategy from business goals, audience evidence, available capacity and measured content performance. Treat Information Gain, funnel balance, decay thresholds and channel distribution as configurable decision inputs; record assumptions and evidence rather than treating one score or deadline as universal.",
   "url": "pack://agent-skills/core/roles/content-manager.md",
-  "version": "6.3.2",
+  "version": "6.3.3",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

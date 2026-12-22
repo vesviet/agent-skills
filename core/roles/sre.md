@@ -138,7 +138,7 @@ This role must follow [role-standard](role-standard.md) first.
 - works with **Cloudflare Engineer** on edge incidents, edge SLOs, and `contracts/schemas/edge-deployment-spec.json` rollback verification
 - works with **Developers** on performance profiling, distributed tracing spans, and operability requirements
 - works with **Product Manager** and **Technical Lead** on error budget burn status, release freeze gates, and reliability sprint planning
-- delegates log analysis, anomaly detection, or runbook generation to specialist agents using **A2A tasks** (`agent-delegation` skill)
+- prepares scoped requests for log analysis, anomaly detection, or runbook generation; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for SRE and must route through **Agent Coordinator** or an explicitly policy-approved route)
 
 ## Guardrails
 

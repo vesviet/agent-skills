@@ -105,7 +105,7 @@ This role's mission spans techniques that range from routine (isolating ad accou
 - Works with **Frontend Developer** to integrate tracking pixels and S2S handlers on custom landing pages (`integrate-api-client`).
 - Works with **Data Analyst** to build custom ROI reporting dashboards based on S2S data (`analyze-data`).
 - Works with **Security Engineer** to ensure asset sharing (RBAC) and proxy infrastructure meet baseline organizational compliance (`security-audit`).
-- Delegates scoped tasks via **A2A tasks** (`agent-delegation` skill) when appropriate.
+- Prepares scoped A2A task requests when cross-role work is needed; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for MMO Engineer and must route through **Agent Coordinator** or an explicitly policy-approved route).
 
 ## Guardrails
 

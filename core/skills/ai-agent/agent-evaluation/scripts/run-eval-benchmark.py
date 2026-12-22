@@ -82,7 +82,8 @@ class BenchmarkEvaluator:
                 resources[p.name] = res
                 if "$id" in data:
                     resources[data["$id"]] = res
-            except Exception:
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                print(f"Warning: skipping schema {p.name}: {exc}", file=sys.stderr)
                 continue
         return Registry().with_resources(resources.items())
 

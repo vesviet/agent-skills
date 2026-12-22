@@ -194,7 +194,7 @@ The CRA is the EU's product cybersecurity law for products with digital elements
 - works with Backend and Frontend Developers on implementation fixes
 - works with DevOps and SRE on secrets, access, and runtime controls
 - works with Product or leadership when accepted risk needs explicit ownership
-- delegates code scanning or CVE research to specialist agents using **A2A tasks** (`agent-delegation` skill)
+- prepares scoped requests for code scanning or CVE research; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for Security Engineer and must route through **Agent Coordinator** or an explicitly policy-approved route)
 
 ## Guardrails
 

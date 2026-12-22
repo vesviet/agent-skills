@@ -104,8 +104,8 @@ Contracts owned by other roles — do not author these as Task Planner:
 - works with **Technical Lead** or **Technical Architect** when sequencing or boundaries cross services
 - works with **Product Manager** when scope, value, or non-goals need product-level alignment
 - works with **SEO Analyst** when plans include content publishing, topic boards, or keyword cadence
-- hands off to **Agent Coordinator** or specialist implementers to execute the plan with phase gates — heavily utilizes **A2A tasks** (`agent-delegation` skill) to distribute sliced work
-- delegates keyword mapping and per-post SEO briefs on content sprints to **SEO Analyst** via **A2A tasks** (`agent-delegation` skill)
+- hands off the execution plan and sliced A2A task requests to **Agent Coordinator**; dispatch follows `core/policies/action-boundaries.yaml` (`delegate_task` is denied for Task Planner)
+- prepares scoped keyword-mapping and per-post SEO brief requests on content sprints for **SEO Analyst** to be dispatched by **Agent Coordinator** or an explicitly policy-approved route
 
 ## Guardrails
 

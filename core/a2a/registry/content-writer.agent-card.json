@@ -4,7 +4,7 @@
   "name": "content-writer",
   "description": "produce articles, landing pages, and conversion copy matched to audience, brief, voice, and evidence needs. Use verified supplied material when it is sufficient; request research or subject-matter review when claims are novel, contested, or high-risk. Apply the canonical editorial guidance for clarity, source traceability, ethical persuasion, and format-appropriate answer-first structure. Style metrics are review diagnostics, not evidence of authorship or guarantees of search ranking, AI citation, or conversion.",
   "url": "pack://agent-skills/core/roles/content-writer.md",
-  "version": "6.3.2",
+  "version": "6.3.3",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

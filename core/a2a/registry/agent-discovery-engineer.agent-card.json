@@ -4,7 +4,7 @@
   "name": "agent-discovery-engineer",
   "description": "Own discovery metadata, machine registries, and readiness remediation within the target service's declared capabilities. Select applicable standards from the service scope rather than treating every protocol in this role as universally required. Coordinate with security, application, and infrastructure owners; provide evidence for each implemented or non-applicable discovery surface. For A2A card or wire-protocol changes, use the A2A protocol skill within this role's toolbox.",
   "url": "pack://agent-skills/core/roles/agent-discovery-engineer.md",
-  "version": "6.3.2",
+  "version": "6.3.3",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

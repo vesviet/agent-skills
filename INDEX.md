@@ -1,6 +1,6 @@
 # Agent-Skills Master Index & Router
 
-> **Location:** `core/` & `overlays/` | **Version:** `6.3.2` (A2A 1.0 + Antigravity)
+> **Location:** `core/` & `overlays/` | **Version:** `6.3.3` (A2A 1.0 + Antigravity)
 > **Total Catalog:** **40 Roles** | **200 Skills** (186 Core + 14 Overlays) | **29 Workflows** | **63 Data Contracts**
 
 ---

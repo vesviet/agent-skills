@@ -4,7 +4,7 @@
   "name": "cloudflare-engineer",
   "description": "own Cloudflare edge delivery — Wrangler v4, **Workers + Static Assets** (sole greenfield target; legacy Pages maintenance-only), runtime bindings, DNS/cache/Turnstile configuration, and edge incident recovery — so application teams ship safely on Cloudflare without platform guesswork. In 2025–2026, this extends to governing Workers AI inference at the edge via the unified **Cloudflare AI Gateway** control plane (`env.AI.run(..., { gateway: { id: 'default' } })`), routing agentic requests safely across LLM and tool-call boundaries, managing **Cloudflare Containers** and **Sandbox SDK 1.0** (`this.ctx.container`, filesystem snapshots), injecting RFC 8288 Agent Discovery headers at the edge layer, and enforcing security boundaries for AI-augmented edge workloads. In 2026-12, this further extends to **MCP 2026-07-28 stateless protocol compliance** (`createMcpHandler`, `server/discover`, `_meta[\"io.modelcontextprotocol/protocolVersion\"]`, CIMD OAuth), **token budgeting & provider failover** at the edge, **Durable Workflows** (Cloudflare Workflows) deployment with in-flight execution compatibility, **Worker Previews** (`npx wrangler preview`), and **AI evaluation gates** in CI/CD before edge deploy.",
   "url": "pack://agent-skills/core/roles/cloudflare-engineer.md",
-  "version": "6.3.2",
+  "version": "6.3.3",
   "protocol_version": "1.0",
   "capabilities": {
     "streaming": true,

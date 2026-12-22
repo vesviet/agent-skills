@@ -2,6 +2,19 @@
 
 All notable changes to the agent-skills engineering pack.
 
+## [6.3.3] - 2026-12-22
+
+Policy-authority alignment across all 40 roles and script reliability hardening preserving 40 roles, 200 skills (186 core + 14 overlay), 29 workflows, and 63 contract schemas.
+
+### Role Policy & Delegation Alignment
+- Aligned 7 roles (`business-analyst`, `mmo-engineer`, `qa-engineer`, `reviewer`, `security-engineer`, `sre`, `task-planner`) with `core/policies/action-boundaries.yaml` (`delegate_task: denied`) by routing cross-role task requests through **Agent Coordinator** instead of direct delegation claims
+- Added explicit `core/policies/action-boundaries.yaml` policy-authority locks across all remaining 29 roles so `40/40` roles enforce policy precedence over skill-level tool lists
+
+### Script Reliability & Error Handling
+- Narrowed schema registry exception handling in `core/skills/ai-agent/agent-evaluation/scripts/run-eval-benchmark.py` and surfaced warnings to `stderr`
+- Recorded `DATA_PASS_LOAD_ERROR` in `core/skills/document/xlsx/scripts/recalc.py` when `data_only=True` workbook loading fails
+- Guarded against boolean values passing `isinstance(..., int)` checks in `core/skills/foundation/verify-formal-properties/scripts/verify_property_ledger.py`
+
 ## [6.3.2] - 2026-12-12
 
 Antigravity Skills specification alignment, 20,000-token customization budget hardening, scoped workspace export, and craft reference updates preserving 40 roles, 199 skills (185 core + 14 overlay), 29 workflows, and 63 contract schemas.
