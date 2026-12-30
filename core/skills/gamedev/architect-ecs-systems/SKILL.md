@@ -9,6 +9,12 @@ version: 1.0.0
 
 Design and implement data-oriented Entity Component System (ECS) architectures that optimize CPU cache locality, eliminate heap fragmentation, and scale to tens of thousands of simultaneous simulation entities.
 
+## When to Use
+
+- Designing data-oriented ECS components, archetypes, and SoA storages (Bevy, Flecs, DOTS)
+- Scheduling parallel read/write queries without race conditions or structural thrashing
+- Eliminating OOP pointer-chasing stalls in high-entity game simulations
+
 ## Core Rules
 
 - **Data-Oriented Cache Locality**: Store components in contiguous memory buffers (archetypes or sparse sets). Design components as Plain Old Data (POD) structs without pointers or virtual function dispatch tables.
@@ -52,19 +58,16 @@ When completing ECS architecture implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Store OOP object graphs inside ECS components." | Pointer-chasing destroys CPU cache locality and forfeits SIMD/parallel query throughput. |
+| "Add/remove marker components inside tight per-frame hot loops." | Structural archetype moves thrash memory and stall parallel job schedulers. |
+| "Let two parallel systems write the same component without ordering." | Undeclared read/write dependencies cause non-deterministic race bugs across runs. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Heap-allocated reference types or mutable collections embedded in ECS components
+- Unbounded structural archetype migrations occurring inside per-frame queries
+- Parallel ECS systems missing explicit read/write access declarations or barriers
+- Orphaned entity IDs reused without generation counters (ABA aliasing bugs)
 
 ## Failure Modes
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Project Delivery"
+  short_description: "Plan human-agent schedules via Kahn DAGs, CPM, Monte Carlo P85, Token FinOps..."
+  default_prompt: "Use $manage-project-delivery to execute manage project delivery tasks in this codebase."

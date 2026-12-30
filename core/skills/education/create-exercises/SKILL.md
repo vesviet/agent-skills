@@ -71,13 +71,16 @@ When the exercise set crosses a role boundary or is handed off to an LMS, tutori
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+| "Generate only recall/multiple-choice questions to finish faster." | DOK 1 recall alone cannot test transfer; mix DOK 1–4 tasks aligned to target mastery objectives. |
+| "Write answer keys after handing out the quiz." | Drafting rubrics alongside prompts catches ambiguous wording and unsolvable edge cases early. |
+| "Skip distractors/common-misconception checks in assessments." | Good distractors diagnose specific conceptual gaps rather than rewarding test-taking tricks. |
 
 ## Red Flags
 
-- No learning objectives defined
-- Missing assessment criteria
-- Exercises not aligned to objectives
+- Exercises test only rote recall (DOK 1) when objective requires analysis/design
+- Prompts lack explicit grading rubric, expected solution, or time estimate
+- Assessment scope includes concepts never introduced in prerequisites or lessons
+- Multiple-choice distractors are trivial, ambiguous, or give away the right answer
 
 ## Failure Modes
 

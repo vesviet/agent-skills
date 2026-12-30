@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when auditing artificial intelligence systems, agentic workflows, machine learning models, or automated decision engines against Vietnam's statutory framework under Law No. 134/2025/QH15.
 
+## When to Use
+
+- Classifying AI systems under Vietnam AI Law No. 134/2025/QH15 risk tiers
+- Auditing conformity assessment, registration, transparency, and human-oversight controls
+- Preparing compliance gap matrices for review by qualified Vietnamese legal counsel
+
 ## Core Rules
 
 - classify every in-scope AI system under the statutory 3-tier risk framework of Law No. 134/2025/QH15 (Low / Medium / High-risk) before issuing any legal compliance evaluation or audit conclusion
@@ -52,14 +58,16 @@ Track statutory transition grace periods (18 months for Healthcare/Education/Fin
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
-| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+| "Classify an internal AI feature as low-risk without checking Law 134 triggers." | Risk tiering under Vietnam AI Law No. 134/2025/QH15 turns on real-world impact, sector, and autonomy — not team label. |
+| "Treat a third-party foundation model's compliance as covering our app." | Downstream deployers still owe transparency labels, human oversight, and registration duties. |
+| "Ship now and finish conformity assessment after launch." | High-risk obligations apply prior to placement in service and trigger statutory sanctions if skipped. |
 
 ## Red Flags
 
-- No legal opinion for new features
-- Missing AI compliance audit
-- Jurisdiction gaps in compliance
+- Risk classification omits explicit Vietnam AI Law 134/2025/QH15 statutory criteria
+- AI-generated output or user-facing bots lack required transparency/labeling controls
+- Missing technical documentation, human-oversight design, or incident reporting path
+- Audit concludes "compliant" without qualified human legal sign-off caveat
 
 ## Failure Modes
 

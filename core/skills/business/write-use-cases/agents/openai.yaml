@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Use Cases"
+  short_description: "Author Use Cases using Wiegers 13-field templates, Cockburn goal levels, and..."
+  default_prompt: "Use $write-use-cases to execute write use cases tasks in this codebase."

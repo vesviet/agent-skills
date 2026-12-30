@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Hygiene"
+  short_description: "Auditing, compacting, and archiving MEMORY.md/AGENTS.md stores, checking..."
+  default_prompt: "Use $memory-hygiene to execute memory hygiene tasks in this codebase."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Product Backlog"
+  short_description: "Govern sprint backlogs with Sprint Goals, 10-point DoR/DoD, SPIDR slicing..."
+  default_prompt: "Use $manage-product-backlog to execute manage product backlog tasks in this codebase."

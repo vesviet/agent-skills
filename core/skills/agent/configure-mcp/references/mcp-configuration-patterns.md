@@ -59,7 +59,7 @@
    ```
    Add optional fields: `icon`, `auth`, `resources`, `prompts` as needed.
 
-3. **Place the server card**: For Cloudflare Pages, add `server-card.json` to `public/.well-known/mcp/`. For Workers, serve it from the `GET /.well-known/mcp/server-card.json` route.
+3. **Place the server card**: For Cloudflare Workers + Static Assets (`wrangler.jsonc`), serve from the `GET /.well-known/mcp/server-card.json` route or `public/.well-known/mcp/server-card.json` (legacy Pages is maintenance-only).
 
 4. **Verify content-type**: The server card must be served with `Content-Type: application/json`. Check this via `curl -I`.
 

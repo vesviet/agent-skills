@@ -92,19 +92,16 @@ When emitting OLAP database specifications and performance audit results, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Partition by user_id or full timestamp for faster lookups." | High-cardinality partitioning creates tens of thousands of tiny parts and overwhelms metadata catalogs. |
+| "Skip EXPLAIN; the query feels fast on dev sample data." | Production granules behave differently; verify partition pruning and MinMax skipping in EXPLAIN output. |
+| "Index every column so any filter is covered." | Over-indexing slows writes and bloats storage; align sort keys and granules to real predicate selectivity. |
 
 ## Red Flags
 
-- No threat model for new features
-- Secrets or PII in code/logs
-- Skipping supply chain scans
-- No OWASP ASI/ASVS validation
-- Missing red-team pressure scenarios
+- Partition count exceeding 1,000 parts or using high-cardinality keys
+- Full-table scan in EXPLAIN with zero partition or granule MinMax skipping
+- Sort key misaligned with primary time-range and tenant filter predicates
+- Tuning claim reported without before/after bytes-scanned and latency metrics
 
 ## Failure Modes
 

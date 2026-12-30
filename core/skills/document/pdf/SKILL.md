@@ -22,6 +22,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
+## When to Use
+
+- Reading, searching, or extracting text and tables from PDFs via `pdfplumber`/`pypdf`
+- Filling AcroForms, merging/splitting pages, or running OCR on scanned documents
+- Generating or verifying print-ready PDF deliverables and metadata hygiene
+
 ## Core Rules
 
 1. **Deterministic AcroForm Discovery & Population:** Inspect fillable PDF forms using `pypdf` (`reader.get_fields()`). Programmatically populate form widgets with strict field-name mapping before attempting visual raster stamping.

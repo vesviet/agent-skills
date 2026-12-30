@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Game UI UX"
+  short_description: "Build game menus and HUDs with multi-resolution scaling, 9-slice anchors..."
+  default_prompt: "Use $build-game-ui-ux to execute build game ui ux tasks in this codebase."

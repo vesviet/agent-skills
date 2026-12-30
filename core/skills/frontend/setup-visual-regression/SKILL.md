@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to integrate Playwright or Chromatic into the CI pipeline to enforce pixel-perfect UI consistency and block styling regressions.
 
+## When to Use
+
+- Configuring pixel visual diffing with Playwright snapshots or Chromatic in CI
+- Establishing deterministic cross-browser baselines with font, clock, and animation guards
+- Triage and approval workflows for intentional UI changes vs visual regressions
+
 ## Core Rules
 
 - **Containerized Baselines Only**: Baselines must be generated and compared within the official Playwright Docker container (`mcr.microsoft.com/playwright`) matching the CI environment — comparing local macOS/Windows snapshots against Linux CI runners guarantees false failures

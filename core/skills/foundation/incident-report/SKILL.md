@@ -94,19 +94,16 @@ Emit `contracts/schemas/incident-report.json` for machine handoff to Agent Coord
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Blame the engineer who merged the PR as root cause." | Human error is a symptom; blameless postmortems fix the missing guardrail, test, or rollout gate. |
+| "Close the report once service recovers; follow-ups can live in Slack." | Unowned action items evaporate and guarantee repeat outages. |
+| "Estimate impact roughly without timestamps or affected-user counts." | Unverified timelines obscure detection lag (MTTD) and recovery bottlenecks (MTTR). |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Timeline missing UTC timestamps for detection, mitigation, and full recovery
+- Root cause names an individual instead of systemic contributing factors
+- Blast radius omits concrete user, error-rate, SLA, or revenue impact data
+- Preventive action items lack explicit owner, ticket link, and target due date
 
 ## Failure Modes
 

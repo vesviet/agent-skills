@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect reproducible, headless CI/CD build and release pipelines that compile cross-platform game binaries, verify artifact integrity, and deploy delta patches to Steam, itch.io, Web, and mobile storefronts.
 
+## When to Use
+
+- Automating headless cross-platform game exports and reproducible release builds in CI
+- Configuring SteamPipe depot uploads, Butler CLI pushes, or store compliance gates
+- Archiving crash debug symbols (PDB/dSYM/breakpad) alongside staged beta rollouts
+
 ## Core Rules
 
 - **Reproducible Headless Builds**: Every release artifact must be built exclusively from clean version-controlled source via headless CLI runners (`godot --headless --export-release`, Unity `-batchmode -quit`, Unreal `RunUAT BuildCookRun`), never exported manually from a developer's local editor state.
@@ -51,19 +57,16 @@ When completing game publishing automation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Export and upload builds manually from a developer laptop." | Manual releases leak debug flags, mismatch versions, and cannot be reproduced for hotfixes. |
+| "Embed Steam/itch/store keys directly inside CI scripts." | Plaintext publishing tokens risk supply-chain hijacking; store strictly in masked CI secrets. |
+| "Skip uploading crash debug symbols to save upload time." | Unsymbolicated minidumps make post-launch crash triage impossible on player machines. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Release build lacks clean headless CI provenance, pinned version, or checksum
+- Debug consoles, cheats, or unstripped dev assets left enabled in shipping depot
+- Crash symbols (PDB/dSYM/breakpad) omitted from release archive upload
+- Depot push promotes straight to public live branch without staged beta smoke test
 
 ## Failure Modes
 

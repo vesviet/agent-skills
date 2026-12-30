@@ -116,19 +116,16 @@ Skip emission for local asset lookups that do not cross role boundaries.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Track BM, Pixel, and card credentials in a shared spreadsheet." | Unencrypted spreadsheets leak payment/account assets and leave zero access-audit trail. |
+| "Reuse one admin login and card BIN across all business managers." | Shared credentials and BINs cause single-point bans and prevent least-privilege revocation. |
+| "Skip offboarding asset rotation when a contractor leaves." | Stale tokens and 2FA seeds stay valid indefinitely and expose active ad spend. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Passwords, TOTP seeds, cookies, or virtual card PANs stored outside Vault/secret store
+- Multiple operators share one admin account instead of scoped RBAC identities
+- Missing backup owner, 2FA recovery audit, or spend cap on active ad accounts
+- Offboarded operator access left unrevoked without `REVIEW-SYSTEM LOCK` reconciliation
 
 ## Failure Modes
 

@@ -89,15 +89,16 @@ Skip emission for quick ad-hoc keyword checks that do not feed downstream editor
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+| "Stuff exact-match keywords into headings to rank faster." | Search intent alignment, entity depth, and Information Gain beat keyword stuffing in 2026 search/GEO. |
+| "Skip internal link mapping in the content brief." | Unlinked drafts strand authority and break hub-and-spoke discovery across pillars. |
+| "Write the brief without checking live SERP intent or AI Overviews." | Targeting the wrong format (guide vs tool vs comparison) guarantees low engagement and ranking failure. |
 
 ## Red Flags
 
-- No technical SEO audit before publishing
-- Missing schema markup implementation
-- Content repurposed without audit
-- No keyword/intent validation
+- Content brief omits verified search intent, funnel stage, or SERP format analysis
+- Missing internal link targets/anchors to pillar hubs and sibling clusters
+- E-E-A-T evidence requirements, primary sources, or Schema recommendations absent
+- Target keyword cannibalizes an existing ranking URL with no consolidation note
 
 ## Failure Modes
 

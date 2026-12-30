@@ -421,7 +421,7 @@ Any substantive synthesis section in `research-report.json` or research markdown
 A recognized named entity must represent a concrete, formal, real-world identifier:
 - **Capitalized Proper Technical Nouns**: `PostgreSQL`, `Kubernetes`, `Kafka`, `Redis`, `Linux Kernel`.
 - **Formal Engineering & Safety Standards**: `TCVN 7830:2021`, `ASHRAE 55-2023`, `RFC 9110`, `ISO/IEC 42001`, `IEEE 802.11ax`.
-- **Statutory Frameworks & Regulations**: `EU AI Act (Regulation 2024/1689)`, `GDPR Article 17`, `Decree 13/2023/ND-CP`.
+- **Statutory Frameworks & Regulations**: `EU AI Act (Regulation 2024/1689)`, `GDPR Article 17`, `Vietnam PDPL Law 91/2025/QH15 & Decree 356/2025/ND-CP`.
 - **Specific Hardware Models & Microarchitectures**: `AWS Graviton3`, `Intel Xeon Platinum 8480+`, `NVIDIA H100 SXM5`, `Hioki PW3338`.
 - **Standardized Cryptographic / Protocol Identifiers**: `ECDSA P-256`, `SHA-256`, `POSIX shm`, `JUMBF`, `gRPC`.
 

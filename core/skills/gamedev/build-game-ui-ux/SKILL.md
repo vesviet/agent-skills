@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect and implement resolution-independent game HUDs, menu stacks, and interactive overlays that support ultrawide and mobile aspect ratios, safe-area cutouts, and seamless gamepad/keyboard focus navigation.
 
+## When to Use
+
+- Building resolution-independent game HUDs, menu stacks, and safe-area ultrawide layouts
+- Implementing 9-slice anchoring, rich-text localization expansion, and 10-foot legibility
+- Wiring explicit directional gamepad/keyboard focus graphs for overlays and modals
+
 ## Core Rules
 
 - **Event-Driven UI Decoupling**: Never poll gameplay entities inside UI `Update()` loops. Bind HUD widgets (health bars, ammo counters, cooldown radials, quest trackers) to explicit gameplay events or observable view-models so UI only redraws when state changes.
@@ -48,19 +54,16 @@ When completing game UI and UX implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Hardcode pixel positions for 1920x1080 and scale later." | Ultrawide, Steam Deck, and mobile notches clip hardcoded HUDs immediately without anchor/safe-area layouts. |
+| "Test menus with mouse only; gamepad focus can wait." | Missing explicit focus graphs strand console/handheld players on unselectable modals. |
+| "Bake translated strings directly into image textures." | Rasterized labels break localization, font scaling, and screen-reader accessibility. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- HUD elements placed outside safe-area margins or lacking 9-slice/anchor scaling
+- Modal/menu lacks explicit initial focus, directional nav graph, or back-cancel handler
+- Unlocalized hardcoded UI strings overflowing under 30–50% longer locales
+- Tiny low-contrast text failing 10-foot TV legibility or colorblind readability
 
 ## Failure Modes
 

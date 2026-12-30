@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to create standard-compliant MCP servers that expose system capabilities securely to AI agents.
 
+## When to Use
+
+- Scaffolding a new Model Context Protocol (MCP) server over stdio or Streamable HTTP
+- Defining Zod/Pydantic tool input/output schemas, resources, and prompt templates
+- Adding OAuth 2.1 audience checks, structured errors, and OTel tracing to MCP handlers
+
 ## Core Rules
 
 - **Schema-First**: Define all tool inputs and outputs using Zod or Pydantic schemas as the absolute source of truth; generate JSON Schema 2020-12 from these definitions for protocol compliance

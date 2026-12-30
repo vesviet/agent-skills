@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prioritize Roadmap"
+  short_description: "Score product roadmaps using interview evidence, RICE, WSJF, Kano, Monte..."
+  default_prompt: "Use $prioritize-roadmap to execute prioritize roadmap tasks in this codebase."

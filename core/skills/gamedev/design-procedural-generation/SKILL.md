@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect deterministic, replayable procedural generation pipelines that combine isolated PRNG seed streams, coherent noise fields, cellular automata smoothing, and validated dungeon graph topologies.
 
+## When to Use
+
+- Building seeded, deterministic procedural generators for levels, dungeons, or loot tables
+- Combining isolated PRNG streams with Perlin/Simplex noise, WFC, BSP, or cellular automata
+- Adding solvability and connectivity invariants so generated worlds never soft-lock
+
 ## Core Rules
 
 - **Strict Seed & Stream Isolation**: Never call global unseeded random functions (`Math.random()`, global `rand()`). Instantiate isolated deterministic PRNG streams (`PCG32`, `SplitMix64`, `Xoshiro256**`) per subsystem (e.g. `terrain_rng`, `dungeon_rng`, `loot_rng`) derived from a master seed so cosmetic particle rolls never alter level layout.

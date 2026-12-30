@@ -65,7 +65,7 @@ where:
 - $D_{head}$ is the attention head hidden dimension ($D_{head} = \frac{d_{model}}{H_{Q}}$).
 - $\text{sizeof}(\text{dtype}) = 1\text{ byte}$ for FP8 (`fp8_e4m3`), or $2\text{ bytes}$ for FP16/BF16.
 
-For Meta-Llama-3.1-70B-Instruct ($L = 80$, $H_{KV} = 8$, $D_{head} = 128$, $B = 32$):
+For a 70B-class GQA model (e.g., Qwen3.8-72B / legacy Llama-3.3-70B, $L = 80$, $H_{KV} = 8$, $D_{head} = 128$, $B = 32$):
 - **FP16 KV Cache**: $\text{BlockSize}_{bytes} = 2 \times 80 \times 8 \times 128 \times 32 \times 2 = 10,485,760\text{ bytes} \approx 10.0\text{ MiB per block}$ ($327.68\text{ KB/token}$). Across Tensor Parallel size 8 ($TP=8$), this equals $40.96\text{ KB/token/GPU}$.
 - **FP8 KV Cache**: $\text{BlockSize}_{bytes} = 2 \times 80 \times 8 \times 128 \times 32 \times 1 = 5,242,880\text{ bytes} \approx 5.0\text{ MiB per block}$ ($163.84\text{ KB/token}$). Across $TP=8$, this equals $20.48\text{ KB/token/GPU}$.
 
@@ -174,14 +174,14 @@ When local GPU HBM3e is saturated during high-concurrency peaks, KV slabs offloa
 
 ---
 
-## 6. Kubernetes 1.31+ Dynamic Resource Allocation (DRA) & NVIDIA MIG
+## 6. Kubernetes 1.34+ (GA) Dynamic Resource Allocation (DRA) & NVIDIA MIG
 
-### 6.1 Kubernetes 1.31+ DRA `ResourceClaimTemplate`
+### 6.1 Kubernetes 1.34+ (GA) DRA `ResourceClaimTemplate`
 
 Declare accelerator requirements declaratively using Common Expression Language (CEL) selectors matching GPU topology and memory capacity:
 
 ```yaml
-apiVersion: resource.k8s.io/v1alpha3
+apiVersion: resource.k8s.io/v1
 kind: ResourceClaimTemplate
 metadata:
   name: vllm-h100-dra-template
@@ -216,14 +216,14 @@ For smaller models (e.g. 7B–14B SLMs) or multi-tenant workloads, physical hard
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: vllm-llama3-70b-v1
+  name: vllm-deepseek-v4-v1
   namespace: ai-inference
   labels:
     app.kubernetes.io/name: vllm-inference
     app.kubernetes.io/part-of: ai-platform
-    model: meta-llama-3.1-70b-instruct
+    model: deepseek-v4
 spec:
-  serviceName: vllm-llama3-70b-headless
+  serviceName: vllm-deepseek-v4-headless
   replicas: 2
   podManagementPolicy: Parallel
   selector:
@@ -233,7 +233,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: vllm-inference
-        model: meta-llama-3.1-70b-instruct
+        model: deepseek-v4
         team-id: enterprise-ai
         service-name: llm-serving
         budget-tier: production-high
@@ -247,7 +247,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
         - name: vllm-engine
-          image: vllm/vllm-openai:v0.7.2
+          image: vllm/vllm-openai:v0.32.0
           imagePullPolicy: IfNotPresent
           env:
             - name: VLLM_USE_V1
@@ -265,7 +265,7 @@ spec:
             - name: HF_HUB_ENABLE_HF_TRANSFER
               value: "1"
             - name: MODEL_NAME
-              value: "meta-llama/Meta-Llama-3.1-70B-Instruct"
+              value: "deepseek-ai/DeepSeek-V4"
           args:
             - "--model=$(MODEL_NAME)"
             - "--tensor-parallel-size=8"
@@ -363,7 +363,7 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: vllm-llama3-70b-v1
+    name: vllm-deepseek-v4-v1
   minReplicas: 2
   maxReplicas: 12
   behavior:
@@ -444,9 +444,9 @@ spec:
 7. **DCGM GPU High-Bandwidth Memory (HBM) Utilization**:
    ```promql
    (
-     DCGM_FI_DEV_FB_USED{model="meta-llama-3.1-70b-instruct"}
+     DCGM_FI_DEV_FB_USED{model="deepseek-v4"}
      /
-     (DCGM_FI_DEV_FB_USED{model="meta-llama-3.1-70b-instruct"} + DCGM_FI_DEV_FB_FREE{model="meta-llama-3.1-70b-instruct"})
+     (DCGM_FI_DEV_FB_USED{model="deepseek-v4"} + DCGM_FI_DEV_FB_FREE{model="deepseek-v4"})
    ) * 100
    ```
 

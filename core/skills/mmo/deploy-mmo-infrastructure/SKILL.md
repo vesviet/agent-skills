@@ -120,19 +120,16 @@ Skip emission for local sandbox experiments that do not cross role boundaries.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Provision proxy/worker nodes manually over SSH without IaC." | Undocumented host drift breaks rebuilds and creates orphaned billable servers. |
+| "Expose control panels and admin SSH ports publicly to `0.0.0.0/0`." | Publicly exposed management surfaces get brute-forced within minutes; lock behind VPN/bastion/firewall. |
+| "Share one IP pool and OS identity across unrelated accounts." | Shared infrastructure causes correlated bans and widens single-incident blast radius. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Infrastructure deployed ad-hoc without versioned IaC, health checks, or teardown plan
+- Admin UI, metrics, or SSH ports open globally without IP allow-list or WireGuard/VPN
+- Missing backup/snapshot strategy or per-environment billing caps and kill alarms
+- Infrastructure plan bypasses `REVIEW-SYSTEM LOCK` compliance and cost verification
 
 ## Failure Modes
 

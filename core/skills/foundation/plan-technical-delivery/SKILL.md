@@ -105,19 +105,16 @@ When the plan is consumed by an infra agent, release manager, or coordinating ro
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Ship all layers in one big PR to finish faster." | Big-bang changes hide defects and complicate rollback; slice vertically with verified gates per slice. |
+| "Dependencies and migration ordering can be sorted during coding." | Unmapped schema/API ordering blocks parallel teams and forces risky emergency hotfixes. |
+| "Give a single confident deadline without risk bounds." | Point estimates hide uncertainty; document P50/P85 assumptions, rollback steps, and kill triggers. |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Delivery plan proposes big-bang horizontal layers instead of thin vertical slices
+- Missing impact radius, schema/contract compatibility, or dependency sequencing
+- No explicit rollback procedure, feature flag, or exit verification gate per slice
+- Timeline expressed as single point estimate without assumptions or risk mitigations
 
 ## Failure Modes
 

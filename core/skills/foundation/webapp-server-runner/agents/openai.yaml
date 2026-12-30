@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webapp Server Runner"
+  short_description: "Managing local multi-server lifecycles via with_server.py, readiness..."
+  default_prompt: "Use $webapp-server-runner to execute webapp server runner tasks in this codebase."

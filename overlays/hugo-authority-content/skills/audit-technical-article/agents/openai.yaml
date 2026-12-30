@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Technical Article"
+  short_description: "Audit authority-blog/learn posts against all 7 Content Gates 2027 emitting..."
+  default_prompt: "Use $audit-technical-article to execute audit technical article tasks in this codebase."

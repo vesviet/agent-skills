@@ -1,4 +1,4 @@
 interface:
-  display_name: "Manage Auth Md"
-  short_description: "Execute specialized engineering skill"
+  display_name: "Manage Auth MD"
+  short_description: "Create, update, and audit root /auth.md for agentic registration discovery"
   default_prompt: "Use $manage-auth-md to execute manage auth md tasks in this codebase."

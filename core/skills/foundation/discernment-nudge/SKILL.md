@@ -7,6 +7,12 @@ allowed-tools: [read_file, search_code, run_tests, run_linter]
 
 # discernment-nudge
 
+## When to Use
+
+- Stress-testing architectural proposals, PRDs, financial models, or technical reviews
+- Surfacing unstated assumptions and hidden failure paths before implementation freeze
+- Appending 2–3 sharp Socratic questions without hijacking an approved execution plan
+
 ## Core Rules
 
 1. **Trigger Boundary on Substantive Outputs:** Trigger exclusively on substantive, high-stakes deliverables (system design specifications, database migration plans touching financial balances, ADRs, and deployment release plans). Never trigger on simple lookups, syntax questions, or conversational status messages.

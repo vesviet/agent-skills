@@ -9,6 +9,12 @@ version: 1.0.0
 
 Build high-framerate WebGL2 and WebGPU interactive 3D scenes with compressed asset streaming, physically based rendering (PBR), merged post-processing passes, and deterministic VRAM lifecycle management.
 
+## When to Use
+
+- Building WebGL2/WebGPU and Three.js/R3F scenes with Draco/KTX2 compressed GLTF assets
+- Optimizing draw calls with `InstancedMesh`, PBR lighting, and post-processing pipelines
+- Enforcing deterministic disposal of geometries, materials, textures, and render targets
+
 ## Core Rules
 
 - **Archetype & Backend Pairing**: Match renderer and post-processing to the scene archetype — Three.js `r187+` `three/webgpu` `WebGPURenderer` + TSL (`MeshStandardNodeMaterial` / `THREE.PostProcessing`) for WebGPU-first pipelines (automatic WebGL 2 fallback across Chrome, Edge, Safari 26, and Firefox), or `WebGLRenderer` (R3F v10 `@react-three/fiber/legacy`) + `pmndrs/postprocessing` `EffectComposer` when retaining GLSL `ShaderMaterial`/`onBeforeCompile`, handling `webglcontextlost`/`webglcontextrestored` and `device.lost` deterministically. Use `frameloop="demand"` + `invalidate()` for idle configurators and `useThree((s) => s.renderer)` in R3F v9+.

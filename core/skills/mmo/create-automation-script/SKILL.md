@@ -120,19 +120,16 @@ Skip emission for local scratch testing of browser selectors.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Skip legal/ToS review because the script only runs locally." | Unauthorized scraping or evasion violates platform terms and `REVIEW-SYSTEM LOCK` compliance rules. |
+| "Hardcode fixed `sleep()` calls and selectors with no retry bounds." | Flaky brittle automation burns proxies and fails silently on minor DOM updates. |
+| "Store credentials, cookies, or tokens directly inside script source." | Hardcoded secrets leak via logs and git history; inject isolated runtime vaults only. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Automation script bypasses `REVIEW-SYSTEM LOCK`, consent, or platform rate rules
+- Credentials, session cookies, or API tokens hardcoded inside script files
+- Browser context leaks persistent profiles/state across isolated task runs
+- Unbounded retry loops with no circuit breaker, timeout, or clean exit cleanup
 
 ## Failure Modes
 

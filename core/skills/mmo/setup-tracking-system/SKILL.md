@@ -131,19 +131,16 @@ Skip emission for local tracking experiments that do not cross role boundaries.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Fire both browser pixel and S2S CAPI without a shared `event_id`." | Missing deduplication double-counts every conversion and corrupts bidding optimization. |
+| "Send raw emails/phones to ad APIs without SHA-256 normalization." | Unhashed PII violates privacy statutes and gets rejected by Enhanced Conversions / CAPI endpoints. |
+| "Skip webhook signature verification on affiliate postbacks." | Unsigned S2S endpoints allow spoofed conversion events and fake payout inflation. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Client pixel and server CAPI/Events API omit deterministic shared `event_id` dedup key
+- PII sent unnormalized or unhashed, or fired before required user consent gate
+- Affiliate/postback webhook lacks HMAC signature check or replay/timestamp guard
+- No end-to-end test event confirming schema match and HTTP 2xx ingest status
 
 ## Failure Modes
 

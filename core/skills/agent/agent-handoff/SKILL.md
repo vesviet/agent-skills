@@ -143,19 +143,16 @@ Skip structured emission for human-only summaries that do not cross a role bound
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Paste the raw transcript instead of a structured handoff." | Transcript dumps blow the next session's budget and bury exact blockers and decisions. |
+| "Omit failed attempts to keep the summary positive." | Hiding failed paths forces the resuming agent to rediscover and repeat the same mistakes. |
+| "Skip naming exact changed files and verification status." | Vague "almost done" notes cause unverified edits to ship without tests. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Handoff summary lacks explicit phase state, changed file paths, or exact next step
+- Verification commands and exit status omitted for claimed completed work
+- Open blockers, rejected approaches, or pending approvals left unrecorded
+- Secrets, tokens, or raw PII copied into the handoff artifact
 
 ## Failure Modes
 

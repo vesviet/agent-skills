@@ -1,0 +1,4 @@
+interface:
+  display_name: "Constraint Driven Development"
+  short_description: "Establish upfront non-negotiable gates via CONSTRAINTS.md and cost-ordered..."
+  default_prompt: "Use $constraint-driven-development to execute constraint driven development tasks in this codebase."

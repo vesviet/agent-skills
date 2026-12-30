@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Story Map"
+  short_description: "Slice epics with Patton User Story Mapping, MoSCoW lanes, and CPM dependency..."
+  default_prompt: "Use $build-story-map to execute build story map tasks in this codebase."

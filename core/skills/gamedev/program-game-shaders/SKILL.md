@@ -9,6 +9,12 @@ version: 1.0.0
 
 Author deterministic, GPU-friendly vertex and fragment shaders across GLSL, HLSL, and engine shader graphs while preventing warp divergence and fragment overdraw.
 
+## When to Use
+
+- Authoring vertex, fragment, or compute shaders in GLSL, HLSL, or Godot Shader Language
+- Building UV scrolls, dissolve effects, outlines, PBR materials, and post-processing passes
+- Guarding against NaN blowouts, variant compile explosion, and mobile precision artifacts
+
 ## Core Rules
 
 - **Branchless ALU Operations**: Eliminate dynamic `if/else` branching inside fragment shaders where condition variables vary per pixel. Use hardware intrinsics (`step()`, `smoothstep()`, `mix()` / `lerp()`, `clamp()`) to preserve GPU SIMD wave occupancy.
@@ -54,19 +60,16 @@ When completing game shader programming, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Sample extra textures and dynamic branches freely in fragment shaders." | Per-pixel ALU/overdraw explodes fill-rate cost on mobile/WebGL GPUs far faster than vertex work. |
+| "Skip checking shader compilation across OpenGL/Vulkan/Metal/WebGPU backends." | Platform syntax quirks and precision qualifiers (`mediump`/`half`) fail silently or artifact per GPU. |
+| "Ignore runtime pipeline-state compilation hitches." | First-draw shader compiles stall gameplay frames; prewarm/cache variants or limit permutation explosion. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Unbounded shader keyword combinations causing massive variant compile explosion
+- Heavy noise loops, dynamic branches, or redundant texture fetches inside fragment stage
+- Missing NaN/divide-by-zero guards (`max(denom, eps)`) propagating black/white bloom
+- Shader untested across precision modes (`half`/`mediump`) or target graphics APIs
 
 ## Failure Modes
 

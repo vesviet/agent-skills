@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect and integrate data-driven narrative and dialogue pipelines supporting Yarn Spinner or Ink scripts, sandboxed condition flag evaluation, localized string tables, and responsive typewriter presentation.
 
+## When to Use
+
+- Integrating branching dialogue trees (Ink, Yarn Spinner, Dialogic) outside engine code
+- Tracking quest flags safely to prevent unreachable nodes, dead ends, or soft-locks
+- Wiring stable localization string IDs, subtitle interrupts, and voiceover lip-sync cues
+
 ## Core Rules
 
 - **Strict Content-Code Separation**: Author all narrative branching, speaker lines, and choice conditions in external data assets (`.yarn`, `.ink`, or structured dialogue graphs). Never hardcode conversation trees or raw display strings inside gameplay scripts.
@@ -50,19 +56,16 @@ When completing dialogue and narrative integration, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Hardcode dialogue lines directly inside UI or NPC scripts." | Embedded prose prevents writer iteration, localization extraction, and automated branch testing. |
+| "Assume every player hits choices in the happy-path order." | Unchecked quest flags soft-lock main stories when players backtrack or fail optional objectives. |
+| "Skip validating unreachable nodes and missing voiceover/lip-sync keys." | Dead ends and silent lines slip into release builds without automated narrative graph lint. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Dialogue strings hardcoded in engine code instead of external Ink/Yarn/Dialogic files
+- Quest/dialogue graph contains orphan nodes, dead ends, or soft-lock flag cycles
+- Missing stable string IDs breaking localization updates or voiceover lip-sync triggers
+- Dialogue interrupt/skip leaves quest flags, subtitles, or audio cues stuck active
 
 ## Failure Modes
 

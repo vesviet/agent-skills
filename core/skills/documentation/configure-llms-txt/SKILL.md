@@ -82,16 +82,16 @@ See [`references/llms-txt-and-llms-full-txt-standard.md`](references/llms-txt-an
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
-| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
-| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+| "Hand-write `llms.txt` once and forget about it as routes grow." | Dead links in `llms.txt` break AI doc discovery; validate link targets in CI on every doc change. |
+| "Dump every marketing and legal page into `llms.txt`." | Noisy indexes dilute LLM retrieval; curate high-signal technical docs with crisp 1-line summaries. |
+| "Skip `llms-full.txt` or serve raw HTML instead of Markdown." | Agents need clean UTF-8 Markdown endpoints without nav chrome or script bloat. |
 
 ## Red Flags
 
-- Missing documentation_deltas in delivery plan
-- No LLMs.txt configuration
-- Stale technology radar
-- No structured documentation frameworks
+- `llms.txt` missing H1 title, blockquote summary, or curated Markdown link sections
+- Listed URLs return 404, redirect to login walls, or serve raw unparsed HTML chrome
+- Relative links break when fetched from root `/llms.txt` by external agents
+- No CI check keeping `llms.txt` / `llms-full.txt` synchronized with live doc routes
 
 ## Failure Modes
 

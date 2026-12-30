@@ -1,6 +1,6 @@
 ---
 name: develop-b2b-catalog-feature
-description: Build Astro v5 factory-direct manufacturing pages, product specs, forms, and R2 media on Cloudflare Pages. Use when editing factory catalogs.
+description: Build Astro v6/v7 factory-direct manufacturing pages, Content Layer specs, forms, and R2 media on Cloudflare Workers. Use when editing factory catalogs.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
@@ -11,13 +11,20 @@ Use this skill when building or modifying features in the B2B factory direct cor
 
 **Prerequisites:** Read `overlays/astro-cloudflare/rules/astro-cloudflare-conventions.md` for generic Astro patterns.
 
+## When to Use
+
+- Adding or updating factory-direct product pages and dynamic category routes under `src/pages/`
+- Updating typed product catalog specs in `src/data/products.ts` or Astro Content Layer schemas
+- Modifying contact/RFQ form handlers (`src/pages/api/contact.ts`) with Turnstile and Resend
+- Configuring server-side R2 media bindings for downloadable catalog assets
+
 ## Core Rules
 
 - Follow all rules from `overlays/astro-cloudflare/rules/astro-cloudflare-conventions.md`
 - Follow all rules from `overlays/b2b-factory-catalog/rules/icm-project-rules.md`
 - Product data lives in `src/data/products.ts` — typed TypeScript, never loose JSON
 - Contact form backend at `src/pages/api/contact.ts` — Turnstile + Resend
-- R2 assets accessed via `Astro.locals.runtime.env.catalog_documents`
+- R2 assets accessed via server-side Cloudflare Workers `env` binding (`cloudflare:workers` `env.catalog_documents`)
 - B2B professional tone in all copy and component text
 
 ## Suggested Process
@@ -40,7 +47,7 @@ Use this skill when building or modifying features in the B2B factory direct cor
 ## Red Flags
 
 
-- Catalog entries bypassing Astro v5 Content Collection schemas
+- Catalog entries bypassing Astro v6/v7 Content Layer schemas
 - Client-side exposure of R2 secrets or internal API tokens
 - RFQ/contact forms missing server validation or bot protection
 - New product pages shipped without SEO metadata or `astro check`
@@ -59,7 +66,7 @@ Use this skill when building or modifying features in the B2B factory direct cor
 When this skill produces a structured handoff, emit:
 
 - **`contracts/schemas/implementation-result.json`** — Required fields: `change_summary`, `files_touched[]`, and `validation_run` output proving `npm run check` passes.
-- **`contracts/schemas/edge-deployment-spec.json`** when a new endpoint or binding is added to the Cloudflare Pages deploy.
+- **`contracts/schemas/edge-deployment-spec.json`** when a new endpoint or binding is added to the Cloudflare Workers + Static Assets deploy (`wrangler.jsonc`).
 
 Skip structured emission for trivial content edits that do not cross a role boundary.
 ## Security Guardrails (OWASP ASI)
@@ -74,7 +81,7 @@ Skip structured emission for trivial content edits that do not cross a role boun
 - [ ] correct location in `src/` structure
 - [ ] product data typed in `src/data/products.ts`
 - [ ] SEO metadata (title, description) on every page
-- [ ] Tailwind utility classes, design tokens from `tailwind.config.js`
+- [ ] Tailwind v4 CSS-first `@theme` design tokens (no `tailwind.config.js`)
 - [ ] R2 bindings accessed server-side only
 - [ ] secrets in `.dev.vars`, never in client code
 - [ ] `npm run check` passes (astro check + eslint + prettier)

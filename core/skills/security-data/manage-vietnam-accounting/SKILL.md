@@ -9,6 +9,12 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_
 
 Use this skill when a Vietnamese accounting workflow needs a traceable domain review before requirements, software changes, reporting, period close, or a human-authorized external action.
 
+## When to Use
+
+- Reviewing Vietnam VAS/Circular 99/2025 accounting workpapers, postings, or regime switches
+- Auditing Decision 1450 XMLDSig e-invoices, GRNI cut-offs, and 3-way matching controls
+- Verifying Decree 132 EBITDA interest caps, TK 242/214 schedules, and Account 911 closing
+
 ## Core Rules
 
 - treat financial account numbers, taxpayer identifiers, invoice credentials, payroll details, and customer PII as restricted data; do not place their values in prompts, logs, contracts, or agent memory
@@ -58,19 +64,16 @@ Assemble B01-DN, B02-DN, B03-DN, B09-DN with balance equality checks. Emit SHA-2
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "PDF invoice is enough to book input VAT." | Only Decision 1450 XML with valid XMLDSig signature and cleared GDT status supports VAT credit. |
+| "Accrue input VAT on GRNI at cut-off so numbers match later." | GRNI books Debit TK 152/156, Credit TK 331 with zero VAT until the verified XML invoice arrives. |
+| "Fix a posted ledger error with a quick SQL UPDATE." | Posted general ledgers are WORM-immutable; errors require reverse-and-repost vouchers with audit lineage. |
 
 ## Red Flags
 
-- No threat model for new features
-- Secrets or PII in code/logs
-- Skipping supply chain scans
-- No OWASP ASI/ASVS validation
-- Missing red-team pressure scenarios
+- Circular 200/621/622/627/641 accounts posted into Circular 133 SME books
+- Invoices >= 5M VND (from 01/07/2025) settled in cash without bank payment voucher
+- Non-zero Account 911 ending balance or negative EBITDA claiming interest deduction
+- Period locked without WORM SHA-256 snapshot and Chief Accountant HITL approval token
 
 ## Failure Modes
 

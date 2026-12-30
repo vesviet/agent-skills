@@ -11,7 +11,7 @@ Use this skill when a release, deployment, or version bump requires communicatio
 
 See `references/release-notes-patterns.md` for output format reference and extended process details.
 
-## When To Use
+## When to Use
 
 - a new version, feature, or fix is shipping to production
 - a breaking change, deprecation, or migration step affects consumers
@@ -87,19 +87,16 @@ Skip emission for internal-only release notes that are never consumed by another
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Dump the raw git log as release notes." | Operators need user-facing impact, breaking changes, and upgrade steps — not raw internal commit noise. |
+| "Bury breaking changes inside the general fixes list." | Hidden incompatibilities break upgrades; lead with breaking changes and migration commands upfront. |
+| "Mention internal agent/tooling notes for transparency." | Public changelogs and release notes must stay clean of internal AI/process metadata. |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Breaking compatibility changes omitted or missing explicit operator upgrade steps
+- Features claimed in release notes without matching verified commits or tag diff
+- Raw commit hashes, typos, or internal AI/agent process notes leaked into notes
+- Missing version tag, release date, or rollback guidance for high-risk changes
 
 ## Failure Modes
 

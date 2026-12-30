@@ -115,19 +115,16 @@ Confirm:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Restart the pod first and see if the error clears." | Blind restarts destroy volatile evidence (heap, core, last logs) and mask systemic rollout drift. |
+| "Assume it's an app bug without checking env or DNS layers." | Platform failures often originate in config drift, expired certs, quotas, or CNI routing. |
+| "Patch the live cluster config directly to recover faster." | Out-of-band edits diverge from GitOps and get overwritten or repeat on the next deployment. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Live deployment mutated manually without capturing pre-change diagnostics
+- Multiple layers (DNS, TLS, env, image) changed at once during fault isolation
+- Env/secret key presence not diffed against known-good revision manifest
+- Recovery declared complete without verified post-fix health and SLO stability
 
 ## Failure Modes
 

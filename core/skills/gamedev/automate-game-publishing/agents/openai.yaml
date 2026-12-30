@@ -1,0 +1,4 @@
+interface:
+  display_name: "Automate Game Publishing"
+  short_description: "Automate headless cross-platform game builds, SteamPipe depot uploads..."
+  default_prompt: "Use $automate-game-publishing to execute automate game publishing tasks in this codebase."

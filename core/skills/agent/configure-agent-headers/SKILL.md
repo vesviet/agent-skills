@@ -25,7 +25,7 @@ Use this skill to expose well-known agentic endpoints natively via HTTP response
 
 ## When to Use
 
-- Making a Cloudflare Pages / Workers site agent-ready without changing application code
+- Making a Cloudflare Workers + Static Assets site agent-ready without changing application code (Pages is legacy/maintenance-only)
 - Declaring MCP server presence, API catalog, agent skills manifest, or oauth metadata via headers
 - Setting up DNS-AID for domain-level agent discoverability (enterprise or DNS-operator contexts)
 - Verifying that an existing site already exposes correct Link headers for agentic scanners
@@ -34,7 +34,7 @@ Use this skill to expose well-known agentic endpoints natively via HTTP response
 
 1. **Identify target endpoints**: List all well-known paths to expose — typically a subset of: `/.well-known/mcp/server-card.json`, `/.well-known/api-catalog`, `/.well-known/agent-skills/index.json`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`.
 
-2. **Choose header injection method**: For Cloudflare Pages, use the `_headers` file in `public/`. For Workers/Workers for Platforms, set headers in the worker response. For other CDNs, use their header injection config.
+2. **Choose header injection method**: For Cloudflare Workers + Static Assets (`wrangler.jsonc`), set headers in the Worker response or `public/_headers`. Legacy Cloudflare Pages uses `public/_headers` (maintenance-only). For other CDNs, use their header injection config.
 
 3. **Format Link headers**: Each well-known path needs its own `Link` header line with the correct `rel` type:
    ```

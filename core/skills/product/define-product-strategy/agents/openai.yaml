@@ -1,0 +1,4 @@
+interface:
+  display_name: "Define Product Strategy"
+  short_description: "Frame product strategy with Amazon PR/FAQ, Helmer 7 Powers, OST bets, and..."
+  default_prompt: "Use $define-product-strategy to execute define product strategy tasks in this codebase."

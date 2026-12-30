@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect and coordinate scene lifecycles, additive level streaming, transition animations, and explicit resource disposal across production game engines.
 
+## When to Use
+
+- Designing async additive level streaming, scene transitions, and cancellation guards
+- Implementing deterministic object pools for high-churn VFX, projectiles, and entities
+- Eliminating VRAM/RAM leaks via explicit unmount disposal of meshes, textures, and events
+
 ## Core Rules
 
 - **Asynchronous Non-Blocking Streaming**: Never freeze the main render thread during scene transitions or asset loading. Load scenes in background threads or via asynchronous promises while displaying smooth transition feedback.
@@ -51,19 +57,16 @@ When completing scene lifecycle management, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Load every level synchronously on the main thread." | Blocking loads freeze frame rendering and trigger OS "not responding" prompts on large scenes. |
+| "Rely solely on GC to free textures, meshes, and audio buffers." | Native GPU/VRAM allocations outlive managed references and leak until out-of-memory crash. |
+| "Instantiate/destroy projectiles and VFX objects every frame." | Churn spikes GC stalls; pool high-frequency entities and reset state deterministically on recycle. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Synchronous scene transitions stalling main render thread without loading state
+- Repeated scene reload climbs VRAM/RAM due to undisposed meshes, events, or textures
+- High-churn VFX/projectiles bypass object pooling and trigger GC spikes in combat
+- Async additive load lacks cancellation token when player exits mid-transition
 
 ## Failure Modes
 

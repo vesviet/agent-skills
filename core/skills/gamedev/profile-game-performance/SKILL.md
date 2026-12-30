@@ -9,6 +9,12 @@ version: 1.0.0
 
 Systematically diagnose CPU simulation bottlenecks, GPU rendering stalls, garbage collection frame spikes, and VRAM leaks to certify strict frame-time budgets ($16.6\text{ms}$ for $60\text{FPS}$, $8.3\text{ms}$ for $120\text{FPS}$).
 
+## When to Use
+
+- Diagnosing CPU vs GPU frame-time bottlenecks, 1%-low hitches, and GC stalls in release builds
+- Tracking draw-call batching, shader overdraw, LOD transitions, and thermal throttling
+- Measuring VRAM growth across scene reloads to isolate leaking GPU allocations
+
 ## Core Rules
 
 - **Measure Before Optimizing**: Capture baseline P50, P95, and P99 frame times, draw call counts, physics step duration, and RAM/VRAM allocations before altering code or assets.
@@ -52,19 +58,16 @@ When completing game performance profiling and optimization, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Profile only in the debug editor build on a desktop GPU." | Editor overhead and desktop VRAM hide mobile/console thermal throttling and real shipping bottlenecks. |
+| "Report average FPS instead of 1% low and frame-time spikes." | Smooth 60 FPS averages still feel awful when periodic 80ms GC/shader stalls cause hitches. |
+| "Optimize shaders blindly without separating CPU- vs GPU-bound frames." | Cutting GPU instructions does zero good when main-thread draw-call submission is the bottleneck. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Frame-budget sign-off based on debug editor capture instead of release target build
+- Only average FPS reported without p99/1%-low frame time, draw calls, or VRAM trend
+- Optimization claimed without isolating CPU vs GPU bound and before/after trace
+- Unbatched identical meshes or runaway per-frame allocations driving GC stalls
 
 ## Failure Modes
 

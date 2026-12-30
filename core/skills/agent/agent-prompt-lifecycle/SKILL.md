@@ -66,19 +66,16 @@ See `references/prompt-lifecycle-patterns.md` for extended concepts, 2026 patter
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Edit the production prompt directly; it's just one sentence." | Small wording tweaks shift edge-case routing and structured-output compliance silently. |
+| "Skip golden dataset evals when the model didn't change." | Prompt regressions break recall and safety gates even on the same model version. |
+| "Overwrite v1 in place instead of versioning." | In-place edits prevent rollback and make A/B drift comparisons impossible. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Unversioned prompt edits promoted straight to 100% production traffic
+- Missing golden dataset regression score or drift delta vs baseline version
+- Prompt change mixes unrelated behavior tweaks without staged rollout/rollback plan
+- Sensitive user data or secrets embedded inside prompt fixtures or examples
 
 ## Failure Modes
 

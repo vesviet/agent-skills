@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect and tune responsive 2D and 3D virtual camera directors that combine critically damped tracking, deadzone composition, look-ahead velocity framing, level boundary confinement, and collision-safe spring arms.
 
+## When to Use
+
+- Tuning 2D/3D follow cameras, Cinemachine/PhantomCamera rigs, deadzones, and look-ahead
+- Replacing frame-dependent lerp with exponential damping and smooth camera blending
+- Adding geometry occlusion probes, lock-on framing, and motion-comfort toggles
+
 ## Core Rules
 
 - **Frame-Rate Independent Damping**: Never use naive linear interpolation (`lerp(a, b, 0.1)`) with raw frame delta time. Always use exponential decay (`lerp(a, b, 1.0 - exp(-lambda * dt))`) or critically damped spring solvers so camera tracking matches across $60\text{Hz}$, $144\text{Hz}$, and $240\text{Hz}$ displays.
@@ -50,19 +56,16 @@ When completing camera system implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Smooth the camera with `lerp(pos, target, 0.1)`." | Naive constant-alpha lerp behaves differently at 30 vs 144 FPS; use exponential frame-rate-independent damping. |
+| "Skip camera wall-occlusion probes in indoor scenes." | Unchecked spring arms clip behind walls and hide the player during tight combat. |
+| "Snap instantly between gameplay and cutscene cameras." | Hard unblended cuts disorient spatial heading; configure controlled blends and reset look-ahead. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Fixed-factor `lerp(a, b, k)` used without `1 - exp(-lambda * dt)` damping correction
+- Missing deadzone or look-ahead damping causing micro-jitter on slight player turns
+- Spring-arm/follow camera lacks geometry occlusion avoidance or near-clip guard
+- Hard-locked FOV or shake effects missing user motion-sickness / accessibility toggle
 
 ## Failure Modes
 

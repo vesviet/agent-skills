@@ -109,19 +109,16 @@ For machine-to-machine handoff, output a structured JSON plan (e.g., `deployment
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Pin `:latest` so deploys always pull fresh builds." | Mutable tags break reproducibility and make instant rollbacks non-deterministic; pin immutable SHA digests. |
+| "Skip canary stages on small config edits." | Env and manifest changes cause outages as often as code; use staged rollout with automatic health gates. |
+| "A failing readiness probe can just be removed to unblock rollout." | Removing probes routes live traffic to uninitialized pods and amplifies crash loops. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Container image referenced by mutable tag instead of immutable `@sha256:` digest
+- Missing readiness/liveness probes, resource requests/limits, or termination grace
+- Plaintext secrets committed inside deployment manifests or ConfigMaps
+- Rollout config lacking verified rollback command or canary abort threshold
 
 ## Failure Modes
 

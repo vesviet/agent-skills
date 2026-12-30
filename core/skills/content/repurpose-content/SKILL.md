@@ -105,15 +105,16 @@ Skip emission for trivial single-channel variants that do not cross a role bound
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+| "Copy-paste paragraphs from the article into a thread or script." | Channel-native pacing, hooks, and constraints differ; raw excerpts flop on social and video formats. |
+| "Drop qualifiers and citations to make short-form punchier." | Stripping caveats turns accurate engineering claims into misleading clickbait. |
+| "Repurpose an unverified or outdated source article." | Propagating stale claims multiplies correction cost across every downstream channel. |
 
 ## Red Flags
 
-- No technical SEO audit before publishing
-- Missing schema markup implementation
-- Content repurposed without audit
-- No keyword/intent validation
+- Micro-content alters factual claims, numbers, or caveats from the source asset
+- Format ignores target channel hook, length limit, or audience voice constraints
+- Source article has stale dates or unverified benchmarks propagated without update
+- Missing attribution link or CTA mapping back to the canonical anchor asset
 
 ## Failure Modes
 

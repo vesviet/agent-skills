@@ -80,19 +80,16 @@ When emitting analytical query findings and execution plans, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "SELECT * is convenient during exploration." | Columnar engines bill and stall on wide scans; project only required columns and bound partitions. |
+| "Write a quick ad-hoc aggregation without checking grain." | Joining mismatched fact granularities silently double-counts revenue and funnel metrics. |
+| "No need for LIMIT or timeout on an embedded DuckDB query." | Unbounded cross-joins exhaust host RAM and crash local or CI analytical runners. |
 
 ## Red Flags
 
-- No threat model for new features
-- Secrets or PII in code/logs
-- Skipping supply chain scans
-- No OWASP ASI/ASVS validation
-- Missing red-team pressure scenarios
+- `SELECT *` or missing partition filter executed against large production fact tables
+- Cross-source join mixing incompatible timezones, currencies, or entity grains
+- Analytical SQL run with write credentials or without memory/byte-scan guardrails
+- Published query output missing SQL source, snapshot date, or row-count sanity check
 
 ## Failure Modes
 

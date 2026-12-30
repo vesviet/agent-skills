@@ -135,6 +135,72 @@
       "expect": "prepare-sparrow-sast-audit"
     },
     {
+      "id": "tune-20",
+      "set": "tune",
+      "text": "Implement an e-commerce checkout funnel covering cart state, server-side tax calculation, shipping rates, coupon codes, and order confirmation",
+      "expect": "handle-checkout-flow"
+    },
+    {
+      "id": "tune-21",
+      "set": "tune",
+      "text": "Build post-purchase order processing with warehouse packing states, carrier shipping label generation, tracking webhooks, and RMA return workflows",
+      "expect": "manage-order-fulfillment"
+    },
+    {
+      "id": "tune-22",
+      "set": "tune",
+      "text": "Review Vietnam VAS Circular 99/2025 accounting workpapers, Decision 1450 XMLDSig e-invoice validation, GRNI accruals, and Decree 132 EBITDA interest caps",
+      "expect": "manage-vietnam-accounting"
+    },
+    {
+      "id": "tune-23",
+      "set": "tune",
+      "text": "Classify an AI product under Vietnam AI Law No. 134/2025/QH15 risk tiers, conformity assessment obligations, registration, and transparency rules",
+      "expect": "audit-ai-compliance"
+    },
+    {
+      "id": "tune-24",
+      "set": "tune",
+      "text": "Deploy open-weight LLMs with vLLM V1 v0.32+ on Kubernetes using DRA ResourceClaim selectors, MIG slicing, chunked prefill, and FP8 KV offloading",
+      "expect": "deploy-vllm-inference"
+    },
+    {
+      "id": "tune-25",
+      "set": "tune",
+      "text": "Design an Iceberg v3 and Delta 4.4 lakehouse ETL pipeline with ODCS v3.2.0 data contracts, WAP branches, DLQ routing, and OpenLineage tracking",
+      "expect": "build-data-pipeline"
+    },
+    {
+      "id": "tune-26",
+      "set": "tune",
+      "text": "Tune ClickHouse and DuckDB analytical tables by adjusting 8192-row granules, keeping under 1000 partitions, and verifying MinMax index skipping in EXPLAIN",
+      "expect": "optimize-olap-database"
+    },
+    {
+      "id": "tune-27",
+      "set": "tune",
+      "text": "Build a React Native New Architecture mobile screen with Hermes, TurboModules JSI, FlashList recycling, Reanimated gestures, and MMKV offline sync",
+      "expect": "develop-mobile-app"
+    },
+    {
+      "id": "tune-28",
+      "set": "tune",
+      "text": "Structure data-oriented ECS component storages, archetype layouts, and cache-friendly parallel query schedules for Bevy, Flecs, or Unity DOTS",
+      "expect": "architect-ecs-systems"
+    },
+    {
+      "id": "tune-29",
+      "set": "tune",
+      "text": "Run a controlled chaos game-day drill with a steady-state SLI hypothesis, fault injection, blast-radius bounds, and automated abort triggers",
+      "expect": "orchestrate-chaos-experiment"
+    },
+    {
+      "id": "tune-30",
+      "set": "tune",
+      "text": "Implement OAuth2 PKCE login, rotating JWT refresh tokens with Redis revocation lists, Postgres Row-Level Security, and strict tenant session isolation",
+      "expect": "implement-auth"
+    },
+    {
       "id": "holdout-01",
       "set": "holdout",
       "text": "Map trust boundaries and unmitigated Critical threats for an autonomous A2A tool gateway using MAESTRO and MCP10 prior to architecture freeze",
@@ -247,6 +313,72 @@
       "set": "holdout",
       "text": "Prepare our codebase to pass a Sparrow On-Demand MISRA and OWASP audit by validating SARIF triage reports, waiver expirations, and shared sanitizers",
       "expect": "prepare-sparrow-sast-audit"
+    },
+    {
+      "id": "holdout-20",
+      "set": "holdout",
+      "text": "Add Redis 7.4 Lua fencing locks, singleflight XFetch cache-stampede protection, and hot-key caps for a high-concurrency rate limiter and session store",
+      "expect": "design-caching-and-locking"
+    },
+    {
+      "id": "holdout-21",
+      "set": "holdout",
+      "text": "Safely extract a legacy monolith module using Strangler Fig seams, characterization tests, dependency injection, and minimal YAGNI diffs without altering behavior",
+      "expect": "refactor-legacy-code"
+    },
+    {
+      "id": "holdout-22",
+      "set": "holdout",
+      "text": "Draft a long-form technical authority guide with a 60-word answer-first BLUF, GEO/AEO structure, and primary-source E-E-A-T citations",
+      "expect": "write-article"
+    },
+    {
+      "id": "holdout-23",
+      "set": "holdout",
+      "text": "Audit crawlability across robots.txt AI bots like OAI-SearchBot and PerplexityBot, XML sitemaps, canonical tags, 301/410 redirect chains, and Core Web Vitals",
+      "expect": "audit-technical-seo"
+    },
+    {
+      "id": "holdout-24",
+      "set": "holdout",
+      "text": "Groom our upcoming sprint backlog with a crisp Sprint Goal, 10-point DoR and DoD criteria, SPIDR vertical story slicing, Evals Triad, and 70/30 debt allocation",
+      "expect": "manage-product-backlog"
+    },
+    {
+      "id": "holdout-25",
+      "set": "holdout",
+      "text": "Forecast multi-team delivery schedule using Kahn DAG topological checks, CPM critical-path float, Monte Carlo P85 confidence, and Token FinOps breakers",
+      "expect": "manage-project-delivery"
+    },
+    {
+      "id": "holdout-26",
+      "set": "holdout",
+      "text": "Deploy a centralized LLM proxy gateway handling model fallback routing, per-team rate limits, spend budgets, and automatic upstream failover",
+      "expect": "setup-llm-gateway"
+    },
+    {
+      "id": "holdout-27",
+      "set": "holdout",
+      "text": "Diagnose CPU and GPU frame-time spikes, GC allocation stalls, draw-call batching bottlenecks, LOD thresholds, and VRAM leaks in a real-time game build",
+      "expect": "profile-game-performance"
+    },
+    {
+      "id": "holdout-28",
+      "set": "holdout",
+      "text": "Create and audit an Excel workbook using dynamic formulas, openpyxl streaming, and recalc.py Zero Formula Error verification checks",
+      "expect": "xlsx"
+    },
+    {
+      "id": "holdout-29",
+      "set": "holdout",
+      "text": "Fix broken raycasting intersections, z-fighting decals, shader precision glitches, and undisposed WebGL/WebGPU VRAM inside a Three.js R3F scene graph",
+      "expect": "debug-3d-scene"
+    },
+    {
+      "id": "holdout-30",
+      "set": "holdout",
+      "text": "Update a service README and operational runbook following Diataxis quadrants with verified CLI flags, prerequisites, and troubleshooting steps",
+      "expect": "write-documentation"
     }
   ]
 }

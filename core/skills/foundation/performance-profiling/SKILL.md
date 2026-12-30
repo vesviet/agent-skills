@@ -113,19 +113,16 @@ Skip emission for casual development-mode micro-benchmarks with no gate dependen
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Optimize the function that looks slow in code review." | Guessing wastes effort; profile with flamegraphs/traces first to pinpoint actual hot paths. |
+| "Report average latency instead of p95/p99." | Averages hide tail stalls caused by GC pauses, lock contention, or cold caches. |
+| "Skip re-benchmarking after applying the patch." | Without matched before/after numbers on identical load, regressions masquerade as wins. |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Performance optimization started before capturing reproducible baseline metrics
+- Only mean latency reported while p95/p99 tail latency and throughput are missing
+- Multiple speculative tweaks bundled together without isolating which changed results
+- Claimed speedup lacks matched before/after hardware, dataset, and command evidence
 
 ## Failure Modes
 

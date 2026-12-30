@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Camera Systems"
+  short_description: "Implement 2D/3D follow cameras with frame-rate independent damping..."
+  default_prompt: "Use $direct-camera-systems to execute direct camera systems tasks in this codebase."

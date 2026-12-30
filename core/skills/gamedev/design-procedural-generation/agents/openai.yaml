@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Procedural Generation"
+  short_description: "Design deterministic PCG pipelines with seeded PRNG streams, Perlin/Simplex..."
+  default_prompt: "Use $design-procedural-generation to execute design procedural generation tasks in this codebase."

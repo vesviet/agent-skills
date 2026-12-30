@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when new or updated articles must land in one of the two Hugo sites whose content roots are fixed below.
 
+## When to Use
+
+- Drafting or updating Hugo Markdown posts, series chapters, radar briefings, or docs in twin roots
+- Keeping `learn` → `vesviet` one-way authority links and twin parity rules compliant
+- Applying Technical Article Standard 2027 frontmatter, Mermaid, and FAQ shortcode structure
+
 ## Content Roots
 
 | Site | Content path (relative to workspace root) | Public site (from `hugo.toml`) |

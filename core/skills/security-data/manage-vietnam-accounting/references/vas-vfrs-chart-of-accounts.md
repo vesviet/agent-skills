@@ -5,17 +5,19 @@
 Vietnamese corporate accounting is governed by statutory accounting regimes promulgated by the Ministry of Finance (MoF). Selecting and maintaining the correct accounting regime is a mandatory legal invariant under the Law on Accounting No. 88/2015/QH13.
 
 ### Accounting Regimes Comparison
-| Feature | Circular 200/2014/TT-BTC | Circular 133/2016/TT-BTC | Circular 132/2018/TT-BTC |
+| Feature | Circular 99/2025/TT-BTC (effective 01/01/2026; replaces legacy 200/2014) | Circular 133/2016/TT-BTC | Circular 58/2026/TT-BTC (effective 01/07/2026; replaces legacy 132/2018) |
 | :--- | :--- | :--- | :--- |
-| **Target Entities** | Large and medium enterprises, listed corporations, public interest entities | Small and Medium Enterprises (SMEs) | Micro-enterprises (Doanh nghiệp siêu nhỏ) |
+| **Target Entities** | Large and medium enterprises, listed corporations, public interest entities (71 Level-1 accounts) | Small and Medium Enterprises (SMEs) | Micro-enterprises (Doanh nghiệp siêu nhỏ) |
 | **Account Code Structure** | Standard 4-digit accounts (e.g., TK 1111, 1121, 6421) | Simplified 3-digit accounts (e.g., TK 111, 112, 642) | Ultra-simplified 3-digit accounts |
 | **Cost Gathering Method** | Multi-account cost gathering (TK 621, 622, 623, 627) | Single-account pooling (TK 154 only) | Direct expense recognition or simplified TK 154 |
 | **Selling Expense Account** | Separate Account: TK 641 | Sub-account: TK 6421 | Gathered into general expenses |
 | **Statutory Financial Statements** | B01-DN, B02-DN, B03-DN, B09-DN | B01a-DNN / B01b-DNN, B02-DNN, B09-DNN | Optional simplified B01-DNSN or tax-only records |
 | **Policy Consistency Requirement** | Fiscal year consistency; changes must be reported in B09 | Fiscal year consistency; changes must be reported in B09 | Annual consistency |
 
+> **Legacy / Comparative Periods:** Circular 200/2014/TT-BTC (replaced by Circular 99/2025/TT-BTC from 01/01/2026) and Circular 132/2018/TT-BTC (replaced by Circular 58/2026/TT-BTC from 01/07/2026) remain applicable only for prior-period audits and historical restatements.
+
 ### Forbidden SME Accounts under Circular 133
-Circular 133/2016/TT-BTC explicitly prohibits the use of specific cost accounts that exist under Circular 200. Accounting engines and ERP systems must enforce these structural barriers:
+Circular 133/2016/TT-BTC explicitly prohibits the use of specific cost accounts that exist under Circular 99/2025 (legacy Circular 200). Accounting engines and ERP systems must enforce these structural barriers:
 
 1. **Manufacturing Cost Accounts**:
    - `TK 621` (Chi phí nguyên liệu, vật liệu trực tiếp): **FORBIDDEN under TT 133**.
@@ -41,7 +43,7 @@ Decision 345/QD-BTC approves the national roadmap for applying International Fin
                                      v
 +------------------------------------+------------------------------------+
 |                                                                         |
-| Layer 1: Statutory VAS (Circular 200)                                   |
+| Layer 1: Statutory VAS (Circular 99/2025; legacy Circular 200)            |
 | - Historical cost convention                                            |
 | - Off-balance operating leases                                          |
 | - Circular 48 aging-bracket bad debt provisions                         |
@@ -62,7 +64,7 @@ Decision 345/QD-BTC approves the national roadmap for applying International Fin
 ### Key Standard Divergences & Deterministic Adjustments
 
 #### A. Lease Accounting (IFRS 16 vs VAS 06)
-- **Statutory VAS (Circular 200)**:
+- **Statutory VAS (Circular 99/2025; legacy Circular 200)**:
   - Operating leases are expensed on a straight-line basis to profit and loss:
     - `Debit TK 642 / 641`: Monthly rental expense.
     - `Credit TK 112 / 331`: Bank payment or vendor payable.
@@ -93,7 +95,7 @@ Decision 345/QD-BTC approves the national roadmap for applying International Fin
   - Adjustment entry posts delta between VAS Circular 48 provision and IFRS 9 ECL calculation.
 
 #### C. Revenue Recognition (IFRS 15 vs VAS 14)
-- **Statutory VAS (VAS 14 & Circular 200)**:
+- **Statutory VAS (VAS 14 & Circular 99/2025; legacy Circular 200)**:
   - Revenue recognized upon transfer of significant risks and rewards of ownership, reliable measurement, and economic benefits probable. Frequently bound to statutory invoice issuance date.
 - **VFRS / IFRS 15 Adjustment**:
   - Enforce the 5-Step Model:
@@ -156,9 +158,9 @@ Depreciation must be calculated within the minimum and maximum useful life brack
 3. **Units-of-Production Method (Khấu hao theo sản lượng)**: Permitted when designed production capacity is established and annual production is predictable.
 
 ### Depreciation Allocation Entries (TK 214)
-- Production equipment: `Debit TK 154` (TT 133) or `Debit TK 627` (TT 200) / `Credit TK 2141`.
-- Selling vehicles/facilities: `Debit TK 6421` (TT 133) or `Debit TK 641` (TT 200) / `Credit TK 2141`.
-- Head office & executive assets: `Debit TK 6422` (TT 133) or `Debit TK 642` (TT 200) / `Credit TK 2141`.
+- Production equipment: `Debit TK 154` (TT 133) or `Debit TK 627` (TT 99 / legacy TT 200) / `Credit TK 2141`.
+- Selling vehicles/facilities: `Debit TK 6421` (TT 133) or `Debit TK 641` (TT 99 / legacy TT 200) / `Credit TK 2141`.
+- Head office & executive assets: `Debit TK 6422` (TT 133) or `Debit TK 642` (TT 99 / legacy TT 200) / `Credit TK 2141`.
 
 ### Tax Non-Deductibility Threshold for Passenger Cars
 Under Circular 96/2015/TT-BTC: For passenger cars with 9 seats or fewer (excluding cars used for commercial passenger transport, tourism, or hotel operations), depreciation corresponding to the portion of original historical cost exceeding **1,600,000,000 VND** (exclusive of VAT) is **non-deductible for CIT**.
@@ -168,9 +170,9 @@ Under Circular 96/2015/TT-BTC: For passenger cars with 9 seats or fewer (excludi
 
 ## 5. Chart of Accounts Crosswalk and Structural Rules
 
-When transitioning or consolidating ledgers between Circular 200, Circular 133, and VFRS dual reporting, apply the following canonical crosswalk:
+When transitioning or consolidating ledgers between Circular 99/2025 (legacy Circular 200), Circular 133, and VFRS dual reporting, apply the following canonical crosswalk:
 
-| Transaction Nature | Circular 200 Account | Circular 133 Account | VFRS Dual Layer Equivalent |
+| Transaction Nature | Circular 99/2025 (legacy 200) Account | Circular 133 Account | VFRS Dual Layer Equivalent |
 | :--- | :--- | :--- | :--- |
 | Direct Raw Materials | `TK 621` | `TK 154 (Sub 1541)` | `COGS / WIP Inventory` |
 | Direct Labor Cost | `TK 622` | `TK 154 (Sub 1542)` | `COGS / WIP Inventory` |

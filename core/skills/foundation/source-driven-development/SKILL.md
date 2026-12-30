@@ -22,7 +22,7 @@ Use this skill whenever making framework, library, or platform decisions. Every 
 ## Core Rules
 
 - **Official Sources Only**: Docs from the project's official site, not blogs/StackOverflow
-- **Version Pinned**: Cite specific version (e.g., "React 18.2.0 docs")
+- **Version Pinned**: Cite specific version (e.g., "React 19.2 docs")
 - **Verify Before Use**: Fetch and confirm before writing code
 - **Cite Inline**: Every external API call references its doc URL
 - **Flag Unverified**: Mark assumptions with `// UNVERIFIED:` comment
@@ -32,7 +32,7 @@ Use this skill whenever making framework, library, or platform decisions. Every 
 ### 1. Identify Decision Point
 
 ```
-Decision: "Use Next.js 14 App Router with Server Actions for mutations"
+Decision: "Use Next.js 16 App Router with Server Actions for mutations"
 Stakes: HIGH (architectural, affects all frontend work)
 ```
 
@@ -48,24 +48,24 @@ webfetch "https://nextjs.org/docs/app/api-reference/next-config-js" --format mar
 
 | Claim | Source | Version | Status |
 |---|---|---|---|
-| "Server Actions support progressive enhancement" | nextjs.org/docs/.../server-actions | 14.2.0 | VERIFIED |
-| "Server Actions work without JS enabled" | nextjs.org/docs/.../server-actions | 14.2.0 | VERIFIED |
-| "Server Actions support file uploads" | nextjs.org/docs/.../server-actions | 14.2.0 | UNVERIFIED |
+| "Server Actions support progressive enhancement" | nextjs.org/docs/.../server-actions | 16.0.0 | VERIFIED |
+| "Server Actions work without JS enabled" | nextjs.org/docs/.../server-actions | 16.0.0 | VERIFIED |
+| "Server Actions support file uploads" | nextjs.org/docs/.../server-actions | 16.0.0 | UNVERIFIED |
 
 ### 4. Implement with Citations
 
 ```typescript
 // src/actions/upload.ts
-// Source: https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions#file-uploads (Next.js 14.2.0)
+// Source: https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions#file-uploads (Next.js 16.0.0)
 // VERIFIED: Server Actions support multipart/form-data via FormData
 
 "use server";
 
 export async function uploadFile(formData: FormData) {
   const file = formData.get("file") as File;
-  // Source: https://nextjs.org/docs/app/api-reference/functions/cookies (Next.js 14.2.0)
-  // VERIFIED: cookies() available in Server Actions
-  const session = cookies().get("session");
+  // Source: https://nextjs.org/docs/app/api-reference/functions/cookies (Next.js 16.0.0)
+  // VERIFIED: cookies() is async in Next.js 15+/16 Server Actions
+  const session = (await cookies()).get("session");
   // ...
 }
 ```
@@ -73,7 +73,7 @@ export async function uploadFile(formData: FormData) {
 ### 5. Flag Unverified Assumptions
 
 ```typescript
-// UNVERIFIED: Assuming Server Actions work with React 19 RC
+// UNVERIFIED: Assuming "use cache" works with dynamic cookies() in the same function scope
 // Source needed: https://github.com/vercel/next.js/discussions/XXXXX
 // Tracking issue: #1234
 ```

@@ -104,7 +104,7 @@ $$VRAM_{total} = VRAM_{weights} + VRAM_{KV} + VRAM_{activation} + VRAM_{overhead
 Where:
 1. **Model Weights ($VRAM_{weights}$)**:
    $$VRAM_{weights} = P \times BPE$$
-   - $P$: Parameter count (e.g., 70 Billion for Llama 3.1 70B).
+   - $P$: Parameter count (e.g., 70 Billion for a 70B-class model such as Qwen3.8-72B).
    - $BPE$: Bytes per element (FP16/BF16 = 2 bytes, FP8 = 1 byte, INT4 AWQ/GPTQ = 0.5 bytes).
    - *Example*: 70B in BF16 $\implies 70 \times 10^9 \times 2 / 1024^3 \approx 130.38\text{ GB}$.
 

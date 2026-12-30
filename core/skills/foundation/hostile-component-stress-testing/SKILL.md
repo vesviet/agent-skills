@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Subject UI components to hostile boundary inputs and destructive environmental configurations on isolated scratch routes to discover layout breaks, text clipping, and regression slips before production release.
 
+## When to Use
+
+- Stress-testing UI widgets across 6 hostile break-axes (overflow, RTL, races, empty, error, viewport)
+- Catching layout collapse, stuck loading states, and duplicate-submit bugs before staging
+- Verifying component resilience on isolated scratch routes prior to QA sign-off
+
 ## Core Rules
 
 - **Scratch-Route Isolation**: Test components exclusively in an isolated client-side scratch route (`"use client"`). The harness must inherit global design tokens and styles without custom wrapper hacks that artificially mask layout bugs.
@@ -118,19 +124,16 @@ Subject UI components to hostile boundary inputs and destructive environmental c
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Happy-path English text proves the card layout works." | Real users trigger overflowing labels, RTL scripts, emojis, and zero-item states that break fragile CSS. |
+| "Users won't double-click submit or resize mid-animation." | Rapid interaction races expose missing idempotency guards, stuck loaders, and layout thrash. |
+| "Empty/error states can reuse the loading spinner." | Ambiguous error/empty UI leaves users stranded with no retry path or diagnostic feedback. |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Stress test skipped extreme strings, RTL/bidi text, or 320px narrow viewports
+- Rapid-click, keyboard spam, or concurrent mutation races left unverified
+- Empty, slow-network, and HTTP 500 error states lack explicit recovery UI
+- Console errors or horizontal overflow ignored because desktop screenshot looked fine
 
 ## Failure Modes
 

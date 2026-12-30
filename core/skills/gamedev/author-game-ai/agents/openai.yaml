@@ -1,0 +1,4 @@
+interface:
+  display_name: "Author Game AI"
+  short_description: "Architect game NPC AI using Behavior Trees, blackboards, Utility curves..."
+  default_prompt: "Use $author-game-ai to execute author game ai tasks in this codebase."

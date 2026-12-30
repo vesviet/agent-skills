@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when assessing Vietnamese statutory compliance, vetting commercial contracts, evaluating Personal Data Protection Law (PDPL) No. 91/2025/QH15 & Decree 356/2025/ND-CP compliance, screening AI Law No. 134/2025/QH15 risk tiers, or drafting formal legal opinions without executing unauthorized external representation.
 
+## When to Use
+
+- Screening Vietnam statutory compliance and commercial contract liability/risk clauses
+- Reviewing personal data protection duties under PDPL Law 91/2025/QH15 and Decree 356/2025/ND-CP
+- Producing DPIA/TIA checklists and risk registers prior to human legal counsel sign-off
+
 ## Core Rules
 
 - identify the legal entity, jurisdiction (Vietnam), governing regime, and official gazette (*Công báo*) source version before accepting or providing any legal determination
@@ -57,14 +63,16 @@ Assemble workpaper findings, validate against schema, enforce Human-in-the-Loop 
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
-| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+| "Reuse a GDPR or US template unchanged for Vietnam operations." | Vietnam PDPL Law 91/2025/QH15 and Decree 356/2025/ND-CP impose distinct consent, DPIA, and cross-border transfer duties. |
+| "Cite Decree 13/2023/ND-CP as sole authority for post-2026 processing." | Effective Jan 1, 2026, Law 91/2025/QH15 and Decree 356/2025/ND-CP govern personal data protection. |
+| "Skip checking indemnity caps and governing-law/arbitration clauses." | Uncapped liabilities or unenforceable foreign forums expose local entities severely. |
 
 ## Red Flags
 
-- No legal opinion for new features
-- Missing AI compliance audit
-- Jurisdiction gaps in compliance
+- Personal data review omits PDPL Law 91/2025/QH15 / Decree 356/2025/ND-CP duties
+- Cross-border transfer or sensitive PII lacks consent record and DPIA/TIA filing check
+- Commercial contract omits liability cap, termination rights, or dispute forum review
+- Unmasked client PII, ID numbers, or confidential terms pasted into prompt logs
 
 ## Failure Modes
 

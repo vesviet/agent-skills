@@ -141,19 +141,16 @@ When completing combinatorial test design and execution, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "This is simple, I don't need a spec" | Simple tasks don't need long specs, but they still need acceptance criteria. |
-| "I'll write the spec after I code it" | That's documentation, not specification. The spec's value is forcing clarity before code. |
-| "Planning is overhead" | Spec-driven development prevents rework; thin vertical slices deliver value faster. |
-| "I can skip the verification checklist" | Verification checklists are mandatory gates, not optional suggestions. |
-| "Good enough to ship without tests" | Mutation score ≥75% and blast radius verification required per Gate 4. |
+| "Hand-picking 5 happy-path cases is enough." | Manual grids miss interaction bugs; pairwise/t-wise covering arrays catch 2- and 3-way faults systematically. |
+| "Skip invalid-combination constraints and filter failures later." | Unconstrained matrices explode in size and waste CI cycles on unreachable states. |
+| "Use a random unseeded generator each run." | Unseeded test matrices destroy reproducibility when chasing intermittent CI regressions. |
 
 ## Red Flags
 
-- Starting code without written requirements
-- Asking "should I just start building?" before clarifying done
-- Skipping verification checklists
-- Point estimates without uncertainty bounds (P10/P50/P90)
-- No acceptance criteria for deliverables
+- Combinatorial test suite covers only one-factor-at-a-time happy paths
+- Missing domain constraint rules yielding impossible input tuples
+- Boundary values (0, min, max, empty, null) omitted from factor levels
+- Generated matrix lacks pinned seed or reproducible export artifact
 
 ## Failure Modes
 

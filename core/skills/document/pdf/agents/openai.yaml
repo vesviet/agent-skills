@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF"
+  short_description: "Reading, extracting, creating, or signing PDFs via pdfplumber/pypdf..."
+  default_prompt: "Use $pdf to execute pdf tasks in this codebase."

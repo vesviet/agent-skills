@@ -90,19 +90,16 @@ When maintenance operations are coordinated with SRE, release managers, or audit
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Vacuum orphans right away to free object storage." | Removing files younger than the 72h retention grace window corrupts in-flight readers and time-travel queries. |
+| "Skip compaction until queries start timing out." | Small-file proliferation balloons manifest planning latency and slows every downstream scan. |
+| "Run DDL/maintenance without a lock timeout." | Unbounded lock waits queue behind active transactions and trigger cascading connection exhaustion. |
 
 ## Red Flags
 
-- No threat model for new features
-- Secrets or PII in code/logs
-- Skipping supply chain scans
-- No OWASP ASI/ASVS validation
-- Missing red-team pressure scenarios
+- Orphan file deletion executed with retention window shorter than 72 hours
+- Delete vectors or tombstones left unmerged across large Iceberg/Delta partitions
+- Table maintenance scheduled without dry-run file count and lock_timeout guard
+- Unconsolidated snapshots and manifests degrading query planning latency
 
 ## Failure Modes
 

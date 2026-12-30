@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elicit Requirements"
+  short_description: "Elicit requirements via Funnel Questioning, Colombo Method, and 9 BABOK v3..."
+  default_prompt: "Use $elicit-requirements to execute elicit requirements tasks in this codebase."

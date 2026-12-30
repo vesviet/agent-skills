@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tune Game Feel"
+  short_description: "Tune input buffering, coyote time, hit-stop, screen shake, and audiovisual juice"
+  default_prompt: "Use $tune-game-feel to execute tune game feel tasks in this codebase."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Game Assets Pipeline"
+  short_description: "Automate pixel sprite sheets, texture atlas packing, and PBR channel packing..."
+  default_prompt: "Use $generate-game-assets-pipeline to execute generate game assets pipeline tasks in this codebase."

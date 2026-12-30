@@ -59,4 +59,4 @@ maintainer: "technical-lead"
 - `markdownlint`: Zero syntax or structural violations.
 - `vale`: Strict enforcement of prose style guides (Google / Microsoft Developer Documentation Style).
 - `lychee` / broken-link checker: 100% resolution of internal and external hyperlinks.
-- Cloudflare Pages / Netlify Deploy Previews: Ephemeral preview deployments for every pull request.
+- Cloudflare Workers Preview URLs / Netlify Deploy Previews: Ephemeral preview deployments for every pull request.

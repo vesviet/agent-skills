@@ -1,0 +1,4 @@
+interface:
+  display_name: "Profile Game Performance"
+  short_description: "Profile game CPU/GPU frame budgets, GC stalls, draw-call batching, LODs, and..."
+  default_prompt: "Use $profile-game-performance to execute profile game performance tasks in this codebase."

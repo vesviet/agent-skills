@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architect ECS Systems"
+  short_description: "Architect data-oriented ECS storages, archetypes, and cache-friendly query..."
+  default_prompt: "Use $architect-ecs-systems to execute architect ecs systems tasks in this codebase."

@@ -116,19 +116,16 @@ Skip emission for single-campaign one-off queries that do not cross role boundar
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Report platform-reported ROAS at face value." | Ad platforms over-credit conversions; reconcile against server-side postbacks and blended CPA/MER. |
+| "Ignore refund, chargeback, and bot traffic rates." | Gross conversion counts hide negative unit economics when invalid traffic spikes. |
+| "Judge a campaign profitable after 24 hours of spend." | Attribution lag and variance distort early cohorts; enforce statistical confidence windows. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- ROI calculated from raw ad-platform dashboard without deduplicated S2S revenue
+- Refunds, fees, proxy/infra costs, or chargebacks excluded from net CPA/ROAS
+- Scale/kill decision recommended on insufficient sample size or attribution window
+- Suspected invalid/bot click spikes left unflagged in performance summary
 
 ## Failure Modes
 

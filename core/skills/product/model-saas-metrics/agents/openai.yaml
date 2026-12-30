@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model SaaS Metrics"
+  short_description: "Model SaaS unit economics: CAC, LTV, Magic Number, Rule of 40, Burn..."
+  default_prompt: "Use $model-saas-metrics to execute model saas metrics tasks in this codebase."

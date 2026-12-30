@@ -54,7 +54,7 @@ Use this skill when exposing API capabilities or developer instructions through 
      ]
    }
    ```
-4. **Deploy at Well-Known Path**: Place the manifest at `/.well-known/agent-skills/index.json`. For Cloudflare Pages, publish under `public/.well-known/agent-skills/index.json`; for Workers, handle on router.
+4. **Deploy at Well-Known Path**: Place the manifest at `/.well-known/agent-skills/index.json`. For Cloudflare Workers + Static Assets (`wrangler.jsonc`), serve via router or `public/.well-known/agent-skills/index.json` (legacy Pages is maintenance-only).
 5. **Configure Response & Discovery Headers**: Set `Content-Type: application/json`, `Access-Control-Allow-Origin: *`, `ETag`, `Last-Modified`, and add `Link: </.well-known/agent-skills/index.json>; rel="agent-skills"` on the domain root.
 6. **Validate Progressive Disclosure**: Verify active startup prompt slices stay $\le 5\text{ KB}$ without instruction bodies; verify full manifest (`index.json` / `INDEX_TIER1.json`) strips bodies, computes valid digests, and passes `contracts/schemas/agent-skills-discovery.json`.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Author Agent Skills"
+  short_description: "Author or refactor SKILL.md (<200 lines) via skill TDD, 3-tier progressive..."
+  default_prompt: "Use $author-agent-skills to execute author agent skills tasks in this codebase."

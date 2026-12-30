@@ -1,0 +1,4 @@
+interface:
+  display_name: "Isometric SVG Projection"
+  short_description: "Generating precision CAD isometric SVG diagrams and schematics with..."
+  default_prompt: "Use $isometric-svg-projection to execute isometric svg projection tasks in this codebase."

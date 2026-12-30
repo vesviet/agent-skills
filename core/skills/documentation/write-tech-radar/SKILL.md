@@ -36,16 +36,16 @@ Use this skill when a team needs a technology radar, adoption note, or concise e
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
-| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
-| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+| "Put every popular framework in Adopt without local proof." | Adopt requires production evidence in this org; unproven tools belong in Trial or Assess. |
+| "Skip trade-offs and migration cost in the radar blip." | Advocacy without downsides hides lock-in, hiring friction, and operational overhead. |
+| "Leave Hold entries undated with no re-evaluation trigger." | Undated freezes ossify tech choices long after the blocking limitation is resolved. |
 
 ## Red Flags
 
-- Missing documentation_deltas in delivery plan
-- No LLMs.txt configuration
-- Stale technology radar
-- No structured documentation frameworks
+- Adopt verdict issued without production deployment evidence or operational owner
+- Missing explicit quadrant, ring rationale, alternatives compared, or known trade-offs
+- Deprecated/Hold technology omits concrete migration target or exit trigger
+- Entry cites hype blogs instead of primary docs, release notes, or benchmark data
 - ensure the ring sign-off gate is enforced as a hard policy; do not let a `Caution` ring slip into production without the Architecture Board or Technical Lead sign-off
 ## Failure Modes
 

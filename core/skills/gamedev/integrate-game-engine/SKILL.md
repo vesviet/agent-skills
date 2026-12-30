@@ -9,6 +9,12 @@ version: 1.0.0
 
 Manage engine-level lifecycles, cross-platform export presets, headless automated verification, and asset importer pipelines across production game engines.
 
+## When to Use
+
+- Pinning engine versions, export presets, and committed `.meta`/`.import` sidecars
+- Wiring headless CLI test runners and automated asset re-import checks in CI
+- Isolating editor-only tooling from shipping runtime bundles across Godot/Unity/Unreal/Web
+
 ## Core Rules
 
 - **Headless-First Verification**: Every gameplay module or system must be verifiable without launching a graphical window (`godot --headless --run-tests`, Unity `-batchmode -nographics`, Unreal `-nullrhi`). Headless test suites must return standard OS exit codes ($0 = \text{success}$).
@@ -61,19 +67,16 @@ When completing engine integration or build automation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Rely on manual editor clicks to verify scene and build integrity." | Unscripted GUI checks drift quickly; wire headless CI export presets and automated smoke tests. |
+| "Leave engine minor versions unpinned across team machines." | Silent engine drift corrupts serialized scenes, `.import` metadata, and shader caches. |
+| "Mix editor-only plugins into runtime export bundles." | Stripping failures bloat shipping binaries and expose debug tooling to players. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Engine version or export template unpinned across local dev and CI runners
+- Editor-only modules, dev scenes, or secrets bundled inside shipping export preset
+- Missing headless CLI test runner or automated asset re-import determinism check
+- Uncommitted `.meta`/`.import` sidecars causing broken GUID references on clean clone
 
 ## Failure Modes
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Evaluation"
+  short_description: "Build eval suites with deterministic/LLM judges, reverse A/B judging..."
+  default_prompt: "Use $agent-evaluation to execute agent evaluation tasks in this codebase."

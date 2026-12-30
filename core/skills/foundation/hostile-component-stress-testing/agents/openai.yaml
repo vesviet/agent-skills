@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hostile Component Stress Testing"
+  short_description: "Subjecting UI components to hostile edge-case inputs across 6 scenario axes..."
+  default_prompt: "Use $hostile-component-stress-testing to execute hostile component stress testing tasks in this codebase."

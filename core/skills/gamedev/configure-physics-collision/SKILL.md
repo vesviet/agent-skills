@@ -9,6 +9,12 @@ version: 1.0.0
 
 Configure and optimize 2D and 3D physics simulation pipelines, collision matrices, Continuous Collision Detection (CCD), and spatial query routines for deterministic, jitter-free gameplay.
 
+## When to Use
+
+- Defining 2D/3D collision layer/mask matrices across actors, triggers, sensors, and debris
+- Preventing high-velocity projectile tunneling via CCD or swept raycasts
+- Optimizing broadphase cost with simplified colliders and zero-allocation spatial queries
+
 ## Core Rules
 
 - **Fixed Timestep & Substepping Discipline**: Lock physics solver ticks to a deterministic interval ($60\text{Hz}$ or $120\text{Hz}$) with bounded kinematic substepping. Render frames must interpolate visual transforms between previous and current physics ticks rather than advancing physics on variable delta times.
@@ -50,19 +56,16 @@ When completing physics and collision configuration, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Enable mesh-vs-mesh convex collision on every visual prop." | High-poly dynamic colliders crush physics step time; use simplified primitives or compound hulls. |
+| "Leave default matrix so every layer collides with every other layer." | Unfiltered broadphase pairs waste CPU and fire unwanted trigger spam across VFX/UI/debris. |
+| "Use discrete detection for fast bullets and projectiles." | High-velocity thin objects tunnel right through walls without CCD or swept raycasts. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Complex visual triangle meshes used directly as dynamic physics colliders
+- Collision layer/mask matrix omits explicit isolation for triggers, debris, and sensors
+- Fast projectiles/dashing actors lack CCD or swept segment collision checks
+- Spatial raycasts/overlaps allocate temporary result arrays every physics tick
 
 ## Failure Modes
 

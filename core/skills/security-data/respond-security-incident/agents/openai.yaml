@@ -1,0 +1,4 @@
+interface:
+  display_name: "Respond Security Incident"
+  short_description: "Execute NIST GV.RR containment-first response, SPIFFE SVID revocation..."
+  default_prompt: "Use $respond-security-incident to execute respond security incident tasks in this codebase."

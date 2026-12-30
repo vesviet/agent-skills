@@ -176,7 +176,7 @@ The following complete JSON-LD specification demonstrates the production standar
         "@id": "https://example.com/#organization"
       },
       "proficiencyLevel": "Expert",
-      "dependencies": "PostgreSQL 16+, PgBouncer 1.21+ or Supavisor",
+      "dependencies": "PostgreSQL 18+, PgBouncer 1.21+ or Supavisor",
       "targetPlatform": "Linux / Docker / Kubernetes",
       "about": [
         {

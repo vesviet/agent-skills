@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threat Model System"
+  short_description: "Threat model systems via STRIDE, CSA MAESTRO 7-layer, OWASP MCP Top 10..."
+  default_prompt: "Use $threat-model-system to execute threat model system tasks in this codebase."

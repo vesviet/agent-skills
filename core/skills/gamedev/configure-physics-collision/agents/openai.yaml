@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configure Physics Collision"
+  short_description: "Configure fixed-timestep simulation, Continuous Collision Detection (CCD)..."
+  default_prompt: "Use $configure-physics-collision to execute configure physics collision tasks in this codebase."

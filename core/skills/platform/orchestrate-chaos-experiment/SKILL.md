@@ -74,19 +74,16 @@ Confirm complete teardown of injected faults. Verify system returns to baseline 
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Inject fault without defining steady state first." | Without a quantitative baseline hypothesis, you cannot distinguish expected failover from silent degradation. |
+| "We can stop it manually if customers notice." | Automated abort conditions must halt injection before error budgets or critical SLIs breach. |
+| "Run the experiment directly at 100% production traffic." | Start in staging or narrow canary blast radius and expand only after prior tier passes cleanly. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Fault injection scheduled without documented steady-state SLI baseline
+- No automated stop/abort trigger or tested instant-rollback mechanism
+- Unbounded blast radius hitting shared multi-tenant production traffic directly
+- Post-game-day gaps lacking owned remediation tickets and regression checks
 
 ## Failure Modes
 

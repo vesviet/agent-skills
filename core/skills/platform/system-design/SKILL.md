@@ -24,7 +24,7 @@ See `references/system-design-patterns.md` for extended process details.
 
 - every design decision must trace to a measurable NFR or explicit business requirement — "best practice" alone is not a rationale
 - do not accept vague NFRs (e.g., "the system should be fast"); return unmeasurable NFRs for clarification before producing a design
-- all infrastructure changes must be committed to IaC (Terraform, Ansible, Kubernetes manifests) — manual-only changes are invisible drift
+- all infrastructure changes must be committed to IaC (OpenTofu/Terraform, Ansible, Kubernetes manifests) — manual-only changes are invisible drift
 - analyze cross-layer impact for every proposed change; a change at one layer creates second-order effects at adjacent layers
 - capacity planning is proactive — produce a capacity model before production, not after the first resource incident
 - **CELLULAR-SHUFFLE-SHARDING**: Partition systems targeting $\ge 99.95\%$ availability into shared-nothing cells; assign tenants via Highest Random Weight (HRW) shuffle sharding ($P(\text{Collision}) = 1/\binom{N}{K} \le 0.005\%$) with monotonic epoch fencing tokens to eliminate split-brain mutations.
@@ -46,7 +46,7 @@ See `references/system-design-patterns.md` for extended process details.
 4. **Build Capacity Model**: Produce capacity model for every primary resource (CPU, memory, storage, GPU VRAM, network) with 3mo/12mo forecasts, headroom, and action triggers via Little's Law.
 5. **Document Trade-offs**: For each significant decision, record what was chosen, alternatives rejected, and trade-off accepted.
 6. **Analyze Cross-Layer Impact**: Trace second-order effects (e.g., pool change → DB memory pressure), identify multi-layer changes, flag coordination needs with adjacent roles.
-7. **Produce IaC and Deliverable**: Author/update Terraform/Ansible/K8s manifests; produce `system-design-spec.json` for machine-readable handoff; produce human-readable System Design Brief.
+7. **Produce IaC and Deliverable**: Author/update OpenTofu/Terraform/Ansible/K8s manifests; produce `system-design-spec.json` for machine-readable handoff; produce human-readable System Design Brief.
 
 ## Checklist
 
@@ -78,19 +78,16 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Size for average traffic; autoscaling will absorb spikes." | Cold starts, cache misses, and control-plane limits lag sudden bursts; model peak load, tail latency, and headroom. |
+| "A single global cluster is simpler than cells." | Unisolated shared blast radius turns one noisy tenant or bad rollout into a 100% outage. |
+| "Document the architecture now and add IaC later." | Uncodified diagrams drift immediately; commit OpenTofu/Terraform/K8s definitions alongside sizing assumptions. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- Capacity estimates lacking explicit QPS, payload size, read/write ratio, and SLO math
+- Single point of failure or shared failure domain without cell/AZ isolation
+- Console-only manual infrastructure changes omitted from OpenTofu/Terraform IaC
+- No documented degradation mode, backpressure, or rate-limit ceiling under overload
 
 ## Failure Modes
 
@@ -101,7 +98,7 @@ Skip emission for solo refactor work where no downstream handoff is expected.
 - **LLM SLO missing**: GPU infrastructure is sized without TTFT, TBT, or throughput targets. Mitigation: define measurable SLOs (TTFT p95 < 800ms, TBT p95 < 25ms) before sizing.
 - **Capacity model stale**: the capacity model was produced once and never updated. Mitigation: re-validate the capacity model quarterly or after every 2x growth event.
 - **Cross-layer impact missed**: a connection pool change breaks an adjacent layer. Mitigation: trace second-order effects for every change; flag coordination requirements with adjacent roles.
-- **Manual-only config**: infrastructure is set up via console without IaC. Mitigation: require all changes to be in Terraform/Ansible/Kubernetes manifests; surface drift as a CI failure.
+- **Manual-only config**: infrastructure is set up via console without IaC. Mitigation: require all changes to be in OpenTofu/Terraform/Ansible/Kubernetes manifests; surface drift as a CI failure.
 
 ## Security Guardrails (OWASP ASI)
 

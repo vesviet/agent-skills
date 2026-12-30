@@ -71,13 +71,16 @@ When the assessment result is handed off to a gradebook, LMS, student, or cross-
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+| "Assign a single letter grade with no rubric breakdown." | Opaque scores fail to show learners where marks were lost or how to improve next attempt. |
+| "Rewrite the learner's submission for them instead of giving feedback." | Doing the work removes productive struggle and breaks academic integrity. |
+| "Apply shifting standards across submissions in the same cohort." | Uncalibrated grading introduces bias; anchor every deduction strictly to rubric criteria. |
 
 ## Red Flags
 
-- No learning objectives defined
-- Missing assessment criteria
-- Exercises not aligned to objectives
+- Score returned without criterion-by-criterion rubric mapping and justification
+- Feedback is vague ("good job", "needs work") instead of actionable next steps
+- Reviewer rewrites the entire solution instead of guiding the learner's revision
+- Grading criteria drift inconsistently from published assignment instructions
 
 ## Failure Modes
 

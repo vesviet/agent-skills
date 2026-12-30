@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Diagnose, classify, and resolve Playwright end-to-end and component test failures by systematically analyzing tripartite execution evidence (screenshots, DOM snapshots, and console/network telemetry) to distinguish application defects from selector drift and timing flakiness.
 
+## When to Use
+
+- Diagnosing failing Playwright E2E or component tests using screenshot, DOM, and console evidence
+- Separating real application bugs from selector drift and async timing flakes
+- Documenting reproducible root-cause proof before patching tests or production UI
+
 ## Core Rules
 
 - **Tripartite Evidence Invariant**: Every test failure diagnosis must evaluate all three evidence pillars before drawing conclusions or proposing code modifications:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Driven Development"
+  short_description: "Choosing frameworks or integrating external APIs by grounding every call in..."
+  default_prompt: "Use $source-driven-development to execute source driven development tasks in this codebase."

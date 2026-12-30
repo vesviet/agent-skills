@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trace Requirements Impact"
+  short_description: "Build Requirements Traceability Matrices (RTM), BFS test-impact graphs, and..."
+  default_prompt: "Use $trace-requirements-impact to execute trace requirements impact tasks in this codebase."

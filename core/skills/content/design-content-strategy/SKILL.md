@@ -81,8 +81,9 @@ When completing portfolio strategy planning, lifecycle audits, or editorial cale
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Use evidence and audience needs to decide when audit/refresh is worthwhile; scope the review to its risk and purpose. |
+| "Publish more standalone posts without a pillar-cluster map." | Isolated posts cannibalize each other and fail to build topical authority across funnel stages. |
+| "Copy competitor outlines verbatim to capture the keyword." | Zero Information Gain gets filtered out by search rankers and AI answer engines alike. |
+| "Defer decay triage indefinitely while chasing new topics." | Pruning and refreshing aging winners often delivers higher ROI than unranked new drafts. |
 
 ## Red Flags
 

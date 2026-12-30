@@ -1,0 +1,4 @@
+interface:
+  display_name: "XLSX"
+  short_description: "Creating or auditing Excel (.xlsx/.xlsm) workbooks via recalc.py Zero..."
+  default_prompt: "Use $xlsx to execute xlsx tasks in this codebase."

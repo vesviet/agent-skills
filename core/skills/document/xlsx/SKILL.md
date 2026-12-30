@@ -22,6 +22,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
+## When to Use
+
+- Creating Excel (`.xlsx`/`.xlsm`) workbooks with dynamic formulas and clean formatting
+- Auditing existing spreadsheets for `#REF!`, `#DIV/0!`, `#VALUE!`, or `#NAME?` errors
+- Processing large tabular sheets safely using streaming `openpyxl` read/write modes
+
 ## Core Rules
 
 1. **Zero Formula Errors Invariant:** Never deliver a spreadsheet where automated recalculation yields `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`, `#NULL!`, or `#NUM!`. Always run `recalc.py` to verify formula validity.

@@ -67,7 +67,7 @@ Automated gates prevent unauthorized disbursements and inventory misstatements.
 
 A critical period-end cut-off control occurs when inventory is physically received and accepted at the warehouse, but the vendor e-invoice has not yet been received by the accounting period close.
 
-### Regulatory Cut-Off Mandate (Circular 200/2014/TT-BTC)
+### Regulatory Cut-Off Mandate (Circular 99/2025/TT-BTC; legacy Circular 200/2014/TT-BTC)
 To uphold the accrual principle (Cơ sở dồn tích) and matching principle (Nguyên tắc phù hợp), raw materials and merchandise in the warehouse must be recognized in the period they are received, regardless of whether an invoice is present.
 
 ### Provisional Accrual Accounting Workflow
@@ -96,7 +96,7 @@ When the vendor issues the e-invoice and the XML is validated:
 
 The inverse cut-off scenario occurs when the vendor has issued the invoice, ownership has transferred to the buyer (e.g., under FOB shipping point or accepted invoice), but physical goods have not arrived at the warehouse by the period close.
 
-### Accounting Treatment under Circular 200 Article 26
+### Accounting Treatment under Circular 99/2025/TT-BTC (legacy Circular 200 Article 26)
 1. **At Period Cut-Off Date (Dec 31)**:
    - Invoice received and approved, but warehouse confirms goods not received:
      - `Debit TK 151` (Hàng mua đang đi đường - Goods in transit)

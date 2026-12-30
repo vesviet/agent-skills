@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to integrate WebMCP into a frontend application, allowing AI agents to read DOM state, execute browser-native actions, and synchronize context.
 
+## When to Use
+
+- Exposing client-side UI actions via `navigator.modelContext` WebMCP providers
+- Enforcing default-deny action allowlists, strict `inputSchema`, and HttpOnly isolation
+- Adding human-in-the-loop confirmation modals for state-changing browser agent actions
+
 ## Core Rules
 
 - **Feature Detection**: Guard WebMCP invocations with feature detection (`typeof navigator !== 'undefined' && 'modelContext' in navigator`) to support SSR and polyfilled environments safely — do not assume the API exists

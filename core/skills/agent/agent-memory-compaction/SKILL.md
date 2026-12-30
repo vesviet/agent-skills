@@ -10,6 +10,12 @@ owners: {'primary': '@agent-coordinator', 'supporting': ['@prompt-engineer', '@r
 
 # Agent Memory Compaction
 
+## When to Use
+
+- Compressing long multi-turn conversation or agent working logs before context overflow
+- Preserving active decisions, open blockers, and verified file locators across session resets
+- Deduplicating stale instructions while obeying memory hygiene and anti-poisoning rules
+
 ## Overview
 
 Prevents context rot, KV-cache busting, artifact amnesia, and goal drift in multi-turn agent trajectories. Combines **Tier 1 Observation Masking** (avoiding JetBrains *Complexity Trap* elongation), **Tier 2 Iterative Anchored Delta Merge** validated against `compact-working-state.json`, and **Tier 3 Hybrid Threshold & Reactive `413` Recovery**. See [references/anchored-schema-and-compaction-algorithms.md](references/anchored-schema-and-compaction-algorithms.md) for equations and schema details.

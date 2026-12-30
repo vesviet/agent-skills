@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to implement an AI infrastructure gateway (e.g., LiteLLM, Portkey) that sits between internal applications and external LLM providers (OpenAI, Anthropic, Gemini).
 
+## When to Use
+
+- Deploying a centralized LLM proxy gateway (LiteLLM, Portkey) for internal applications
+- Configuring multi-provider routing, automatic failover, rate limits, and spend caps
+- Enforcing attribution headers, prompt/response redaction, and model allowlists centrally
+
 ## Core Rules
 
 - **Centralized Choke Point**: All LLM traffic MUST route through the gateway. Direct calls to provider APIs using raw keys are prohibited.

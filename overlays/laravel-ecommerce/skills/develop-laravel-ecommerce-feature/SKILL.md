@@ -9,9 +9,15 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when building or modifying features in the Laravel e-commerce platform. This extends the generic `develop-laravel-feature` skill with project-specific file map, models, and design constraints.
 
-**Stack (2026):** Laravel 13 + Filament **v4** (Schema API) + Livewire 3 + PHP 8.3+ + Pest v5.
+**Stack (2026):** Laravel 13 + Filament **v4** (Schema API) + Livewire 3 + PHP 8.4+ (8.6 GA) + Pest v5.
 
 **Prerequisites:** Read `overlays/laravel-filament/rules/laravel-conventions.md` first for generic patterns.
+
+## When to Use
+
+- Building or modifying cart state, server-side SKU pricing, coupons, tax, or shipping logic
+- Implementing transactional checkout, payment webhook handling, or order confirmation flows
+- Updating Filament v4 admin resources or Livewire 3 storefront islands in the Laravel shop
 
 ## Project Map
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DOCX"
+  short_description: "Creating, editing, or inspecting Word (.docx) files, enforcing DXA table..."
+  default_prompt: "Use $docx to execute docx tasks in this codebase."

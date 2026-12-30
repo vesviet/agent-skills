@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Quality Audit"
+  short_description: "Auditing Core Web Vitals, Long Animation Frames, DOM depth, bundle bloat..."
+  default_prompt: "Use $web-quality-audit to execute web quality audit tasks in this codebase."

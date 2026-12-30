@@ -1,0 +1,4 @@
+interface:
+  display_name: "Red Team AI System"
+  short_description: "Run adversarial OWASP GenAI / MITRE ATLAS red-teaming measuring ASR, canary..."
+  default_prompt: "Use $red-team-ai-system to execute red team ai system tasks in this codebase."

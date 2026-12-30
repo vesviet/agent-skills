@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when authoring, expanding, or auditing technical HVAC articles and product entries in the HVAC Astro content tree.
 
+## When to Use
+
+- Authoring technical HVAC chiller, VRF, or heat-pump benchmark articles under `src/data/post`
+- Updating product catalog entries complying with TCVN 7830:2021 and ASHRAE 55-2023 specs
+- Enforcing 7-category silo linking between HVAC authority guides and product pages
+
 ## Core Rules
 
 - **Target Category Hierarchy**: Posts must be placed inside one of the 7 designated category folders (`gia-ca`, `huong-dan`, `kien-thuc`, `kinh-nghiem`, `mua-sam`, `review`, `so-sanh`). Never save directly at `src/data/post/`.

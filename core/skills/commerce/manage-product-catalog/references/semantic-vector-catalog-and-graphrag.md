@@ -28,7 +28,7 @@ Every catalog entity carries immutable provenance audit attributes:
 ```json
 {
   "generation_metadata": {
-    "generated_by_model": "gpt-4o-2026-08-06",
+    "generated_by_model": "gpt-5-2026-08",
     "prompt_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "generated_at": "2026-11-08T09:00:00Z",
     "banned_claims_check_passed": true,

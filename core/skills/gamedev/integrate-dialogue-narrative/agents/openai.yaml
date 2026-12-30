@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integrate Dialogue Narrative"
+  short_description: "Integrate branching dialogue trees, condition flags, localization tables..."
+  default_prompt: "Use $integrate-dialogue-narrative to execute integrate dialogue narrative tasks in this codebase."

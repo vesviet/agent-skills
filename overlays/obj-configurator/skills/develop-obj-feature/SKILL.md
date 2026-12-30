@@ -11,6 +11,12 @@ Use this skill when building or modifying features in the OBJ 3D Product Configu
 
 **Prerequisites:** Read `overlays/astro-cloudflare/rules/astro-cloudflare-conventions.md` for generic Astro patterns.
 
+## When to Use
+
+- Adding or editing OBJ 3D Product Configurator UI, state stores (Redux/Zustand), or Astro routes
+- Connecting configurator materials, variants, or pricing queries via Prisma endpoints
+- Integrating R3F/Three.js scene updates with clean unmount resource disposal
+
 ## Core Rules
 
 - Follow all rules from `overlays/astro-cloudflare/rules/astro-cloudflare-conventions.md`

@@ -11,6 +11,12 @@ Audit Hugo content under `authority-blog/content` or `learn/content` against
 `overlays/hugo-authority-content/rules/technical-article-2027.md`. Run after drafting
 or batch upgrades, before publish.
 
+## When to Use
+
+- Auditing drafted or upgraded `authority-blog` / `learn` posts against all 7 Content Gates 2027
+- Checking Answer-First word bounds, Mermaid validity, FAQ shortcodes, and cross-site authority links
+- Emitting `seo-audit-report.json` before publishing or approving content PRs
+
 ## Core Rules
 
 - **Gate 1 Answer-First**: article opens with `> **Answer-first:**` ≤60 words; each H2 opens with a BLUF ≤60 words.

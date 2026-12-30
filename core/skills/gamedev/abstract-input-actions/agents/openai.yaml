@@ -1,0 +1,4 @@
+interface:
+  display_name: "Abstract Input Actions"
+  short_description: "Abstract hardware-agnostic input actions, chorded/buffered inputs, radial..."
+  default_prompt: "Use $abstract-input-actions to execute abstract input actions tasks in this codebase."

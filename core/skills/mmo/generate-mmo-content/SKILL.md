@@ -78,7 +78,7 @@ def render_pseo_page(product: dict, budget_tracker) -> str:
 - **DATA-DRIVEN-DISTINCTIVENESS**: Deprecate legacy synonym spinning. Programmatic landing pages MUST be generated from rich, primary product feeds and benchmark datasets, ensuring semantic distinctiveness and high information gain.
 - **BUDGET-LOCK**: Enforce hard programmatic spending and token caps in code (max tokens and cost circuit-breakers per batch execution) to prevent runaway LLM/TTS generation costs.
 - **COMPLIANCE-LOCK**: Content must never violate legal boundaries (no deceptive claims, no fake medical guarantees, no prohibited financial schemes).
-- **MULTI-MODEL-FALLBACK**: Implement multi-model fallback (OpenAI GPT-4o -> Anthropic Claude -> Google Gemini) to guarantee 99.9% uptime during API rate limits or outages.
+- **MULTI-MODEL-FALLBACK**: Implement multi-model fallback (OpenAI frontier -> Anthropic Claude -> Google Gemini) to guarantee 99.9% uptime during API rate limits or outages.
 - **EU-AI-ACT-DISCLOSURE**: Per EU AI Act Article 50, synthetic media and AI-generated commercial content targeting EU users MUST include appropriate AI provenance metadata and visual disclosures.
 
 ## Suggested Process
@@ -115,19 +115,16 @@ Skip emission for single-asset local experiments that do not cross role boundari
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Mass-publish 500 identical programmatic pages swapping only city names." | Thin doorway templates trigger spam penalties and zero AI citations; add real per-entity data and value. |
+| "Use fabricated urgency or unverified product claims in video hooks." | Misleading AIDA/PAS scripts violate ad policies, tank trust, and trigger account bans. |
+| "Skip JSON-LD validation and AI-disclosure compliance on scaled assets." | Broken schema loses rich results and unmarked synthetic media risks regulatory enforcement. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Programmatic pages lack unique entity data, Answer-First block, or valid JSON-LD
+- Short-form script relies on deceptive claims, fake scarcity, or policy-violating hooks
+- Batch generated without deduplication check or `REVIEW-SYSTEM LOCK` voice review
+- Missing disclosure marker where synthetic media or affiliate links are present
 
 ## Failure Modes
 

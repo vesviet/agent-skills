@@ -382,44 +382,48 @@ Overlay-specific skills (site stacks, ICM, content data, R3F) live under `overla
 
 ## Skill Authoring Standard
 
-Every SKILL.md is an [Agent Skills](https://agentskills.io/specification) manifest (the open standard indexed by skills.sh): YAML frontmatter with required `name` and `description`, then a markdown body. The pack layers these baseline sections on top:
+Every `SKILL.md` is an [Agent Skills](https://agentskills.io/specification) manifest (the open standard indexed by skills.sh) layered with this pack's progressive-disclosure, budget, and governance validators (`validate-skills.py`, `validate-skill-sections.py`, `validate-skill-security.py`, `validate-routing-collisions.py`).
 
-1. YAML frontmatter with `name` and `description`.
-2. H1 title matching the skill name in title case.
-3. One short "Use this skill..." paragraph.
-4. `## Core Rules` for non-negotiable constraints.
-5. `## Suggested Process` for the normal execution path.
-6. `## Checklist` for completion checks.
-7. `## Related Skills` with one-line descriptions.
+### Required Frontmatter
 
-Optional spec fields (`license`, `compatibility`, `metadata`, `allowed-tools`) may be added when they carry real information; do not add per-skill versions — the pack `VERSION` governs all core skills.
+1. `name`: lowercase letters, numbers, and hyphens only (`^[a-z0-9-]{1,64}$`), matching the skill directory name, no XML tags or reserved words.
+2. `description`: third-person, single-line, strictly `<= 160` characters (`MAX_DESCRIPTION_CHARS`) to avoid largest-first eviction under Antigravity's `20,000`-token shared customization budget. Must include a `"Use when "` clause; append a concise negative trigger (`; not <lookalike>`) for sibling skills.
+3. `version`: SemVer `X.Y.Z` (optionally with prerelease tag, e.g., `1.0.0`, `2.0.0`), enforced by `validate-skills.py`.
+4. `allowed-tools`: non-empty list of lowercase/underscore tool names validated against `core/policies/mcp-tool-map.yaml` and the owning role's denied actions in `core/policies/action-boundaries.yaml`.
 
-Optional body sections such as `## Output Format`, `## When to Use`, `## Deliverable Decision`, or domain-specific guidance are fine when they improve execution; contract-emission guidance must use the canonical `## Output Contracts` heading.
+Optional spec fields (`license`, `compatibility`, `metadata`) may be added when they carry real information (`metadata` must map string keys to string values).
 
-Descriptions should include both what the skill does and when to use it, with specific trigger keywords — agents match requests against this field at startup. Keep skills repo-agnostic by default; put stack-specific assumptions in adapters or overlays.
+### Required Body Sections
+
+1. H1 title matching the skill name in title case (must not end with `Skill`).
+2. One short `"Use this skill..."` intro paragraph.
+3. Baseline sections (`validate-skills.py`): `## Core Rules`, `## Suggested Process`, `## Checklist` (`>= 5` actionable `- [ ]` items), and `## Related Skills` (`- **skill-name**: description`).
+4. Governance sections (`validate-skill-sections.py`): `## Output Contracts` (canonical heading — do not use `## Output Schema` or `## Output Artifact Guidance`), `## Failure Modes`, `## Security Guardrails`, `## Common Rationalizations`, and `## Red Flags` (must not duplicate a rationalization table inside `## Red Flags`).
+5. Recommended section for new/refactored skills (`author-agent-skills` / `audit_skill_readiness.py`): `## When to Use`.
+
+Keep core skills repo-agnostic by default; put stack-specific or org-specific assumptions in adapters or overlays.
 
 ### References Subdirectory Policy
 
-A skill may add a `references/` subdirectory when the SKILL.md body alone would exceed ~150 lines. Use `references/` for:
+Use one-level-deep `references/`, `examples/`, and `scripts/` subdirectories for Tier-3 on-demand detail:
 
 - long external-spec excerpts (e.g., `agent-a2a-protocol/references/a2a-spec.md`)
 - framework or stack variant guides (e.g., `turnstile-spin/references/{astro,hugo,nextjs-app,nextjs-pages,sveltekit,vanilla-html}.md`)
-- deep rules/checklists that the SKILL.md body summarizes (e.g., `durable-objects/references/{rules,testing,workers}.md`)
+- deep rules/checklists summarized by `SKILL.md` (e.g., `durable-objects/references/{rules,testing,workers}.md`)
+- deterministic pure-stdlib helper scripts exposing `--help` and `--self-test`
 
-When you add a `references/` subdirectory:
+Rules enforced by validators:
 
-- keep SKILL.md focused on the trigger conditions, core rules, suggested process, and checklist
-- link from SKILL.md to each reference doc by relative path the first time the topic appears (e.g., `See references/rules.md for the full checklist`)
-- do not duplicate content between SKILL.md and `references/`
-- references are loaded on demand — do not rely on them being read for the skill to start
+- keep `references/` strictly **one level deep** (nested subdirectories fail `validate-skills.py`)
+- every file under `references/`, `examples/`, and `scripts/` must be referenced by relative path or filename inside `SKILL.md` (orphan companions fail `validate-skill-sections.py`)
+- do not duplicate content between `SKILL.md` and `references/`; link each reference with a short hint of when to read it
+- keep companion Python scripts free of dynamic execution (`eval`/`exec`/`compile`) and Lethal Trifecta combinations (`validate-skill-security.py` scans both `core/skills/` and `overlays/*/skills/`)
 
-The validator does not check `references/` content; the structural contract only applies to the SKILL.md file itself.
+### Size & Budget Guidance
 
-### Size Guidance
-
-- Aim for SKILL.md between 80 and 200 lines.
-- Below ~70 lines is acceptable for tight, scope-narrow skills (e.g., compliance-locked MMO skills) provided all baseline sections are present.
-- Above ~200 lines signals a candidate for `references/` extraction; above 500 lines is rejected by the validator.
+- `SKILL.md` must stay strictly `< 200` lines and `< 20,000` bytes (`MAX_SKILL_BYTES`, under Antigravity's `24,000`-byte preloaded limit and Claude Code's `20,000`-char re-attachment cap).
+- Aim for `80`–`180` lines; move deep tables, manifests, and examples into `references/` or `examples/`.
+- Aggregate skill discovery footprint must stay `<= 16,000` tokens (`ANTIGRAVITY_SKILLS_BUDGET_TOKENS`, preserving headroom inside Antigravity's `20,000`-token shared customization budget).
 
 ### Domain Cluster Notes (2026)
 
@@ -428,23 +432,26 @@ The validator does not check `references/` content; the structural contract only
 
 ## Validation Gate
 
-Run this before treating core skill changes as complete:
+Run these checks before treating skill changes as complete:
 
 ```bash
-python3 core/scripts/validate-skills.py
+python -B core/scripts/validate-skills.py
+python -B core/scripts/validate-skill-sections.py
+python -B core/scripts/validate-skill-security.py
+python -B core/scripts/validate-routing-collisions.py
+python -B core/scripts/validate-all.py --parallel
 ```
 
-The validator checks:
+The validators enforce:
 
-- every skill has valid `name` and `description` frontmatter
-- Agent Skills spec compliance: hyphen placement in names, no XML tags, no reserved words
-- descriptions include both capability and trigger language
-- skill names match directory names
-- every skill has the baseline sections
-- checklists contain enough actionable completion checks
-- related skill references point to existing skills
-- role and workflow skill references resolve
+- frontmatter `name`, `description` (`<= 160` chars, `"Use when "`), SemVer `version`, `allowed-tools` policy alignment, and aggregate `<= 16,000`-token customization budget
+- Agent Skills spec compliance: hyphen placement, no XML tags, no reserved words, H1 matches skill name
+- `< 200`-line and `< 20,000`-byte body caps plus flat 1-level `references/` and zero orphan companion files
+- baseline and governance sections (`Output Contracts`, `Failure Modes`, `Security Guardrails`, `Common Rationalizations`, non-duplicated `Red Flags`)
+- static AST safety (OWASP AST01–AST10 / Lethal Trifecta) across all `core/skills/` and `overlays/*/skills/`
+- pairwise description TF-IDF cosine `< 0.72` and `tune`/`holdout` Top-3 recall `>= 0.85`
+- valid `Related Skills`, role toolbox ownership, and workflow step references
 
-Skill changes are not done until this check passes.
+Skill changes are not done until all checks pass.
 
-Last updated: 2026-09-02
+Last updated: 2026-12-30

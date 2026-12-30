@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Scene Lifecycle"
+  short_description: "Orchestrate game scene hierarchies, async level streaming, additive loading..."
+  default_prompt: "Use $manage-scene-lifecycle to execute manage scene lifecycle tasks in this codebase."

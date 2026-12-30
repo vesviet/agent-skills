@@ -9,6 +9,12 @@ version: 1.0.0
 
 Validate, repair, and normalize skeletal armatures, skinning weights, bone rolls, and root motion tracks in Blender via headless Python (`bpy`) scripts before importing into game engines.
 
+## When to Use
+
+- Validating skeletal rigs, bone hierarchies, sockets, and rest poses before glTF/FBX export
+- Checking normalized vertex skin weights (<= 4 influences) and applied unit transforms
+- Verifying root-motion extraction and animation retargeting against character capsules
+
 ## Core Rules
 
 - **Applied Transforms Invariant**: Both the armature object and all skinned mesh objects must have unit scale `(1.0, 1.0, 1.0)`, zero rotation `(0, 0, 0)`, and aligned origins at the world origin `(0, 0, 0)` prior to export.
@@ -54,19 +60,16 @@ When completing Blender rig and motion inspection, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Export Blender rigs with unapplied scale or >4 bone weights per vertex." | Non-unit transforms skew animations and excess vertex influences break GPU skinning shaders. |
+| "Leave animation root motion baking unchecked before retargeting." | Double-applied translation causes characters to slide or snap back on loop boundaries. |
+| "Skip naming/bone-hierarchy checks when updating shared skeletons." | Even one renamed bone breaks IK targets, sockets, and downstream animation montages. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Rig exported with unapplied scale/rotation transforms or negative mirror scale
+- Vertex skinning weights unnormalized or exceeding 4 influences per vertex cap
+- Root motion delta conflicts with character controller capsule movement
+- glTF/FBX export omits bone-hierarchy diff, rest-pose check, or socket verification
 
 ## Failure Modes
 

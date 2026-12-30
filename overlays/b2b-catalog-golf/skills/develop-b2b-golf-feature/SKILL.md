@@ -1,6 +1,6 @@
 ---
 name: develop-b2b-golf-feature
-description: Build Astro v5 golf apparel pages, galleries, and MDX articles on Cloudflare Pages. Use when editing the golf niche catalog.
+description: Build Astro v6/v7 golf apparel pages, galleries, and MDX articles on Cloudflare Workers + Static Assets. Use when editing the golf niche catalog.
 version: 1.0.0
 allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_code', 'astro_build', 'astro_check', 'astro_dev', 'run_tests']
 ---
@@ -49,9 +49,9 @@ Run `npm run check` before commit; fix type, Astro, and lint errors until clean.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Hand-edit a quick gallery JSON entry without updating the schema." | Schema drift breaks Astro v5 collection builds and product filtering. |
+| "Hand-edit a quick gallery JSON entry without updating the schema." | Schema drift breaks Astro v6/v7 Content Layer builds and product filtering. |
 | "Skip SEO meta or copy voice checks on niche landing pages." | Every B2B golf page requires canonical metadata and verified niche voice. |
-| "Push directly to Cloudflare Pages without checking R2 image paths." | Broken R2 asset keys and missing alt text fail visual verification. |
+| "Push directly to Cloudflare Workers without checking R2 image paths." | Broken R2 asset keys and missing alt text fail visual verification. |
 
 
 ## Red Flags
@@ -76,7 +76,7 @@ Run `npm run check` before commit; fix type, Astro, and lint errors until clean.
 When this skill produces a structured handoff, emit:
 
 - **`contracts/schemas/implementation-result.json`** — Required fields: `change_summary`, `files_touched[]`, and `validation_run` output proving `npm run check` passes.
-- **`contracts/schemas/edge-deployment-spec.json`** when a new page or component is deployed to Cloudflare Pages.
+- **`contracts/schemas/edge-deployment-spec.json`** when a new page or component is deployed to Cloudflare Workers + Static Assets (`wrangler.jsonc`).
 
 Skip structured emission for trivial content edits that do not cross a role boundary.
 ## Security Guardrails (OWASP ASI)

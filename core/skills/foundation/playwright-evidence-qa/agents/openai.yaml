@@ -1,0 +1,4 @@
+interface:
+  display_name: "Playwright Evidence QA"
+  short_description: "Diagnosing Playwright failures via tripartite evidence (screenshot, DOM..."
+  default_prompt: "Use $playwright-evidence-qa to execute playwright evidence qa tasks in this codebase."

@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to implement cost transparency for self-hosted AI models and GPU workloads in Kubernetes clusters.
 
+## When to Use
+
+- Instrumenting DCGM GPU telemetry and Kubecost/OpenCost chargeback across namespaces
+- Tracking cost-per-token, VRAM efficiency, and idle GPU waste on Kubernetes clusters
+- Configuring budget anomaly alerts and auto-reclaim rules for dev/eval GPU pools
+
 ## Core Rules
 
 - **DCGM Integration**: Deploy the NVIDIA DCGM Exporter to expose low-level GPU metrics (utilization, memory, power) to Prometheus.
@@ -77,19 +83,16 @@ When this skill is invoked as part of a coordinated multi-role delivery, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Track total cloud GPU bill monthly; per-team labels can wait." | Unattributed GPU spend hides idle reservations and runaway inference experiments until budget blows up. |
+| "GPU memory usage alone measures utilization." | A model holding 90% VRAM at 5% SM/Tensor activity wastes spend; correlate DCGM compute, memory, and queue depth. |
+| "Leave dev/eval GPUs warm 24/7 for convenience." | Dedicated idle H100/A100 nodes burn thousands monthly; enforce scale-to-zero and idle auto-reclaim policies. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- GPU workloads deployed without `team-id`, `service-name`, and `budget-tier` labels
+- Cost reports omitting idle/unallocated GPU hours alongside active token throughput
+- No DCGM exporter scraping VRAM, SM occupancy, power, and ECC error telemetry
+- Missing budget anomaly alerts or auto-shutdown policy on non-production GPU pools
 
 ## Failure Modes
 

@@ -657,6 +657,19 @@ class TestScannerCliAndInvariants(unittest.TestCase):
         self.assertEqual(data["summary"]["violations_count"], 0)
         self.assertGreaterEqual(data["summary"]["scanned_skills"], 160)
 
+    def test_default_scan_covers_core_and_overlay_skills(self):
+        """Default scanner invocation covers both core/skills and overlays/ with zero violations."""
+        proc = run_scanner(["--format", "json"])
+        self.assertEqual(proc.returncode, 0, f"Default skills scan failed:\n{proc.stdout}\n{proc.stderr}")
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["summary"]["lethal_skills"], 0)
+        self.assertEqual(data["summary"]["violations_count"], 0)
+        self.assertGreaterEqual(data["summary"]["scanned_skills"], 200)
+        self.assertTrue(
+            any("overlays" in s.get("path", "").replace("\\", "/") for s in data["scanned_skills"]),
+            "Expected default scan to include overlay skills",
+        )
+
     def test_trifecta_partial_primitives_not_blocked(self):
         """Skill with D_priv + E_net but NO untrusted input is NOT lethal (AST03 requires all 3)."""
         with tempfile.TemporaryDirectory() as tmpdir:

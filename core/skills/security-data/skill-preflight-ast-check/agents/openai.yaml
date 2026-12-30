@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Preflight AST Check"
+  short_description: "Performing zero-execution static AST security vetting of third-party agent..."
+  default_prompt: "Use $skill-preflight-ast-check to execute skill preflight ast check tasks in this codebase."

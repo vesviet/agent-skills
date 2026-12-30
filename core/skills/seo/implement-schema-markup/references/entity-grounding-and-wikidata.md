@@ -150,6 +150,6 @@ When documenting code, architecture, or DevOps pipelines, prefer `TechArticle` o
 | Property | Type | Description | Example |
 |----------|------|-------------|---------|
 | `proficiencyLevel` | Text | Target technical expertise required | `"Beginner"`, `"Intermediate"`, `"Expert"` |
-| `dependencies` | Text | Prerequisite libraries, runtimes, or tools | `"Node.js 20+, Docker Engine 24+, Redis 7+"` |
+| `dependencies` | Text | Prerequisite libraries, runtimes, or tools | `"Node.js 24+ LTS, Docker Engine 24+, Redis 7+"` |
 | `targetPlatform` | Text | Supported OS, cloud, or runtime target | `"Linux x86_64, macOS Apple Silicon, Cloudflare Workers"` |
 | `about` | Array[Thing] | Primary grounded concepts with Wikidata QIDs | See Section 1.2 |

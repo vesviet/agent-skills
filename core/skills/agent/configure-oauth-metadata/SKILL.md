@@ -32,13 +32,13 @@ Use this skill when configuring `/.well-known/oauth-protected-resource`, `/.well
 
 - Setting up WorkOS Agentic Registration for the first time on a domain
 - Correcting `agent_auth` field names after scanner validation failures
-- Adding OAuth metadata endpoints to a Cloudflare Pages or Workers site
+- Adding OAuth metadata endpoints to a Cloudflare Workers + Static Assets site (Pages is legacy/maintenance-only)
 - Verifying that `isitagentready.com` or equivalent scanner passes the OAuth metadata checks
 - Updating authorization server metadata after adding or changing credential types
 
 ## Suggested Process
 
-1. **Locate or create metadata files**: Identify where `oauth-protected-resource.json` and `oauth-authorization-server.json` are served from. For Cloudflare Pages, these live under `public/.well-known/`. For Workers, serve them from dedicated route handlers.
+1. **Locate or create metadata files**: Identify where `oauth-protected-resource.json` and `oauth-authorization-server.json` are served from. For Cloudflare Workers + Static Assets (`wrangler.jsonc`), serve them from dedicated route handlers or `public/.well-known/` (legacy Pages is maintenance-only).
 
 2. **Structure the `oauth-authorization-server` payload**: Include the required top-level fields (`issuer`, `authorization_endpoint`, `token_endpoint`) and the `agent_auth` block:
    ```json

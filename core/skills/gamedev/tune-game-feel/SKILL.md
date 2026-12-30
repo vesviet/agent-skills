@@ -9,6 +9,12 @@ version: 1.0.0
 
 Enhance player agency, perceived responsiveness, and sensory impact through structured "juice" pipelines without compromising deterministic simulation.
 
+## When to Use
+
+- Tuning frame-rate-independent coyote time, jump/action buffering, and hit-stop micro-freezes
+- Adding trauma-decay screen shake, knockback curves, and audiovisual impact feedback
+- Preserving hitbox clarity and exposing accessibility toggles for shake and flash intensity
+
 ## Core Rules
 
 - **Decoupled Juice Architecture**: Keep sensory polish (camera shake, freeze frames, particle bursts, chromatic aberration) strictly decoupled from core game mechanics and simulation state. Disabling juice must leave game logic fully intact.
@@ -55,19 +61,16 @@ When completing game feel tuning, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Skip coyote time and jump buffering; players just need to time better." | Pixel-strict edge timing feels broken; forgiving 80–120ms windows dramatically improve perceived responsiveness. |
+| "Stack maximum screen shake and hit-stop on every tiny hit." | Excessive trauma blurs readability and triggers motion discomfort; reserve peak juice for heavy impacts. |
+| "Tie hit-stop or shake intensity directly to frame count." | Frame-dependent juice feels twice as fast at 120 FPS; drive all feedback curves in real seconds. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Coyote time, input buffer, or hit-stop durations coded in raw frames not seconds
+- Camera shake lacks trauma decay curve or user accessibility intensity slider
+- Hit-stop freezes UI/input buffering alongside gameplay time without clean recovery
+- Feedback effects obscure active enemy telegraphs, hitboxes, or player silhouette
 
 ## Failure Modes
 

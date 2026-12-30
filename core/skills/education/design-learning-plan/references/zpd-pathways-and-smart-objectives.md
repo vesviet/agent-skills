@@ -74,7 +74,7 @@ $$\begin{aligned}
 ### 3.2 Syntactical Component Definitions
 - **HOTS Action Verb**: An active cognitive verb from Bloom's Taxonomy 2027 Higher-Order Thinking Skills (*Analyze, Architect, Critique, Debug, Formulate, Implement, Synthesize, Prove*). Verbs such as *Understand, Know, Learn, Appreciate* are strictly prohibited.
 - **Specific Artifact**: A tangible, verifiable technical deliverable (e.g., "a Raft leader election state machine", "a 3-way reconciliation pipeline", "an OpenAPI 3.1 schema").
-- **Specific Operational Conditions**: The environment, input data, tools, and technical constraints (e.g., "in Go 1.24 using standard sync primitives without external third-party dependencies").
+- **Specific Operational Conditions**: The environment, input data, tools, and technical constraints (e.g., "in Go 1.26+ using standard sync primitives without external third-party dependencies").
 - **Quantifiable Benchmark**: An unambiguous mathematical threshold (e.g., "passing 100% of concurrent race tests with zero deadlocks under `-race` detector", "achieving $\ge 90\%$ test branch coverage", "reducing p99 latency to $< 15\text{ms}$").
 - **Time Milestone**: Explicit temporal deadline (e.g., "by Day 7 review checkpoint", "within 60 minutes of problem initiation").
 

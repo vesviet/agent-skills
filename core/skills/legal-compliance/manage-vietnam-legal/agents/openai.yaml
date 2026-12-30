@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Vietnam Legal"
+  short_description: "Vetting Vietnam statutory compliance, commercial contracts, and PDPL Law..."
+  default_prompt: "Use $manage-vietnam-legal to execute manage vietnam legal tasks in this codebase."

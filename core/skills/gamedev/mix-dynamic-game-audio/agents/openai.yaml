@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mix Dynamic Game Audio"
+  short_description: "Architect game audio bus mixers, sidechain ducking, adaptive music..."
+  default_prompt: "Use $mix-dynamic-game-audio to execute mix dynamic game audio tasks in this codebase."

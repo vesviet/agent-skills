@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configure CI CD Pipeline"
+  short_description: "Harden GitHub Actions CI/CD with SHA-pinned actions, OIDC least privilege..."
+  default_prompt: "Use $configure-ci-cd-pipeline to execute configure ci cd pipeline tasks in this codebase."

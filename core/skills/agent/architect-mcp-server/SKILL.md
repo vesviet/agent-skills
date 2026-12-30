@@ -72,19 +72,16 @@ When architectural design is complete or ready for downstream implementation sli
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Expose every internal DB/API endpoint as a separate MCP tool." | Bloated tool surfaces degrade model selection accuracy and widen the privilege blast radius. |
+| "Use permissive untyped JSON objects for tool inputs." | Loose schemas invite malformed arguments and bypass boundary validation. |
+| "Skip RFC 8707 resource indicators on HTTP MCP OAuth tokens." | Unscoped tokens allow cross-service replay and confused-deputy privilege escalation. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Tool surface exposes raw SQL, arbitrary shell execution, or unbounded CRUD wrappers
+- Input/output schemas omit strict types, enums, bounds, or `additionalProperties: false`
+- Remote HTTP transport lacks OAuth 2.1 audience binding (RFC 8707) or rate limits
+- Tool errors leak stack traces, internal hostnames, or credentials to the caller
 
 ## Failure Modes
 

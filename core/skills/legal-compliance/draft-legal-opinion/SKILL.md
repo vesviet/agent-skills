@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when formulating, analyzing, and drafting formal structured legal opinions under Vietnamese law for corporate governance, commercial transactions, regulatory compliance, and technology systems.
 
+## When to Use
+
+- Drafting formal non-litigation legal opinions under Vietnamese statutory frameworks
+- Structuring issue analysis, effective-date citations, reliance conditions, and caveats
+- Preparing action plans with explicit HITL review gates for qualified legal counsel
+
 ## Core Rules
 
 - never issue an external or legally binding opinion without qualified human legal counsel (licensed practicing attorney) review and explicit HITL sign-off
@@ -55,14 +61,16 @@ Draft a prioritized remedial implementation roadmap and assemble the opinion pac
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Legal review can wait" | Draft-legal-opinion and audit-ai-compliance required before ship. |
-| "Vietnam legal is niche" | Manage-vietnam-legal for jurisdiction-specific compliance. |
+| "Give a flat yes/no answer without stating factual assumptions." | Legal conclusions depend strictly on supplied facts; omitted documents invert statutory risk. |
+| "Paraphrase a law without pinpointing effective date, article, and clause." | Uncited or repealed statutory references create malpractice exposure and invalid reliance. |
+| "Deliver the draft as final external legal advice." | AI-drafted opinions require explicit HITL review and sign-off by qualified Vietnamese legal counsel. |
 
 ## Red Flags
 
-- No legal opinion for new features
-- Missing AI compliance audit
-- Jurisdiction gaps in compliance
+- Legal conclusion lacks exact Law/Decree/Circular citation, effective date, or clause
+- Reliance conditions, fact gaps, or non-litigation scope disclaimers omitted
+- Repealed statute cited as active without transitional-period note
+- Action plan lacks HITL approval gate from qualified legal counsel before filing
 
 ## Failure Modes
 

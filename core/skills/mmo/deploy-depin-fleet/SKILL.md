@@ -116,19 +116,16 @@ Skip emission for local single-node test runs that do not cross role boundaries.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Compliance is optional" | REVIEW-SYSTEM LOCK and audit tracking mandatory for all MMO operations. |
-| "DePIN fleet doesn't need monitoring" | Deploy-depin-fleet requires health checks and scaling policies. |
-| "Asset tracking is manual" | Manage-mmo-assets with automated inventory and drift detection. |
-| "Campaign ROI can be estimated" | Analyze-campaign-roi with attributed tracking and fraud detection. |
-| "Automation scripts don't need review" | Create-automation-script with REVIEW-SYSTEM LOCK enforcement. |
+| "Run every DePIN node as root in one shared network namespace." | Unisolated containers let one compromised light node pivot across wallets and host credentials. |
+| "Store wallet seed phrases or tokens in `.env` files on each node." | Plaintext keys on edge hosts risk total drain; use scoped read-only tokens and hardware/vault isolation. |
+| "Skip uptime, bandwidth, and egress-health alerts." | Silently stalled nodes keep consuming compute and IP leases with zero reward output. |
 
 ## Red Flags
 
-- No REVIEW-SYSTEM LOCK enforcement
-- Missing DePIN fleet health checks
-- Manual asset tracking processes
-- Unattributed campaign ROI
-- Unreviewed automation scripts
+- Containers run privileged or share host filesystem/network with unrelated workloads
+- Wallet private keys or auth tokens embedded in Dockerfiles or Compose plaintext
+- Missing heartbeat, egress quality, CPU/RAM caps, or restart backoff policies
+- No `REVIEW-SYSTEM LOCK` check verifying ISP/provider terms before fleet launch
 
 ## Failure Modes
 

@@ -13,7 +13,7 @@ Distributed tracing requires unbroken propagation of context across all process 
 
 When instrumenting LLM agent operations, opt-in via `OTEL_SEMCONV_STABILITY_OPT_IN=genai` and emit standardized attributes:
 - `gen_ai.system`: Provider identifier (`openai`, `anthropic`, `vllm`).
-- `gen_ai.request.model` & `gen_ai.response.model`: Model IDs (e.g. `gpt-4o`, `deepseek-r1`).
+- `gen_ai.request.model` & `gen_ai.response.model`: Model IDs (e.g. `gpt-5`, `claude-sonnet-4-6`, `deepseek-v4`).
 - `gen_ai.usage.input_tokens`: Count of prompt/context tokens.
 - `gen_ai.usage.output_tokens`: Count of generated tokens.
 - `gen_ai.usage.tokens`: Total aggregated token consumption.

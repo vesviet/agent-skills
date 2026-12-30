@@ -67,19 +67,16 @@ Confirm that logs, metric labels, and span attributes do not expose secrets, cre
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Deploy first, monitor later" | Liveness/readiness probes, resource limits, and rollback plans required pre-deploy. |
-| "Observability is optional" | Structured logging, RED/USE metrics, and distributed tracing mandatory. |
-| "CI/CD can be manual" | Automated pipeline with sandbox tiers (Tier 1-3) per execution-sandbox.md. |
-| "Secrets in config maps are fine" | ExternalSecrets/ESO required; no plaintext secrets in GitOps. |
-| "Rollback plan can be improvised" | Feature flag kill-switch and ISO 8601 cleanup target per slice. |
+| "Put user_id or request_id as a Prometheus metric label." | Unbounded label cardinality explodes TSDB memory; keep high-cardinality IDs in traces or structured logs. |
+| "Log full LLM prompts and responses to debug failures." | Raw prompts often contain PII, tokens, or secrets; redact and sample before emitting OTel spans. |
+| "Metric names can follow each team's own convention." | Divergent names break cross-service dashboards; follow OTel GenAI and HTTP semantic conventions. |
 
 ## Red Flags
 
-- Missing liveness/readiness probes
-- No resource requests/limits
-- Plaintext secrets in manifests
-- No automated rollback procedure
-- Missing observability stack (logs/metrics/traces)
+- High-cardinality IDs (user, session, trace, prompt hash) attached as metric labels
+- Unredacted PII, credentials, or raw request payloads written into spans or logs
+- Broken W3C `traceparent` context propagation across async queues or RPC hops
+- New alert rules missing SLO burn-rate threshold or actionable runbook link
 
 ## Failure Modes
 

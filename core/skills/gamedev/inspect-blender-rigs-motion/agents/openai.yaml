@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inspect Blender Rigs Motion"
+  short_description: "Diagnose Blender armatures, bone roll, retargeting hierarchies, and root..."
+  default_prompt: "Use $inspect-blender-rigs-motion to execute inspect blender rigs motion tasks in this codebase."

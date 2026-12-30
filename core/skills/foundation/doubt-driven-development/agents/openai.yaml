@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doubt Driven Development"
+  short_description: "Apply claim -> extract -> doubt -> reconcile verification to irreversible or..."
+  default_prompt: "Use $doubt-driven-development to execute doubt driven development tasks in this codebase."

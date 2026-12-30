@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill to run the end-to-end refresh loop on an **existing** article — **audit → read → research latest standards → update → SEO audit** — when the goal is to improve a live URL rather than draft net-new content. It is the operational counterpart to `optimize-seo` (which produces briefs/audits) and `write-article` (which drafts from scratch): this skill governs the decision to refresh and the sequenced execution of that refresh.
 
+## When to Use
+
+- Refreshing an existing published article showing traffic, ranking, or AI-citation decay
+- Auditing outdated primary-source facts, version claims, or Schema.org markup
+- Executing targeted claim/evidence updates without unnecessary full rewrites
+
 ## Core Rules
 
 - **Audit before touching content**: record a comparable baseline (traffic trend, engagement, search visibility, last-reviewed date, known issues) before edits; use evidence to decide whether review is worthwhile.
@@ -43,8 +49,9 @@ Skip structured emission for trivial `keep-as-is` audits that do not cross a rol
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Use evidence and audience needs to determine when an audit/refresh is worthwhile; scope the review to its purpose. |
+| "Traffic dropped, so rewrite the whole post from scratch." | Diagnose decay causes first (SERP shift, stale facts, cannibalization) before discarding ranking equity. |
+| "Keep outdated numbers/benchmarks if the URL still gets clicks." | Stale primary-source claims erode trust and lose AI Overview/GEO citations to fresher pages. |
+| "Skip checking Schema and internal links during a content refresh." | Broken canonicals, outdated dates, or orphaned links cap refresh recovery regardless of prose quality. |
 
 ## Red Flags
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Discernment Nudge"
+  short_description: "Stress-testing architectural plans, financial models, or reviews by..."
+  default_prompt: "Use $discernment-nudge to execute discernment nudge tasks in this codebase."

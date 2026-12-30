@@ -896,8 +896,11 @@ def scan_skill_target(target_path: Path) -> SkillScanResult:
 def collect_targets(paths: List[str]) -> List[Path]:
     """Resolve target paths to discrete skill directories or files."""
     if not paths:
-        if DEFAULT_SKILLS_DIR.is_dir():
-            return collect_targets([str(DEFAULT_SKILLS_DIR)])
+        default_roots = [
+            d for d in (DEFAULT_SKILLS_DIR, ROOT / "overlays") if d.is_dir()
+        ]
+        if default_roots:
+            return collect_targets([str(d) for d in default_roots])
         return [Path(".")]
 
     results: List[Path] = []
@@ -1233,7 +1236,7 @@ def main() -> int:
     parser.add_argument(
         "targets",
         nargs="*",
-        help="Files or skill directories to scan (default: core/skills).",
+        help="Files or skill directories to scan (default: core/skills and overlays).",
     )
     parser.add_argument(
         "--self-test",

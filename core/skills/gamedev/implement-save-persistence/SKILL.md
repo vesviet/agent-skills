@@ -9,6 +9,12 @@ version: 1.0.0
 
 Architect and implement fault-tolerant game save and persistence systems with monotonic schema versioning, atomic disk writes, cryptographic integrity verification, and cross-platform cloud synchronization.
 
+## When to Use
+
+- Implementing atomic save/load serialization (`temp -> fsync -> rename`) with `.bak` fallback
+- Designing versioned save schemas, forward migrations, and checksum integrity verification
+- Handling cloud-sync conflict resolution without silently overwriting newer progress
+
 ## Core Rules
 
 - **Atomic Write-and-Swap Operations**: Never overwrite an existing save file directly in place. Always serialize to a temporary `.tmp` file, flush to disk (`fsync`), keep a rolling `.bak` backup of the previous valid save, and perform an atomic rename to the target save slot.
@@ -54,19 +60,16 @@ When completing save persistence implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Overwrite the single save file directly in place." | A crash or power loss mid-write corrupts player progress irreversibly; write temp -> fsync -> atomic rename. |
+| "Omit schema `version` from the save header." | Unversioned blobs break every player save the first time a struct or inventory item changes. |
+| "Trust local save files blindly on reload without checksum verification." | Partial syncs or bit flips cause silent crash-loops instead of graceful backup fallback. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Direct non-atomic write overwrites live save slot with no rolling `.bak` fallback
+- Save payload lacks explicit schema version, integrity checksum, or migration tests
+- Cloud-sync merge silently picks stale timestamp over player's newer local progress
+- Raw engine object serialization leaks unstable pointers or transient runtime state
 
 ## Failure Modes
 

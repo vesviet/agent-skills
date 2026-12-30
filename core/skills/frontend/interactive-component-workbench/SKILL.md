@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Construct isolated, scratch-route component workbenches featuring URL search-parameter state switchers and multi-variant design pickers to explore, stress-test, and document interactive UI components in isolation from application business logic.
 
+## When to Use
+
+- Building isolated scratch-route previews for interactive UI states and variants
+- Wiring URL search-param switchers (`?__state=`, `?__variant=`) for shareable QA checks
+- Inspecting loading, empty, error, disabled, and responsive layouts without mocking full pages
+
 ## Core Rules
 
 - **Scratch-Route Isolation Boundary**: Workbenches live exclusively on dedicated client-side scratch routes (e.g. `app/scratch/workbench/page.tsx` with `"use client"`). They must never contaminate production routes or bundle unnecessary test dependencies into production builds.

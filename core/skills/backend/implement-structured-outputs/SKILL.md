@@ -9,6 +9,12 @@ allowed-tools: [read_file, write_file, edit_file, create_file, search_code, run_
 
 Use this skill when integrating LLM responses into application code to guarantee schema adherence and eliminate parsing errors.
 
+## When to Use
+
+- Enforcing strict JSON Schema, Pydantic, or Zod contracts on LLM API responses
+- Replacing brittle regex/markdown extraction with constrained decoding or repair loops
+- Validating structured outputs at service boundaries with bounded retry handling
+
 ## Core Rules
 
 - **No Regex Parsing**: Never use regex to extract JSON from raw LLM output — this is strictly prohibited in production backend pipelines

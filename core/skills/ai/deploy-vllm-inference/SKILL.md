@@ -15,7 +15,7 @@ Use this skill when deploying, configuring, scaling, and benchmarking production
 - configuring PagedAttention v3 with FP8 KV cache memory bounds (<2.4% fragmentation)
 - configuring dynamic chunked prefill to eliminate decode latency jitter (TPOT)
 - enabling hierarchical Radix Tree prefix caching for multi-turn conversations
-- allocating GPU accelerators via Kubernetes 1.31+ Dynamic Resource Allocation (DRA) or NVIDIA MIG hardware slicing
+- allocating GPU accelerators via Kubernetes 1.34+ Dynamic Resource Allocation (DRA) — GA `resource.k8s.io/v1` — or NVIDIA MIG hardware slicing
 - setting up queue-depth driven Horizontal Pod Autoscaling (HPA) via Prometheus metrics
 - configuring high-speed `/dev/shm` tmpfs mounts and HugePages for RDMA RoCEv2 transfers
 
@@ -35,7 +35,7 @@ Use this skill when deploying, configuring, scaling, and benchmarking production
 ### 1. Calculate VRAM Capacity & Sizing Model
 Model GPU memory requirements:
 $$\text{VRAM}_{\text{total}} = \text{Weights}_{\text{FP8/FP16}} + \text{KV-Cache}_{\text{FP8}} + \text{Activation-Workspace} + \text{Safety-Headroom (12\%)}$$
-For Llama-3.1-70B FP8 on 8x H100 (640GB total VRAM), allocate 70GB weights + 480GB KV cache + 90GB activation headroom.
+For a 70B-class FP8 model (e.g., Qwen3.8-72B or legacy Llama-3.3-70B) on 8x H100 (640GB total VRAM), allocate 70GB weights + 480GB KV cache + 90GB activation headroom.
 
 ### 2. Claim GPU via Kubernetes DRA (GA v1.34+) or NVIDIA MIG
 Declare a `ResourceClaim` requesting GPUs via CEL selectors (GA API `resource.k8s.io/v1`; beta-era `v1alpha3` is retired):
@@ -58,7 +58,7 @@ spec:
 Define CLI flags in container arguments:
 ```bash
 python3 -m vllm.entrypoints.openai.api_server \
-  --model meta-llama/Meta-Llama-3.1-70B-Instruct \
+  --model deepseek-ai/DeepSeek-V4 \
   --tensor-parallel-size 8 \
   --kv-cache-dtype fp8 \
   --block-size 32 \

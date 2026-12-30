@@ -40,20 +40,20 @@ trivy fs --scanners vuln,secret,misconfig .
 - [ ] SSRF: outbound requests allow-listed; no user-controlled URLs
 - [ ] XXE: XML parsers configured with `FEATURE_SECURE_PROCESSING`
 
-## OWASP Top 10 (2021) Mapping
+## OWASP Top 10 (2025) Mapping
 
 | ID | Category | Mitigation |
 |----|----------|------------|
-| A01 | Broken Access Control | RBAC + `action-boundaries.yaml`; deny by default |
-| A02 | Cryptographic Failures | TLS 1.3 only; AES-256-GCW; keys via KMS/ESO |
-| A03 | Injection | Parameterized queries; input validation; output encoding |
-| A04 | Insecure Design | Threat model per feature; spec-driven contracts |
-| A05 | Security Misconfiguration | Hardened defaults; no debug in prod; CSP headers |
-| A06 | Vulnerable Components | `npm audit`/`pip-audit`/`govulncheck` in CI; Renovate |
-| A07 | Auth Failures | MFA; rate limiting; breached password check (HIBP) |
-| A08 | Software Integrity | Signed artifacts; SBOM; SLSA provenance; sigstore |
-| A09 | Logging Failures | Structured JSON logs; no PII/secrets; correlation IDs |
-| A10 | SSRF | Egress allow-list; metadata service blocked |
+| A01 | Broken Access Control (incl. SSRF) | RBAC + `action-boundaries.yaml`; deny by default; egress allow-list |
+| A02 | Security Misconfiguration | Hardened defaults; no debug in prod; CSP headers |
+| A03 | Software Supply Chain Failures | Signed artifacts; SBOM; SLSA provenance; sigstore; lockfiles pinned |
+| A04 | Cryptographic Failures | TLS 1.3 only; AES-256-GCM; keys via KMS/ESO |
+| A05 | Injection | Parameterized queries; input validation; output encoding |
+| A06 | Insecure Design | Threat model per feature; spec-driven contracts |
+| A07 | Authentication Failures | MFA; rate limiting; breached password check (HIBP) |
+| A08 | Software or Data Integrity Failures | `npm audit`/`pip-audit`/`govulncheck`; integrity verification |
+| A09 | Logging & Alerting Failures | Structured JSON logs; no PII/secrets; correlation IDs |
+| A10 | Mishandling of Exceptional Conditions | Fail-closed error handling; bounded retries; circuit breakers |
 
 ## OWASP ASI (AI Security) Mapping
 

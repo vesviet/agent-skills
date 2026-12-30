@@ -1,4 +1,4 @@
 interface:
   display_name: "Manage API Catalog"
-  short_description: "Execute specialized engineering skill"
+  short_description: "Publish and maintain RFC 9727 API Catalog registries for automated API discovery"
   default_prompt: "Use $manage-api-catalog to execute manage api catalog tasks in this codebase."

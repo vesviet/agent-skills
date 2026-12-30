@@ -158,7 +158,7 @@ export function ProductCard({ id, title, imageUrl }: ProductCardProps) {
 
 ---
 
-## 3. Astro v5 Multi-Page Navigation
+## 3. Astro v6/v7 Multi-Page Navigation
 
 ### 3.1 Layout Root Setup
 ```astro

@@ -94,19 +94,16 @@ Skip structured emission for small repos where the same author both writes and c
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Let the agent execute purchases automatically without AP2 consent." | Unconfirmed autonomous spend violates authorization boundaries and triggers irreversible chargebacks. |
+| "Return plain HTML login pages instead of HTTP 402 challenges." | Machine buyers require structured x402/MPP 402 payment requirements to negotiate settlement safely. |
+| "Skip idempotency keys on payment retry requests." | Network retries without idempotency keys double-charge customer or agent wallets. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- HTTP 402 payment challenge lacks currency, amount ceiling, recipient, or expiry
+- Commerce mutation endpoints accept retries without strict idempotency keys
+- Raw card/wallet credentials passed through LLM prompts instead of tokenized mandates
+- Missing AP2 cryptographic user-consent proof or spend-cap verification before settlement
 
 ## Failure Modes
 

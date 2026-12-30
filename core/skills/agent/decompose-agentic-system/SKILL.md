@@ -63,19 +63,16 @@ When decomposition and planning architecture is established:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Hand the whole ambiguous epic to one agent to figure out." | Monolithic prompts drift, hallucinate cross-module edits, and blow token budgets before finishing. |
+| "Split tasks arbitrarily by file type instead of testable boundaries." | Horizontal splits cannot be verified independently; decompose into bounded sub-tasks with clear I/O. |
+| "Keep the task plan only in working memory." | Volatile plans vanish on compaction; persist DAG dependencies and completion states to disk. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Sub-tasks share overlapping mutable files with no explicit ownership or ordering
+- Decomposition lacks acyclic dependency edges or verifiable exit criteria per node
+- Plan exceeds single-context window without disk-backed checkpoint persistence
+- Tasks delegated with ambiguous inputs, missing success checks, or no failure fallback
 
 ## Failure Modes
 

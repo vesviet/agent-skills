@@ -9,7 +9,13 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when building or modifying features in a Laravel 13 monolith using Filament v4 for admin, Livewire 3 for interactive components, and Blade for static rendering.
 
-**Stack baseline (2026):** Laravel 13, Filament v4, Livewire 3, PHP 8.3+, TailwindCSS v4, Pest PHP v5.
+**Stack baseline (2026):** Laravel 13, Filament v4, Livewire 3, PHP 8.4+ (8.6 GA), TailwindCSS v4, Pest PHP v5.
+
+## When to Use
+
+- Creating or updating Filament v4 admin resources using the unified `Schema` API
+- Building Livewire 3 interactive islands, Service/Action classes, or FormRequest validation
+- Writing safe Laravel database migrations, RBAC policies, or Pest v5 feature tests
 
 ## Core Rules
 

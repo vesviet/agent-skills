@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Gameplay Systems"
+  short_description: "Build deterministic gameplay loops, character controllers, state machines..."
+  default_prompt: "Use $develop-gameplay-systems to execute develop gameplay systems tasks in this codebase."

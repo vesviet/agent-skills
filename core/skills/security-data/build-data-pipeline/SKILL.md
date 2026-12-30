@@ -120,19 +120,16 @@ When emitting pipeline specifications for downstream consumers, orchestrators, o
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Security review later" | Threat model and OWASP ASI/ASVS checks required before any implementation slice. |
-| "This data isn't sensitive" | All data classified per data-classification.yaml; PII/secrets never in logs. |
-| "Supply chain scan is optional" | OWASP AST02 supply chain guard required; SBOM reachability analysis mandatory. |
-| "I'll rotate secrets after deploy" | Secrets managed via ExternalSecrets/ESO; no hardcoded values ever. |
-| "Red team exercise can wait" | AI red-teaming (prompt injection, model extraction) in pressure evals. |
+| "Write directly to main; we'll backfill if validation fails." | Bypassing Write-Audit-Publish (WAP) branches exposes corrupt batches to downstream consumers. |
+| "Drop malformed rows silently so the DAG stays green." | Unrouted records break reconciliation; send bad payloads to a dead-letter queue (DLQ) with error context. |
+| "Schema changes are backwards-compatible enough to skip the contract." | Silent column drift breaks Iceberg/Delta readers; bump the ODCS contract version explicitly. |
 
 ## Red Flags
 
-- No threat model for new features
-- Secrets or PII in code/logs
-- Skipping supply chain scans
-- No OWASP ASI/ASVS validation
-- Missing red-team pressure scenarios
+- Ingestion writes straight to production table without WAP branch and quality gate
+- Malformed records dropped instead of routed to DLQ with retry/triage metadata
+- Missing ODCS schema contract or OpenLineage emission on ETL transform
+- Non-idempotent backfill duplicating rows when re-run after partial failure
 
 ## Failure Modes
 

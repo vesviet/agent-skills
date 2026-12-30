@@ -77,13 +77,16 @@ When the learning plan is handed off to an educator, automated tutor, or LMS, em
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Learning plan doesn't need structure" | Design-learning-plan with objectives, assessments, and exercises. |
+| "Jump straight to advanced topics and skip prerequisite diagnostics." | Exceeding the learner's Zone of Proximal Development (ZPD) causes frustration and early dropout. |
+| "List topic names without measurable time-bound milestones." | Vague goals like "learn Kubernetes" cannot be assessed or scheduled for spaced repetition. |
+| "Cram every concept into one marathon block with no review loops." | Without spaced recall intervals, retention decays sharply within days. |
 
 ## Red Flags
 
-- No learning objectives defined
-- Missing assessment criteria
-- Exercises not aligned to objectives
+- Roadmap omits baseline skill diagnostic or prerequisite dependency ordering
+- Milestones lack measurable SMART criteria, artifacts, or verification checkpoints
+- Schedule excludes spaced repetition, active recall, or recovery buffer slots
+- Unrealistic weekly hour commitments exceeding learner's stated availability
 
 ## Failure Modes
 

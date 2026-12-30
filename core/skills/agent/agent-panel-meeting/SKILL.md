@@ -11,6 +11,12 @@ Use this skill to orchestrate an interactive, multi-round debate among multiple 
 
 **Owner**: Agent Coordinator
 
+## When to Use
+
+- High-stakes architecture or ADR alignment requiring structured multi-role debate
+- Evaluating irreversible trade-offs where preserving minority dissent matters
+- Producing a decision-ready JSON contract with assigned mitigations and revisit triggers
+
 ## Role Categorization & Selection
 
 To balance diverse perspectives while minimizing noise and token costs, panel selection must adhere to these rules:
@@ -123,19 +129,16 @@ Select 3-4 roles categorized into Builder (Dev/Architect), Defender (Security/QA
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Let one persona argue both sides to save rounds." | Single-voice summaries collapse trade-offs; multi-role critique surfaces blind spots and failure modes. |
+| "Drop dissenting opinions once a majority forms." | Unrecorded dissent hides irreversible risks and forces re-litigation after implementation starts. |
+| "Skip emitting the structured JSON decision contract." | Prose-only debate conclusions lose accountable owners, mitigations, and revisit triggers. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Panel debate skips required counter-argument / risk-rebuttal rounds
+- Dissenting role positions erased or softened instead of preserved in the decision
+- Final JSON decision contract lacks explicit trade-offs, owners, or revisit triggers
+- Low-stakes routine change unnecessarily escalated to a full 6-round panel
 
 ## Failure Modes
 

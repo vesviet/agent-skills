@@ -111,10 +111,10 @@ The Python CLI manages the lifecycle of memory documents:
 2. **Save Document**:
    ```bash
    python3 core/scripts/manage-memory-vault.py save \
-     --title "PostgreSQL 16 Migration Decision" \
+     --title "PostgreSQL 18 Migration Decision" \
      --kind decision \
      --tags "postgres,database" \
-     --body "Chose PostgreSQL 16 over MySQL due to JSONB performance requirements."
+     --body "Chose PostgreSQL 18 over MySQL due to JSONB performance requirements."
    ```
    Runs secret scanning and ASI06 prompt injection scanning, generates `agent.memory.v1` frontmatter with `trust: "unreviewed"`, and atomically writes to `.agent/memory/<scope>/decisions/<id>.md`.
 

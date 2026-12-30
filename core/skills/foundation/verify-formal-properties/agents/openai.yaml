@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Formal Properties"
+  short_description: "Verifying state machines or financial math across 6 formal properties, seam..."
+  default_prompt: "Use $verify-formal-properties to execute verify formal properties tasks in this codebase."

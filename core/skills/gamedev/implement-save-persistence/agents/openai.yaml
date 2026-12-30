@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Save Persistence"
+  short_description: "Build monotonic game save schemas, version migrations, checksums..."
+  default_prompt: "Use $implement-save-persistence to execute implement save persistence tasks in this codebase."

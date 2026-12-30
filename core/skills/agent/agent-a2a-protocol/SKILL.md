@@ -90,19 +90,16 @@ Emit `agent-trace-span.json` records (or JSONL via Cursor hooks) for material op
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Merge or cherry-pick edits from share/branch workspaces and verify on root before calling kill. |
-| "Let me pause and ask the user if I should run task 2" | Continue executing the approved plan; log minor calls as Ruling and stop only on 4 hard stop conditions. |
+| "Skip Agent Card discovery and hardcode the RPC URL." | Hardcoded endpoints break capability negotiation, auth scheme checks, and version compatibility. |
+| "Stream raw tokens without task state transitions." | A2A 1.0 callers rely on deterministic `submitted -> working -> completed/failed/canceled` states. |
+| "Ignore `tasks/cancel` for short jobs." | Uncancellable tasks leak compute and leave parent orchestrators hanging past SLA timeouts. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Agent Card missing or stale at `/.well-known/agent-card.json`
+- A2A JSON-RPC responses missing task IDs or valid lifecycle state enums
+- Streaming SSE endpoint lacking disconnect cleanup or `tasks/cancel` support
+- Unauthenticated cross-agent calls accepted without token/scope verification
 
 ## Failure Modes
 

@@ -26,7 +26,7 @@ Use this skill when a change needs clear technical documentation or when existin
 - **Diátaxis quadrant isolation**: every documentation file belongs to exactly ONE quadrant — Tutorial (learning-oriented), How-to (problem-oriented), Reference (information-oriented), or Explanation (understanding-oriented); never mix architectural philosophy with step-by-step beginner guides in a single file
 - **Dual-audience authoring**: structure every document for both human engineers and AI agents — consistent Markdown headings, unambiguous terminology, and semantic YAML frontmatter (`title`, `description`, `category: tutorial|howto|reference|explanation`, `last_verified_version`) enable LLM and RAG retrieval without hallucination
 - **Reference docs must be auto-generated**: API reference documentation is generated directly from OpenAPI / AsyncAPI / protobuf specs using Redocly, Scalar, or Mintlify — hand-typed endpoint definitions are rejected as they drift from the source of truth
-- **Docs-as-code CI gate**: documentation PRs must pass `markdownlint`, Vale prose style, broken-link checker, and frontmatter schema validation before merge; Cloudflare Pages or Netlify deploy previews are mandatory for reviewer sign-off
+- **Docs-as-code CI gate**: documentation PRs must pass `markdownlint`, Vale prose style, broken-link checker, and frontmatter schema validation before merge; Cloudflare Workers Preview URLs or Netlify deploy previews are mandatory for reviewer sign-off
 - avoid internal workflow wording in user-visible docs unless the repo explicitly expects it
 - treat AI-assisted doc drafts as untrusted until reviewed; never publish a doc with `[UNVERIFIED]` claims or placeholders left in
 - validate every external link in the doc against the live target before publish; treat 404s as a docs-as-code CI failure
@@ -47,16 +47,16 @@ Skip emission for trivial inline edits that do not cross a role boundary.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Documentation can be generated later" | Documentation deltas must be listed in delivery plan; writer role owns downstream. |
-| "LLMs.txt is optional" | Configure-llms-txt required for AI-consumable documentation surfaces. |
-| "Tech radar doesn't need updates" | Write-tech-radar tracks technology decisions; stale radar causes drift. |
+| "Mix tutorial, architecture theory, and CLI flags on one page." | Blended formats confuse readers; separate pages cleanly by Diataxis quadrant (tutorial/how-to/ref/explanation). |
+| "Document flags from memory without running the command." | Stale CLI docs mislead operators during incidents; verify every command, path, and exit code against source. |
+| "Skip prerequisites and failure modes in operational runbooks." | Missing preconditions and rollback steps turn routine recovery into prolonged outages. |
 
 ## Red Flags
 
-- Missing documentation_deltas in delivery plan
-- No LLMs.txt configuration
-- Stale technology radar
-- No structured documentation frameworks
+- Single doc mixes Diataxis modes without clear reader goal or navigation
+- Commands, flags, or file paths unverified against live repo/CLI `--help`
+- Operational runbook omits preconditions, verification check, or rollback steps
+- Broken internal links, markdownlint errors, or stale `Last updated:` metadata
 
 ## Failure Modes
 
@@ -135,7 +135,7 @@ To align with modern AI-assisted engineering and automated API publishing:
   - **Reference**: Information-oriented technical descriptions (APIs, schemas, commands).
   - **Explanation**: Understanding-oriented concept overviews and architectural rationale.
 - **OpenAPI Reference Docs**: Auto-generate API reference documentation using Redocly, Scalar, or Mintlify, ensuring the OpenAPI specification remains the single source of truth.
-- **Docs-as-Code Pipeline**: Implement continuous integration checks for markdown links and formatting, with automated pull request previews deployed to Cloudflare Pages or Netlify for team reviews.
+- **Docs-as-Code Pipeline**: Implement continuous integration checks for markdown links and formatting, with automated pull request previews deployed to Cloudflare Workers Preview URLs or Netlify for team reviews.
 
 ## Checklist
 
@@ -147,7 +147,7 @@ To align with modern AI-assisted engineering and automated API publishing:
 - [ ] `/llms.txt` and `/llms-full.txt` standards updated for AI readability
 - [ ] Diataxis structure followed (Tutorials, How-to, Reference, Explanation)
 - [ ] OpenAPI spec verified and auto-generation configured (Redocly, Scalar, Mintlify)
-- [ ] Docs-as-code pipeline checked (CI linting and Cloudflare Pages/Netlify previews working)
+- [ ] Docs-as-code pipeline checked (CI linting and Cloudflare Workers Preview URLs/Netlify previews working)
 
 ## Related Skills
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti UI Slop Finish Gate"
+  short_description: "Conducting pre-staging UI finish reviews, enforcing 100% interaction state..."
+  default_prompt: "Use $anti-ui-slop-finish-gate to execute anti ui slop finish gate tasks in this codebase."

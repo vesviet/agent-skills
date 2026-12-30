@@ -1,0 +1,4 @@
+interface:
+  display_name: "Program Game Shaders"
+  short_description: "Author vertex and fragment shaders in GLSL, HLSL, or Godot Shader Language..."
+  default_prompt: "Use $program-game-shaders to execute program game shaders tasks in this codebase."

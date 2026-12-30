@@ -308,13 +308,13 @@ When you mention `@<role>` and/or `@<skill>` in chat, Antigravity resolves them 
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-b2b-golf-feature`** | Build Astro v5 golf apparel pages, galleries, and MDX articles on Cloudflare Pages. Use when editing... | [`overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md`](./overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md) |
+| **`@develop-b2b-golf-feature`** | Build Astro v6/v7 golf apparel pages, galleries, and MDX articles on Cloudflare Workers + Static Ass... | [`overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md`](./overlays/b2b-catalog-golf/skills/develop-b2b-golf-feature/SKILL.md) |
 
 ### Category: `overlay/b2b-factory-catalog` (1 skills)
 
 | Skill Slug | Description | File |
 |:---|:---|:---|
-| **`@develop-b2b-catalog-feature`** | Build Astro v5 factory-direct manufacturing pages, product specs, forms, and R2 media on Cloudflare ... | [`overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md`](./overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md) |
+| **`@develop-b2b-catalog-feature`** | Build Astro v6/v7 factory-direct manufacturing pages, Content Layer specs, forms, and R2 media on Cl... | [`overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md`](./overlays/b2b-factory-catalog/skills/develop-b2b-catalog-feature/SKILL.md) |
 
 ### Category: `overlay/cad-projection` (1 skills)
 

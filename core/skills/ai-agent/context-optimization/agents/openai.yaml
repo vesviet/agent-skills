@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Optimization"
+  short_description: "Optimize LLM context windows via token budgets, pruning duplicates..."
+  default_prompt: "Use $context-optimization to execute context optimization tasks in this codebase."

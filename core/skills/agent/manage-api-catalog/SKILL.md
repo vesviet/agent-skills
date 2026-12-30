@@ -46,7 +46,7 @@ Use this skill to create and maintain the `/.well-known/api-catalog` Linkset fil
    }
    ```
 
-3. **Place at well-known path**: Deploy the catalog to `/.well-known/api-catalog`. For Cloudflare Pages, add as `public/.well-known/api-catalog` (no extension, ensure routing doesn't add one). For Workers, serve from `GET /.well-known/api-catalog`.
+3. **Place at well-known path**: Deploy the catalog to `/.well-known/api-catalog`. For Cloudflare Workers + Static Assets (`wrangler.jsonc`), serve from `GET /.well-known/api-catalog` (or `public/.well-known/api-catalog`, no extension; legacy Pages is maintenance-only).
 
 4. **Configure response headers**: Set `Content-Type: application/linkset+json` on the response. Add `Access-Control-Allow-Origin: *` or scoped CORS headers for cross-origin agent fetches.
 

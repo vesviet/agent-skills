@@ -22,6 +22,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
+## When to Use
+
+- Creating new Word (`.docx`) reports, specifications, or contracts from scratch
+- Editing existing `.docx` OOXML layouts, styles, DXA table widths, or tracked changes
+- Extracting structured text or tables via `pandoc` or Python inspection scripts
+
 ## Core Rules
 
 1. **DXA Dual-Width Invariant for Tables:** When generating Word documents using `docx-js` or OOXML, every table must declare `columnWidths` on the table element AND matching `width` on every individual `TableCell` using `WidthType.DXA` ($1\text{ in} = 1440\text{ DXA}$, $1\text{ pt} = 20\text{ DXA}$). Never use percentage widths, as they collapse in Google Docs and web office viewers.

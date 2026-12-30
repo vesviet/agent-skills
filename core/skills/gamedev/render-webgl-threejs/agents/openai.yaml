@@ -1,0 +1,4 @@
+interface:
+  display_name: "Render WebGL Three.js"
+  short_description: "Build Three.js/R3F WebGL2/WebGPURenderer scenes with Draco KTX2 GLTF..."
+  default_prompt: "Use $render-webgl-threejs to execute render webgl three.js tasks in this codebase."

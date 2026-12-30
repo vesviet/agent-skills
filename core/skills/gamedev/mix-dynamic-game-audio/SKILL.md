@@ -9,6 +9,12 @@ version: 1.0.0
 
 Design and implement responsive, non-clipping game audio architectures featuring hierarchical bus mixers, sidechain ducking, adaptive music synchronization, and pooled 3D spatial sound emitters.
 
+## When to Use
+
+- Routing sounds across Music/SFX/Dialogue/UI mixer buses with master limiting
+- Configuring sidechain ducking, beat-synced adaptive music crossfades, and attenuation curves
+- Capping polyphony with priority-based voice stealing and pooled 3D audio emitters
+
 ## Core Rules
 
 - **Hierarchical Bus Routing**: Never play raw audio clips directly to hardware output. Route every sound through an explicit bus tree (`Master` <- `Music`, `SFX`, `Ambience`, `Voice/Dialogue`, `UI`) with independent decibel (`dB`) volume faders and mute states.
@@ -51,19 +57,16 @@ When completing dynamic game audio implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Play every SFX directly at full volume on the master bus." | Unrouted cues clip mixers, block player volume sliders, and drown dialogue/cues during combat. |
+| "Skip voice-count caps and stealing rules for ambient/impact sounds." | Simultaneous hits exhaust hardware audio channels and cut off critical gameplay feedback. |
+| "Crossfade music stems abruptly on raw state changes." | Unquantized cuts pop audibly; sync transitions to bar/beat grids and duck SFX dynamically. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Sound emitters bypass Music/SFX/Dialogue/UI mixer buses or master limiter
+- Missing polyphony cap, cooldown throttling, or priority-based voice stealing
+- 3D spatial sounds lack attenuation rolloff curve or listener orientation updates
+- Dialogue/critical alerts lack sidechain ducking over music and explosion beds
 
 ## Failure Modes
 

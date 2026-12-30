@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Credit Scorecard"
+  short_description: "Building regulatory credit scorecards with monotonic WOE binning, IV..."
+  default_prompt: "Use $build-credit-scorecard to execute build credit scorecard tasks in this codebase."

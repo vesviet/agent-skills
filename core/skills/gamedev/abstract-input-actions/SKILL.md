@@ -9,6 +9,12 @@ version: 1.0.0
 
 Design and implement hardware-agnostic input action layers that unify keyboard/mouse, gamepads, and touch controls with radial deadzone filtering, chorded bindings, runtime remapping, and seamless device hot-swapping.
 
+## When to Use
+
+- Unifying keyboard/mouse, gamepad, and touch bindings behind named action maps
+- Adding radial thumbstick deadzones, input buffering, chorded actions, or rebinding
+- Handling controller disconnect/hot-swap cleanly across gameplay and menu states
+
 ## Core Rules
 
 - **Strict Hardware Decoupling**: Gameplay systems must query semantic action states (`Jump`, `MoveVector`, `PrimaryAttack`, `Interact`) rather than polling raw hardware keycodes or button indices directly.
@@ -50,19 +56,16 @@ When completing input action abstraction, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Poll raw keycodes directly inside character movement code." | Hardcoded device checks break gamepad support, runtime rebinding, and hot-swap recovery. |
+| "Skip radial deadzones on analog thumbsticks." | Raw axis reads cause phantom camera/character drift on worn controllers. |
+| "Drop input presses that arrive a few frames before state unlock." | Unbuffered inputs make controls feel unresponsive during attack or jump transitions. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Gameplay scripts read raw `KEY_SPACE`/button IDs instead of abstract action maps
+- Missing radial deadzone, sensitivity curve, or runtime conflict-safe rebinding
+- Chorded/buffered actions trigger on stale presses after menu or pause transitions
+- Controller disconnect/hot-swap crashes focus or leaves movement axes stuck on
 
 ## Failure Modes
 

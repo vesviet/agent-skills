@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conduct Product Discovery"
+  short_description: "Run hypothesis discovery using SVPG Four Risks, Opportunity Solution Trees..."
+  default_prompt: "Use $conduct-product-discovery to execute conduct product discovery tasks in this codebase."

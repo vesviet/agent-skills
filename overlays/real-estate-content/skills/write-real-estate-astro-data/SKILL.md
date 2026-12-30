@@ -9,6 +9,12 @@ allowed-tools: ['read_file', 'write_file', 'edit_file', 'create_file', 'search_c
 
 Use this skill when posts, listings, or product pages must be added or revised in the Astro `src/data` trees below.
 
+## When to Use
+
+- Adding or revising property listings, project pages, or housing guides under Astro `src/data`
+- Validating MDX frontmatter schemas, price dates, and legal/ownership disclaimers
+- Updating local GEO/AEO metadata and structured real-estate entity fields
+
 ## Content Roots
 
 | Site | Data path (relative to workspace root) | Collections (`src/content/config.ts`) |

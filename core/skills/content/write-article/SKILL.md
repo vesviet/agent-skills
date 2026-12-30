@@ -84,15 +84,16 @@ When AI support is used anywhere in drafting, apply three disciplines — full t
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+| "Open with a warm generic intro before answering the question." | Readers and AI Overviews extract the answer upfront; lead with a `<= 60`-word Answer-First BLUF. |
+| "Round out a claim with a plausible-sounding statistic." | Unsourced numbers violate E-E-A-T and fail claim verification; cite primary sources or omit. |
+| "Skip structural editing once the first draft reads smoothly." | Long walls of text and filler transitions kill scannability, retention, and citation clarity. |
 
 ## Red Flags
 
-- No technical SEO audit before publishing
-- Missing schema markup implementation
-- Content repurposed without audit
-- No keyword/intent validation
+- Opening section buries the core answer instead of a concise Answer-First BLUF
+- Empirical stats, benchmarks, or dates lack primary-source citation links
+- Generic AI filler phrasing, inflated claims, or repeated structural templates
+- Missing prerequisite context, worked examples, or honest limitations/trade-offs
 
 ## Failure Modes
 

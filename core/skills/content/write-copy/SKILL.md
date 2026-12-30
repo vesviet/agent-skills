@@ -83,15 +83,16 @@ Skip emission for quick ad-hoc micro-copy tweaks or button labels that do not cr
 
 | Rationalization Thought | Reality |
 |---|---|
-| "SEO is just keywords" | Technical SEO audit, schema markup, and content optimization are distinct skills. |
-| "Content audit is optional" | Audit-content required before repurposing; SEO optimization validated. |
+| "Use hype adjectives instead of concrete proof to boost conversions." | Generic superlatives trigger skepticism; specific outcomes, social proof, and risk reversal convert better. |
+| "Stack three competing CTAs in the hero section." | Split attention depresses click-through; give each section one unambiguous primary action. |
+| "Write in generic corporate voice regardless of audience awareness." | Copy matched to awareness stage (problem/solution/product) outperforms vague brand slogans. |
 
 ## Red Flags
 
-- No technical SEO audit before publishing
-- Missing schema markup implementation
-- Content repurposed without audit
-- No keyword/intent validation
+- Headline relies on hype buzzwords instead of concrete audience outcome/value
+- Multiple conflicting CTAs competing inside the same viewport or email block
+- Unsubstantiated ROI/savings claims lacking verified customer or benchmark proof
+- Missing friction-reducer, objection handling, or clear next step after click
 
 ## Failure Modes
 

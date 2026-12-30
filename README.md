@@ -25,11 +25,11 @@ All metrics below are measured directly by local deterministic validators, CLI t
 
 - **23 / 23 core pack validators pass** (`python core/scripts/validate-all.py --parallel`, exit `0`), governing **40 roles**, **200 skills** (`186` core + `14` overlay), **29 workflows**, **63 JSON schemas** (Draft 2020-12), **17 team packs**, **21 overlays**, and **100%** agent-skill standardization (`14/14`).
 - **40 / 40 role action-boundary profiles pass `--strict`** (`python core/scripts/validate-policies.py --strict`, exit `0`).
-- **0 / 186** core skill AST/Lethal Trifecta security violations (`validate-skill-security.py`).
-- **Max pairwise cosine `0.5237 < 0.72`** across **200** skills with **1.0 Top-3 recall** on both `tune` (`19`) and `holdout` (`19`) splits (`python core/scripts/validate-routing-collisions.py`).
+- **0 / 200** skill AST/Lethal Trifecta security violations (`validate-skill-security.py`, covering `186` core + `14` overlay).
+- **Max pairwise cosine `0.5237 < 0.72`** across **200** skills with **1.0 Top-3 recall** on both `tune` (`30`) and `holdout` (`30`) splits (`python core/scripts/validate-routing-collisions.py`).
 - **17 / 17** golden prompt assets (**178** case pairs) and **42** behavioral pressure scenarios validated (`validate-golden-evals.py`, `run-pressure-evals.py --self-test`).
 - **91.0%–96.0%** skill-surface reduction via task-first presets (`review`: `8/200`, `-96.0%`; `security-audit`: `12/200`, `-94.0%`; `debug`: `10/200`, `-95.0%`; `backend-api`: `15/200`, `-92.5%`; `frontend-ui`: `18/200`, `-91.0%`; `architect`: `14/200`, `-93.0%`).
-- **17 / 17** deterministic `--self-test` scripts pass, **25 / 25** npm CLI tests pass (`node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs`), **1147** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
+- **17 / 17** deterministic `--self-test` scripts pass, **25 / 25** npm CLI tests pass (`node --test tests/npm/cli.test.mjs tests/npm/cli-utils.test.mjs`), **1211** packaged files in `npm pack --dry-run`, and golden trace replay passes (`6` spans, `3` tool calls, `23,160` tokens, `$0.133`, `0` error spans).
 
 ---
 

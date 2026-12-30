@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integrate Game Engine"
+  short_description: "Bridge game architecture across Godot, Unity, Unreal, or Web engines with..."
+  default_prompt: "Use $integrate-game-engine to execute integrate game engine tasks in this codebase."

@@ -91,7 +91,7 @@ Before finalizing:
 
 ### Step 7: Produce IaC and Deliverable
 
-- author or update Terraform modules, Ansible playbooks, or Kubernetes manifests for all infrastructure changes
+- author or update OpenTofu/Terraform modules, Ansible playbooks, or Kubernetes manifests for all infrastructure changes
 - produce `contracts/schemas/system-design-spec.json` for machine-readable handoff when downstream roles need to consume the design
 - produce a human-readable System Design Brief using the Output Template in `system-engineer.md`
 

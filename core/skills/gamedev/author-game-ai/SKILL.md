@@ -9,6 +9,12 @@ version: 1.0.0
 
 Design and implement scalable, debuggable non-player character (NPC) intelligence combining Behavior Trees, Utility AI scoring, blackboard memory separation, local avoidance steering, and budgeted pathfinding.
 
+## When to Use
+
+- Building NPC tactics with Behavior Trees, Utility AI curves, blackboards, or GOAP
+- Implementing time-sliced NavMesh/A* pathfinding, steering, and stuck recovery
+- Adding line-of-sight vision cones, hearing perception, and stale-target decay
+
 ## Core Rules
 
 - **Strict Blackboard Decoupling**: Behavior Tree nodes and Utility AI evaluators must remain stateless definitions shared across agent instances. Store all per-agent state, sensory targets, and cooldown timestamps in typed Blackboard structures.
@@ -48,19 +54,16 @@ When completing game AI implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Run full A* pathfinding for every NPC on every frame." | Unthrottled queries blow CPU budgets on crowds; time-slice requests and share flow/NavMesh caches. |
+| "Nest 40 brittle if/else flags instead of a Behavior Tree or Utility curve." | Ad-hoc boolean webs deadlock transitions and cannot be debugged visually at runtime. |
+| "Let NPCs perceive targets cleanly through walls via raw distance." | Omitting line-of-sight and cone checks breaks stealth fairness and spatial immersion. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Unbounded per-frame A*/NavMesh pathfinding across large NPC populations
+- Behavior Tree blackboard keys mutated without reset on abort/interrupt paths
+- Vision/hearing perception skips occlusion raycasts or staleness decay timers
+- Agents clip into walls or oscillate infinitely with no stuck-recovery fallback
 
 ## Failure Modes
 

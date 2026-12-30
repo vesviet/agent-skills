@@ -22,6 +22,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
+## When to Use
+
+- Authoring new PowerPoint (`.pptx`/`.potx`) decks programmatically via `pptxgenjs`
+- Updating slide layouts, cloning templates, or pruning unused XML parts cleanly
+- Rendering visual thumbnail grids to verify alignment, contrast, and text overflow
+
 ## Core Rules
 
 1. **Widescreen 16:9 Aspect Ratio Mandate:** All presentation decks must default to 16:9 widescreen ($13.333 \times 7.5\text{ in}$ / $12192000 \times 6858000\text{ EMUs}$). Standard 4:3 is permitted only upon explicit user instruction.

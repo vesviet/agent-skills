@@ -104,19 +104,16 @@ Skip emission for single-agent direct executions with no delegation graph.
 
 | Rationalization Thought | Reality |
 |---|---|
-| "I'll delegate without checking scope" | Delegation without scope validation violates toolbox lock and boundary lock. |
-| "The worker can infer context from my full chat history" | Workers receive zero assumed context; every task must be self-contained. |
-| "Re-dispatch the reviewer immediately after the fix" | Confirm fix report includes covering tests, exact command, and raw exit-code-0 output first. |
-| "Kill the worker now to clean up; I'll grab its diff later" | Integrate accepted diffs into the root working tree and verify before teardown; this does not require a commit. |
-| "Let me pause and ask the user if I should run task 2" | Continue only when policy allows and all approval/evidence gates pass; otherwise pause or decline. |
+| "Launch parallel writer branches sharing one working tree." | Conflicting edits corrupt files; isolate writers in `workspace:"share"`/`"branch"` and merge at explicit gates. |
+| "Advance to the next phase while an upstream artifact is `partial`." | Partial/failed outputs cascade silently; validate `output_schema_ref` and exit criteria at every edge. |
+| "Kill a finished worker before cherry-picking its diff." | Teardown deletes isolated workspaces; integrate and verify diffs on root before terminating workers. |
 
 ## Red Flags
 
-- Delegating prohibited skills outside role toolbox
-- Skipping contract validation on returned artifacts
-- Assuming worker has prior conversation context
-- Accepting failed delegations without retry/escalation
-- Not tracking token usage and model for cost observability
+- Parallel execution group assigns overlapping mutable files across two workers
+- Phase gate marked complete without schema-validated artifact or exit evidence
+- Worker artifact mutates graph topology, removes a gate, or hides blockers
+- Missing durable checkpoint/interrupt gate before irreversible downstream nodes
 
 ## Failure Modes
 

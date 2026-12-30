@@ -9,6 +9,12 @@ version: 1.0.0
 
 Implement modular, testable gameplay systems and character controllers that maintain deterministic simulation, clean component boundaries, and strict frame-rate independence.
 
+## When to Use
+
+- Implementing fixed-timestep simulation loops, kinematic character controllers, or combat
+- Structuring hierarchical state machines with guarded transitions and cooldown tracking
+- Decoupling hitboxes, damage math, and replay determinism from render frame rates
+
 ## Core Rules
 
 - **Fixed Timestep Determinism**: Always update physics, collision detection, and spatial queries inside fixed tick loops (`_physics_process` in Godot, `FixedUpdate` in Unity, sub-stepped ticks in Unreal/custom engines). Never bind movement speed directly to variable render delta times.
@@ -50,19 +56,16 @@ When completing a gameplay system implementation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Multiply movement by raw render `delta` and skip fixed timestep." | Variable frame times cause physics tunneling, inconsistent jump heights, and broken replays. |
+| "Stuff combat, inventory, and input flags into one giant player script." | Monolithic character scripts create impossible state combinations; isolate state transitions explicitly. |
+| "Verify mechanics at 60 FPS only." | Frame-rate bugs surface at 30 FPS spikes and 144/240 FPS monitors alike. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Simulation physics/combat timers advance on variable render frame `dt` instead of fixed tick
+- State machine allows conflicting states (e.g., dashing while stunned/dead) with no exit guard
+- Hitboxes, cooldowns, or damage calculations coupled to visual animation callbacks
+- Core loop untested across low-FPS (30Hz), target (60Hz), and high-FPS (144Hz) steps
 
 ## Failure Modes
 

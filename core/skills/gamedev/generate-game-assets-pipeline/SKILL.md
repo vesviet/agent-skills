@@ -9,6 +9,12 @@ version: 1.0.0
 
 Build deterministic, automated asset generation and processing pipelines that transform raw procedural or AI-generated art into packed sprite sheets, trimmed texture atlases, and channel-packed PBR materials.
 
+## When to Use
+
+- Automating 2D/3D asset conditioning, LOD chains, texture atlases, and compression formats
+- Enforcing deterministic import settings, naming rules, scale, and pivot hygiene
+- Tracking provenance and license checks for generated or third-party game assets
+
 ## Core Rules
 
 - **Provenance & Budget Gate**: Every AI-assisted or procedurally generated asset must pass automated resolution, polycount, and palette validation before entering the engine repository, with generation parameters recorded in a manifest.
@@ -53,19 +59,16 @@ When completing game asset pipeline automation, emit:
 
 | Rationalization Thought | Reality |
 |---|---|
-| "Determinism doesn't matter" | Fixed timestep, deterministic simulation, and frame-allocation budgets are mandatory. |
-| "I'll optimize performance later" | Profile-game-performance required per slice; WebGL/three.js budgets enforced. |
-| "Physics can be approximate" | Collision/physics configuration validated; ECS systems architectured for determinism. |
-| "Save/load is an afterthought" | Implement-save-persistence required before gameplay systems integration. |
-| "Audio mixing doesn't need tuning" | Dynamic game audio mixing validated across platforms. |
+| "Ship raw 4K/un-LOD'd meshes straight from DCC or AI generators." | Unconditioned assets exhaust GPU VRAM, stall streaming, and blow draw-call budgets. |
+| "Use AI-generated textures/models without tracking provenance." | Unlogged asset origin risks copyright/store rejection and breaks C2PA/disclosure audits. |
+| "Pack unrelated transparent and opaque textures into one atlas." | Mixed-format atlases cause mip bleed, wasted alpha channels, and broken compression settings. |
 
 ## Red Flags
 
-- Non-fixed timestep in game loop
-- Frame allocations without budgets
-- Non-deterministic simulation state
-- Missing save/load persistence
-- Unprofiled WebGL/shader performance
+- Raw high-poly source meshes imported without LOD chain, scale check, or pivot hygiene
+- Textures skip power-of-two sizing, sRGB/linear tagging, or platform compression
+- AI-generated assets lack provenance manifest, license verification, or disclosure flag
+- Non-deterministic asset-import script produces differing GUIDs across rebuilds
 
 ## Failure Modes
 

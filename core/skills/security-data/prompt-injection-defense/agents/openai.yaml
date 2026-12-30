@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Injection Defense"
+  short_description: "Hardening AI agents against prompt injection via bounded tools, delimiter..."
+  default_prompt: "Use $prompt-injection-defense to execute prompt injection defense tasks in this codebase."

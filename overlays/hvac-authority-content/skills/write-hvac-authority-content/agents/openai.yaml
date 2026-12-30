@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write HVAC Authority Content"
+  short_description: "Author HVAC chiller/VRF/heat-pump benchmarks and ASHRAE guides under..."
+  default_prompt: "Use $write-hvac-authority-content to execute write hvac authority content tasks in this codebase."
