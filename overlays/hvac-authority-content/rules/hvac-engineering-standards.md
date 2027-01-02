@@ -9,10 +9,14 @@ All efficiency claims must align with National Standard **TCVN 7830:2021** (Air 
   $$\text{CSPF} = \frac{\text{CSTL}}{\text{CSEC}}$$
   - $\text{CSTL}$ (Cooling Seasonal Total Load): Total cooling load over 1,800 operating hours under standard Vietnam climate conditions (kWh).
   - $\text{CSEC}$ (Cooling Seasonal Energy Consumption): Total electrical energy consumed across the season (kWh).
-- **5-Star Efficiency Tiers (Ministry of Industry and Trade - MOIT)**:
-  - Minimum 5-star baseline: $\text{CSPF} \ge 4.20$.
-  - Mid-range Inverter: $5.00 \le \text{CSPF} < 6.00$.
-  - Flagship Premium Inverter: $\text{CSPF} \ge 6.20$ (e.g., Daikin FTKY/FTKZ, Panasonic XU/XZ).
+- **TCVN 7830:2021 Efficiency Tiers (Ministry of Industry and Trade - MOIT, QĐ 3420/QĐ-BKHCN)**:
+  - **5-star minimum CSPF** (by cooling capacity):
+    - `< 15,000 BTU/h` (`< 4.5 kW`): $\text{CSPF} \ge 5.20$ (`4★ >= 4.80`, `3★ >= 3.60`, `2★ >= 3.40`, `1★ >= 3.10`).
+    - `15,000 – < 24,000 BTU/h` (`4.5 – < 7.0 kW`): $\text{CSPF} \ge 5.00$ (`4★ >= 4.60`, `3★ >= 3.40`, `2★ >= 3.20`, `1★ >= 3.00`).
+    - `24,000 – 41,000 BTU/h` (`7.0 – 12.0 kW`): $\text{CSPF} \ge 4.80$ (`4★ >= 4.40`, `3★ >= 3.20`, `2★ >= 3.00`, `1★ >= 2.80`).
+  - Legacy note: `CSPF >= 4.20` was the superseded **TCVN 7830:2015** 5-star baseline (`< 15,000 BTU/h`). **TCVN 7830:2026** has been issued with stricter thresholds (`5★ >= 6.10` for `< 4.5 kW`); keep product `energyRating` aligned to **TCVN 7830:2021** until MOIT retail label transition takes effect, noting the 2026 standard as advisory.
+  - Vietnam energy labels span **1–5 stars only** (never claim "6 stars" or "7 stars").
+  - High-efficiency Inverter tier: $5.20 \le \text{CSPF} < 6.00$; Flagship Premium Inverter: $\text{CSPF} \ge 6.20$ (e.g., Daikin FTKZ, Panasonic XU/XZ).
 
 ## 2. Thermal Comfort Standards (ASHRAE 55-2023)
 
